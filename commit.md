@@ -2,6 +2,29 @@
 
 ---
 
+## Sesión 82 — 2026-11-29
+
+### feat(news): noticias 29/11/2026 — gaming/esports/nba/warhammer/magic + docs al día
+
+**New files:**
+- `articles/noticia-gta6-lanzamiento-record-3790-millones-nov-2026.html` — Gaming: GTA VI, 3.790 M$ el primer día y 99 en Metacritic. Source: wccftech.com.
+- `articles/noticia-lec-2027-offseason-fichajes-g2-fnatic-koi.html` — Esports: offseason LEC 2027 (G2, Fnatic, Movistar KOI). Source: hotspawn.com.
+- `articles/noticia-nba-cup-spurs-remontan-lakers-eliminados-2026.html` — NBA: Spurs 99-96 Lakers en la NBA Cup. Source: nbclosangeles.com.
+- `articles/noticia-warhammer-dawn-of-war-iv-acceso-anticipado-dic-2026.html` — Warhammer: Dawn of War IV, acceso anticipado 30/11 y lanzamiento 03/12. Source: warhammer-community.com.
+- `articles/noticia-magic-sin-bans-standard-rotacion-2027-nauctis.html` — Magic: sin bans en Standard, rotación enero 2027 con Nauctis. Source: mtginsider.com.
+
+**Modified files:**
+- `js/articles-index.js`: 5 líneas nuevas al TOP (gaming → esports → nba → warhammer → magic).
+- `sitemap.xml`: 5 URLs nuevas bajo `<!-- ARTICLES -->`.
+- `CLAUDE.md`: flujo de noticias actualizado (operación 3 sitemap, tracker, comprobaciones, aviso de prompts obsoletos con `news-data.js`, fallbacks de imagen reales).
+- `estado.md`: NEWS_TRACKER, contadores, IDs recientes, entrada de sesión + resumen sep–nov, secciones antiguas marcadas como históricas.
+- `task.md`: vaciado.
+- `commit.md`: esta entrada.
+
+**NEWS_TRACKER:** last_update → 2026-11-29 · next_available → got · gamedev · rol
+
+---
+
 ## Sesión 80 — 2026-07-13
 
 ### feat(news): batch 149–153 — esports/got/nba/gaming/magic

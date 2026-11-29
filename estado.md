@@ -1,6 +1,6 @@
 # estado.md — Project State Tracker
 
-Last updated: 2026-08-31 (sesión 81 — batch 174–178 warhammer/gamedev/rol/gaming/esports)
+Last updated: 2026-11-29 (sesión 82 — noticias 29/11 gaming/esports/nba/warhammer/magic + docs puestos al día)
 
 ---
 
@@ -113,44 +113,49 @@ Estos están declarados dentro del `<style>` de cada página y son propios de ca
 
 Migrado en sesión 70 (2026-05-21). Ya **no existe** `js/news-data.js` ni `article.html?id=` ni los ficheros mensuales `js/news-2026-XX.js`. El nuevo flujo es:
 
-- `js/articles-index.js` — array `ARTICLES_INDEX` con metadatos de los **148 artículos** (sin el campo `full`). Un objeto por línea. **Añadir nuevos artículos al TOP del array.**
-- `articles/[id].html` — un fichero HTML estático por artículo (125 ficheros). Auto-contenidos: nav, header, body, footer, links. Rutas relativas a CSS/JS con `../`.
+- `js/articles-index.js` — array `ARTICLES_INDEX` con metadatos de los **230 artículos** (a 29/11/2026) (sin el campo `full`). Un objeto por línea. **Añadir nuevos artículos al TOP del array.**
+- `articles/[id].html` — un fichero HTML estático por artículo (231 ficheros — incluye stubs de redirección «Contenido movido» que NO están en el index ni en el sitemap). Auto-contenidos: nav, header, body, footer, links. Rutas relativas a CSS/JS con `../`.
 - `news.html` — `renderNews()` lee `ARTICLES_INDEX`, ordena por fecha desc, y cada card enlaza a `articles/[id].html`. El botón es `>> LEER ARTÍCULO`. Filtros por topic, search y paginación intactos.
 - `index.html` — slider "¿Qué se cuece?" lee `ARTICLES_INDEX`; cada card enlaza a `articles/[id].html`.
 - `article.html` — **deprecated** (sigue en el repo pero ya no se enlaza desde ningún sitio). Se puede borrar en una sesión futura.
 - `css/news.css` — `.news-grid` con `align-items: start`. Sin cambios.
 - `assets/img/mastersystem2/` — 10 imágenes webp de juegos de Master System II.
 
-### Cómo añadir un artículo nuevo (DOS operaciones — ver CLAUDE.md sección "FLUJO DE NOTICIAS — SISTEMA ESTÁTICO")
-1. Crear `articles/[id].html` copiando la estructura de cualquier artículo existente.
+### Cómo añadir un artículo nuevo (ver CLAUDE.md sección "FLUJO DE NOTICIAS — SISTEMA ESTÁTICO")
+1. Crear `articles/[id].html` desde `article-template.html` (NO copiar artículos existentes).
 2. Insertar una línea en `js/articles-index.js` al TOP del array `ARTICLES_INDEX`.
+3. Añadir la URL en `sitemap.xml` justo debajo de `<!-- ARTICLES -->`.
+4. Actualizar NEWS_TRACKER (abajo) + entrada de sesión aquí y en `commit.md`. Vaciar `task.md`.
+> Los prompts antiguos que hablan de `js/news-data.js` / `NEWS_DATA` / `// ── NOTICIA N ──` están obsoletos.
 
 ### NEWS_TRACKER — temas usados
 ```json
-{"used_topics":["got","esports","gaming","magic","gamedev","warhammer","rol","nba"],"last_update":"2026-08-31"}
+{"used_topics":["got","esports","gaming","magic","gamedev","warhammer","rol","nba"],"last_update":"2026-11-29"}
 ```
-**Próximos temas disponibles:** `nba` · `got` · `magic`
+**Próximos temas disponibles:** `got` · `gamedev` · `rol`
 
 ### IDs de artículos actuales (para evitar duplicados)
-**Fuente de verdad:** `js/articles-index.js` (un objeto por línea, IDs visibles a simple vista) o `ls articles/*.html`. La tabla detallada que vivía aquí (135 entradas) ha sido retirada por mantenimiento. IDs recientes (batch 174–178, 31/08/2026) para referencia rápida:
-| # | id | topic | fecha |
-|---|---|---|---|
-| 178 | `noticia-lec-summer-2026-final-standings-fnatic-eliminado-koi-salva` | esports | 31/08/2026 |
-| 177 | `noticia-gta6-extended-look-reacciones-gameplay-liberty-city-2026` | gaming | 31/08/2026 |
-| 176 | `noticia-rol-septiembre-dnd-arcana-13-omens-paizo-justice-league-2026` | rol | 31/08/2026 |
-| 175 | `noticia-gamedev-gamescom-2026-fable-gears-eday-highlights` | gamedev | 31/08/2026 |
-| 174 | `noticia-tow-dogs-war-warhammer-world-open-septiembre-2026` | warhammer | 31/08/2026 |
-| 173 | `noticia-rol-justice-league-gamefound-dnd-arcana-gencon-julio-2026` | rol | 07/07/2026 |
-| 172 | `noticia-gta6-trailer3-mundial-julio-rockstar-silencio-2026` | gamedev | 07/07/2026 |
-| 171 | `noticia-tow-nuevo-core-set-warriors-chaos-summer-preview-2026` | warhammer | 07/07/2026 |
-_…169 entradas más (170 a 1) retiradas. Para la lista completa actualizada ver `js/articles-index.js`._
+**Fuente de verdad:** `js/articles-index.js` (un objeto por línea; `grep -o "id:'[^']*'" js/articles-index.js | head -30`). Últimos 2 batches para referencia rápida:
+
+| id | topic | fecha |
+|---|---|---|
+| `noticia-gta6-lanzamiento-record-3790-millones-nov-2026` | gaming | 29/11/2026 |
+| `noticia-lec-2027-offseason-fichajes-g2-fnatic-koi` | esports | 29/11/2026 |
+| `noticia-nba-cup-spurs-remontan-lakers-eliminados-2026` | nba | 29/11/2026 |
+| `noticia-warhammer-dawn-of-war-iv-acceso-anticipado-dic-2026` | warhammer | 29/11/2026 |
+| `noticia-magic-sin-bans-standard-rotacion-2027-nauctis` | magic | 29/11/2026 |
+| `noticia-worlds-2026-blg-campeon-gen-g-final` | esports | 16/11/2026 |
+| `noticia-nba-spurs-12-victorias-lakers-doncic-nov-2026` | nba | 16/11/2026 |
+| `noticia-aknotsk-parker-dunk-egg-cuarto-relato-2026` | got | 16/11/2026 |
+| `noticia-zelda-ocarina-of-time-switch2-5-2-millones-2026` | gaming | 16/11/2026 |
+| `noticia-magic-worlds-32-schutz-campeon-izzet-mission-2026` | magic | 16/11/2026 |
 
 ### Páginas HTML — estado actual
 | Página | Estado | Notas |
 |---|---|---|
 | index.html | ✅ Completa | Pixel Patron Rain, slider noticias, embeds juegos |
 | gamedev.html | ✅ Completa | Embeds itch.io Samurai Kitchen + Stars Lander |
-| fallen-valkyrie.html | ✅ Completa | Devlog FV ~15% progreso |
+| fallen-valkyrie.html | ✅ Completa | Devlog FV al día (última actualización 17/11/2026) |
 | gaming.html | ✅ Completa | Sección vídeos @sanprieto con inline embed toggle |
 | esports.html | ✅ Completa | |
 | got.html | ✅ Completa | |
@@ -161,7 +166,7 @@ _…169 entradas más (170 a 1) retiradas. Para la lista completa actualizada ve
 | java.html | ✅ Completa | JavaDevBible spotlight |
 | social.html | ✅ Completa | |
 | news.html | ✅ Completa | Cards leen `ARTICLES_INDEX` y enlazan a `articles/[id].html` |
-| articles/ | ✅ NUEVA | 120 ficheros HTML estáticos auto-contenidos, uno por artículo |
+| articles/ | ✅ | 231 ficheros HTML estáticos auto-contenidos, uno por artículo (+ stubs de redirección) |
 | article.html | ⚠ Deprecated | Ya no se enlaza desde ningún sitio; pendiente de borrar |
 | quiz.html | ✅ Completa | Quiz pixel art — 5 arquetipos · 7 preguntas · versión chico/chica |
 | universo.html | ✅ NUEVA | Mapa interactivo canvas — 9 nodos, constelaciones, panel lateral, news integradas |
@@ -181,6 +186,10 @@ _…169 entradas más (170 a 1) retiradas. Para la lista completa actualizada ve
 - 🌐 URL: **https://freakonia.com**
 - 📦 Repo: **https://github.com/Karlete/freakonia**
 - ⚙️ Deploy: GitHub Pages (rama `main`, raíz `/`)
+
+**Sesión 82 (2026-11-29):** Noticias 29/11 — 5 artículos nuevos (`articles/*.html` + 5 líneas al TOP de `js/articles-index.js` + 5 URLs en `sitemap.xml`): Gaming (noticia-gta6-lanzamiento-record-3790-millones-nov-2026 · wccftech.com) · Esports (noticia-lec-2027-offseason-fichajes-g2-fnatic-koi · hotspawn.com) · NBA (noticia-nba-cup-spurs-remontan-lakers-eliminados-2026 · nbclosangeles.com) · Warhammer (noticia-warhammer-dawn-of-war-iv-acceso-anticipado-dic-2026 · warhammer-community.com · img `warhammer_generic.jpg`, accent `#8B0000`) · Magic (noticia-magic-sin-bans-standard-rotacion-2027-nauctis · mtginsider.com · accent `#9933ff`). Docs al día: CLAUDE.md (operación 3 sitemap, tracker, aviso de prompts obsoletos con `news-data.js`, fallbacks de imagen reales), estado.md (contadores, IDs recientes, secciones históricas marcadas). NEWS_TRACKER last_update → 2026-11-29, next_available → got · gamedev · rol.
+
+**Sesiones sep–nov 2026 (resumen, sin entrada propia):** batches 179–203 (09/09 → 26/10) · noticias 02/11 y 16/11 · devlog FV #06–#10 (18/10 → 17/11) · lazy-load de embeds itch.io (26/10) · privacidad: fuera GA4 y Google Fonts, fuentes locales en `assets/fonts/`, analítica opcional sin cookies en `js/analytics.js` (15/11) · SEO: 404s corregidos, artículos al sitemap, canonical en todos los artículos (26/11). Detalle en `git log`.
 
 **Sesión 71 (2026-05-24):** UI Polish — `index.html`: hero h1 con efecto glitch (`glitch` class + `data-text="FREAKONIA"`); sección `#quiz-cta` insertada antes de Social (5 arquetipos, pills, CTA pulsante, `.quiz-coin` animada); imágenes actualizadas a `assets/img/quiz/`; CSS `.quiz-*` + `@keyframes coinFlip` en `<style>` inline. `css/animations.css`: `.glitch::before/.after` reescritos con `glitchSlice` 5s; `@keyframes hubScanSweep` + `hubIconBounce` añadidos. `css/components.css`: `.nav-hub-item` hover brutal reescrito — pixel transitions, `::before` top bar, `::after` scan sweep, shadow offset verde 4px, icon bounce, label glow. `css/news.css`: `.news-preview-card` hover brutal con `::before` bar, offset shadow, title color; `.news-preview-section::after` scan beam `sectionScanBeam` 6s. `js/main.js`: typewriter IIFE movido a función standalone `sectionTitleTypewriter()`. `task.md`: limpiado.
 **Sesión 66 (2026-04-26):** Universo Freakonia — `universo.html` (canvas interactivo con 9 nodos: GameDev, Gaming, Esports, GoT, Warhammer, Magic, Rol, NBA, Java; constelaciones animadas, orbit particles, pulse rings, panel lateral con noticias integradas de NEWS_DATA). `js/universo.js` (motor canvas completo: IIFE, animación RAF, mousemove/touch, showPanel, panel close, Escape key, resize). Nav link `🗺 Universo` añadido en todos los HTML del proyecto (16 páginas). `task.md`: limpiado.
@@ -506,12 +515,12 @@ _…169 entradas más (170 a 1) retiradas. Para la lista completa actualizada ve
 - Nav activo en `news.html` · link 📰 News propagado a las 12 páginas en sesión 12
 - Componentes CSS: `.news-search-wrap`, `.news-filter-btn`, `.news-grid`, `.news-card`, `.news-card-full`, `.news-cat--[categoría]`, `.news-read-more`, `.news-source`
 
-### Arquitectura news (a partir de sesión 14)
+### Arquitectura news (sesión 14) — ⚠ HISTÓRICO, obsoleto desde 22/05/2026 (ver «Estado actual del sistema de noticias»)
 - `js/news-data.js` — array `NEWS_DATA` con todos los artículos
 - `news.html` carga `news-data.js` → script inline `renderCard()` rellena `#newsGrid` antes de que `news.js` inicialice
 - Las cards se generan dinámicamente; el HTML de `#newsGrid` ya NO tiene artículos hardcodeados
 
-### Estructura news card (obligatoria a partir de ahora)
+### Estructura news card (sesión 14) — ⚠ HISTÓRICO: hoy los campos son los de `ARTICLES_INDEX` (sin `full[]`)
 
 Campos requeridos en NEWS_DATA: `id`, `topic`, `category`, `emoji`, `badgeLabel`, `title`, `summary`, `full[]`, `date` (DD/MM/YYYY), `url`, `page`, `pageLabel`, `accent`, `source` (dominio limpio sin https:// ni www.), `img`, `tags[]`
 

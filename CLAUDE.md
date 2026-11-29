@@ -28,7 +28,10 @@ Owner: Karlete | Stack: HTML5, CSS3, Vanilla JS | Host: GitHub Pages
 ## FLUJO DE NOTICIAS — SISTEMA ESTÁTICO
 
 **Las noticias llegan completamente escritas en `task.md`. NO leer ningún fichero existente.**
-**Añadir una noticia = DOS operaciones únicamente.**
+**Añadir una noticia = TRES operaciones (HTML + línea en index + sitemap) y actualizar el tracker.**
+
+> ⚠️ `js/news-data.js`, `NEWS_DATA`, los comentarios `// ── NOTICIA N ──` y `article.html?id=` **ya no existen** (migración 22/05/2026).
+> Si un prompt los menciona, está desactualizado: aplicar este flujo y avisar al usuario, sin preguntar.
 
 ### OPERACIÓN 1 — Crear `articles/[ID].html`
 
@@ -41,7 +44,34 @@ Use article-template.html in the project root as the HTML template.
 - `[DD · MES · YYYY]` → formato `26 · MAY · 2026` (MES en español en mayúsculas: ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC)
 - `[TAGS_HTML]` → cada tag como `<span class="tag">TAGNAME</span>`
 - `[SOURCE_BTN]` → si hay URL: `<a href="[URL]" target="_blank" rel="noopener" class="btn">&gt;&gt; FUENTE: [SOURCE]</a>` — si no hay URL, omitir
+- `[SUMMARY_155]` → primeros 155 caracteres del summary (corte tal cual, escapando `"` y `&`)
 - Si el artículo tiene menos de 4 párrafos, usar solo los que haya
+- Si `task.md` solo trae `summary` (lo habitual: una línea por noticia en formato `articles-index.js`), quitar el `<div>` de párrafos entero — la página muestra el summary destacado
+
+### OPERACIÓN 3 — Añadir la URL a `sitemap.xml`
+
+Justo debajo de `<!-- ARTICLES -->` (el fichero usa CRLF):
+
+```xml
+  <url>
+    <loc>https://freakonia.com/articles/[ID].html</loc>
+    <lastmod>[YYYY-MM-DD]</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+```
+
+### TRACKER — `estado.md` → sección `NEWS_TRACKER`
+
+Actualizar `last_update` y `**Próximos temas disponibles:**` (los topics NO usados en el batch). Añadir entrada de sesión en `estado.md` y en `commit.md`.
+
+### Comprobaciones antes de escribir
+
+- Duplicados: `grep -o "id:'[^']*'" js/articles-index.js | head -30` (ids + tema de los recientes)
+- Imágenes: `ls assets/img/news/ | grep generic` — si el `img` de `task.md` no existe, usar el generic real del topic (p. ej. `warhammer_generic.jpg`, `nba_generic.png`)
+- Accent: si `task.md` trae un accent distinto al de la tabla de abajo, usar el de la tabla
+- Verificar sintaxis: `node -e "eval(require('fs').readFileSync('js/articles-index.js','utf8'))"`
+- Al terminar, vaciar `task.md`
 
 ### OPERACIÓN 2 — Añadir UNA línea al TOP de `js/articles-index.js`
 
@@ -65,9 +95,9 @@ Use article-template.html in the project root as the HTML template.
 | gaming    | #00bfff  | gaming.html    | Gaming    | GAMING     | 🕹️   | gaming_generic.webp  |
 | gamedev   | #00ff41  | gamedev.html   | GameDev   | GAMEDEV    | 🎮    | gamedev_generic.webp |
 | magic     | #9933ff  | magic.html     | MTG       | MTG        | ✨    | magic_generic.webp   |
-| warhammer | #8B0000  | warhammer.html | Warhammer | WARHAMMER  | ⚔️   | the_old_world.jpg    |
+| warhammer | #8B0000  | warhammer.html | Warhammer | WARHAMMER  | ⚔️   | warhammer_generic.jpg / the_old_world.jpg |
 | rol       | #cc9900  | rol.html       | Rol       | ROL        | 🎲    | rol_generic.jpg      |
-| nba       | #FF8C00  | nba.html       | NBA       | NBA        | 🏀    | nba_ball.webp        |
+| nba       | #FF8C00  | nba.html       | NBA       | NBA        | 🏀    | nba_generic.png      |
 
 ---
 
