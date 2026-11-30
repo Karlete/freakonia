@@ -77,13 +77,7 @@ Estos están declarados dentro del `<style>` de cada página y son propios de ca
 ### Nav — lista completa de links (copiar en cada página nueva)
 ```html
 <li><a href="index.html"     class="nav-link">🏠 Inicio</a></li>
-<li class="nav-dropdown">
-  <span class="nav-link nav-dropdown-toggle">🎮 GameDev ▾</span>
-  <ul class="nav-submenu">
-    <li><a href="gamedev.html">🎮 GameDev</a></li>
-    <li><a href="fallen-valkyrie.html">📓 FV Devlog</a></li>
-  </ul>
-</li>
+<li><a href="gamedev.html"   class="nav-link">🎮 GameDev</a></li>
 <li class="nav-dropdown">
   <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
   <ul class="nav-submenu">
@@ -102,7 +96,7 @@ Estos están declarados dentro del `<style>` de cada página y son propios de ca
 <li><a href="news.html"      class="nav-link">📰 News</a></li>
 <li><a href="universo.html"  class="nav-link">🗺 Universo</a></li>
 ```
-> "🎮 GameDev" es un dropdown. Desktop: hover muestra el submenu. Mobile: click en el toggle abre/cierra. El active state lo gestiona `setActiveNav()` en main.js — no añadir clase `active` a mano en el toggle.
+> "🎮 GameDev" es un enlace único desde el 30/11/2026 (el devlog vive dentro de gamedev.html; ya no hay entrada «FV Devlog»). Gaming, Fantasía y Comunidad siguen siendo dropdowns. Desktop: hover muestra el submenu. Mobile: click en el toggle abre/cierra. El active state lo gestiona `setActiveNav()` en main.js — no añadir clase `active` a mano en el toggle.
 > ✅ Nav actualizada en todas las páginas (sesión 33). Dropdown styles en `css/components.css`.
 
 ---
@@ -154,8 +148,8 @@ Migrado en sesión 70 (2026-05-21). Ya **no existe** `js/news-data.js` ni `artic
 | Página | Estado | Notas |
 |---|---|---|
 | index.html | ✅ Completa | Pixel Patron Rain, slider noticias, embeds juegos |
-| gamedev.html | ✅ Completa | Embeds itch.io Samurai Kitchen + Stars Lander |
-| fallen-valkyrie.html | ✅ Completa | Devlog FV al día (última actualización 17/11/2026) |
+| gamedev.html | ✅ Rediseñada (30/11/2026) | Hub único: Fallen Valkyrie + devlog (save points) + demos itch.io + mi historia |
+| fallen-valkyrie.html | ↪ Redirección | → `gamedev.html#devlog` (noindex, traduce anclas antiguas) |
 | gaming.html | ✅ Completa | Sección vídeos @sanprieto con inline embed toggle |
 | esports.html | ✅ Completa | |
 | got.html | ✅ Completa | |
@@ -295,40 +289,29 @@ Migrado en sesión 70 (2026-05-21). Ya **no existe** `js/news-data.js` ni `artic
 - Footer
 - Pixel Patron Rain (sesión 25): lluvia de nombres de donantes sobre el hero · .hero-shield semitransparente · sección #pixel-patron con achievement card · botón anchor dorado pulsante bajo sprite · PayPal paypal.me/sanprietogamer/5 · flujo: email PayPal → añadir nick a js/pixels-data.js → git push
 
-### ✅ gamedev.html — COMPLETO
-- Page header con pre-text, título y subtítulo
-- Stats row: 2 publicados · 1 en desarrollo · Unity · itch.io
-- **Unity hero image** (sesión 10): `.gamedev-hero-img-wrap` entre HR post-stats y SECCIÓN 0
-  - `assets/img/unity.jpg` · `height: auto` (imagen completa sin recorte) · overlay degradado inferior
-  - Label `⚙ POWERED BY UNITY` en verde, cambia a magenta en hover
-  - Borde verde → magenta en hover · `margin: 3rem auto 3rem auto` (sin solapar pixel-divider)
-- **Sección "Cómo empezó todo"** (historia Unity 2020):
-  - Texto corregido y pulido
-  - Tags de tutoriales: Alva Majo, DevAlen, AlexDev, Imphenzia, CodeMonkey, Jonathan Weinberger
-  - Teaser de juegos próximos (naves, Arkanoid, Fallen Valkyrie)
-- **Sección "Catálogo Publicado"** (2 juegos):
-  - Samurai Kitchen — screenshot + descripción + tags + itch.io link
-  - Stars Lander — screenshot + descripción + tags + itch.io link
-  - Grid-2 escalable: añadir más cards siguiendo el comentario HTML
-  - **Botón "▶ JUGAR EN EXPLORADOR"** (btn-green, sesión 37): cada card tiene un botón que despliega un iframe de itch.io inline (`toggleGameEmbed`). IDs: Samurai Kitchen `#embed-15920008` · Stars Lander `#embed-15830656`
-- **Sección "Proyecto Actual"** (Fallen Valkyrie spotlight):
-  - Barra progreso general 35% + Diseño 60% + Programación 40% + Arte 25%
-  - Feature checklist (✔ done / ▶ pending)
-  - Info sidebar: motor, género, plataforma, lanzamiento TBD
-  - Escalable: añadir más WIP cards debajo siguiendo comentario HTML
-  - **Botón "▶ VER DEVLOG"** (btn-pink) → fallen-valkyrie.html (sesión 32)
+### ✅ gamedev.html — HUB GAMEDEV + DEVLOG FV (rediseño 30/11/2026, sesión 83)
+GameDev y el devlog de Fallen Valkyrie se fusionaron en una sola página. Estética «pantalla de guardado».
+Estilos en `css/gamedev.css` (bloque «HUB GAMEDEV + DEVLOG»). Orden de secciones:
+1. **Header** `.page-header-gamedev.has-bg` con tira de pixel art de fondo y atajos `.gd-jump`.
+2. **#fallen-valkyrie — Partida en curso**: `.fv-save` (captura SLOT 01 + «último guardado»), ficha `.fv-sheet`
+   (Motor · Género · Arte · Plataforma · Estado), nota de origen (curso AlexDev).
+   **Registro de hitos** `.quest-track` — sustituye a TODAS las barras de progreso. Clases: `.done` / `.current` / sin clase = bloqueado.
+3. **#devlog — Save points**: `.savelog` con `<article class="save" id="save-NN">`. La más reciente ARRIBA y con clase `latest`.
+   JS inline al final: muestra 4 y el botón «Cargar partidas anteriores» despliega el resto (si se entra con #save-NN oculto, se despliega todo).
+4. **#published — Demos publicadas**: Samurai Kitchen (3D, sushi) y Stars Lander (2D, naves), con embed itch.io (`toggleGameEmbed`).
+5. **#origin — Mi historia**: programador Java a tiempo completo, Unity desde 2018 (carrera de Multimedia), 10+ tutoriales,
+   2 demos, FV nace a mitad del curso de AlexDev. Agradecimientos: Alva Majo, Code Monkey, DevAlen, Brackeys, AlexDev, Imphenzia, Jonathan Weinberger.
+   Debajo, panel **«¿CONTINUAR?»** `.gd-continue`: redes como teclas de mando `.pad-btn` (YouTube, X, Twitch, itch.io; color por `--c`) y las 2 demos como cartuchos `.cart` con su captura.
 
-### ✅ fallen-valkyrie.html — COMPLETO (sesión 32–34)
-- Child page de gamedev.html — devlog/progress page de Fallen Valkyrie (2D RPG Unity)
-- Header magenta con pre-text "▶ GAMEDEV / FALLEN VALKYRIE", título "DEVLOG", 4 stat boxes
-- Sección #creditos: lore-box gold-border con atribución a AlexDev/Udemy, `.credit-tag` enlazable
-- Sección #estado: barra progreso global 10% (pink fill) + `.devlog-summary` card con:
-  - Screenshot real `assets/img/estado_actual_FV.jpg` (onerror oculta el wrapper)
-  - Cuerpo primera persona con estado real del proyecto (movimiento, FSM, salto, dash, wall slide, ataque, tilemap, esqueleto)
-  - 8 `.devlog-tag` pills
-- Sección #sesiones: `.devlog-empty` visible + template en comentarios `<!-- EXAMPLE START/END -->`
-- Todos los estilos inline en `<style>` — sin archivo CSS externo propio
-- **Para añadir una entrada de sesión:** copiar el bloque comentado en #sesiones, rellenar fecha/num/título/desc/tags, eliminar `.devlog-empty` cuando haya al menos una entrada real
+**Datos del juego (unificados):** Fallen Valkyrie = **Metroidvania 2D inspirado en Ghouls 'n Ghosts** (NO «2D RPG»). Protagonista Kirsa.
+**Karlete es hombre:** todo texto en primera persona va en masculino (se corrigieron java.html, gaming.html, magic.html, rol.html y el devlog).
+
+**Para añadir un devlog nuevo:** copiar un `<article class="save">` justo debajo de `<div class="savelog" id="savelog">`,
+pasarle la clase `latest` y quitársela a la anterior (y cambiar su etiqueta «★ ÚLTIMO GUARDADO» por «💾 SAVE POINT»);
+actualizar `.fv-save-time`, el botón «Última sesión» (#save-NN) y la tarjeta `last-devlog` de index.html.
+
+**fallen-valkyrie.html** es ya solo una redirección. ⚠ La rama `feat/fallen-valkyrie-landing` todavía mueve el devlog a
+`fallen-valkyrie/devlog/` y cambia los menús: al retomarla hay que adaptarla (el devlog se queda en gamedev.html; la landing es solo «el juego»).
 
 ### ✅ gaming.html — COMPLETO
 - Page header con gradiente multicolor (azul → verde → rosa → dorado)
@@ -568,6 +551,19 @@ Si no hay fuente externa (`source: ''`), el elemento `.news-source` no se render
 ---
 
 ## Session Notes
+
+### 2026-11-30 — Session 83
+- **Fusión GameDev + devlog FV** en `gamedev.html` con rediseño «save points» (ver sección de la página arriba).
+- `fallen-valkyrie.html` → redirección a `gamedev.html#devlog`; menús de todo el sitio (páginas + 230 artículos + plantilla) apuntan a `gamedev.html#devlog`; sitemap sin la URL vieja.
+- Devlog reordenado (más reciente primero) y entrada **#02** reconstruida (origen: del curso de AlexDev al metroidvania propio).
+- Barras de progreso sustituidas por el registro de hitos.
+- Corregido el género de Karlete (masculino) en java.html, gaming.html, magic.html, rol.html y textos del devlog.
+- Samurai Kitchen corregido a 3D / sushi; Stars Lander a naves 2D de habilidad.
+- **Fechas del devlog ordenadas** (el dueño confirma que varias eran aproximadas): ahora crecen con el número. Cambiadas #02 → 14/03, #08 → 18/10, #09 → 19/10, #10 → 20/10, #11 → 21/10. **Regla: una entrada nueva nunca puede tener fecha anterior a la última.**
+- index.html: barra PROGRESO DEMO 75% → 100%; descripción de FV y de Samurai Kitchen (ES y EN) alineadas con gamedev.html; «VER MÁS» → gamedev.html#fallen-valkyrie.
+- **Menú:** el desplegable «GameDev ▾» (GameDev + FV Devlog) pasa a ser un único enlace «🎮 GameDev» en las 248 páginas (incluida la plantilla de artículos).
+- **Portada — FV más visible:** «Proyecto actual» es ahora un banner `.fv-feature` (captura de fondo, título con glow, «✔ DEMO TERMINADA», botones «Ver el juego» y «Leer el devlog», clip del jefe → #save-11). La tarjeta `.last-devlog` lleva «NEW!», sello SAVE #14 sobre la captura, barra de la demo por bloques y enlaza a `gamedev.html#save-14`. Textos ES/EN en el diccionario i18n (`featured.*`).
+- Plan privado de la landing (`estado FV/WEB_LANDING_FREAKONIA.md`, repo FV) con aviso: la rama NO debe mover el devlog a `fallen-valkyrie/devlog/`.
 
 ### 2026-07-02 — Session 78
 - **Scroll-to-top button — ALL PAGES:**

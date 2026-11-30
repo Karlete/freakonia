@@ -2,6 +2,25 @@
 
 ---
 
+## Sesión 83 — 2026-11-30
+
+### feat(gamedev): GameDev y devlog de Fallen Valkyrie en una sola página («save points»)
+
+**Modified files:**
+- `gamedev.html`: rediseño completo — partida en curso de FV + registro de hitos, devlog como save points (14 entradas, la más reciente primero, #02 nueva), demos publicadas y mi historia.
+- `css/gamedev.css`: fuera estilos del spotlight WIP y del hero de Unity; nuevo bloque «HUB GAMEDEV + DEVLOG».
+- `fallen-valkyrie.html`: ahora es una redirección a `gamedev.html#devlog` (noindex).
+- Menús de todas las páginas, `article-template.html` y los artículos: «📓 FV Devlog» → `gamedev.html#devlog`; `index.html` tarjeta último devlog igual.
+- `sitemap.xml`: fuera `fallen-valkyrie.html`; lastmod de gamedev al 2026-11-30.
+- `java.html`, `gaming.html`, `magic.html`, `rol.html`: textos sobre Karlete pasados a masculino.
+- Devlog: fechas de #02, #08, #09, #10 y #11 ajustadas para que crezcan con el número.
+- `index.html`: PROGRESO DEMO 100%; descripciones de FV y Samurai Kitchen (ES/EN) alineadas; banner «Proyecto actual» de FV y tarjeta «último devlog» rediseñados para llamar más la atención.
+- Menú de las 248 páginas: «GameDev ▾» con submenú → enlace único «🎮 GameDev».
+- `gamedev.html` / `css/gamedev.css`: panel «¿Continuar?» con redes (botones de mando) y demos (cartuchos).
+- `estado.md`, `commit.md`: documentación.
+
+---
+
 ## Sesión 82 — 2026-11-29
 
 ### feat(news): noticias 29/11/2026 — gaming/esports/nba/warhammer/magic + docs al día

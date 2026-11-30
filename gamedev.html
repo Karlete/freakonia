@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="description" content="Juegos indie publicados en itch.io y proyectos en desarrollo. Fallen Valkyrie: Metroidvania 2D pixel art hecho en Unity por Karlete." />
-  <title>Game Dev — Freakonia | Proyectos Unity e Indie de Karlete</title>
+  <meta name="description" content="GameDev de Karlete: el devlog de Fallen Valkyrie, un metroidvania 2D en Unity inspirado en Ghouls 'n Ghosts, y las demos publicadas en itch.io." />
+  <title>GameDev y devlog de Fallen Valkyrie — Freakonia | Karlete</title>
 
 
   <!-- CSS -->
@@ -27,8 +27,8 @@
   <meta property="og:type"         content="website">
   <meta property="og:site_name"    content="Freakonia">
   <meta property="og:url"          content="https://freakonia.com/gamedev.html">
-  <meta property="og:title"        content="GameDev — Freakonia">
-  <meta property="og:description"  content="Proyectos indie, Fallen Valkyrie y devlogs de desarrollo con Unity.">
+  <meta property="og:title"        content="GameDev y devlog de Fallen Valkyrie — Freakonia">
+  <meta property="og:description"  content="Devlog de Fallen Valkyrie, metroidvania 2D en Unity, y las demos publicadas en itch.io.">
   <meta property="og:image"        content="https://freakonia.com/assets/img/freakonia_banner.jpg">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -37,21 +37,35 @@
   <!-- Twitter/X Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:site"        content="@SanprietoG">
-  <meta name="twitter:title"       content="GameDev — Freakonia">
-  <meta name="twitter:description" content="Proyectos indie, Fallen Valkyrie y devlogs de desarrollo con Unity.">
+  <meta name="twitter:title"       content="GameDev y devlog de Fallen Valkyrie — Freakonia">
+  <meta name="twitter:description" content="Devlog de Fallen Valkyrie, metroidvania 2D en Unity, y las demos publicadas en itch.io.">
   <meta name="twitter:image"       content="https://freakonia.com/assets/img/freakonia_banner.jpg">
 
 
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Game Dev — Freakonia",
-  "url": "https://freakonia.com/gamedev.html",
-  "description": "Juegos indie publicados en itch.io y proyectos en desarrollo. Fallen Valkyrie: Metroidvania 2D pixel art hecho en Unity por sanprieto.",
-  "author": { "@type": "Person", "name": "sanprieto", "url": "https://freakonia.com" },
-  "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
-}
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "GameDev y devlog de Fallen Valkyrie — Freakonia",
+    "url": "https://freakonia.com/gamedev.html",
+    "description": "Devlog de Fallen Valkyrie, metroidvania 2D en Unity inspirado en Ghouls 'n Ghosts, y las demos publicadas en itch.io por sanprieto.",
+    "author": { "@type": "Person", "name": "sanprieto", "url": "https://freakonia.com" },
+    "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Fallen Valkyrie",
+    "description": "Metroidvania 2D de acción en pixel art, inspirado en Ghouls 'n Ghosts. Motor Unity. Desarrollado en solitario por sanprieto.",
+    "genre": ["Metroidvania", "Acción", "Pixel Art", "Indie"],
+    "gamePlatform": "PC",
+    "applicationCategory": "Game",
+    "operatingSystem": "Windows",
+    "author": { "@type": "Person", "name": "sanprieto", "url": "https://freakonia.com" },
+    "url": "https://freakonia.com/gamedev.html#fallen-valkyrie"
+  }
+]
 </script>
 </head>
 <body>
@@ -69,13 +83,7 @@
     <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
     <ul class="nav-menu" id="nav-menu">
       <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🎮 GameDev ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gamedev.html">🎮 GameDev</a></li>
-          <li><a href="fallen-valkyrie.html">📓 FV Devlog</a></li>
-        </ul>
-      </li>
+      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
       <li class="nav-dropdown">
         <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
         <ul class="nav-submenu">
@@ -113,119 +121,547 @@
 </nav>
 
 <!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header-gamedev">
+<header class="page-header-gamedev has-bg">
+  <div class="gd-header-bg" aria-hidden="true">
+    <img src="assets/img/gamedev/fondo_pixel_art.webp" alt="">
+    <img src="assets/img/gamedev/fondo_pixel_art2.webp" alt="">
+    <img src="assets/img/gamedev/fondo_pixel_art3.webp" alt="">
+    <img src="assets/img/gamedev/fondo_pixel_art4.webp" alt="">
+  </div>
   <div class="container">
-    <p class="page-header-pre">// KARLETE.EXE — MODO CREADOR ACTIVADO</p>
+    <p class="page-header-pre">// SAVE FILE · KARLETE — MODO CREADOR</p>
     <h1 class="page-header-title">🎮 GAME DEV</h1>
-    <p class="page-header-sub">Proyectos indie — de la mente al juego, un píxel a la vez.</p>
+    <p class="page-header-sub">Programador Java de día, aprendiz de Unity de noche. Aquí va todo: mi juego, su diario de desarrollo y lo que he publicado.</p>
+    <ul class="gd-jump" aria-label="Secciones de la página">
+      <li><a href="#fallen-valkyrie">⚔ FALLEN VALKYRIE</a></li>
+      <li><a href="#devlog">💾 DEVLOG</a></li>
+      <li><a href="#published">🕹 DEMOS PUBLICADAS</a></li>
+      <li><a href="#origin">📖 MI HISTORIA</a></li>
+    </ul>
   </div>
 </header>
 
 <main>
 
-  <!-- ─── Stats overview ─────────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-    <div class="container">
-      <div class="stats-row">
-        <div class="stat-box reveal">
-          <span class="stat-value">2</span>
-          <span class="stat-label">Juegos Publicados</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value">1</span>
-          <span class="stat-label">En Desarrollo</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">Unity</span>
-          <span class="stat-label">Motor Principal</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">itch.io</span>
-          <span class="stat-label">Plataforma</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <div class="gamedev-hero-img-wrap reveal">
-    <img fetchpriority="high"
-      src="assets/img/unity.jpg"
-      alt="Unity — Motor de desarrollo de juegos"
-      class="gamedev-hero-img"
-    >
-    <div class="gamedev-hero-overlay">
-      <span class="gamedev-hero-label">⚙ POWERED BY UNITY</span>
-    </div>
-  </div>
-
   <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 0 — ORIGEN / HISTORIA
+       SECCIÓN 1 — PARTIDA EN CURSO: FALLEN VALKYRIE
+       Al publicar un devlog nuevo, actualizar aquí la fecha de .fv-save-time
+       y, si cambia el estado, el registro de hitos (.quest-track).
   ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="origin">
+  <section class="section" id="fallen-valkyrie">
     <div class="container">
 
-      <div class="section-label" style="background:var(--accent-tertiary);">📖 MI HISTORIA</div>
-      <h2 class="section-title" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">CÓMO EMPEZÓ TODO</h2>
+      <p class="gd-kicker">▶ PARTIDA EN CURSO</p>
+      <h2 class="gd-title pink">FALLEN VALKYRIE</h2>
 
-      <div class="card reveal" style="max-width:860px; border-color:var(--accent-tertiary); box-shadow: 4px 4px 0 var(--accent-tertiary);">
-
-        <p style="font-size:20px; line-height:1.8; margin-bottom:var(--sp-5);">
-          Después de tantos años jugando, de repente me picó la curiosidad por saber cómo se
-          programan los videojuegos y descubrí <strong style="color:var(--accent-tertiary);">Unity</strong>.
-          Empecé viendo tutoriales y me enganché enseguida. Ahora siempre que tengo tiempo le meto horas sin pensarlo dos veces.
-        </p>
-
-        <!-- Tutorial creators -->
-        <div style="margin-bottom:var(--sp-5);">
-          <p style="font-family:var(--font-primary);font-size:0.5rem;color:var(--text-dim);margin-bottom:var(--sp-3);">
-            ▶ APRENDÍ CON
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2);">
-            <span class="tag blue">Alva Majo</span>
-            <span class="tag blue">DevAlen</span>
-            <span class="tag blue">AlexDev</span>
-            <span class="tag blue">Imphenzia</span>
-            <span class="tag blue">CodeMonkey</span>
-            <span class="tag blue">Jonathan Weinberger</span>
-          </div>
+      <div class="fv-save reveal">
+        <div class="fv-save-shot">
+          <img src="assets/img/gamedev/fv-devlog-hasta-hoy.jpg"
+               alt="Kirsa en el nivel 1 de Fallen Valkyrie, bajo la luna roja, con el corazón de vida en el HUD"
+               fetchpriority="high">
+          <span class="fv-save-slot">SLOT 01</span>
+          <span class="fv-save-time">ÚLTIMO GUARDADO · 17/11/2026</span>
         </div>
 
-        <p style="font-size:20px; line-height:1.8; margin-bottom:var(--sp-5);">
-          Por ahora tengo dos juegos pequeños publicados en <strong>Itch.io</strong>, pero hay
-          más en camino. Además del Metroidvania — que es el proyecto grande y llevará su tiempo —,
-          tengo varios proyectos más que solo necesitan pulido final antes de publicarse:
-          un juego de naves espaciales al estilo clásico y otro tipo <strong>Arkanoid</strong>.
-          ¡Ojalá pudiera dedicarme al game dev a tiempo completo! Sería lo suyo.
-        </p>
+        <div class="fv-save-info">
+          <h3 class="fv-save-title">FALLEN VALKYRIE</h3>
+          <p class="fv-save-genre">Metroidvania 2D · inspirado en Ghouls 'n Ghosts</p>
 
-        <!-- Future projects teaser -->
-        <div style="background:var(--bg-surface); border:2px solid #333; padding:var(--sp-4); margin-bottom:var(--sp-2);">
-          <p style="font-family:var(--font-primary);font-size:0.5rem;color:var(--text-dim);margin-bottom:var(--sp-3);">
-            ▶ PRÓXIMAMENTE EN ITCH.IO
+          <p class="fv-save-desc">
+            Mi primer juego de verdad. Controlas a <strong>Kirsa</strong> a través de un castillo
+            oscuro lleno de enemigos, con su salto, su dash, el wall slide y la espada. La DEMO
+            ya está terminada: el nivel 1 se juega entero, de principio a fin, con el dragón azul
+            esperándote al final.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2);">
-            <span class="tag" style="border-color:#444;color:#555;">🚀 Juego de Naves — <em style="color:#444;">En pulido</em></span>
-            <span class="tag" style="border-color:#444;color:#555;">🧱 Arkanoid-like — <em style="color:#444;">En pulido</em></span>
-            <span class="tag gold">⚔ Fallen Valkyrie — En desarrollo</span>
-          </div>
-        </div>
+          <p class="fv-save-desc">
+            Tiene menú principal, pausa, opciones de volumen y pantalla completa, funciona con
+            mando y está en español e inglés. Ahora solo falta que Steam apruebe los datos
+            fiscales para publicar la DEMO.
+          </p>
 
+          <ul class="fv-sheet">
+            <li><span class="k">MOTOR</span><span class="dots"></span><span class="v">Unity 2D</span></li>
+            <li><span class="k">GÉNERO</span><span class="dots"></span><span class="v">Metroidvania 2D</span></li>
+            <li><span class="k">ARTE</span><span class="dots"></span><span class="v">Pixel art</span></li>
+            <li><span class="k">PLATAFORMA</span><span class="dots"></span><span class="v">PC · Steam</span></li>
+            <li><span class="k">ESTADO</span><span class="dots"></span><span class="v gold">DEMO terminada</span></li>
+          </ul>
+
+          <div class="fv-save-actions">
+            <a href="#devlog" class="btn btn-pink">💾 VER EL DEVLOG</a>
+            <a href="#save-14" class="btn">▶ ÚLTIMA SESIÓN</a>
+          </div>
+
+          <p class="fv-credit">
+            Nació a mitad del curso de Unity 2D RPG de
+            <a href="https://www.udemy.com/course/2d-rpg-alexdev/" target="_blank" rel="noopener noreferrer">AlexDev</a>
+            (Udemy): ahí decidí dejar de seguir el tutorial y convertirlo en mi propio metroidvania.
+          </p>
+        </div>
       </div>
+
+      <!-- Registro de hitos — sustituye a las antiguas barras de progreso.
+           Clases: .done (conseguido) · .current (en curso) · sin clase (bloqueado) -->
+      <div class="quest-log reveal">
+        <span class="quest-log-label">🗺 REGISTRO DE HITOS</span>
+        <ol class="quest-track">
+          <li class="quest done">
+            <span class="quest-node" aria-hidden="true">✔</span>
+            <span class="quest-name">KIT DE KIRSA</span>
+            <span class="quest-note">Salto, dash, wall slide y ataque</span>
+          </li>
+          <li class="quest done">
+            <span class="quest-node" aria-hidden="true">✔</span>
+            <span class="quest-name">ENEMIGOS</span>
+            <span class="quest-note">Fireghoul, Hellcat y Ghost</span>
+          </li>
+          <li class="quest done">
+            <span class="quest-node" aria-hidden="true">✔</span>
+            <span class="quest-name">JEFE FINAL</span>
+            <span class="quest-note">El dragón azul</span>
+          </li>
+          <li class="quest done">
+            <span class="quest-node" aria-hidden="true">✔</span>
+            <span class="quest-name">SONIDO Y MENÚS</span>
+            <span class="quest-note">Música, efectos, mando, ES / EN</span>
+          </li>
+          <li class="quest done">
+            <span class="quest-node" aria-hidden="true">✔</span>
+            <span class="quest-name">DEMO</span>
+            <span class="quest-note">Nivel 1 jugable de principio a fin</span>
+          </li>
+          <li class="quest current">
+            <span class="quest-node" aria-hidden="true">…</span>
+            <span class="quest-name">STEAM</span>
+            <span class="quest-note">Esperando la aprobación para publicar la DEMO</span>
+          </li>
+          <li class="quest">
+            <span class="quest-node" aria-hidden="true">?</span>
+            <span class="quest-name">JUEGO COMPLETO</span>
+            <span class="quest-note">Próximamente</span>
+          </li>
+        </ol>
+      </div>
+
     </div>
   </section>
 
   <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 1 — JUEGOS PUBLICADOS
+       SECCIÓN 2 — DEVLOG: SAVE POINTS
+       Entradas nuevas ARRIBA del todo (la más reciente primero).
+       Al añadir una: quitar la clase «latest» de la anterior y ponérsela a la nueva.
+       Se muestran las 4 primeras; el resto se despliega con el botón (js al final).
+  ════════════════════════════════════════════════════════════════════════ -->
+  <section class="section" id="devlog">
+    <div class="container">
+
+      <p class="gd-kicker">▶ DIARIO DE DESARROLLO</p>
+      <h2 class="gd-title green">💾 SAVE POINTS</h2>
+      <p class="gd-intro">Cada sesión que merece la pena contar queda guardada aquí. Las pequeñas victorias también cuentan.</p>
+
+      <div class="savelog" id="savelog">
+        <article class="save reveal latest" id="save-14">
+          <span class="save-marker" aria-hidden="true">14</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/fv-devlog-14-pociones.jpg"
+                   alt="Kirsa en el castillo junto a un cofre abierto que ha soltado una poción"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">★ ÚLTIMO GUARDADO #14</span>
+                <time class="save-date" datetime="2026-11-04">04 · NOV · 2026</time>
+              </div>
+              <h3 class="save-title">ADIÓS CORAZONES, HOLA POCIONES</h3>
+              <p class="save-text">Los cofres ya no sueltan corazones: ahora dan pociones, y la verdad es que quedan muchísimo más chulas. Encajan mucho mejor con la estética oscura del castillo y le dan al botín ese toque de fantasía clásica que estaba buscando.</p>
+              <p class="save-text">Además, cada poción tiene su color y el color importa: según cuál te toque, Kirsa se curará más o menos. Así abrir un cofre tiene un poco más de gracia, porque no sabes si te va a salvar la partida o solo te va a dar un respiro. ¡Un detallito más de camino a la DEMO!</p>
+              <ul class="save-tags">
+                <li>Pociones</li>
+                <li>Loot Chests</li>
+                <li>Vida</li>
+                <li>Pixel Art</li>
+                <li>Road to Demo</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-13">
+          <span class="save-marker" aria-hidden="true">13</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/FV_niveles.jpg"
+                   alt="Captura de Unity con el diseño del nivel 1 de Fallen Valkyrie"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #13</span>
+                <time class="save-date" datetime="2026-10-29">29 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">DISEÑO DE NIVELES: DANDO FORMA AL NIVEL 1</h3>
+              <p class="save-text">Ahora mismo estoy de lleno con el desarrollo de niveles, y más concretamente con el nivel 1. Toca la parte de construir el mundo pieza a pieza: colocar enemigos, repartir cofres, montar los suelos y plataformas y llenar todo de decoración para que el escenario respire y no sea solo un pasillo.</p>
+              <p class="save-text">Es un trabajo lento y de mucho probar, mover y volver a probar, pero me está gustando muchísimo el resultado que está tomando esto. Por primera vez el nivel se siente como un sitio de verdad por el que dan ganas de avanzar. La DEMO está cada vez más cerca. ¡Seguimos!</p>
+              <ul class="save-tags">
+                <li>Level Design</li>
+                <li>Level 1</li>
+                <li>Enemy Placement</li>
+                <li>Loot Chests</li>
+                <li>Tilemaps</li>
+                <li>Decoration</li>
+                <li>Road to Demo</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-12">
+          <span class="save-marker" aria-hidden="true">12</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/captura_FV_audio.jpg"
+                   alt="Captura de Unity con Fallen Valkyrie y los clips de audio asignados al jugador"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #12</span>
+                <time class="save-date" datetime="2026-10-23">23 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">EL JUEGO YA SUENA: MÚSICA Y EFECTOS DE SONIDO</h3>
+              <p class="save-text">Esta semana le ha tocado al audio y no exagero si digo que la estética y la sensación del juego han subido un 1000%. Música de fondo, pasos, saltos, el dash, los golpes de espada, los enemigos... de repente cada acción tiene peso y el mundo de Fallen Valkyrie se siente vivo. En la captura se ve parte del trabajo en Unity: un buen puñado de clips de audio ya enganchados al jugador.</p>
+              <p class="save-text">Estoy súper contento con los assets de sonido que he comprado en itch.io: hechos por artistas de verdad y sin nada de IA, que para mí es algo importante. Todavía me queda mucho por pulir (volúmenes, mezcla, variaciones y que cada sonido encaje en su momento exacto), pero cada paso que doy acerca un poco más la DEMO. ¡Ya queda menos!</p>
+              <ul class="save-tags">
+                <li>Audio</li>
+                <li>Music</li>
+                <li>SFX</li>
+                <li>Player Sounds</li>
+                <li>itch.io Assets</li>
+                <li>No AI</li>
+                <li>Road to Demo</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-11">
+          <span class="save-marker" aria-hidden="true">11</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/FallenValkyrie_Boss1.gif"
+                   alt="Batalla contra el dragón azul, boss del primer nivel de Fallen Valkyrie"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #11</span>
+                <time class="save-date" datetime="2026-10-21">21 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">BOSS FIGHT: EL DRAGÓN AZUL DESPIERTA</h3>
+              <p class="save-text">Por fin está terminada la batalla contra el boss del primer nivel. El dragón azul ya tiene su set de ataques completo: lanza fuego corrosivo que castiga quedarse quieto y, si te acercas demasiado, suelta mordiscos letales que obligan a medir muy bien cuándo entrar a golpear y cuándo salir con el dash. Mecánicas, animaciones y timing del combate cerrados en Unity.</p>
+              <p class="save-text">Con el boss listo, el primer nivel está prácticamente completo y ahora toca perfilarlo. Ya tiene background en parallax para dar profundidad al escenario, enemigos con distintas estadísticas de vida, daño y velocidad para que cada encuentro se sienta diferente, y cofres repartidos por el mapa con objetos que recuperan vida. Quedan los últimos ajustes de balance y pulido, pero el nivel 1 ya se juega de principio a fin.</p>
+              <ul class="save-tags">
+                <li>Boss Fight</li>
+                <li>Blue Dragon</li>
+                <li>Corrosive Fire</li>
+                <li>Melee Bite</li>
+                <li>Parallax Background</li>
+                <li>Enemy Stats</li>
+                <li>Loot Chests</li>
+                <li>Level 1</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-10">
+          <span class="save-marker" aria-hidden="true">10</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/fv-devlog-10-game-feel-salto.jpg"
+                   alt="Captura de Kirsa haciendo un dash con la estela"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #10</span>
+                <time class="save-date" datetime="2026-10-20">20 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">QUE SALTAR SE SIENTA BIEN</h3>
+              <p class="save-text">Pequeños cambios que lo cambian todo: el coyote time y el buffer de salto hacen que un salto justo al borde, o un poco antes de tocar el suelo, también cuente. El dash deja una estela de imágenes y el aterrizaje tras una caída fuerte levanta polvo. Las velas y antorchas se encienden, los impactos de jefe hacen temblar la cámara y, al morir, la pantalla se funde a negro en cámara lenta.</p>
+              <ul class="save-tags">
+                <li>Game Feel</li>
+                <li>Salto</li>
+                <li>Dash</li>
+                <li>Luz</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-09">
+          <span class="save-marker" aria-hidden="true">09</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/fv-devlog-09-menus-mando-ajustes.jpg"
+                   alt="Captura del menú principal con la pantalla de controles"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #09</span>
+                <time class="save-date" datetime="2026-10-19">19 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">MENÚS, MANDO Y AJUSTES</h3>
+              <p class="save-text">El juego ya tiene su estructura: menú principal con música, menú de pausa, opciones de volumen de música y efectos, pantalla completa y una pantalla de controles. Funciona con mando PS2 a través de un adaptador USB y está disponible en español e inglés.</p>
+              <ul class="save-tags">
+                <li>Menú principal</li>
+                <li>Opciones</li>
+                <li>Mando</li>
+                <li>Idiomas</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-08">
+          <span class="save-marker" aria-hidden="true">08</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/fv-devlog-08-espada-dragon.jpg"
+                   alt="Captura de la espada mejorada en un golpe del jugador"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #08</span>
+                <time class="save-date" datetime="2026-10-18">18 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">LA ESPADA DEL DRAGÓN</h3>
+              <p class="save-text">Con el dragón derrotado, toca darle a Kirsa algo a cambio. La espada que deja el jefe mejora el ataque y se nota en cada golpe. Ese mismo día coloqué las primeras decoraciones animadas del nivel 1 y oscurecí el escenario para que las luces se lucieran.</p>
+              <ul class="save-tags">
+                <li>Espada</li>
+                <li>Upgrade</li>
+                <li>Decoración</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-07">
+          <span class="save-marker" aria-hidden="true">07</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/fv-devlog-07-hud-vida-cofres.jpg"
+                   alt="Captura del HUD con el corazón azul y un cofre en el mapa"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #07</span>
+                <time class="save-date" datetime="2026-10-17">17 · OCT · 2026</time>
+              </div>
+              <h3 class="save-title">LA VIDA SE VE: CORAZÓN EN PANTALLA Y COFRES QUE CURAN</h3>
+              <p class="save-text">Por fin el jugador puede ver cuánta vida le queda: un corazón azul oscuro con el número dentro, en la esquina de la pantalla. Cada vez que cambia la vida, el corazón da un pequeño latido para que se note sin tener que mirarlo. Los cofres repartidos por el mapa ya no son decorativos: sueltan corazones que curan +10, +20 o +30.</p>
+              <ul class="save-tags">
+                <li>HUD</li>
+                <li>Vida</li>
+                <li>Cofres</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-06">
+          <span class="save-marker" aria-hidden="true">06</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/fv-devlog-06-variantes-esqueleto.jpg"
+                   alt="Captura de varios esqueletos de colores en la misma escena"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #06</span>
+                <time class="save-date" datetime="2026-09-22">22 · SEP · 2026</time>
+              </div>
+              <h3 class="save-title">VARIANTES DEL ESQUELETO: MISMO ENEMIGO, DISTINTO CARÁCTER</h3>
+              <p class="save-text">Hoy el esqueleto deja de ser uno solo. Lo he convertido en una base con variantes de color y de ajustes: cada una tiene su propia velocidad y su propia vida. También he afinado la persecución y le he añadido daño por contacto al jugador, así que tocarlos ya duele. Una variante nueva es solo un prefab, sin código nuevo.</p>
+              <ul class="save-tags">
+                <li>Enemy Variants</li>
+                <li>Prefab Variants</li>
+                <li>Contact Damage</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-05">
+          <span class="save-marker" aria-hidden="true">05</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/FV_Estado_05.gif"
+                   alt="Dragón azul, nuevo enemigo de Fallen Valkyrie"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #05</span>
+                <time class="save-date" datetime="2026-08-22">22 · AGO · 2026</time>
+              </div>
+              <h3 class="save-title">EL DRAGÓN AZUL: UN NUEVO TIPO DE AMENAZA</h3>
+              <p class="save-text">Después de cerrar el ciclo de combate del esqueleto, tocaba subir el listón: el esqueleto era el enemigo de introducción, así que ahora estoy metido de lleno en el poderoso dragón azul, un enemigo con mucha más presencia y que va a exigir su propia máquina de estados desde cero.</p>
+              <p class="save-text">De momento el trabajo se ha centrado en montar el esqueleto base: importar el sprite y sus animaciones, dejarlo detectando al jugador y probando el layout del combate en la escena de test. Es un enemigo grande y quiero que se note en pantalla, así que todavía estoy ajustando escala, hitbox y timing de las animaciones para que la lectura del combate sea clara antes de empezar con su set de ataques.</p>
+              <ul class="save-tags">
+                <li>Enemy Design</li>
+                <li>Blue Dragon</li>
+                <li>Sprite Import</li>
+                <li>State Machine</li>
+                <li>Boss Enemy</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-04">
+          <span class="save-marker" aria-hidden="true">04</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/gamedev/FallenValkyrieState004.gif"
+                   alt="El esqueleto recibe golpes, pierde vida y cae con su animación de muerte"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #04</span>
+                <time class="save-date" datetime="2026-08-19">19 · AGO · 2026</time>
+              </div>
+              <h3 class="save-title">COMBATE, VIDA Y MUERTE: EL ESQUELETO CAE</h3>
+              <p class="save-text">Gran sesión de combate hoy. El esqueleto ahora acelera en cuanto detecta al jugador — el cambio de velocidad de persecución a velocidad de carga es instantáneo y se nota, deja claro que te ha visto y viene a por ti. Con eso el loop de detección/persecución que ya tenía queda mucho más vivo.</p>
+              <p class="save-text">También he cerrado el ciclo de combate completo: puntos de vida en el enemigo, efectos visuales en cada golpe recibido (flash + knockback) para que el impacto se sienta, y por fin la animación de muerte del esqueleto cuando su vida llega a cero. Ver caer al primer enemigo con su propia animación en vez de desaparecer sin más ha sido el momento más satisfactorio del proyecto hasta ahora.</p>
+              <ul class="save-tags">
+                <li>Enemy AI</li>
+                <li>Chase Speed</li>
+                <li>Combat System</li>
+                <li>Health Points</li>
+                <li>Hit VFX</li>
+                <li>Death Animation</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-03">
+          <span class="save-marker" aria-hidden="true">03</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/enemy_retreat.gif"
+                   alt="El esqueleto retrocede para recuperar distancia antes de volver a cargar"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #03</span>
+                <time class="save-date" datetime="2026-03-20">20 · MAR · 2026</time>
+              </div>
+              <h3 class="save-title">AGRESIVIDAD Y RETIRADA: EL ESQUELETO SE ADAPTA</h3>
+              <p class="save-text">Hoy el esqueleto ha dejado de ser un muñeco de práctica. He implementado dos nuevos comportamientos que hacen la IA mucho más dinámica: en cuanto detecta al jugador, el enemigo aumenta su velocidad de movimiento para interceptarle con más agresividad. Ya no camina hacia ti, carga.</p>
+              <p class="save-text">El segundo cambio es el más interesante: cuando la distancia al jugador cae por debajo de un umbral mínimo, el esqueleto activa un estado de retirada y retrocede para recuperar espacio. Esto crea un ciclo de combate real — el enemigo avanza, ataca, se aleja si estás demasiado encima y vuelve a cargar. El loop de pelea ya tiene ritmo.</p>
+              <ul class="save-tags">
+                <li>Enemy AI</li>
+                <li>State Machine</li>
+                <li>Chase Speed</li>
+                <li>Retreat Behavior</li>
+                <li>Combat Loop</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-02">
+          <span class="save-marker" aria-hidden="true">02</span>
+          <div class="save-card no-img">
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #02</span>
+                <time class="save-date" datetime="2026-03-14">14 · MAR · 2026</time>
+              </div>
+              <h3 class="save-title">EL PUNTO DE PARTIDA: DE UN TUTORIAL A MI PROPIO METROIDVANIA</h3>
+              <p class="save-note">Entrada escrita a posteriori para contar de dónde sale todo.</p>
+              <p class="save-text">Fallen Valkyrie empezó siguiendo el curso de Unity 2D RPG de <strong>AlexDev</strong> en Udemy. De ahí salieron las bases del proyecto: la máquina de estados y el esqueleto con el que practiqué la IA enemiga de las primeras entradas, con su detección, su persecución y su ataque.</p>
+              <p class="save-text">Pero a mitad del curso me picó el gusanillo: en vez de terminar el RPG del tutorial, decidí convertirlo en mi propio metroidvania 2D, con el Ghouls 'n Ghosts de toda la vida como inspiración. Desde entonces cada lección la aplico a mi juego, con Kirsa como protagonista, mis niveles y mis ideas. Ese cambio de chip es el que ha acabado llevando hasta la DEMO.</p>
+              <ul class="save-tags">
+                <li>Origen</li>
+                <li>AlexDev</li>
+                <li>Metroidvania</li>
+                <li>Ghouls 'n Ghosts</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="save reveal" id="save-01">
+          <span class="save-marker" aria-hidden="true">01</span>
+          <div class="save-card">
+            <div class="save-shot">
+              <img src="assets/img/FV_enemy_attack.gif"
+                   alt="El esqueleto detecta al jugador, lo persigue y ataca"
+                   loading="lazy"
+                   onerror="this.closest('.save-card').classList.add('no-img');this.parentElement.remove()">
+            </div>
+            <div class="save-body">
+              <div class="save-head">
+                <span class="save-label">💾 SAVE POINT #01</span>
+                <time class="save-date" datetime="2026-03-07">07 · MAR · 2026</time>
+              </div>
+              <h3 class="save-title">DETECCIÓN Y ATAQUE DEL ENEMIGO</h3>
+              <p class="save-text">Hoy he implementado la detección del jugador por parte del enemigo esqueleto y el sistema de ataque en rango. El esqueleto ahora detecta cuándo el jugador entra en su radio de visión, lo persigue y, si está dentro del rango de ataque, lanza su secuencia de golpe con animación completa.</p>
+              <p class="save-text">La lógica está construida sobre la máquina de estados existente: se añadió un estado CHASE y un estado ATTACK que se activan por distancia. El daño al jugador queda conectado al frame exacto del swing de la animación de ataque.</p>
+              <ul class="save-tags">
+                <li>Enemy AI</li>
+                <li>State Machine</li>
+                <li>Detection Range</li>
+                <li>Attack System</li>
+                <li>Animation Events</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="savelog-more-wrap">
+        <button type="button" class="btn btn-pink" id="savelog-more" hidden>▼ CARGAR PARTIDAS ANTERIORES</button>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECCIÓN 3 — DEMOS PUBLICADAS
   ════════════════════════════════════════════════════════════════════════ -->
   <section class="section" id="published">
     <div class="container">
 
-      <div class="section-label">✔ JUEGOS PUBLICADOS</div>
-      <h2 class="section-title">CATÁLOGO PUBLICADO</h2>
+      <p class="gd-kicker">▶ EN ITCH.IO</p>
+      <h2 class="gd-title blue">🕹 DEMOS PUBLICADAS</h2>
+      <p class="gd-intro">Dos juegos cortitos con los que aprendí a terminar cosas. Se pueden jugar aquí mismo, en el navegador.</p>
 
       <!--
         ┌─────────────────────────────────────────────────────────────┐
@@ -240,29 +676,27 @@
         <div class="game-card-full reveal">
           <img loading="lazy"
             src="assets/img/Samurai Kitchen Screenshot.jpg"
-            alt="Samurai Kitchen — captura de pantalla"
+            alt="Samurai Kitchen — menú principal con el cocinero y las cajas de ingredientes"
             class="game-card-thumb"
           />
           <div class="game-card-full-body">
             <div class="game-card-full-header">
-              <h3 class="game-card-full-title">🍱 Samurai Kitchen</h3>
+              <h3 class="game-card-full-title">🍣 Samurai Kitchen</h3>
               <span class="status-badge done">PUBLICADO</span>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:var(--sp-1); margin-bottom:var(--sp-4);">
-              <span class="tag gold">PUBLICADO</span>
               <span class="tag pink">COCINA</span>
-              <span class="tag blue">ARCADE</span>
-              <span class="tag">2D</span>
+              <span class="tag blue">SIMULADOR</span>
+              <span class="tag">3D</span>
             </div>
 
             <p class="game-card-full-desc">
-              Un caótico juego de cocina con giro samurái. Corta ingredientes, sirve platos y
-              sobrevive a la frenética hora punta de la cena — todo con la precisión de una katana.
-              Velocidad, ritmo y un buen ojo son tu única salvación.
+              Un pequeño simulador de cocina en 3D: muévete por la cocina, coge los ingredientes
+              de las cajas y prepara platos de sushi.
             </p>
 
-            <p class="game-card-full-meta">Motor: <span>Unity</span> &nbsp;·&nbsp; Arte: <span>Pixel Art 2D</span> &nbsp;·&nbsp; Plataforma: <span>PC / Web</span></p>
+            <p class="game-card-full-meta">Motor: <span>Unity</span> &nbsp;·&nbsp; Arte: <span>3D</span> &nbsp;·&nbsp; Plataforma: <span>PC / Web</span></p>
 
             <div class="game-card-full-footer">
               <a
@@ -279,7 +713,6 @@
               >
                 ▶ JUGAR EN EXPLORADOR
               </button>
-              <span style="font-family:var(--font-primary);font-size:0.45rem;color:var(--text-dim);">PC / WEB</span>
             </div>
           </div>
           <div class="game-embed-container" id="embed-15920008" style="display:none;">
@@ -309,7 +742,7 @@
         <div class="game-card-full reveal">
           <img loading="lazy"
             src="assets/img/Starslander screenshot.jpg"
-            alt="Stars Lander — captura de pantalla"
+            alt="Stars Lander — la nave volando entre rocas, con estrellas y la barra de energía"
             class="game-card-thumb"
           />
           <div class="game-card-full-body">
@@ -319,19 +752,17 @@
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:var(--sp-1); margin-bottom:var(--sp-4);">
-              <span class="tag gold">PUBLICADO</span>
-              <span class="tag">ESPACIO</span>
-              <span class="tag blue">FÍSICA</span>
+              <span class="tag">NAVES</span>
+              <span class="tag blue">HABILIDAD</span>
               <span class="tag">2D</span>
             </div>
 
             <p class="game-card-full-desc">
-              Un lander espacial de inspiración retro clásica. Navega campos gravitacionales,
-              gestiona el combustible y aterriza suavemente en la plataforma sin convertirte en
-              chatarra espacial. Más fácil de decir que de hacer.
+              Un juego de naves de habilidad en 2D de inspiración retro. Pilota entre las rocas,
+              recoge las estrellas y vigila la energía para no acabar convertido en chatarra espacial.
             </p>
 
-            <p class="game-card-full-meta">Motor: <span>Unity</span> &nbsp;·&nbsp; Arte: <span>Pixel Art 2D</span> &nbsp;·&nbsp; Plataforma: <span>PC / Web</span></p>
+            <p class="game-card-full-meta">Motor: <span>Unity</span> &nbsp;·&nbsp; Arte: <span>2D</span> &nbsp;·&nbsp; Plataforma: <span>PC / Web</span></p>
 
             <div class="game-card-full-footer">
               <a
@@ -348,7 +779,6 @@
               >
                 ▶ JUGAR EN EXPLORADOR
               </button>
-              <span style="font-family:var(--font-primary);font-size:0.45rem;color:var(--text-dim);">PC / WEB</span>
             </div>
           </div>
           <div class="game-embed-container" id="embed-15830656" style="display:none;">
@@ -374,32 +804,6 @@
           </div>
         </div>
 
-        <!--
-          ┌────────────────────────────────────────────────────────────┐
-          │  PRÓXIMO JUEGO — copia y pega este bloque cuando tengas   │
-          │  un nuevo juego publicado y rellena los datos.             │
-          └────────────────────────────────────────────────────────────┘
-
-          <div class="game-card-full reveal">
-            <div class="game-card-thumb-placeholder">🎮</div>
-            <div class="game-card-full-body">
-              <div class="game-card-full-header">
-                <h3 class="game-card-full-title">TÍTULO DEL JUEGO</h3>
-                <span class="status-badge done">PUBLICADO</span>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:var(--sp-1); margin-bottom:var(--sp-4);">
-                <span class="tag gold">PUBLICADO</span>
-                <span class="tag pink">GÉNERO</span>
-              </div>
-              <p class="game-card-full-desc">Descripción del juego...</p>
-              <p class="game-card-full-meta">Motor: <span>Unity</span> · Arte: <span>Pixel Art</span></p>
-              <div class="game-card-full-footer">
-                <a href="TU_LINK_ITCHIO" target="_blank" rel="noopener noreferrer" class="btn btn-pink">🎮 JUGAR EN ITCH.IO</a>
-              </div>
-            </div>
-          </div>
-        -->
-
       </div><!-- /grid-2 -->
     </div>
   </section>
@@ -407,141 +811,121 @@
   <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 2 — EN DESARROLLO
+       SECCIÓN 4 — MI HISTORIA
   ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="wip">
+  <section class="section" id="origin">
     <div class="container">
 
-      <div class="section-label gold">⚙ EN DESARROLLO</div>
-      <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">PROYECTO ACTUAL</h2>
+      <p class="gd-kicker">▶ CÓMO EMPEZÓ TODO</p>
+      <h2 class="gd-title blue">📖 MI HISTORIA</h2>
 
-      <!--
-        ┌─────────────────────────────────────────────────────────────┐
-        │  Para añadir otro juego en desarrollo, copia el bloque      │
-        │  <div class="wip-spotlight reveal"> ... </div>              │
-        │  debajo del actual y rellena los datos.                     │
-        └─────────────────────────────────────────────────────────────┘
-      -->
+      <div class="gd-story">
+        <div class="gd-story-text reveal">
+          <p>
+            No me considero game dev de profesión: de día trabajo a tiempo completo como
+            <a href="java.html">programador Java</a>. Pero <strong style="color:var(--accent-tertiary);">Unity</strong>
+            me acompaña desde 2018, cuando empecé la carrera de Multimedia, y desde entonces le he ido
+            robando horas siempre que he podido.
+          </p>
+          <p>
+            En este tiempo he hecho más de diez tutoriales y he publicado dos demos cortitas en
+            itch.io, <strong>Stars Lander</strong> y <strong>Samurai Kitchen</strong>. Fallen Valkyrie
+            va a ser mi primer juego de verdad: estaba siguiendo el curso de RPG 2D de AlexDev y, a mitad,
+            decidí hacer mi propio metroidvania, con el Ghouls 'n Ghosts de toda la vida en la cabeza.
+          </p>
+          <p>
+            Este devlog existe para contar el proceso con honestidad: de aprendiz a creador, una sesión
+            cada vez.
+          </p>
 
-      <!-- ── WIP: FALLEN VALKYRIE ───────────────────────────────────────── -->
-      <div class="wip-spotlight reveal">
-
-        <!-- Header -->
-        <div class="wip-spotlight-header">
-          <div class="wip-spotlight-icon">⚔</div>
-          <div class="wip-spotlight-heading">
-            <div style="display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; margin-bottom:var(--sp-2);">
-              <span class="status-badge wip">EN DESARROLLO</span>
-              <span style="font-family:var(--font-primary);font-size:0.45rem;color:var(--text-dim);">EST. LANZAMIENTO: TBD</span>
+          <div class="gd-thanks">
+            <p class="gd-thanks-title">♥ GRACIAS A QUIENES ME ENSEÑARON</p>
+            <div class="gd-thanks-list">
+              <span class="tag blue">Alva Majo</span>
+              <span class="tag blue">Code Monkey</span>
+              <span class="tag blue">DevAlen</span>
+              <span class="tag blue">Brackeys</span>
+              <span class="tag blue">AlexDev</span>
+              <span class="tag blue">Imphenzia</span>
+              <span class="tag blue">Jonathan Weinberger</span>
             </div>
-            <h2 class="wip-spotlight-title">FALLEN VALKYRIE</h2>
-            <p class="wip-spotlight-sub">Metroidvania 2D · Unity · Pixel Art</p>
           </div>
         </div>
 
-        <!-- Body: main + sidebar -->
-        <div class="wip-spotlight-body">
+        <div class="gd-story-stats stagger">
+          <div class="stat-box reveal">
+            <span class="stat-value" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">2018</span>
+            <span class="stat-label">Con Unity desde</span>
+          </div>
+          <div class="stat-box reveal">
+            <span class="stat-value">10+</span>
+            <span class="stat-label">Tutoriales hechos</span>
+          </div>
+          <div class="stat-box reveal">
+            <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">2</span>
+            <span class="stat-label">Demos en itch.io</span>
+          </div>
+          <div class="stat-box reveal">
+            <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">1</span>
+            <span class="stat-label">Juego en camino</span>
+          </div>
+        </div>
+      </div>
 
-          <!-- Main content -->
-          <div class="wip-spotlight-main">
+      <!-- ── ¿CONTINUAR? — redes y demos ─────────────────────────────────── -->
+      <div class="gd-continue reveal">
+        <p class="gd-continue-title">¿CONTINUAR? <span class="gd-continue-blink">▶ PULSA UN BOTÓN</span></p>
 
-            <div style="display:flex; flex-wrap:wrap; gap:var(--sp-1); margin-bottom:var(--sp-5);">
-              <span class="tag gold">EN DESARROLLO</span>
-              <span class="tag">METROIDVANIA</span>
-              <span class="tag blue">UNITY</span>
-              <span class="tag pink">PIXEL ART</span>
-              <span class="tag">ACCIÓN</span>
-              <span class="tag">AVENTURA</span>
+        <div class="gd-continue-grid">
+          <div>
+            <p class="gd-continue-sub">📡 SIGUE LA PARTIDA EN MIS REDES</p>
+            <div class="pad-grid">
+              <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#ff3131">
+                <span class="pad-key" aria-hidden="true">▶</span>
+                <span class="pad-name">YOUTUBE</span>
+                <span class="pad-handle">@sanprieto</span>
+              </a>
+              <a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#e0e0e0">
+                <span class="pad-key" aria-hidden="true">✖</span>
+                <span class="pad-name">X / TWITTER</span>
+                <span class="pad-handle">@SanprietoG</span>
+              </a>
+              <a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#9147ff">
+                <span class="pad-key" aria-hidden="true">◆</span>
+                <span class="pad-name">TWITCH</span>
+                <span class="pad-handle">twitch.tv/sanprieto</span>
+              </a>
+              <a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#fa5c5c">
+                <span class="pad-key" aria-hidden="true">●</span>
+                <span class="pad-name">ITCH.IO</span>
+                <span class="pad-handle">sanprieto.itch.io</span>
+              </a>
             </div>
-
-            <p class="wip-spotlight-desc">
-              Un Metroidvania 2D ambientado en un mundo agonizante donde una guerrera caída
-              debe recuperar su poder perdido a través de ruinas olvidadas y dioses corrompidos.
-              Cada zona del mapa desvela nuevas mecánicas, secretos y habilidades que amplían
-              progresivamente el acceso al mundo.
-            </p>
-            <p class="wip-spotlight-desc">
-              Construido en <strong>Unity</strong> con pixel art artesanal cuadro a cuadro.
-              El diseño de niveles mezcla exploración no lineal, combate fluido y
-              una narrativa ambiental contada a través del escenario.
-            </p>
-
-            <h4 style="color:var(--accent-warn); margin-bottom:var(--sp-3); font-size:0.55rem;">
-              ▶ CARACTERÍSTICAS PLANEADAS
-            </h4>
-            <ul class="feature-list">
-              <li class="done">Sistema de movimiento y dash</li>
-              <li class="done">Mecánica de combate cuerpo a cuerpo</li>
-              <li class="done">Primer área jugable — Las Ruinas</li>
-              <li>Sistema de habilidades desbloqueables</li>
-              <li>Jefes con patrones de IA únicos</li>
-              <li>Mapa interactivo y sistema de guardado</li>
-              <li>Banda sonora original</li>
-              <li>Múltiples zonas: Ruinas · Catacumbas · Templo Corrompido · Cielo Caído</li>
-            </ul>
-
-            <div style="margin-top: var(--sp-5);">
-              <a href="fallen-valkyrie.html" class="btn btn-pink">▶ VER DEVLOG</a>
-            </div>
-
           </div>
 
-          <!-- Sidebar -->
-          <div class="wip-spotlight-sidebar">
-
-            <!-- Dev progress -->
-            <div class="dev-progress-wrap">
-              <div class="dev-progress-label">
-                <span>PROGRESO GENERAL</span>
-                <span style="color:var(--accent-warn);">35%</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill gold" data-fill="35"></div>
-              </div>
+          <div>
+            <p class="gd-continue-sub">🕹 INSERTA UN CARTUCHO</p>
+            <div class="cart-row">
+              <a href="https://sanprieto.itch.io/samurai-kitchen" target="_blank" rel="noopener noreferrer" class="cart" style="--c:var(--accent-secondary)">
+                <span class="cart-label">
+                  <img src="assets/img/Samurai Kitchen Screenshot.jpg" alt="" loading="lazy">
+                </span>
+                <span class="cart-name">SAMURAI KITCHEN</span>
+                <span class="cart-meta">Cocina 3D · sushi</span>
+                <span class="cart-cta">▶ JUGAR EN ITCH.IO</span>
+              </a>
+              <a href="https://sanprieto.itch.io/starslander" target="_blank" rel="noopener noreferrer" class="cart" style="--c:var(--accent-tertiary)">
+                <span class="cart-label">
+                  <img src="assets/img/Starslander screenshot.jpg" alt="" loading="lazy">
+                </span>
+                <span class="cart-name">STARS LANDER</span>
+                <span class="cart-meta">Naves 2D · habilidad</span>
+                <span class="cart-cta">▶ JUGAR EN ITCH.IO</span>
+              </a>
             </div>
-
-            <div class="bar-container" style="margin-bottom:var(--sp-2);">
-              <div class="bar-label"><span>DISEÑO</span><span>60%</span></div>
-              <div class="bar-track"><div class="bar-fill green" data-fill="60"></div></div>
-            </div>
-            <div class="bar-container" style="margin-bottom:var(--sp-2);">
-              <div class="bar-label"><span>PROGRAMACIÓN</span><span>40%</span></div>
-              <div class="bar-track"><div class="bar-fill blue" data-fill="40"></div></div>
-            </div>
-            <div class="bar-container" style="margin-bottom:var(--sp-5);">
-              <div class="bar-label"><span>ARTE</span><span>25%</span></div>
-              <div class="bar-track"><div class="bar-fill pink" data-fill="25"></div></div>
-            </div>
-
-            <!-- Info rows -->
-            <div class="info-row">
-              <span class="info-row-label">Motor</span>
-              <span class="info-row-value">Unity 2D</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row-label">Género</span>
-              <span class="info-row-value">Metroidvania</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row-label">Arte</span>
-              <span class="info-row-value">Pixel Art manual</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row-label">Plataforma obj.</span>
-              <span class="info-row-value">PC · Web</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row-label">Lanzamiento</span>
-              <span class="info-row-value" style="color:var(--accent-warn);">TBD</span>
-            </div>
-
-            <div style="margin-top: var(--sp-5);">
-              <a href="./#featured" class="btn btn-gold btn-block">⚔ VER EN INICIO</a>
-            </div>
-
           </div>
-        </div><!-- /wip-spotlight-body -->
-      </div><!-- /wip-spotlight -->
+        </div>
+      </div>
 
     </div>
   </section>
@@ -597,6 +981,31 @@
 
 <!-- JS -->
 <script src="js/main.js"></script>
+<script>
+  // Devlog: muestra las 4 sesiones más recientes y despliega el resto con el botón.
+  // Si se entra con un ancla a una sesión oculta (#save-03), se despliega todo.
+  (function () {
+    var VISIBLE = 4;
+    var saves = document.querySelectorAll('#savelog .save');
+    var btn = document.getElementById('savelog-more');
+    if (!btn || saves.length <= VISIBLE) return;
+    var hidden = Array.prototype.slice.call(saves, VISIBLE);
+    function showAll() {
+      hidden.forEach(function (s) { s.hidden = false; });
+      btn.hidden = true;
+    }
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && hidden.indexOf(target) !== -1) return;
+    hidden.forEach(function (s) { s.hidden = true; });
+    btn.textContent = '▼ CARGAR PARTIDAS ANTERIORES (' + hidden.length + ')';
+    btn.hidden = false;
+    btn.addEventListener('click', showAll);
+    window.addEventListener('hashchange', function () {
+      var t = document.getElementById(location.hash.slice(1));
+      if (t && t.hidden) { showAll(); t.scrollIntoView(); }
+    });
+  })();
+</script>
   <script src="js/analytics.js" defer></script>
 </body>
 </html>
