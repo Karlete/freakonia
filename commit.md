@@ -2,6 +2,20 @@
 
 ---
 
+## Sesión 84 — 2026-12-06
+
+### docs: CLAUDE.md como única fuente de reglas; fuera estado.md; menú unificado en artículos
+
+**Modified files:**
+- `CLAUDE.md`: reescrito. Integra lo útil de `estado.md` (paleta, componentes, esqueleto de página, menú real, mapa del sitio, flujo del devlog, Pixel Patron, pendientes). Flujo de noticias ordenado (1 HTML → 2 índice → 3 sitemap), `[IMG]` = ruta completa, rotación de topics desde el propio índice (sin NEWS_TRACKER), regla Warhammer: solo Fantasy / The Old World.
+- `estado.md`: eliminado (historial en git).
+- `article-template.html` + 105 artículos: menú unificado con el de la web (🎯 Quiz Retro en Gaming ▾ y 🗺 Universo).
+- `README.md`: estructura actual, Quiz y Universo, enlaces a freakonia.com, sin cookies de terceros, FV sin porcentaje.
+- `news_source.md`: título corregido, sección NBA, aviso Warhammer (fuera 40K/AoS y sus videojuegos).
+- Copyright del footer `© 2025` → `© 2026` en las 248 páginas (y en la plantilla).
+
+---
+
 ## Sesión 83 — 2026-11-30
 
 ### feat(gamedev): GameDev y devlog de Fallen Valkyrie en una sola página («save points»)

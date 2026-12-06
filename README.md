@@ -2,14 +2,14 @@
 
 > _"Un rincón de internet donde la fantasía, los videojuegos y el rol conviven en pixel art"_
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-00ff41?style=flat-square&logo=github)](https://karlete.github.io/freakonia)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-00ff41?style=flat-square&logo=github)](https://freakonia.com)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/es/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/es/docs/Web/JavaScript)
 [![Domain](https://img.shields.io/badge/Dominio-freakonia.com-ff00ff?style=flat-square&logo=google-domains)](https://freakonia.com)
 
 ---
-[![VER WEB](https://img.shields.io/badge/🌐%20VER%20WEB-freakonia.com-00ff41?style=for-the-badge)](https://karlete.github.io/freakonia/)
+[![VER WEB](https://img.shields.io/badge/🌐%20VER%20WEB-freakonia.com-00ff41?style=for-the-badge)](https://freakonia.com)
 
 
 ## 🏰 ¿Qué es Freakonia?
@@ -27,7 +27,7 @@ dragones, mazmorras, partidas épicas, temporadas de LoL y código Java.
 | Sección                | Descripción                           |
 | ---------------------- | ------------------------------------- |
 | 🏠 **Inicio**          | Hub principal y presentación          |
-| 🎮 **GameDev**         | Proyectos indie y Fallen Valkyrie     |
+| 🎮 **GameDev**         | Fallen Valkyrie + devlog y demos      |
 | 🕹 **Gaming**          | Historia gaming desde 1993            |
 | 🏆 **Esports**         | 14 temporadas de LoL comentadas       |
 | 🐉 **Game of Thrones** | ASOIAF, la serie y teorías            |
@@ -38,6 +38,8 @@ dragones, mazmorras, partidas épicas, temporadas de LoL y código Java.
 | ☕ **Java**            | Desarrollo profesional y JavaDevBible |
 | 📰 **News**            | Noticias y opinión friki              |
 | 📡 **Social**          | YouTube, Twitch y Twitter/X           |
+| 🎯 **Quiz Retro**      | ¿Qué tipo de jugador eres?            |
+| 🗺 **Universo**        | Mapa interactivo de Freakonia         |
 
 ---
 
@@ -45,11 +47,11 @@ dragones, mazmorras, partidas épicas, temporadas de LoL y código Java.
 
 HTML5 · CSS3 · Vanilla JS
 Sin frameworks · Sin dependencias · Sin servidor
-100% compatible con GitHub Pages
+100% compatible con GitHub Pages · Sin cookies de terceros
 
 ### 🎨 Design System
 
-- **Fuentes:** Press Start 2P (títulos) + VT323 (cuerpo)
+- **Fuentes:** Press Start 2P (títulos) + VT323 (cuerpo), servidas en local
 - **Paleta:** Verde matrix `#00ff41` · Magenta `#ff00ff` · Azul eléctrico `#00bfff`
 - **Efectos:** CRT scanlines · Pixel borders · Neon glow
 - **Regla de oro:** Sin border-radius — todo cuadrado, todo pixel
@@ -58,31 +60,20 @@ Sin frameworks · Sin dependencias · Sin servidor
 
 ```
 freakonia/
-├── index.html
-├── gamedev.html
-├── gaming.html
-├── esports.html
-├── got.html
-├── warhammer.html
-├── magic.html
-├── rol.html
-├── nba.html
-├── java.html
-├── news.html
-├── social.html
-├── css/
-│   ├── main.css
-│   ├── components.css
-│   ├── animations.css
-│   └── [page].css
-├── js/
-│   ├── main.js
-│   ├── news.js
-│   └── youtube.js
-└── assets/
-    ├── img/
-    ├── icons/
-    └── fonts/
+├── index.html              # Portada
+├── gamedev.html            # GameDev + devlog de Fallen Valkyrie
+├── gaming.html · esports.html · got.html · warhammer.html
+├── magic.html · rol.html · nba.html · java.html · social.html
+├── news.html               # Noticias (lee js/articles-index.js)
+├── articles/               # Un HTML estático por noticia
+├── quiz.html               # Quiz retro (+ quiz-*.html para compartir)
+├── universo.html           # Mapa interactivo
+├── privacidad.html · 404.html
+├── article-template.html   # Plantilla de noticias
+├── sitemap.xml · robots.txt
+├── css/                    # main · components · animations · [página].css
+├── js/                     # main · articles-index · news · universo · …
+└── assets/                 # img · icons · fonts
 ```
 
 ---
@@ -91,7 +82,7 @@ freakonia/
 
 ### ⚔ Fallen Valkyrie _(En desarrollo)_
 
-Metroidvania 2D en Unity. Progreso actual: 35%
+Metroidvania 2D en Unity inspirado en Ghouls 'n Ghosts. Devlog en [freakonia.com/gamedev.html](https://freakonia.com/gamedev.html#devlog).
 
 ### 🍱 Samurai Kitchen
 
@@ -115,7 +106,7 @@ Desde nivel junior hasta senior, sin APIs, sin servidor, sin coste.
 ## 📺 La Taberna del Boxscore
 
 Canal de YouTube sobre NBA. Resúmenes semanales y análisis
-de una aficionada con 25 años siguiendo la liga.
+de un aficionado con 25 años siguiendo la liga.
 
 🔗 [youtube.com/@Latabernadelboxscore](https://www.youtube.com/@Latabernadelboxscore)
 

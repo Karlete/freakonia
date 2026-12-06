@@ -1,4 +1,4 @@
-# news_sources.md — Fuentes de Noticias Freakonia
+# news_source.md — Fuentes de noticias de Freakonia
 
 Cuando busques noticias, novedades o contenido relevante para el proyecto,
 consulta las fuentes de la categoría correspondiente. Prioriza fuentes oficiales
@@ -23,6 +23,8 @@ sobre comunidades, y fuentes en español cuando el contenido vaya a publicarse e
 ---
 
 ## ⚙ Warhammer Fantasy / The Old World
+
+> Solo Fantasy / The Old World (y el rol WFRP). Estas fuentes también publican 40K y Age of Sigmar: ignorarlo.
 
 ### Inglés (oficial)
 
@@ -85,6 +87,21 @@ sobre comunidades, y fuentes en español cuando el contenido vaya a publicarse e
 
 ---
 
+## 🏀 NBA
+
+### Inglés (oficial)
+
+- https://www.nba.com — Oficial NBA. Resultados, calendario, estadísticas y noticias.
+- https://www.espn.com/nba — Noticias, lesiones, traspasos y análisis.
+
+### Español
+
+- https://www.nba.com/es — Web oficial en español.
+- https://as.com/baloncesto/nba — Cobertura diaria en español.
+- https://www.marca.com/baloncesto/nba.html — Noticias y crónicas en español.
+
+---
+
 ## 🎲 Rol de Mesa (Call of Cthulhu / Stormbringer / LotR RPG)
 
 ### Inglés (oficial)
@@ -107,5 +124,6 @@ sobre comunidades, y fuentes en español cuando el contenido vaya a publicarse e
 
 - **Prioridad**: fuentes oficiales > comunidades reconocidas > foros
 - **Idioma**: si el contenido va a la web en español, priorizar fuentes ES cuando existan
-- **Warhammer**: esta web cubre SOLO Warhammer Fantasy / The Old World — ignorar noticias de 40K y Age of Sigmar
+- **Warhammer**: esta web cubre SOLO Warhammer Fantasy / The Old World — ignorar 40K y Age of Sigmar, incluidos sus videojuegos (p. ej. Dawn of War)
 - **GoT**: cubrir libros ASOIAF + HotD + spin-offs confirmados — ignorar rumores sin fuente oficial
+- **Topics y formato**: ver la tabla de topics y el FLUJO DE NOTICIAS en `CLAUDE.md`
