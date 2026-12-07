@@ -2,6 +2,17 @@
 
 ---
 
+## Sesión 85 — 2026-12-07
+
+### feat(gamedev): devlog FV #15–#19 (nivel 1 cerrado; niveles 2 y 3 sin spoilers)
+
+**Modified files:**
+- `gamedev.html`: 5 save points nuevos — #15 (07–08/11) diseño del nivel 1 completado; #16 (14–15/11) sprites que cierran el círculo nivel/enemigos; #17 (18–19/11) polish y jefe del nivel 2; #18 (19–20/11) primer abordaje del nivel 3; #19 (22–23/11) problemas con el jefe del sector y avance del polish. #16–#19 sin captura («?») y con aviso de contenido fuera de la DEMO. #19 pasa a ÚLTIMO GUARDADO; fecha del slot 17/11 → 23/11 y botón «Última sesión» → #save-19.
+- `css/gamedev.css`: variante `.save-shot.mystery` / `.save-mystery` (captura secreta).
+- `index.html`: tarjeta `.last-devlog` → SAVE #19 con «?» (`.last-devlog-mystery`).
+
+---
+
 ## Sesión 84 — 2026-12-06
 
 ### docs: CLAUDE.md como única fuente de reglas; fuera estado.md; menú unificado en artículos
