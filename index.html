@@ -228,6 +228,16 @@
   transition: transform 0.4s ease;
 }
 .last-devlog:hover .last-devlog-img { transform: scale(1.06); }
+.last-devlog-mystery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  font-family: var(--font-primary);
+  font-size: 3.5rem;
+  color: var(--accent-warn);
+  text-shadow: 5px 5px 0 rgba(255,0,255,0.45), var(--glow-gold);
+}
 .last-devlog-shot::after {
   content: '';
   position: absolute;
@@ -876,26 +886,22 @@
 
           <!-- Último devlog — Fallen Valkyrie -->
           <!-- Al publicar un devlog nuevo: cambiar #save-NN, número, fecha, imagen, título y texto -->
-          <a href="gamedev.html#save-14" class="last-devlog reveal">
+          <a href="gamedev.html#save-19" class="last-devlog reveal">
             <div class="last-devlog-header">
               <span class="last-devlog-badge">💾 ÚLTIMO DEVLOG</span>
               <span class="last-devlog-new">NEW!</span>
             </div>
             <span class="last-devlog-shot">
-              <img src="assets/img/gamedev/fv-devlog-14-pociones.jpg"
-                   alt="Kirsa en el castillo junto a un cofre abierto que ha soltado una poción"
-                   class="last-devlog-img"
-                   loading="lazy"
-                   onerror="this.parentElement.remove()">
-              <span class="last-devlog-num">SAVE #14</span>
-              <span class="last-devlog-date">04 · NOV · 2026</span>
+              <span class="last-devlog-mystery" role="img" aria-label="Captura secreta: contenido fuera de la DEMO">?</span>
+              <span class="last-devlog-num">SAVE #19</span>
+              <span class="last-devlog-date">22–23 · NOV · 2026</span>
             </span>
             <span class="last-devlog-game">⚔ FALLEN VALKYRIE</span>
-            <h3 class="last-devlog-title">ADIÓS CORAZONES, HOLA POCIONES</h3>
+            <h3 class="last-devlog-title">UN JEFE QUE SE RESISTE</h3>
             <p class="last-devlog-desc">
-              Los cofres ya no sueltan corazones sino pociones, mucho más
-              chulas. Y según su color, Kirsa se cura más o menos.
-              ¡Un detallito más de camino a la DEMO!
+              El jefe final de este sector me está dando guerra en el diseño,
+              pero el pulido del nivel avanza a muy buen ritmo.
+              ¡El jefe acabará cayendo, como todos!
             </p>
             <div class="last-devlog-demo">
               <span>DEMO</span>
