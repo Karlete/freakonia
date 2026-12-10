@@ -2,6 +2,17 @@
 
 ---
 
+## Sesión 86 — 2026-12-10
+
+### docs: arranque del rediseño «El Cuarto» (Freakonia 2.0)
+
+**Modified files:**
+- `CLAUDE.md`: pendiente nuevo que apunta al plan del rediseño (`docs/PLAN_REDISENO.md`, privado).
+
+**Local (gitignored, `docs/`):** brainstorming (`REDISENO_IDEAS.md`), plan de acción con reglas y fases (`PLAN_REDISENO.md`) y prototipo en `docs/lab/`: cuarto en pixel art generado en Blender y cuantizado a paletas día/noche, mapa de zonas clicables, diálogo point & click, animaciones (tele, acuario, ventana, minicadena, perrete), presencia de Karlete y logros.
+
+---
+
 ## Sesión 85 — 2026-12-07
 
 ### feat(gamedev): devlog FV #15–#19 (nivel 1 cerrado; niveles 2 y 3 sin spoilers)

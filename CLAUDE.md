@@ -199,6 +199,7 @@ El donante paga 5 € por PayPal con su nick en el concepto → añadir un objet
 ---
 
 ## Pendientes
+- **Rediseño «El Cuarto» (Freakonia 2.0) en marcha:** antes de tocarlo, leer `docs/PLAN_REDISENO.md` (estado, reglas, fases; privado, gitignored). Hasta la F2 del plan, el design system de este fichero sigue vigente para la web actual.
 - Borrar `article.html` (obsoleto).
 - i18n ES/EN en el resto de páginas (hoy solo la portada está completa).
 - Probar el layout en móviles reales.
