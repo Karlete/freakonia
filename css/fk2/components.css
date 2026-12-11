@@ -219,3 +219,21 @@
 .clip:hover, .clip:focus-visible { transform: translate(-4px, -4px); box-shadow: 7px 7px 0 var(--tc), 7px 7px 0 2px var(--clip-ink); outline: 2px solid var(--clip-ink); outline-offset: 0; z-index: 3; }
 .clip:hover .hl, .clip:focus-visible .hl { background: linear-gradient(transparent 55%, var(--note) 55%); }
 .clip:hover::before, .clip:focus-visible::before { top: -8px; }
+
+/* ── Inventario de las páginas interiores (js/fk2/inventory.js) ──
+   Los objetos del cuarto, para ir de una sección a otra sin volver al cuarto. */
+.pocket { width: 1100px; max-width: 100%; margin: 0 auto; padding: 0 24px var(--sp-6); }
+.pocket-sub { margin: 0 0 var(--sp-4); font-size: var(--fs-small); color: var(--ink-soft); }
+.pocket-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--sp-3); }
+.pocket .fk-inv { width: 100%; height: 100%; background: var(--panel); text-decoration: none; box-shadow: 3px 3px 0 var(--ink); line-height: 1.15;
+  transition: transform var(--t-fast), box-shadow var(--t-fast); }
+.pocket .fk-inv:hover, .pocket .fk-inv:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent); outline: none; }
+.pocket .fk-inv.is-here { border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent); }
+.pocket .fk-inv.is-here .fk-inv__key { color: var(--accent-ink); }
+.pocket .fk-inv.is-here:hover .fk-inv__key, .pocket .fk-inv.is-here:focus-visible .fk-inv__key { color: var(--bg); }
+@media (max-width: 720px) {
+  .pocket { padding: 0 8px var(--sp-5); }
+  .pocket-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .pocket .fk-inv { gap: var(--sp-2); padding: var(--sp-1); font-size: 15px; }
+  .pocket .fk-inv__ico { width: 40px; height: 40px; }
+}

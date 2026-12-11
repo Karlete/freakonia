@@ -241,3 +241,10 @@ body.yarn-on .board-clips .clip:hover, body.yarn-on .board-clips .clip:focus-vis
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* inventario al pie: tan ancho como el corcho */
+.pocket { width: 1840px; }
+/* botón de sonido */
+.topbar .snd { flex: none; background: var(--panel); color: var(--ink); border: 2px solid var(--ink); padding: 4px 8px; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; font-family: var(--font-title); font-size: 14px; text-transform: uppercase; }
+.topbar .snd:hover, .topbar .snd:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+.topbar .snd[aria-pressed="true"] { background: var(--note); color: var(--on-note); }

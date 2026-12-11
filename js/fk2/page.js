@@ -3,6 +3,7 @@
    · Volver al cuarto: los enlaces con [data-back] guardan de qué objeto vienes
      (<body data-spot="20">) y el cuarto se aleja desde ese objeto al cargar.
    · toggleGameEmbed(): juegos de itch.io que se cargan solo al darle a jugar.
+   · FK.sound: sonido compartido con el cuarto (apagado por defecto).
    Uso: <script src="js/fk2/page.js"></script> al final del <body>. */
 (function () {
   'use strict';
@@ -25,6 +26,23 @@
   };
   FK.setTime(q === 'day' || q === 'night' ? q : (saved || realTime()));
   requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.remove('boot'); }); });
+
+  // Sonido: apagado por defecto. Si lo enciendes (aquí o en el cuarto) sigue encendido en la sesión
+  // (sessionStorage 'fk_snd'). El navegador solo deja sonar tras un gesto: se activa con el primer clic/tecla.
+  var sndOn = false, actx = null;
+  try { sndOn = sessionStorage.getItem('fk_snd') === '1'; } catch (e) {}
+  function audio() {
+    if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function wake() { removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); if (sndOn) audio(); }
+  addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true);
+  FK.sound = {
+    on: function () { return sndOn; },
+    set: function (v) { sndOn = !!v; try { sessionStorage.setItem('fk_snd', sndOn ? '1' : '0'); } catch (e) {} if (sndOn) audio(); },
+    ctx: function () { return sndOn ? audio() : null; }
+  };
 
   // Volver al cuarto: el cuarto hará el zoom inverso desde este objeto
   document.addEventListener('click', function (e) {

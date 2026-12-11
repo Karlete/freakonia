@@ -60,6 +60,7 @@
   <a class="back" href="./" data-back>◄ Volver al cuarto</a>
   <p class="logo">Freakonia</p>
   <span class="where" id="where">Estás mirando: el corcho</span>
+  <button type="button" class="snd" id="snd" aria-pressed="false" title="Sonido (chinchetas, papel, hilo). Apagado por defecto">🔈 Sonido: no</button>
   <button type="button" class="lamp" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
   <span class="clock" id="clock">--:--</span>
 </header>
@@ -119,6 +120,28 @@
   </div>
 </main>
 
+<!-- Inventario: los objetos del cuarto, para ir a otra sección sin volver al cuarto -->
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>El manual de rol</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Quiz retro</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+    <li><a class="fk-inv" href="universo.html" data-spot="12"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Universo</span>La ventana</span></a></li>
+  </ul>
+</nav>
+
 <footer class="site-foot">
   <div class="foot-in">
     <ul>
@@ -147,6 +170,7 @@
 <script src="js/articles-index.js"></script>
 <script src="js/fk2/page.js"></script>
 <script src="js/news-board.js"></script>
+<script src="js/fk2/inventory.js"></script>
 <script src="js/analytics.js" defer></script>
 </body>
 </html>

@@ -74,6 +74,48 @@
   var said = {};
   function sayOnce(k, text) { if (said[k]) return; said[k] = 1; say(text); }
 
+  // ── Sonido (WebAudio sintetizado, 0 KB; apagado por defecto, compartido con el cuarto) ──
+  // Chincheta = «tic» metálico + golpe sordo de corcho. Cada recorte suena al quedar clavado.
+  var noise = null;
+  function noiseBuf(ac) {
+    if (noise) return noise;
+    noise = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
+    var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return noise;
+  }
+  function burst(ac, t, type, freq, q, vol, dur) {
+    var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noiseBuf(ac); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t, Math.random() * 0.2); s.stop(t + dur + 0.02);
+  }
+  function tone(ac, t, type, f0, f1, vol, dur) {
+    var o = ac.createOscillator(), g = ac.createGain(); o.type = type;
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  var SFX = {
+    pin: function (ac, t, v) {   // tic de la punta + toc del corcho
+      var r = 0.9 + Math.random() * 0.25; v = v || 1;
+      burst(ac, t, 'bandpass', 3600 * r, 4, 0.22 * v, 0.03);
+      tone(ac, t, 'sine', 240 * r, 90, 0.22 * v, 0.07);
+    },
+    rattle: function (ac, t) {   // remover la caja de chinchetas
+      for (var i = 0; i < 6; i++) burst(ac, t + i * 0.035 + Math.random() * 0.02, 'bandpass', 4200 + Math.random() * 1800, 6, 0.08, 0.025);
+    },
+    yarn: function (ac, t) {     // el hilo se estira entre chinchetas
+      tone(ac, t, 'triangle', 196, 150, 0.08, 0.45); tone(ac, t + 0.01, 'triangle', 294, 220, 0.04, 0.35);
+    },
+    paper: function (ac, t) {    // un post-it que se despega / se pega
+      burst(ac, t, 'highpass', 1800, 0.7, 0.07, 0.12); burst(ac, t + 0.09, 'highpass', 2400, 0.7, 0.05, 0.08);
+    }
+  };
+  function sfx(name, delay, v) {
+    var ac = window.FK && FK.sound ? FK.sound.ctx() : null;
+    if (ac && ac.state === 'running') SFX[name](ac, ac.currentTime + (delay || 0), v);
+  }
+
   // ── Foto «pixelada» como el cuarto (canvas pequeño + tramado Bayer 4×4) ──
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function pixelPhoto(src, box, big) {
@@ -144,6 +186,7 @@
     b.addEventListener('click', function () {
       state.topic = (state.topic === key && key !== 'all') ? 'all' : key; state.layer = 0;
       var bg = b.querySelector('.fk-bang'); if (bg) bg.remove();
+      sfx('rattle');
       history.replaceState(null, '', state.topic === 'all' ? location.pathname + location.search : '#' + state.topic);
       render(true);
     });
@@ -187,6 +230,7 @@
       var li = clip(n, animate && !reduced ? i : 0, feat);
       if (!animate) li.style.animation = 'none';
       clipsEl.appendChild(li);
+      if (animate && i < 16) sfx('pin', (reduced ? 0 : i * 0.06) + (reduced ? i * 0.03 : 0.36), feat ? 1.3 : 0.8);
     });
     Array.prototype.forEach.call(pinsEl.children, function (b) { b.setAttribute('aria-pressed', b.dataset.topic === state.topic ? 'true' : 'false'); });
 
@@ -261,14 +305,14 @@
     store.wishes.forEach(function (w, i) {
       var d = el('div', 'wish'), t = el('span'); t.appendChild(el('b', null, 'Pedido:')); t.appendChild(document.createTextNode(w));
       var x = el('button', null, '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Despegar el pedido «' + w + '»');
-      x.addEventListener('click', function () { store.wishes.splice(i, 1); persist(); renderWishes(); render(false); });
+      x.addEventListener('click', function () { sfx('paper'); store.wishes.splice(i, 1); persist(); renderWishes(); render(false); });
       d.appendChild(t); d.appendChild(x); wishesEl.appendChild(d);
     });
   }
   $('wish-btn').addEventListener('click', function () {
     var w = state.q.trim(); if (!w) return;
     if (store.wishes.indexOf(w) < 0) { store.wishes.push(w); if (store.wishes.length > 4) store.wishes.shift(); persist(); }
-    renderWishes(); $('wish-btn').hidden = true;
+    renderWishes(); $('wish-btn').hidden = true; sfx('paper');
     say('Apuntado en un post-it. Se queda en tu navegador, así que no lo veré. Pero así parece que me importa. (Me importa.)');
   });
   renderWishes();
@@ -288,7 +332,7 @@
     yarnBtn.setAttribute('aria-pressed', String(state.yarn));
     body.classList.toggle('yarn-on', state.yarn);
     $('where').textContent = state.yarn ? 'Estás mirando: el corcho (de madrugada)' : 'Estás mirando: el corcho';
-    if (state.yarn) { drawYarn(); say(YARN_LINES[Math.min(yarnCount++, YARN_LINES.length - 1)]); }
+    if (state.yarn) { drawYarn(); sfx('yarn'); say(YARN_LINES[Math.min(yarnCount++, YARN_LINES.length - 1)]); }
     else { clearInterval(yarnAnim); notesEl.innerHTML = ''; Array.prototype.forEach.call(clipsEl.children, function (li) { li.classList.remove('linked'); }); }
   });
 
@@ -382,7 +426,7 @@
       var keys = Object.keys(COUNT), t = keys[strays % keys.length];
       p.style.left = (e.clientX - br.left - board.clientLeft) + 'px'; p.style.top = (e.clientY - br.top - board.clientTop) + 'px';
       p.style.setProperty('--tc', 'var(--t-' + t + ')');
-      board.appendChild(p); strays++;
+      board.appendChild(p); strays++; sfx('pin', 0.1);
     }
     if (corkClicks <= CORK_LINES.length || corkClicks % 5 === 0) say(line);
   });
@@ -397,6 +441,15 @@
   paintLamp();
   function tick() { var d = new Date(); $('clock').textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   tick(); setInterval(tick, 10000);
+
+  // ── Botón de sonido ──────────────────────────────────────────────────
+  var sndBtn = $('snd');
+  function paintSnd() { var on = window.FK && FK.sound && FK.sound.on(); sndBtn.textContent = on ? '🔊 Sonido: sí' : '🔈 Sonido: no'; sndBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (window.FK && FK.sound) sndBtn.addEventListener('click', function () {
+    FK.sound.set(!FK.sound.on()); paintSnd();
+    if (FK.sound.on()) setTimeout(function () { sfx('pin'); }, 60);
+  }); else sndBtn.hidden = true;
+  paintSnd();
 
   // ── La pestaña te echa de menos ──────────────────────────────────────
   var title = document.title;

@@ -779,14 +779,28 @@
 
   // ── Sonido (apagado por defecto, WebAudio, 0 KB) ─────────────────────
   var actx = null, soundOn = false, btnSound = document.getElementById('btn-sound');
-  btnSound.addEventListener('click', function () {
-    soundOn = !soundOn; btnSound.setAttribute('aria-pressed', soundOn);
+  // La preferencia se comparte con las páginas interiores durante la sesión (sessionStorage 'fk_snd')
+  function setSound(on, quiet) {
+    soundOn = on; btnSound.setAttribute('aria-pressed', soundOn);
     btnSound.textContent = tr(soundOn ? '🔊 Sonido: sí' : '🔈 Sonido: no');
+    try { sessionStorage.setItem('fk_snd', soundOn ? '1' : '0'); } catch (e) {}
     if (soundOn && !actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     if (actx && actx.state === 'suspended') actx.resume();
     ambientOn(soundOn);
-    blip(880, .05);
-  });
+    if (!quiet) blip(880, .05);
+  }
+  btnSound.addEventListener('click', function () { setSound(!soundOn); });
+  // Vienes de otra página con el sonido encendido: se reanuda con tu primer gesto (el navegador lo exige)
+  var sndPref = null; try { sndPref = sessionStorage.getItem('fk_snd'); } catch (e) {}
+  if (sndPref === '1') {
+    btnSound.textContent = tr('🔊 Sonido: sí'); btnSound.setAttribute('aria-pressed', 'true');
+    var resume = function (e) {
+      removeEventListener('pointerdown', resume, true); removeEventListener('keydown', resume, true);
+      if (e.target === btnSound) return;   // el propio clic del botón lo apaga, como siempre
+      setSound(true, true);
+    };
+    soundOn = true; addEventListener('pointerdown', resume, true); addEventListener('keydown', resume, true);
+  }
   function blip(freq, dur) {
     if (!soundOn || !actx) return;
     var o = actx.createOscillator(), g = actx.createGain(); o.type = 'square'; o.frequency.value = freq;
