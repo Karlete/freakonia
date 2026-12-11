@@ -60,7 +60,7 @@ a { color: var(--link); }
   /* ficha rayada: línea roja arriba y renglones */
   background-image: linear-gradient(var(--stamp) 0 2px, transparent 2px),
     repeating-linear-gradient(transparent 0 23px, color-mix(in srgb, var(--link) 25%, transparent) 23px 25px);
-  background-position: 0 36px, 0 0;
+  background-position: 0 14px, 0 0;
   background-size: 100% 2px, 100% 25px;
   background-repeat: no-repeat, repeat;
   box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
@@ -208,10 +208,7 @@ body.yarn-on .board-clips .clip:hover, body.yarn-on .board-clips .clip:focus-vis
 .layers button:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
 .layers .gap { font-family: var(--font-title); color: var(--clip-paper); text-shadow: 2px 2px 0 var(--clip-ink); }
 
-/* ── Karlete habla ── */
-.say { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: 560px; max-width: calc(100% - 32px); z-index: var(--z-toast); cursor: pointer; }
-.say[hidden] { display: none; }
-.say .fk-say { min-height: 0; margin: 0; }
+/* .say (Karlete habla): en components.css */
 
 /* ── Anchos medios y móvil ── */
 @media (max-width: 1100px) {

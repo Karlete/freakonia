@@ -165,7 +165,8 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares, novedades, dado) y `presence.json`. Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
 | `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
 | `gamedev.html` | Hub único: Fallen Valkyrie (partida en curso + registro de hitos) + **devlog** «save points» + demos itch.io + mi historia |
-| `gaming.html` · `esports.html` · `got.html` · `warhammer.html` · `magic.html` · `rol.html` · `nba.html` · `java.html` · `social.html` | Secciones temáticas |
+| `gaming.html` | **La tele y la consola** (2.0, `css/gaming-tv.css` + `js/gaming-tv.js`): marcador arcade (puntos, récord, créditos), tele con canales (1 = minijuego *Kinder Run*, 2 = teletexto con las últimas de gaming de `ARTICLES_INDEX`, 3 = efemérides de `GAMING_HISTORY`; teclear 100/150/888…), mapa del mundo y una fase por consola con la pantalla de su época (Master System, Game Boy, SNES, PlayStation, MS-DOS) + videoclub (YouTube con fachada, nocookie). Fotos pixeladas al vuelo (`img.px`). Partida en localStorage `fk_gaming` |
+| `esports.html` · `got.html` · `warhammer.html` · `magic.html` · `rol.html` · `nba.html` · `java.html` · `social.html` | Secciones temáticas |
 | `news.html` | **El corcho en grande** (2.0, `css/news-board.css` + `js/news-board.js`): lee `ARTICLES_INDEX`; caja de chinchetas = filtro por topic (`#gaming`), lupa = búsqueda, capas = paginación, «hilo rojo» une recortes con tags en común |
 | `articles/[id].html` | Un HTML estático por noticia. Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap) |
 | `quiz.html` + `quiz-*.html` | Quiz retro (5 arquetipos, chico/chica); los `quiz-*` son redirecciones con OG propio para compartir |

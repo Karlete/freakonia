@@ -82,6 +82,22 @@
   --bezel: #4a453c; --bezel-hi: #5e584d; --bezel-lo: #2b2822; --led: #3fbf4f;
 }
 
+/* ── «La tele»: pantallas de cada época (gaming.html) ──
+   Son pantallas encendidas: iguales de día y de noche. Contrastes del texto ≥ 4,5:1.
+   Teletexto (sobre --ttx-bg): blanco 17:1 · amarillo 11,7:1 · cian 9,7:1 · verde 10,5:1 · rojo 5,6:1 · magenta 6,3:1.
+   Game Boy: texto --gb-3 sobre --gb-0 6:1 (--gb-2 solo decoración). SNES 11:1. PS1 10,8:1. DOS 11,6:1. --sms-red solo decoración. */
+:root {
+  --screen: #0b0a10; --screen-glow: #6fc3c9;
+  --ttx-bg: #0b0a10; --ttx-fg: #f4f0e6; --ttx-y: #f2c14e; --ttx-c: #6fc3c9; --ttx-g: #7fd07f; --ttx-r: #e0604c; --ttx-m: #d070c0; --ttx-b: #34507a;
+  --gb-0: #9bbc0f; --gb-1: #8bac0f; --gb-2: #306230; --gb-3: #0f380f; --gb-body: #c9c4b8; --gb-body-lo: #8f8a80; --gb-bezel: #5a5a6e;
+  --sms-bg: #101018; --sms-frame: #3c5a8f; --sms-fg: #fff8e6; --sms-hi: #f2c14e; --sms-red: #c8412f;
+  --snes-win: #24317a; --snes-win-lo: #151d4f; --snes-border: #fff8e6; --snes-fg: #fff8e6; --snes-hi: #f2c14e;
+  --ps-bg: #1d1d30; --ps-panel: #2c2c48; --ps-line: #6b6b9a; --ps-fg: #eae6dc; --ps-hi: #f2c14e; --ps-soft: #a8a6c8;
+  --dos-bg: #0c0c12; --dos-fg: #c8c8c0; --dos-hi: #f4f4ec; --dos-ok: #7fd07f; --dos-dim: #8a8a82;
+  --tv-wood: #6b4528; --tv-wood-hi: #8a5a3b; --tv-plastic: #d9cfb8; --tv-plastic-lo: #a89d86; --tv-ink: #2b211c;
+}
+[data-time="night"] { --tv-wood: #4a3322; --tv-wood-hi: #5e4330; --tv-plastic: #8f8774; --tv-plastic-lo: #615b4d; }
+
 [data-time="day"] {
   /* Paleta base */
   --c-paper: #efe4cc; --c-wood: #8a5a3b; --c-ink: #2b211c; --c-felt: #3e6b50; --c-red: #c8412f;

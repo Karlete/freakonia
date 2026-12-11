@@ -14,516 +14,13 @@
   <meta name="description" content="Historia gaming de Karlete desde 1993. Master System II, Game Boy, Super Nintendo, PlayStation 1 y PC — toda una vida de píxeles y vidas perdidas." />
   <title>Gaming — Freakonia | Historial Retro de Karlete desde 1993</title>
 
-
   <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/gaming.css" />
-
-
-  <style>
-    /* ── @SANPRIETO — Mi Canal de Gaming (scoped to #canal) ── */
-    #canal .channel-card {
-      border: 4px solid var(--accent-primary);
-      background: var(--bg-card);
-      padding: 2rem;
-      position: relative;
-      text-align: center;
-      transition: box-shadow 0.2s;
-      overflow: hidden;
-    }
-
-    #canal .channel-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0,255,65,0.04) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    #canal .channel-card:hover {
-      box-shadow: var(--glow-green);
-    }
-
-    #canal .channel-badge {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent-primary);
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      padding: 3px 10px;
-      white-space: nowrap;
-    }
-
-    #canal .channel-name {
-      font-family: var(--font-primary);
-      font-size: clamp(0.45rem, 1.5vw, 0.65rem);
-      color: var(--accent-secondary);
-      text-shadow: var(--glow-pink);
-      display: block;
-      margin-bottom: var(--sp-4);
-      padding-top: var(--sp-2);
-      line-height: 1.6;
-    }
-
-    #canal .channel-url {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text-dim);
-      display: block;
-      margin-bottom: var(--sp-4);
-    }
-
-    #canal .channel-card p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text);
-      position: relative;
-      z-index: 1;
-      margin-bottom: var(--sp-4);
-    }
-
-    #canal .channel-subtag {
-      font-family: var(--font-secondary);
-      font-size: 16px;
-      color: var(--text-dim);
-      display: block;
-      margin-top: var(--sp-3);
-    }
-
-    #canal .status-soon {
-      display: inline-block;
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      color: var(--accent-warn);
-      border: 2px solid var(--accent-warn);
-      padding: 4px 10px;
-      margin-bottom: var(--sp-5);
-    }
-
-    #canal .taberna-img-link {
-      display: block;
-      text-decoration: none;
-      margin-bottom: var(--sp-5);
-    }
-
-    #canal .taberna-img-wrap {
-      position: relative;
-      width: 100%;
-      border: 4px solid var(--accent-primary);
-      overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    #canal .taberna-img-wrap:hover {
-      border-color: var(--accent-secondary);
-      box-shadow: 0 0 20px var(--accent-secondary),
-                  0 0 40px rgba(255,0,255,0.2);
-    }
-
-    #canal .taberna-img {
-      width: 100%;
-      height: 380px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s;
-    }
-
-    #canal .taberna-img-wrap:hover .taberna-img {
-      transform: scale(1.03);
-    }
-
-    #canal .taberna-img-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    #canal .taberna-img-wrap:hover .taberna-img-overlay {
-      opacity: 1;
-    }
-
-    #canal .taberna-play-btn {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--accent-secondary);
-      text-shadow: var(--glow-pink);
-      letter-spacing: 2px;
-    }
-
-    #canal .canal-tags {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text-dim);
-      margin: var(--sp-4) 0;
-    }
-
-    .platform-quicknav a.yt {
-      color: var(--accent-secondary);
-      border-color: var(--accent-secondary);
-    }
-
-    @media (max-width: 640px) {
-      #canal .taberna-img { height: 220px; }
-    }
-
-    /* ── QUICKNAV — FFVII ── */
-    .platform-quicknav a.ffvii {
-      color: var(--accent-warn);
-      border-color: var(--accent-warn);
-    }
-
-    /* ── QUICKNAV — GOTHIC ── */
-    .platform-quicknav a.gothic {
-      color: var(--accent-danger);
-      border-color: var(--accent-danger);
-    }
-
-    /* ── FINAL FANTASY VII — Reportaje Especial ── */
-    #ffvii-especial .ffvii-portada-wrap {
-      border: 4px solid var(--accent-warn);
-      box-shadow: 0 0 20px rgba(255,204,0,0.25);
-      overflow: hidden;
-      margin-bottom: var(--sp-5);
-    }
-    #ffvii-especial .ffvii-portada {
-      width: 100%;
-      display: block;
-      max-height: 380px;
-      object-fit: cover;
-      object-position: center top;
-      transition: transform 0.4s;
-    }
-    #ffvii-especial .ffvii-portada-wrap:hover .ffvii-portada {
-      transform: scale(1.03);
-    }
-    #ffvii-especial .ffvii-intro {
-      font-family: var(--font-secondary);
-      font-size: 20px;
-      color: var(--text);
-      line-height: 1.75;
-      margin-bottom: var(--sp-5);
-      border-left: 4px solid var(--accent-warn);
-      padding-left: var(--sp-4);
-    }
-    .ffvii-report-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--sp-4);
-      margin-bottom: var(--sp-5);
-    }
-    .ffvii-block {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-primary);
-      padding: var(--sp-4);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .ffvii-block:hover {
-      border-color: var(--accent-warn);
-      box-shadow: 0 0 14px rgba(255,204,0,0.18);
-    }
-    .ffvii-block-title {
-      font-family: var(--font-primary);
-      font-size: 0.42rem;
-      color: var(--accent-warn);
-      margin-bottom: var(--sp-3);
-      padding-bottom: var(--sp-2);
-      border-bottom: 2px solid var(--accent-warn);
-      line-height: 1.6;
-    }
-    .ffvii-block p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text);
-      line-height: 1.75;
-      margin: 0 0 var(--sp-3);
-    }
-    .ffvii-block p:last-child { margin-bottom: 0; }
-    .ffvii-announce {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-secondary);
-      box-shadow: 0 0 22px rgba(255,0,255,0.18);
-      padding: var(--sp-5);
-      text-align: center;
-    }
-    .ffvii-announce-label {
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      color: var(--accent-secondary);
-      letter-spacing: 0.08em;
-      margin-bottom: var(--sp-3);
-      text-shadow: var(--glow-pink);
-    }
-    .ffvii-announce-title {
-      font-family: var(--font-primary);
-      font-size: 0.55rem;
-      color: var(--accent-warn);
-      text-shadow: 0 0 12px rgba(255,204,0,0.4);
-      margin-bottom: var(--sp-4);
-      line-height: 1.7;
-    }
-    .ffvii-announce p {
-      font-family: var(--font-secondary);
-      font-size: 19px;
-      color: var(--text);
-      max-width: 660px;
-      margin: 0 auto var(--sp-3);
-      line-height: 1.75;
-    }
-    .ffvii-announce-meta {
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      color: var(--text-dim);
-      margin-bottom: var(--sp-4);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--sp-3);
-    }
-    .ffvii-announce-meta span {
-      color: var(--accent-warn);
-      border: 2px solid var(--accent-warn);
-      padding: 4px 10px;
-    }
-    @media (max-width: 640px) {
-      .ffvii-report-grid { grid-template-columns: 1fr; }
-      #ffvii-especial .ffvii-portada { max-height: 220px; }
-      .ffvii-announce-title { font-size: 0.42rem; }
-    }
-
-    /* ── GOTHIC REMAKE — Reportaje Especial ── */
-    #gothic-especial .gothic-portada-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 4px solid var(--accent-danger);
-      box-shadow: 0 0 20px rgba(255, 49, 49, 0.25);
-      background: var(--bg-card);
-      overflow: hidden;
-      max-height: 420px;
-      margin-bottom: 2rem;
-    }
-    #gothic-especial .gothic-portada {
-      width: 100%;
-      max-height: 420px;
-      display: block;
-      object-fit: contain;
-      transition: transform 0.4s;
-    }
-    #gothic-especial .gothic-portada-wrap:hover .gothic-portada {
-      transform: scale(1.03);
-    }
-    #gothic-especial .gothic-intro {
-      font-family: var(--font-secondary);
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--text);
-      margin-bottom: 2rem;
-      padding: 1.5rem;
-      border-left: 4px solid var(--accent-danger);
-      background: rgba(255, 49, 49, 0.06);
-    }
-    .gothic-report-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-    .gothic-block {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-danger);
-      padding: 1.5rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .gothic-block:hover {
-      border-color: var(--accent-warn);
-      box-shadow: 0 0 16px rgba(255, 49, 49, 0.3);
-    }
-    .gothic-block-title {
-      font-family: var(--font-primary);
-      font-size: 0.48rem;
-      color: var(--accent-danger);
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--accent-danger);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      line-height: 1.6;
-    }
-    .gothic-block p {
-      font-family: var(--font-secondary);
-      font-size: 0.95rem;
-      color: var(--text);
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-    .gothic-block p:last-child { margin-bottom: 0; }
-    .gothic-announce {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-danger);
-      padding: 2rem;
-      margin-top: 2rem;
-    }
-    .gothic-announce-label {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--accent-danger);
-      letter-spacing: 1px;
-      display: block;
-      margin-bottom: 1rem;
-    }
-    .gothic-announce-title {
-      font-family: var(--font-primary);
-      font-size: 0.65rem;
-      color: var(--text-bright);
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--accent-danger);
-      margin-bottom: 1.5rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .gothic-announce p {
-      font-family: var(--font-secondary);
-      font-size: 0.95rem;
-      color: var(--text);
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-    .gothic-announce-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 1.5rem 0;
-    }
-    .gothic-announce-meta span {
-      color: var(--accent-danger);
-      border: 2px solid var(--accent-danger);
-      padding: 4px 10px;
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-    }
-    /* Playlist thumbnail — con hover, igual patrón que taberna-img-wrap */
-    .gothic-playlist-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      margin: 1.5rem 0;
-      border: 4px solid var(--accent-danger);
-      background: var(--bg-card);
-      overflow: hidden;
-      max-height: 420px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .gothic-playlist-wrap:hover {
-      border-color: var(--accent-warn);
-      box-shadow: 0 0 20px rgba(255, 49, 49, 0.35);
-    }
-    .gothic-playlist-wrap img {
-      width: 100%;
-      max-height: 420px;
-      display: block;
-      object-fit: contain;
-      image-rendering: pixelated;
-      transition: transform 0.3s;
-    }
-    .gothic-playlist-wrap:hover img {
-      transform: scale(1.04);
-    }
-    .gothic-playlist-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.65rem;
-      color: var(--text-bright);
-      background: rgba(255, 49, 49, 0.85);
-      padding: 0.75rem 1.25rem;
-      border: 2px solid var(--text-bright);
-      pointer-events: none;
-      text-align: center;
-      transition: transform 0.2s;
-    }
-    .gothic-playlist-wrap:hover .gothic-playlist-overlay {
-      transform: translate(-50%, -50%) scale(1.05);
-    }
-    @media (max-width: 640px) {
-      #gothic-especial .gothic-portada-wrap,
-      #gothic-especial .gothic-portada { max-height: 220px; }
-      .gothic-playlist-wrap,
-      .gothic-playlist-wrap img { max-height: 220px; }
-      .gothic-announce-title { font-size: 0.42rem; }
-    }
-
-    /* ── Gaming History Widget ── */
-    .gaming-history-card {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-tertiary);
-      padding: 2rem;
-      max-width: 700px;
-      position: relative;
-      transition: box-shadow 0.2s, border-color 0.2s;
-    }
-    .gaming-history-card:hover {
-      box-shadow: var(--glow-blue);
-    }
-    .gaming-history-empty { border-color: #333; }
-    .gaming-history-date {
-      font-family: var(--font-primary);
-      font-size: 0.45rem;
-      color: var(--accent-tertiary);
-      letter-spacing: 2px;
-      margin-bottom: 1rem;
-      display: block;
-    }
-    .gaming-history-emoji {
-      font-size: 48px;
-      display: block;
-      margin-bottom: 1rem;
-      line-height: 1;
-    }
-    .gaming-history-year {
-      font-family: var(--font-primary);
-      font-size: clamp(0.9rem, 3vw, 1.4rem);
-      color: var(--accent-secondary);
-      text-shadow: var(--glow-pink);
-      display: block;
-      margin-bottom: 0.75rem;
-    }
-    .gaming-history-text {
-      font-family: var(--font-secondary);
-      font-size: 22px;
-      color: var(--text);
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-    .gaming-history-nav {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .gaming-history-counter {
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-      color: var(--text-dim);
-      margin-left: auto;
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/gaming-tv.css" />
   <link rel="canonical" href="https://freakonia.com/gaming.html">
-
 
   <!-- Open Graph / WhatsApp / Telegram -->
   <meta property="og:type"         content="website">
@@ -543,7 +40,6 @@
   <meta name="twitter:description" content="Historia gaming desde 1993. Master System, Game Boy, SNES, PS1 y PC.">
   <meta name="twitter:image"       content="https://freakonia.com/assets/img/freakonia_banner.jpg">
 
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -555,1196 +51,431 @@
   "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
 }
 </script>
-  <script src="js/gaming-history.js"></script>
 </head>
-<body>
+<!-- GAMING = «LA TELE Y LA CONSOLA»: te sientas delante de la tele del cuarto.
+     · La tele tiene canales: 1 = Kinder Run (minijuego), 2 = Teletexto (últimas de gaming), 3 = Efemérides.
+     · Mapa del mundo: cada consola de mi vida es una fase, con la pantalla de su época
+       (Master System, Game Boy, SNES, PlayStation, MS-DOS).
+     · Videoclub: el canal de YouTube y los reportajes, como cintas VHS.
+     · Arriba, el marcador: puntos por explorar, monedas, récord. -->
+<body data-time="day" data-spot="1" class="boot">
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
-
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header-gaming">
-  <div class="container">
-    <p class="page-header-pre">// CARGANDO HISTORIAL GAMER — KARLETE.EXE</p>
-    <h1 class="page-header-title">🕹 GAMING</h1>
-    <p class="page-header-sub">De la Master System al PC — toda una vida de píxeles, vidas perdidas y momentos épicos.</p>
-  </div>
+<header class="hud" aria-label="Marcador">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell"><span class="lbl">1UP Karlete</span> <span class="val" id="score">000000</span></p>
+  <p class="hud-cell hide-s"><span class="lbl">Récord</span> <span class="val" id="hi">001993</span></p>
+  <p class="hud-cell hide-s"><span class="lbl">Mundo</span> <span class="val" id="world">1-0</span></p>
+  <button type="button" class="hud-btn coin" id="coin" title="Insertar moneda">🪙 <span class="lbl">Créditos</span> <span class="val" id="credits">00</span></button>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 
 <main>
 
-  <!-- ─── Stats overview ───────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-    <div class="container">
-      <div class="stats-row">
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">5</span>
-          <span class="stat-label">Plataformas</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value">∞</span>
-          <span class="stat-label">Horas Jugadas</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">NVL 99</span>
-          <span class="stat-label">Rango Definitivo</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">1993</span>
-          <span class="stat-label">Año de Inicio</span>
-        </div>
+<!-- ═══ LA TELE ═══════════════════════════════════════════════════════════ -->
+<section class="tv-zone" aria-labelledby="t-gaming">
+  <div class="tv-col">
+    <div class="tv">
+      <div class="tv-screen" id="screen">
+        <canvas id="game" width="192" height="144" aria-label="Kinder Run: minijuego. Pulsa START o la barra espaciadora para saltar." role="img"></canvas>
+        <div class="game-ui" id="game-ui" aria-live="polite"></div>
+        <div class="ttx" id="ttx" hidden></div>
+        <canvas class="static" id="static" width="96" height="72" aria-hidden="true"></canvas>
+        <p class="osd" id="osd" aria-hidden="true"></p>
+        <div class="poweron" aria-hidden="true"></div>
       </div>
-
-      <!-- Quick platform navigation -->
-      <nav class="platform-quicknav" aria-label="Saltar a plataforma">
-        <span style="font-family:var(--font-primary);font-size:0.45rem;color:var(--text-dim);align-self:center;">▶ IR A:</span>
-        <a href="#canal"          class="yt">📺 MI CANAL</a>
-        <a href="#ffvii-especial" class="ffvii">⚔ FINAL FANTASY VII</a>
-        <a href="#gothic-especial" class="gothic">⚔ GOTHIC REMAKE</a>
-        <a href="#master-system"  class="sms">📺 MASTER SYSTEM II</a>
-        <a href="#game-boy"      class="gb">🎮 GAME BOY</a>
-        <a href="#super-nintendo" class="snes">🟣 SUPER NINTENDO</a>
-        <a href="#playstation-1" class="ps1">💿 PLAYSTATION 1</a>
-        <a href="#pc"            class="pc">💻 PC</a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- ── Esta semana en la historia del gaming ─────── -->
-  <section class="section" id="gaming-history-widget">
-    <div class="container">
-      <h2 class="section-title">&gt; ESTA SEMANA EN LA HISTORIA</h2>
-      <p class="news-preview-sub">// hoy en la historia del gaming //</p>
-      <div id="gaming-history-card" class="gaming-history-card">
+      <div class="tv-panel">
+        <span class="tv-brand">Freakovisión</span>
+        <div class="tv-ch" role="group" aria-label="Canales de la tele">
+          <button type="button" data-ch="1" title="Canal 1: Kinder Run">1</button>
+          <button type="button" data-ch="2" title="Canal 2: Teletexto, últimas de gaming">2</button>
+          <button type="button" data-ch="3" title="Canal 3: esta semana en la historia">3</button>
+        </div>
+        <span class="tv-led" aria-hidden="true"></span>
       </div>
     </div>
-  </section>
-
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 0 — MI CANAL DE GAMING: @SANPRIETO
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="canal">
-    <div class="container">
-
-      <div class="section-label pink">📺 MI CANAL DE GAMING</div>
-      <h2 class="section-title" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">@SANPRIETO</h2>
-
-      <div class="channel-card reveal">
-        <div class="channel-badge">▶ YOUTUBE · GAMING</div>
-        <span class="channel-name">📺 @SANPRIETO</span>
-        <span class="channel-url">youtube.com/@sanprieto</span>
-
-        <span class="status-soon">⏳ REBRANDING EN CURSO</span>
-
-        <!-- TODO: replace with @sanprieto channel banner -->
-        <a href="https://www.youtube.com/@sanprieto"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="taberna-img-link">
-          <div class="taberna-img-wrap">
-<img fetchpriority="high" src="assets/img/canal_gaming.jpg" alt="@SANPRIETO — Canal de YouTube Gaming" class="taberna-img"
-  style="object-fit: fill;">
-            <div class="taberna-img-overlay">
-              <span class="taberna-play-btn">▶ VER CANAL</span>
-            </div>
-          </div>
-        </a>
-
-        <p>En 2026 decidí reflotar el canal con una nueva identidad. @sanprieto será el espacio donde junto gaming retro, nostalgia de los 90, desarrollo indie con Unity y todo lo que forma parte de Freakonia en formato vídeo.
-           Homenajes, gameplays completos, análisis sin pretensiones y mucho amor por los píxeles.</p>
-
-        <div class="canal-tags">Gaming Retro · Nostalgia 90s · GameDev · Unity · Freakonia</div>
-
-        <a href="https://www.youtube.com/@sanprieto" class="btn btn-pink" target="_blank" rel="noopener noreferrer">▶ VER CANAL</a>
+    <div class="console">
+      <span class="cart" aria-hidden="true">KINDER RUN</span>
+      <div class="pad">
+        <button type="button" class="pad-btn" id="btn-select" title="SELECT: cambiar de canal">Select</button>
+        <button type="button" class="pad-btn start" id="btn-start" title="START: jugar (luego, espacio o toque para saltar)">Start</button>
+        <button type="button" class="pad-a" id="btn-a" title="A: saltar" aria-label="Botón A: saltar">A</button>
       </div>
-
-      <!-- ── Vídeos grid ──────────────────────────────────────────────────── -->
-      <div class="videos-section-header">
-        <h3>📹 ÚLTIMOS VÍDEOS</h3>
-        <span class="section-badge">@SANPRIETO</span>
-      </div>
-      <div id="sanprieto-videos-grid"></div>
-
     </div>
-  </section>
-
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       REPORTAJE ESPECIAL — FINAL FANTASY VII
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="ffvii-especial">
-    <div class="container">
-
-      <div class="section-label gold">⚔ REPORTAJE ESPECIAL</div>
-      <h2 class="section-title" style="color:var(--accent-warn);text-shadow:0 0 14px rgba(255,204,0,0.5);">FINAL FANTASY VII</h2>
-      <p style="font-family:var(--font-primary);font-size:0.4rem;color:var(--text-dim);margin-bottom:var(--sp-5);">EL JUEGO QUE LO CAMBIÓ TODO — 1997</p>
-
-      <!-- Portada -->
-      <div class="ffvii-portada-wrap reveal">
-        <img src="assets/img/FFVIIPortada.webp"
-             alt="Final Fantasy VII — Reportaje especial Freakonia"
-             class="ffvii-portada"
-             loading="lazy" />
-      </div>
-
-      <!-- Intro -->
-      <p class="ffvii-intro reveal">
-        Un RPG de Square que llegó a PlayStation en 1997 y no solo redefinió el género: redefinió lo que se podía esperar de un videojuego. La historia de un equipo que lo apostó todo a una tecnología que nadie dominaba aún, y de un juego que casi treinta años después sigue siendo imposible de olvidar.
-      </p>
-
-      <!-- Report grid -->
-      <div class="ffvii-report-grid">
-
-        <div class="ffvii-block reveal">
-          <div class="ffvii-block-title">📼 HISTORIA REAL — SQUARE, LA APUESTA Y PLAYSTATION</div>
-          <p>En 1995, Square necesitaba dar el salto al 3D para no quedarse atrás. Hironobu Sakaguchi lideró el proyecto; Yoshinori Kitase lo dirigió; Tetsuya Nomura diseñó los personajes. El equipo creció hasta más de 120 personas — el mayor que había trabajado en un videojuego japonés hasta la fecha.</p>
-          <p>La ruptura con Nintendo fue histórica. Square mostró una demo técnica en 3D y ante la tibia respuesta de la Gran N, tomó la decisión que cambiaría la industria: FFVII sería exclusivo de PlayStation. La noticia fue portada en todas las revistas del sector. Nobuo Uematsu compuso más de 60 temas, incluyendo One-Winged Angel — el primer tema con coro de la saga.</p>
-          <p>Lanzado en Japón el 31 de enero de 1997, vendió un millón de copias en tres días. En Norteamérica llegó en septiembre y fue el detonante que convirtió los JRPGs en fenómeno de masas en Occidente.</p>
-        </div>
-
-        <div class="ffvii-block reveal">
-          <div class="ffvii-block-title">🌆 LA HISTORIA — CLOUD, MIDGAR Y LA MENTIRA</div>
-          <p>Cloud Strife es un mercenario que trabaja para AVALANCHE, un grupo eco-terrorista que lucha contra la Corporación Shinra — que drena la energía vital del planeta (Mako) para generar electricidad. La ciudad de Midgar, dividida entre el mundo de arriba para los ricos y los slums sin luz solar, es uno de los diseños de mundo más icónicos de la historia del medio.</p>
-          <p>El pasado de Cloud está fragmentado y lleno de mentiras que ni él mismo reconoce. La revelación sobre lo que ocurrió realmente en Nibelheim es uno de los momentos narrativos más recordados de la historia de los videojuegos. Sephiroth, el General Legendario que enloqueció al descubrir sus verdaderos orígenes, definió el estándar de villano durante décadas.</p>
-          <p>Y luego está Aerith. No hace falta decir más. Quien lo sabe, lo sabe. Quien no... que juegue.</p>
-        </div>
-
-      </div>
-
-      <!-- Announcement -->
-      <div class="ffvii-announce reveal">
-        <span class="ffvii-announce-label">▶ PRÓXIMAMENTE EN @SANPRIETO</span>
-        <h3 class="ffvii-announce-title">SERIE COMPLETA — GAMEPLAY DE FFVII CON MODS GRÁFICOS + RETRADUCCIÓN ESPAÑOLA</h3>
-        <p style="font-family:'VT323',monospace;font-size:1.15rem;line-height:1.6;margin-bottom:1rem;">
-          Este fin de semana sube la serie completa del gameplay de Final Fantasy VII: tres vídeos de casi 9 horas cada uno, con los mods gráficos activados y la retraducción española que arregla todos los errores de la localización original. El FFVII que siempre mereció ser jugado así.
-        </p>
-        <div class="ffvii-announce-meta">
-          <span>3 VÍDEOS</span>
-          <span>~9 H CADA UNO</span>
-          <span>MODS GRÁFICOS</span>
-          <span>RETRADUCCIÓN ES</span>
-        </div>
-
-        <!-- PARTE 1 — YA DISPONIBLE -->
-        <div style="margin-top:1.25rem;border:2px solid #ffcc00;padding:1rem;background:rgba(255,204,0,0.07);">
-          <p style="font-family:'Press Start 2P',monospace;font-size:0.6rem;color:#ffcc00;margin-bottom:0.6rem;">
-            ▶ PARTE 1 — YA DISPONIBLE (04/06/2026 · 19H ES)
-          </p>
-          <div class="ffvii-video-thumb" style="position:relative;cursor:pointer;border:2px solid #ffcc00;" id="ffvii-p1-thumb" onclick="toggleFFVIIP1()">
-            <img src="assets/img/Miniatura1_FFVII.jpg" alt="Gameplay FFVII Parte 1 — Sephiroth" style="width:100%;display:block;image-rendering:pixelated;" />
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:0.65rem;color:#ffcc00;background:rgba(0,0,0,0.82);padding:0.5rem 0.9rem;border:2px solid #ffcc00;pointer-events:none;">▶ REPRODUCIR AQUÍ</div>
-          </div>
-          <div id="ffvii-p1-embed" style="display:none;margin-top:0.5rem;aspect-ratio:16/9;">
-            <iframe
-              id="ffvii-p1-iframe"
-              src=""
-              data-src="https://www.youtube-nocookie.com/embed/r5vfnsv_e_A?autoplay=1"
-              width="100%" height="100%"
-              style="border:none;display:block;"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <a href="https://youtu.be/r5vfnsv_e_A" target="_blank" rel="noopener noreferrer"
-             style="display:inline-block;margin-top:0.6rem;font-family:'Press Start 2P',monospace;font-size:0.55rem;color:#ffcc00;border:2px solid #ffcc00;padding:0.4rem 0.8rem;text-decoration:none;">
-            🎬 VER EN YOUTUBE
-          </a>
-        </div>
-
-        <!-- PARTE 2 — YA DISPONIBLE -->
-<div style="margin-top:0.75rem;border:2px solid #ffcc00;padding:1rem;background:rgba(255,204,0,0.07);">
-  <p style="font-family:'Press Start 2P',monospace;font-size:0.6rem;color:#ffcc00;margin-bottom:0.6rem;">
-    ▶ PARTE 2 — YA DISPONIBLE
-  </p>
-  <div class="ffvii-video-thumb" style="position:relative;cursor:pointer;border:2px solid #ffcc00;" id="ffvii-p2-thumb" onclick="toggleFFVIIP2()">
-    <img src="assets/img/Miniatura2_FFVII.jpg" alt="Gameplay FFVII Parte 2" style="width:100%;display:block;image-rendering:pixelated;" onerror="this.src='assets/img/FFVIIPortada.webp'" />
-    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:0.65rem;color:#ffcc00;background:rgba(0,0,0,0.82);padding:0.5rem 0.9rem;border:2px solid #ffcc00;pointer-events:none;">▶ REPRODUCIR AQUÍ</div>
+    <p class="tv-help">Canal 1: <b>Start</b> para jugar · <b>espacio</b>, <b>↑</b> o toca la pantalla para saltar. Teclea <b>100</b> o <b>150</b> para ir al teletexto.</p>
   </div>
-  <div id="ffvii-p2-embed" style="display:none;margin-top:0.5rem;aspect-ratio:16/9;">
-    <iframe
-      id="ffvii-p2-iframe"
-      src=""
-      data-src="https://www.youtube-nocookie.com/embed/tN3ox-OuOE8?autoplay=1"
-      width="100%" height="100%"
-      style="border:none;display:block;"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
+
+  <aside class="player">
+    <h1 id="t-gaming">Gaming</h1>
+    <p class="lead">De la Master System al PC — toda una vida de píxeles, vidas perdidas y momentos épicos.</p>
+    <div class="pcard" aria-label="Ficha del jugador">
+      <p class="pcard-top"><span>Jugador 1</span><span class="blink">● Listo</span></p>
+      <p class="pname">Karlete</p>
+      <dl class="pstats">
+        <div><dt>Clase</dt><dd>Friki</dd></div>
+        <div><dt>Nivel</dt><dd>99</dd></div>
+        <div><dt>Desde</dt><dd>1993</dd></div>
+        <div><dt>Plataformas</dt><dd>5</dd></div>
+        <div><dt>Horas jugadas</dt><dd>∞</dd></div>
+        <div><dt>Mascota</dt><dd>Kinder</dd></div>
+      </dl>
+      <div class="pbar" aria-hidden="true"><span>Nostalgia</span><i style="--v:100%"></i></div>
+      <div class="pbar" aria-hidden="true"><span>Paciencia con el cartucho</span><i style="--v:35%"></i></div>
+    </div>
+    <div class="fk-postit karl-note" id="karl-note" role="note">
+      <b>Karlete:</b> <span id="karl-text">Siéntate, que la tele ya está encendida. El mando rojo es el mío.</span>
+    </div>
+  </aside>
+</section>
+
+<!-- ═══ MAPA DEL MUNDO ════════════════════════════════════════════════════ -->
+<section class="world" aria-labelledby="t-world">
+  <h2 class="tape" id="t-world">Mapa del mundo · mis consolas</h2>
+  <div class="map" id="map">
+    <canvas id="map-c" width="320" height="64" aria-hidden="true"></canvas>
+    <ol class="map-nodes">
+      <li><a href="#master-system" data-stage="0"><span class="n">1-1</span> Master System II <span class="y">1993</span></a></li>
+      <li><a href="#game-boy" data-stage="1"><span class="n">1-2</span> Game Boy <span class="y">1994</span></a></li>
+      <li><a href="#super-nintendo" data-stage="2"><span class="n">1-3</span> Super Nintendo <span class="y">1994</span></a></li>
+      <li><a href="#playstation-1" data-stage="3"><span class="n">1-4</span> PlayStation <span class="y">1997</span></a></li>
+      <li><a href="#pc" data-stage="4"><span class="n">1-5</span> PC <span class="y">2000</span></a></li>
+      <li><a href="#videoclub" data-stage="5"><span class="n">★</span> Videoclub <span class="y">2026</span></a></li>
+    </ol>
   </div>
-  <a href="https://youtu.be/tN3ox-OuOE8" target="_blank" rel="noopener noreferrer"
-     style="display:inline-block;margin-top:0.6rem;font-family:'Press Start 2P',monospace;font-size:0.55rem;color:#ffcc00;border:2px solid #ffcc00;padding:0.4rem 0.8rem;text-decoration:none;">
-    🎬 VER EN YOUTUBE
-  </a>
-</div>
+</section>
 
-<!-- PARTE 3 — YA DISPONIBLE -->
-<div style="margin-top:0.75rem;border:2px solid #ffcc00;padding:1rem;background:rgba(255,204,0,0.07);">
-  <p style="font-family:'Press Start 2P',monospace;font-size:0.6rem;color:#ffcc00;margin-bottom:0.6rem;">
-    ▶ PARTE 3 — YA DISPONIBLE
-  </p>
-  <div class="ffvii-video-thumb" style="position:relative;cursor:pointer;border:2px solid #ffcc00;" id="ffvii-p3-thumb" onclick="toggleFFVIIP3()">
-    <img src="assets/img/Miniatura3_FFVII.jpg" alt="Gameplay FFVII Parte 3" style="width:100%;display:block;image-rendering:pixelated;" onerror="this.src='assets/img/FFVIIPortada.webp'" />
-    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:0.65rem;color:#ffcc00;background:rgba(0,0,0,0.82);padding:0.5rem 0.9rem;border:2px solid #ffcc00;pointer-events:none;">▶ REPRODUCIR AQUÍ</div>
+<!-- ═══ 1-1 · MASTER SYSTEM II (8 bits) ═══════════════════════════════════ -->
+<section class="stage st-sms" id="master-system" data-world="1-1" aria-labelledby="t-sms">
+  <header class="stage-head"><span class="stage-n">Mundo 1-1</span><h2 id="t-sms">Master System II</h2><span class="stage-era">SEGA · Mi primera consola propia · ~1993 – 1996</span></header>
+  <div class="scr">
+    <div class="sms-grid">
+      <figure class="sms-photo"><img class="px" data-pw="144" loading="lazy" src="assets/img/Master_System_II.jpg" alt="Master System II"></figure>
+      <div class="sms-text">
+        <p>La <strong>Master System II</strong> fue mi primera consola propia, y con ella empezó todo de verdad. Antes de ella ya había visto el <strong>Doom</strong> en casa de mi primo, y tocado el <strong>Sonic</strong> y el <strong>Alex Kid</strong> en algún sitio, pero tenerla en casa fue otro nivel. Esas tardes enganchado a la tele con el mando en la mano son de las que no se olvidan.</p>
+        <p>La SMS2 venía de serie con <strong>Alex Kidd in Miracle World</strong> integrado en la ROM, así que técnicamente era el primer juego de cualquiera que la tuviera. Un plataformas lleno de pantallas de piedra-papel-tijera donde te podían eliminar de un bofetón. Genial.</p>
+        <p class="chips"><span>SEGA</span><span>8-bit</span><span>Plataformas</span><span>Primera consola</span></p>
+      </div>
+    </div>
+    <div class="carts">
+      <h3><span class="hl">Freakochapa</span> 10 juegarrales que definen una consola inolvidable</h3>
+      <p>Tengo escrita la Freakochapa completa sobre los 10 juegarrales de la Master System II: Alex Kidd, Ghouls'n Ghosts, Streets of Rage, Sonic, Prince of Persia y más. Con imágenes de cada juego y puntuación en Freakcoins.</p>
+      <ul class="cart-rack">
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/alexkidd.webp" alt=""><span>Alex Kidd</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/ghoulsandghosts.webp" alt=""><span>Ghouls'n Ghosts</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/streetofrage.webp" alt=""><span>Streets of Rage</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/sonic.webp" alt=""><span>Sonic</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/princeofpersia.webp" alt=""><span>Prince of Persia</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/asterix.webp" alt=""><span>Astérix</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/castle_of_ilusion.webp" alt=""><span>Castle of Illusion</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/shinobi.webp" alt=""><span>Shinobi</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/shadowofthebeast.webp" alt=""><span>Shadow of the Beast</span></a></li>
+        <li><a href="articles/freakochapa-master-system-ii-10-juegarrales.html"><img class="px" data-pw="64" loading="lazy" src="assets/img/mastersystem2/supermonaco.webp" alt=""><span>Super Monaco GP</span></a></li>
+      </ul>
+      <a class="fk-btn" href="articles/freakochapa-master-system-ii-10-juegarrales.html">📖 Leer la Freakochapa completa</a>
+    </div>
   </div>
-  <div id="ffvii-p3-embed" style="display:none;margin-top:0.5rem;aspect-ratio:16/9;">
-    <iframe
-      id="ffvii-p3-iframe"
-      src=""
-      data-src="https://www.youtube-nocookie.com/embed/DQYwzVETQc0?autoplay=1"
-      width="100%" height="100%"
-      style="border:none;display:block;"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
+</section>
+
+<!-- ═══ 1-2 · GAME BOY (4 verdes) ═════════════════════════════════════════ -->
+<section class="stage st-gb" id="game-boy" data-world="1-2" aria-labelledby="t-gb">
+  <header class="stage-head"><span class="stage-n">Mundo 1-2</span><h2 id="t-gb">Game Boy</h2><span class="stage-era">Nintendo · La portátil de los píxeles verdes · ~1994 – 1998</span></header>
+  <div class="gb-body">
+    <div class="gb-bezel">
+      <span class="gb-led" aria-hidden="true"></span><span class="gb-batt" aria-hidden="true">Battery</span>
+      <div class="scr gb-scr">
+        <figure class="gb-photo"><img class="px" data-pw="112" data-pal="gb" loading="lazy" src="assets/img/Game_Boy.jpg" alt="Game Boy"></figure>
+        <p>La <strong>Game Boy</strong> original — pantalla verde, cuatro colores de gris y una pila que duraba para siempre. Llevártela a todas partes era la libertad máxima cuando eras crío. En el coche, en casa de la abuela, debajo de las mantas con una linterna.</p>
+        <p><strong>Super Mario Land 2: 6 Golden Coins</strong> fue el juego que me enganchó de verdad a la portátil. Mario con orejitas de conejo, mundos disparatados y ese final boss que era Wario por primera vez. Magia pura de 8 bits en una pantalla del tamaño de un posavasos.</p>
+        <p class="chips"><span>Nintendo</span><span>8-bit</span><span>Portátil</span><span>Plataformas</span></p>
+        <div class="gb-games">
+          <article class="gb-card">
+            <h3>Super Mario Land 2: 6 Golden Coins</h3>
+            <p>El Mario portátil definitivo. Seis mundos temáticos raros y maravillosos — el espacio, una calabaza gigante, una zona de juguetes. Y la primera aparición de Wario como villano. Un clásico absoluto de la portátil gris.</p>
+            <p class="chips"><span>Plataformas</span><span>Nintendo</span><span>Mario</span></p>
+          </article>
+          <article class="gb-card empty"><h3>Slot libre</h3><p>La Game Boy dio para mucho más. Iré añadiendo más títulos y recuerdos de la portátil verde.</p></article>
+          <article class="gb-card empty"><h3>Slot libre</h3><p>¿Tetris? ¿Pokémon? ¿Kirby? El futuro dirá qué más entra en esta sección.</p></article>
+        </div>
+      </div>
+    </div>
+    <div class="gb-pad" aria-hidden="true"><span class="dpad"></span><span class="ab"><i>B</i><i>A</i></span></div>
   </div>
-  <a href="https://youtu.be/DQYwzVETQc0" target="_blank" rel="noopener noreferrer"
-     style="display:inline-block;margin-top:0.6rem;font-family:'Press Start 2P',monospace;font-size:0.55rem;color:#ffcc00;border:2px solid #ffcc00;padding:0.4rem 0.8rem;text-decoration:none;">
-    🎬 VER EN YOUTUBE
-  </a>
-</div>
+</section>
 
-        <a href="https://www.youtube.com/@sanprieto?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-           class="btn btn-subscribe" style="margin-top:1rem;">
-          🔔 SUSCRÍBETE PARA NO PERDERTE LOS PRÓXIMOS EPISODIOS
-        </a>
+<!-- ═══ 1-3 · SUPER NINTENDO (ventanas de RPG) ════════════════════════════ -->
+<section class="stage st-snes" id="super-nintendo" data-world="1-3" aria-labelledby="t-snes">
+  <header class="stage-head"><span class="stage-n">Mundo 1-3</span><h2 id="t-snes">Super Nintendo</h2><span class="stage-era">Nintendo · El salón dorado del 16 bits · ~1994 – 1998</span></header>
+  <div class="scr snes-scr">
+    <div class="win snes-intro">
+      <figure class="snes-photo"><img class="px" data-pw="120" loading="lazy" src="assets/img/Super_Nintendo.jpg" alt="Super Nintendo"></figure>
+      <div>
+        <p class="who">Karlete</p>
+        <p>La <strong>Super Nintendo</strong> era la consola de los sueños. Gráficos que te volaban la cabeza, música que todavía tararea uno cuando está en la ducha, y juegos con una calidad que pocas generaciones han igualado. El 16 bits en estado puro.</p>
+        <p><strong>Super Mario World</strong> fue el primer contacto serio con el salto generacional. Después llegó todo lo demás: las peleas de <strong>Mortal Kombat</strong>, las tardes épicas con los amigos frente al televisor, y la sensación de que los videojuegos eran algo que había llegado para quedarse de verdad.</p>
+        <p class="chips"><span>Nintendo</span><span>16-bit</span><span>Multiplayer</span><span>Golden era</span></p>
       </div>
-
-      <script>
-      function toggleFFVIIP1() {
-        const embed = document.getElementById('ffvii-p1-embed');
-        const iframe = document.getElementById('ffvii-p1-iframe');
-        const thumb = document.getElementById('ffvii-p1-thumb');
-        if (embed.style.display === 'none') {
-          embed.style.display = 'block';
-          iframe.src = iframe.dataset.src;
-          thumb.style.display = 'none';
-        } else {
-          embed.style.display = 'none';
-          iframe.src = '';
-          thumb.style.display = 'block';
-        }
-      }
-
-      function toggleFFVIIP2() {
-        const embed = document.getElementById('ffvii-p2-embed');
-        const iframe = document.getElementById('ffvii-p2-iframe');
-        const thumb = document.getElementById('ffvii-p2-thumb');
-        if (embed.style.display === 'none') {
-          embed.style.display = 'block';
-          iframe.src = iframe.dataset.src;
-          thumb.style.display = 'none';
-        } else {
-          embed.style.display = 'none';
-          iframe.src = '';
-          thumb.style.display = 'block';
-        }
-      }
-
-      function toggleFFVIIP3() {
-        const embed = document.getElementById('ffvii-p3-embed');
-        const iframe = document.getElementById('ffvii-p3-iframe');
-        const thumb = document.getElementById('ffvii-p3-thumb');
-        if (embed.style.display === 'none') {
-          embed.style.display = 'block';
-          iframe.src = iframe.dataset.src;
-          thumb.style.display = 'none';
-        } else {
-          embed.style.display = 'none';
-          iframe.src = '';
-          thumb.style.display = 'block';
-        }
-      }
-      </script>
-
     </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       ⚔ REPORTAJE ESPECIAL — GOTHIC REMAKE
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="gothic-especial">
-    <div class="container">
-
-      <div class="section-label gold">⚔ REPORTAJE ESPECIAL</div>
-      <h2 class="section-title" style="color:var(--accent-danger);text-shadow:0 0 14px rgba(255,49,49,0.4);">GOTHIC REMAKE</h2>
-      <p style="font-family:var(--font-primary);font-size:0.4rem;color:var(--text-dim);margin-bottom:var(--sp-5);">LA REDENCIÓN DEL CLÁSICO — 2024</p>
-
-      <!-- Portada -->
-      <div class="gothic-portada-wrap reveal">
-        <img src="assets/img/gothic/GothicRemakeImagen2.jpg"
-             alt="Gothic Remake — Reportaje especial Freakonia"
-             class="gothic-portada"
-             loading="lazy" />
+    <div class="snes-menu">
+      <div class="win snes-list" role="tablist" aria-label="Objetos: mis juegos de Super Nintendo" aria-orientation="vertical">
+        <p class="win-t">Objetos</p>
+        <button type="button" role="tab" aria-selected="true" aria-controls="snes-smw" id="tab-smw">🦕 Super Mario World</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="snes-mk" id="tab-mk">🩸 Mortal Kombat</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="snes-more" id="tab-more">❔ ???</button>
       </div>
-
-      <!-- Intro -->
-      <p class="gothic-intro reveal">
-        Hace casi 25 años, Piranha Bytes creó un mundo de fantasía oscura donde la libertad de exploración pesaba tanto como la propia historia. Gothic llegó antes de que ese estilo se pusiera de moda. Ahora THQ Nordic firma algo que parecía imposible: una revisión que entiende qué hacía único al original y respeta cada rincón de ese reino en penumbra.
-      </p>
-
-      <!-- Report grid -->
-      <div class="gothic-report-grid">
-
-        <div class="gothic-block reveal">
-          <div class="gothic-block-title">🏰 GOTHIC ORIGINAL — EL JUEGO QUE LO CAMBIÓ TODO</div>
-          <img src="assets/img/gothic/gothic_1.jpg"
-               alt="Gothic 1 — Original"
-               style="display:block;width:100%;max-width:320px;margin:0 auto 1rem;border:4px solid var(--accent-danger);image-rendering:pixelated;" />
-          <p>Corría 2001 cuando Piranha Bytes lanzó Gothic. No era el juego más bonito ni el más pulido, pero sí era brutalmente honesto. Un mundo abierto donde los NPCs te ignoraban por defecto y donde explorar demasiado pronto significaba morir contra enemigos que triplicaban tu nivel. No había compasión ni migas de pan que seguir.</p>
-          <p>Su ambientación era, y sigue siendo, irrepetible: castillo medieval en decadencia, colonia carcelaria disfrazada de mina, y un poder corruptor que lo contaminaba todo. Los gráficos envejecieron mal, la cámara era un suplicio y los combates resultaban torpes — pero ese universo de ruinas y sacrificios se quedó grabado en quien lo vivió.</p>
-          <p style="margin-top:1.5rem;padding-top:1rem;border-top:2px solid var(--accent-danger);">Para quien quiera profundizar en lo que significó este juego para mí, escribí hace años un <a href="https://x.com/SanprietoG/status/1632340023008808963?s=20" target="_blank" rel="noopener" style="color:var(--accent-danger);text-decoration:underline;font-weight:bold;">hilo completo en Twitter</a> que sigue siendo mi análisis favorito. Porque no fue solo un videojuego — fue una forma de entender cómo debían construirse los mundos abiertos.</p>
-        </div>
-
-        <div class="gothic-block reveal">
-          <div class="gothic-block-title">⚔️ GOTHIC REMAKE — LA REDENCIÓN LLEGÓ</div>
-          <p>THQ Nordic ha logrado algo que parecía imposible: un remake que honra el original sin vivir eternamente a su sombra. Khorinis, Huno y Jharkendar están aquí tal como los recordamos, pero pulidos y rebosantes de vida. No es un juego AA de presupuesto ajustado — es una producción que invierte en cada rincón del mapa.</p>
-          <p>Los desarrolladores entendieron que la oscuridad original nunca fue solo visual, sino existencial. El mundo sigue corrupto, los personajes siguen rotos, y el polvo se distingue incluso a la luz de las antorchas. El remake no intenta embellecer lo que era feo — intenta hacer verdad lo que siempre importó.</p>
-          <p>Las novedades de jugabilidad están muy bien pensadas: el sigilo, el nuevo sistema de hechizos y los combates mejorados encajan como una evolución natural, no como un añadido forzado. Vuelvo a esta saga un cuarto de siglo después y la violencia de un mundo que te odia sigue funcionando exactamente como debería. He disfrutado cada hora como si volviera a tener veinte años, y eso no se puede fingir.</p>
-        </div>
-
+      <div class="win snes-desc">
+        <article role="tabpanel" id="snes-smw" aria-labelledby="tab-smw">
+          <h3>Super Mario World</h3>
+          <p>Yoshi, Cabo Koopa, los castillos de los hermanos Koopa y ese mapa del mundo tan bien construido. El juego de lanzamiento por excelencia de la SNES. Recorrerlo entero era un rito de paso gamer de los 90.</p>
+          <p class="chips"><span>Plataformas</span><span>Nintendo</span><span>Clásico</span></p>
+        </article>
+        <article role="tabpanel" id="snes-mk" aria-labelledby="tab-mk" hidden>
+          <h3>Mortal Kombat</h3>
+          <p>Las peleas épicas frente a la tele con amigos. Los fatalities que parecían el colmo del escándalo en aquella época. Scorpion, Sub-Zero, y esa canción de intro grabada a fuego en la memoria de toda una generación.</p>
+          <p class="chips"><span>Lucha</span><span>Multijugador</span><span>Arcade</span></p>
+        </article>
+        <article role="tabpanel" id="snes-more" aria-labelledby="tab-more" hidden>
+          <h3>Objeto sin identificar</h3>
+          <p>La SNES tiene un catálogo brutal. Aquí vendrán más recuerdos de esa era dorada del 16 bits.</p>
+        </article>
       </div>
-
-      <!-- Announcement -->
-      <div class="gothic-announce reveal">
-        <span class="gothic-announce-label">▶ EN MI CANAL — GAMEPLAY COMPLETO DE GOTHIC REMAKE</span>
-        <h3 class="gothic-announce-title">LISTA DE REPRODUCCIÓN — GAMEPLAY CHILL SIN COMENTARIOS</h3>
-        <p style="font-family:'VT323',monospace;font-size:1rem;line-height:1.6;margin-bottom:1.5rem;">
-          Una lista de reproducción con gameplays completos de Gothic Remake. Sin comentarios, sin interrupciones — solo el juego, la atmósfera y esos momentos que hacen que Gothic sea especial. Perfecto para disfrutar sin ruido de fondo. Haz clic en la imagen de abajo para acceder a toda la lista.
-        </p>
-
-        <!-- Playlist Image Link -->
-        <div class="gothic-playlist-wrap" onclick="window.open('https://www.youtube.com/watch?v=GPGTiLXfqhc&list=PLQVU14t1eA4Y1r4P_MlzDvVEXUTBAIbtP', '_blank')">
-          <img src="assets/img/gothic/GohitRemakeCap1Miniatura.jpg"
-               alt="Gothic Remake — Playlist de YouTube" />
-          <div class="gothic-playlist-overlay">▶ VER PLAYLIST COMPLETA</div>
-        </div>
-
-        <a href="https://www.youtube.com/watch?v=GPGTiLXfqhc&list=PLQVU14t1eA4Y1r4P_MlzDvVEXUTBAIbtP"
-           target="_blank" rel="noopener noreferrer"
-           class="btn" style="background:rgba(255,49,49,0.15);border-color:var(--accent-danger);color:var(--text-bright);margin-top:1.5rem;display:inline-block;width:100%;text-align:center;">
-          ▶ ABRIR LISTA EN YOUTUBE
-        </a>
-
-        <a href="https://www.youtube.com/@sanprieto?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-           class="btn btn-subscribe" style="margin-top:1rem;">
-          🔔 SUSCRÍBETE PARA NO PERDERTE FUTUROS GAMEPLAYS
-        </a>
-      </div>
-
     </div>
-  </section>
+  </div>
+</section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 1 — MASTER SYSTEM II
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section platform-section" id="master-system">
-    <div class="container">
-
-      <div class="section-label blue">📺 CONSOLA 1</div>
-
-      <!-- Platform header -->
-      <div class="platform-header" style="border-left-color: var(--accent-tertiary);">
-        <div class="platform-icon">📺</div>
-        <div class="platform-info">
-          <span class="platform-name" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">MASTER SYSTEM II</span>
-          <span class="platform-era">SEGA — Mi primera consola propia · Era: primeros 90s</span>
-        </div>
-        <span class="era-badge">~1993 – 1996</span>
+<!-- ═══ 1-4 · PLAYSTATION (gestor de la tarjeta de memoria) ═══════════════ -->
+<section class="stage st-ps" id="playstation-1" data-world="1-4" aria-labelledby="t-ps">
+  <header class="stage-head"><span class="stage-n">Mundo 1-4</span><h2 id="t-ps">PlayStation</h2><span class="stage-era">Sony · El salto al 3D y los CDs · ~1997 – 2001</span></header>
+  <div class="scr ps-scr">
+    <div class="ps-intro">
+      <figure class="ps-photo"><img class="px" data-pw="128" loading="lazy" src="assets/img/Play_station_1.png" alt="PlayStation 1"></figure>
+      <div>
+        <p>La <strong>PlayStation</strong> lo cambió todo. El salto de los cartuchos a los CDs, del 2D al 3D, y una biblioteca de juegos que era como haber ganado la lotería. SONY irrumpió en el mercado con algo que nadie esperaba y lo petó desde el primer día.</p>
+        <p>Aquí llegaron los juegos que de verdad marcaron época: <strong>Tomb Raider</strong> y esa sensación de explorar mundos tridimensionales por primera vez, los <strong>Final Fantasy</strong> con sus historias épicas y sus cinemáticas que te dejaban con la boca abierta. Y por supuesto, los eternos <strong>PES</strong>, <strong>NBA Live</strong> y <strong>NBA 2K</strong> para las tardes multijugador con el mando partido en dos.</p>
+        <p class="chips"><span>Sony</span><span>3D</span><span>RPG</span><span>Acción</span><span>Deportes</span></p>
       </div>
-
-      <!-- Console image -->
-      <div class="console-img-wrap" data-console="mastersystem">
-        <img loading="lazy" class="console-img" src="assets/img/Master_System_II.jpg" alt="Master System II" style="height: 300px; object-fit: fill;"/>
-      </div>
-
-      <!-- Intro -->
-      <div class="platform-intro-card reveal">
-        <p>
-          La <strong style="color:var(--accent-tertiary);">Master System II</strong> fue mi primera consola propia,
-          y con ella empezó todo de verdad. Antes de ella ya había visto el <strong>Doom</strong> en casa de mi primo,
-          y tocado el <strong>Sonic</strong> y el <strong>Alex Kid</strong> en algún sitio, pero tenerla en casa fue
-          otro nivel. Esas tardes enganchado a la tele con el mando en la mano son de las que no se olvidan.
-        </p>
-        <p>
-          La SMS2 venía de serie con <strong>Alex Kidd in Miracle World</strong> integrado en la ROM, así que técnicamente
-          era el primer juego de cualquiera que la tuviera. Un plataformas lleno de pantallas de piedra-papel-tijera
-          donde te podían eliminar de un bofetón. Genial.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4);">
-          <span class="tag blue">SEGA</span>
-          <span class="tag blue">8-BIT</span>
-          <span class="tag blue">PLATAFORMAS</span>
-          <span class="tag blue">PRIMERA CONSOLA</span>
-        </div>
-      </div>
-
-      <!-- Game memory cards -->
-      <!--
-        ┌─────────────────────────────────────────────────────────────────┐
-        │  Para añadir un juego: copia un bloque .memory-card y          │
-        │  rellena título, emoji, descripción y tags.                    │
-        │  Aplica el --memory-color inline para el efecto de hover.      │
-        └─────────────────────────────────────────────────────────────────┘
-      -->
-      <div class="grid-3 stagger">
-        <!-- Freakochapa — 10 juegarrales MS2 -->
-        <div class="freakochapa-callout reveal"
-             style="grid-column: 1 / -1; border: 4px solid var(--accent-secondary);
-                    background: var(--bg-card); padding: 2rem; margin-top: 1rem;">
-          <div style="display:flex; align-items:center; gap:1rem;
-                      flex-wrap:wrap; margin-bottom:1.5rem;">
-            <span style="font-family:var(--font-primary); font-size:0.45rem;
-                         color:var(--bg); background:var(--accent-secondary);
-                         padding:4px 10px;">🗣 FREAKOCHAPA</span>
-            <span style="font-family:var(--font-primary); font-size:0.5rem;
-                         color:var(--accent-secondary);">
-              10 JUEGARRALES QUE DEFINEN UNA CONSOLA INOLVIDABLE
-            </span>
-          </div>
-          <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
-            <img src="assets/img/mastersystem2/ghoulsandghosts.webp"
-                 alt="Ghouls'n Ghosts — Master System II"
-                 style="flex:1; min-width:0; width:100%; border: 4px solid var(--accent-secondary);
-                        display:block; image-rendering:pixelated;">
-            <img src="assets/img/mastersystem2/asterix.webp"
-                 alt="Asterix — Master System II"
-                 style="flex:1; min-width:0; width:100%; border: 4px solid var(--accent-secondary);
-                        display:block; image-rendering:pixelated;">
-          </div>
-          <p style="font-family:var(--font-secondary); font-size:20px;
-                    color:var(--text); line-height:1.6; margin-bottom:1.5rem;">
-            Tengo escrita la Freakochapa completa sobre los 10 juegarrales
-            de la Master System II: Alex Kidd, Ghouls'n Ghosts, Streets of Rage,
-            Sonic, Prince of Persia y más. Con imágenes de cada juego y
-            puntuación en Freakcoins.
-          </p>
-          <a href="articles/freakochapa-master-system-ii-10-juegarrales.html"
-             class="btn btn-pink"
-             style="font-size:0.4rem; padding:0.75rem 1.25rem;">
-            📖 LEER LA FREAKOCHAPA COMPLETA
-          </a>
-        </div>
-
-      </div><!-- /grid-3 -->
     </div>
-  </section>
-
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 2 — GAME BOY
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section platform-section" id="game-boy">
-    <div class="container">
-
-      <div class="section-label">🎮 CONSOLA 2</div>
-
-      <!-- Platform header -->
-      <div class="platform-header" style="border-left-color: var(--accent-primary);">
-        <div class="platform-icon">🎮</div>
-        <div class="platform-info">
-          <span class="platform-name" style="color:var(--accent-primary);text-shadow:var(--glow-green);">GAME BOY</span>
-          <span class="platform-era">NINTENDO — La portátil de los píxeles verdes · Era: mediados 90s</span>
-        </div>
-        <span class="era-badge">~1994 – 1998</span>
+    <div class="memcard">
+      <p class="mc-title"><span>Tarjeta de memoria 1</span><span id="mc-free">0 bloques libres</span></p>
+      <div class="mc-grid" role="listbox" aria-label="Bloques de la tarjeta de memoria: mis juegos de PlayStation" id="mc-grid">
+        <button type="button" role="option" aria-selected="true" data-name="Tomb Raider" data-desc="Lara Croft escalando, saltando y disparando en entornos 3D que en aquel momento parecían imposibles. La exploración de tumbas, los puzzles y esa mezcla de acción y aventura que no se parecía a nada de lo que había existido antes." data-tags="Acción · Aventura · 3D"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/tombraider.jpg" alt="Tomb Raider"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Final Fantasy (serie)" data-desc="Historias épicas, personajes memorables, sistemas de combate por turnos que podías pasarte horas optimizando. La saga que demostró que los videojuegos podían contar historias tan buenas como cualquier novela o película." data-tags="JRPG · Turnos · Épico"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/FFVII.jpg" alt="Final Fantasy"></button>
+        <button type="button" role="option" aria-selected="false" data-name="PES · NBA Live · NBA 2K" data-desc="Los partidos de fútbol y baloncesto eternos con amigos. El ritual de elegir equipos, los gritos cuando marcabas, las excusas cuando perdías. Los deportivos de PS1 fueron la excusa perfecta para reunir a todo el mundo frente a la tele." data-tags="Deportes · Multijugador · Fútbol"><span class="mc-emoji" aria-hidden="true">⚽</span><span class="sr-only">PES · NBA Live · NBA 2K</span></button>
+        <button type="button" role="option" aria-selected="false" data-name="Metal Gear Solid" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/metalgear.jpg" alt="Metal Gear Solid"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Tekken 3" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/tekken3.jpg" alt="Tekken 3"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Castlevania: Symphony of the Night" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/castlevania.jpg" alt="Castlevania: Symphony of the Night"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Silent Hill" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/silenthill.jpg" alt="Silent Hill"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Resident Evil" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/residentevil.jpg" alt="Resident Evil"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Gran Turismo" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/granturismo.jpg" alt="Gran Turismo"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Grand Theft Auto" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/grantheftauto.jpg" alt="Grand Theft Auto"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Soul Reaver" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/soulreaver.webp" alt="Soul Reaver"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Tenchu" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/tenchu.jpg" alt="Tenchu"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Oddworld: Abe's Oddysee" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/abe.jpg" alt="Oddworld: Abe's Oddysee"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Alundra" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/alundra.jpg" alt="Alundra"></button>
+        <button type="button" role="option" aria-selected="false" data-name="Tony Hawk's Pro Skater" data-chapa="1"><img class="px" data-pw="24" loading="lazy" src="assets/img/PS1/tony.jpg" alt="Tony Hawk's Pro Skater"></button>
       </div>
-
-      <!-- Console image -->
-      <div class="console-img-wrap" data-console="gameboy">
-        <img loading="lazy" class="console-img" src="assets/img/Game_Boy.jpg" alt="Game Boy" style="height: 300px; object-fit: fill;"/>
+      <div class="mc-info" id="mc-info" aria-live="polite">
+        <h3 id="mc-name">Tomb Raider</h3>
+        <p id="mc-desc">Lara Croft escalando, saltando y disparando en entornos 3D que en aquel momento parecían imposibles. La exploración de tumbas, los puzzles y esa mezcla de acción y aventura que no se parecía a nada de lo que había existido antes.</p>
+        <p class="mc-tags" id="mc-tags">Acción · Aventura · 3D</p>
       </div>
-
-      <!-- Intro -->
-      <div class="platform-intro-card reveal">
-        <p>
-          La <strong style="color:var(--accent-primary);">Game Boy</strong> original — pantalla verde,
-          cuatro colores de gris y una pila que duraba para siempre. Llevártela a todas partes era
-          la libertad máxima cuando eras cría. En el coche, en casa de la abuela, debajo de las mantas
-          con una linterna.
-        </p>
-        <p>
-          <strong>Super Mario Land 2: 6 Golden Coins</strong> fue el juego que me enganchó de verdad a
-          la portátil. Mario con orejitas de conejo, mundos disparatados y ese final boss que era
-          Wario por primera vez. Magia pura de 8 bits en una pantalla del tamaño de un posavasos.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4);">
-          <span class="tag">NINTENDO</span>
-          <span class="tag">8-BIT</span>
-          <span class="tag">PORTÁTIL</span>
-          <span class="tag">PLATAFORMAS</span>
-        </div>
-      </div>
-
-      <!-- Game memory cards -->
-      <div class="grid-3 stagger">
-
-        <!-- Super Mario Land 2 -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-primary);">
-          <div class="memory-card-icon">🍄</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Super Mario Land 2: 6 Golden Coins</h3>
-            <p class="memory-card-desc">
-              El Mario portátil definitivo. Seis mundos temáticos raros y maravillosos — el espacio,
-              una calabaza gigante, una zona de juguetes. Y la primera aparición de Wario como
-              villano. Un clásico absoluto de la portátil gris.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag">PLATAFORMAS</span>
-            <span class="tag">NINTENDO</span>
-            <span class="tag">MARIO</span>
-          </div>
-        </div>
-
-        <!-- Placeholder -->
-        <div class="more-games-hint reveal">
-          <strong>// MÁS JUEGOS POR AÑADIR</strong>
-          La Game Boy dio para mucho más. Iremos añadiendo más títulos y recuerdos de la portátil verde.
-        </div>
-
-        <!-- Placeholder 2 -->
-        <div class="more-games-hint reveal">
-          <strong>// SLOT LIBRE</strong>
-          ¿Tetris? ¿Pokémon? ¿Kirby? El futuro dirá qué más entra en esta sección.
-        </div>
-
-      </div><!-- /grid-3 -->
     </div>
-  </section>
-
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 3 — SUPER NINTENDO
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section platform-section" id="super-nintendo">
-    <div class="container">
-
-      <div class="section-label pink">🟣 CONSOLA 3</div>
-
-      <!-- Platform header -->
-      <div class="platform-header" style="border-left-color: var(--accent-secondary);">
-        <div class="platform-icon">🟣</div>
-        <div class="platform-info">
-          <span class="platform-name" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">SUPER NINTENDO</span>
-          <span class="platform-era">NINTENDO — El salón dorado del 16 bits · Era: mediados 90s</span>
-        </div>
-        <span class="era-badge">~1994 – 1998</span>
-      </div>
-
-      <!-- Console image -->
-      <div class="console-img-wrap" data-console="supernintendo">
-        <img loading="lazy" class="console-img" src="assets/img/Super_Nintendo.jpg" alt="Super Nintendo" style="height: 300px; object-fit: fill;"/>
-      </div>
-
-      <!-- Intro -->
-      <div class="platform-intro-card reveal">
-        <p>
-          La <strong style="color:var(--accent-secondary);">Super Nintendo</strong> era la consola de los sueños.
-          Gráficos que te volaban la cabeza, música que todavía tararea uno cuando está en la ducha,
-          y juegos con una calidad que pocas generaciones han igualado. El 16 bits en estado puro.
-        </p>
-        <p>
-          <strong>Super Mario World</strong> fue el primer contacto serio con el salto generacional.
-          Después llegó todo lo demás: las peleas de <strong>Mortal Kombat</strong>, las tardes épicas
-          con los amigos frente al televisor, y la sensación de que los videojuegos eran algo
-          que había llegado para quedarse de verdad.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4);">
-          <span class="tag pink">NINTENDO</span>
-          <span class="tag pink">16-BIT</span>
-          <span class="tag pink">MULTIPLAYER</span>
-          <span class="tag pink">GOLDEN ERA</span>
-        </div>
-      </div>
-
-      <!-- Game memory cards -->
-      <div class="grid-3 stagger">
-
-        <!-- Super Mario World -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-secondary);">
-          <div class="memory-card-icon">🦕</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Super Mario World</h3>
-            <p class="memory-card-desc">
-              Yoshi, Cabo Koopa, los castillos de los hermanos Koopa y ese mapa del mundo tan bien
-              construido. El juego de lanzamiento por excelencia de la SNES. Recorrerlo entero
-              era un rito de paso gamer de los 90.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag pink">PLATAFORMAS</span>
-            <span class="tag pink">NINTENDO</span>
-            <span class="tag pink">CLÁSICO</span>
-          </div>
-        </div>
-
-        <!-- Mortal Kombat -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-secondary);">
-          <div class="memory-card-icon">🩸</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Mortal Kombat</h3>
-            <p class="memory-card-desc">
-              Las peleas épicas frente a la tele con amigos. Los fatalities que parecían el colmo
-              del escándalo en aquella época. Scorpion, Sub-Zero, y esa canción de intro grabada
-              a fuego en la memoria de toda una generación.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag pink">LUCHA</span>
-            <span class="tag pink">MULTIJUGADOR</span>
-            <span class="tag pink">ARCADE</span>
-          </div>
-        </div>
-
-        <!-- Placeholder -->
-        <div class="more-games-hint reveal">
-          <strong>// MÁS JUEGOS POR AÑADIR</strong>
-          La SNES tiene un catálogo brutal. Aquí vendrán más recuerdos de esa era dorada del 16 bits.
-        </div>
-
-      </div><!-- /grid-3 -->
+    <div class="ps-chapa">
+      <h3><span class="hl">Freakochapa</span> Por qué su biblioteca sigue siendo la mejor de la historia</h3>
+      <p>Verano del 97, el Eroski de toda la vida y una PlayStation de regalo sin tarjeta de memoria. Así empezó todo. Repaso los 14 juegos de PS1 a los que jugué en su momento: Metal Gear Solid, FFVII, Castlevania SotN, Tekken 3, Silent Hill y más. Con puntuaciones Freakcoin incluidas.</p>
+      <a class="fk-btn" href="articles/freakochapa-ps1-biblioteca-historia-2026.html">📖 Leer la Freakochapa completa</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+<!-- ═══ 1-5 · PC (MS-DOS) ═════════════════════════════════════════════════ -->
+<section class="stage st-dos" id="pc" data-world="1-5" aria-labelledby="t-pc">
+  <header class="stage-head"><span class="stage-n">Mundo 1-5</span><h2 id="t-pc">PC</h2><span class="stage-era">Windows · La plataforma definitiva · ~2000 – presente</span></header>
+  <div class="scr dos-scr" id="dos">
+    <p class="ln cmd">C:\&gt; TYPE LEEME.TXT</p>
+    <figure class="dos-photo"><img class="px" data-pw="128" loading="lazy" src="assets/img/PC_antiguo.jpg" alt="PC"></figure>
+    <p class="ln">El <strong>PC</strong> lo cambió todo otra vez. Y aquí la historia tiene nombre propio: el mítico ciber <strong>Death Match</strong> de Cáceres, donde con toda la pandilla pasábamos tardes y noches enteras dale que te pego al <strong>Action Quake 2</strong>, al primer <strong>Counter-Strike</strong>, al glorioso <strong>Diablo 2</strong>, al mitiquísimo <strong>Unreal</strong> y por supuesto al <strong>Starcraft</strong>. Esos días en el ciber son irrepetibles, ¡joder, qué recuerdos!</p>
+    <p class="ln">Luego vinieron los años del gaming en solitario en casa con la compra de un PC: <strong>Gothic</strong>, Fallout, los <strong>Heroes of Might and Magic</strong> del II al V (sí, el V también), Oblivion y Skyrim con mil mods instalados... Son solo unos ejemplos, pero es que la lista de juegos que quemé es inabarcable. El PC te abre una puerta a un mundo infinito de juegos, géneros y posibilidades que ninguna consola puede igualar.</p>
+    <p class="ln">Y ya saben cómo sigue esto: <strong>League of Legends</strong> y <strong>Dead by Daylight</strong>. Ya no los juego, lo juro — pero miro el competitivo y finjo que podría con cualquiera. La sección de Esports tiene todos los detalles.</p>
+    <p class="ln dim">PC · FPS · RPG · ESTRATEGIA · LOL · DBD · ONLINE</p>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 4 — PLAYSTATION 1
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section platform-section" id="playstation-1">
-    <div class="container">
+    <p class="ln cmd">C:\&gt; CD CIBER\DEATHMATCH</p>
+    <h3 class="ln cmd">C:\CIBER\DEATHMATCH&gt; DIR <span class="dim">— Era del ciber · Death Match, Cáceres</span></h3>
+    <dl class="dir">
+      <div><dt>AQ2.EXE</dt><dd><b>Action Quake 2</b> · FPS · Multijugador · Ciber — El mod de Quake 2 que lo tenía todo: carreras por los tejados, caídas con rotura de piernas, armas realistas y partidas frenéticas con los colegas del pueblo en el ciber. El precursor espiritual de lo que vendría después.</dd></div>
+      <div><dt>CS.EXE</dt><dd><b>Counter-Strike</b> · FPS · Competitivo · Online — Terroristas contra antiterroristas. Comprar el AK o la M4, plantar la bomba, defenderla. El CS original que empezó siendo un mod de Half-Life y se convirtió en el FPS competitivo por excelencia de toda una generación.</dd></div>
+      <div><dt>DIABLO2.EXE</dt><dd><b>Diablo II</b> · Hack &amp; slash · RPG · Loot — El hack-and-slash definitivo. Clases, builds, el loot interminable y esa atmósfera oscura e hipnótica que te tenía horas pegado a la pantalla. El Acto 2 con el desierto y Duriel es terrorismo psicológico de primera.</dd></div>
+    </dl>
+    <p class="ln dim">3 archivo(s) · 0 bytes libres (los ocupa la nostalgia)</p>
 
-      <div class="section-label gold">💿 CONSOLA 4</div>
+    <p class="ln cmd">C:\&gt; CD CASA</p>
+    <h3 class="ln cmd">C:\CASA&gt; DIR <span class="dim">— Era del PC en casa · RPGs, estrategia y mundos abiertos</span></h3>
+    <dl class="dir">
+      <div><dt>HOMM.EXE</dt><dd><b>Heroes of Might and Magic II – V</b> · Estrategia · Turnos · Fantasía — La saga de estrategia por turnos que te robaba el fin de semana entero. Construir castillos, reclutar ejércitos, explorar el mapa y esas batallas hexagonales donde cada movimiento contaba. Del II al V, todos buenos a su manera.</dd></div>
+      <div><dt>GOTHIC.EXE</dt><dd><b>Gothic</b> · RPG · Mundo abierto · Difícil — Atrapado en una colonia penitenciaria mágica, sin mapa y con todo el mundo queriendo matarte desde el minuto uno. Un RPG duro, inmersivo y con una atmósfera única. El tipo de juego que se te queda grabado para siempre.</dd></div>
+      <div><dt>SKYRIM.EXE</dt><dd><b>Skyrim (con mil mods)</b> · RPG · Mundo abierto · Mods — El Dovahkiin, los dragones y ese mundo abierto que podías explorar durante semanas. Pero la versión real es la de mods: gráficos mejorados, nuevas quests, armas, armaduras... convertir Skyrim en algo nuevo cada vez que lo instalas.</dd></div>
+      <div><dt>STARCFT.EXE</dt><dd><b>StarCraft</b> · Estrategia · RTS · Competitivo — Terran, Zerg o Protoss — cada carrera con su estilo, su curva de aprendizaje y sus estrategias infinitas. El RTS que convirtió la estrategia en tiempo real en un deporte y sentó las bases del gaming competitivo moderno.</dd></div>
+      <div><dt>LOL_DBD.LNK</dt><dd><b>League of Legends · Dead by Daylight</b> · MOBA · Horror — El capítulo final del PC gaming personal. Dos juegos muy diferentes que tuvieron su momento. Ya no los juego — pero el competitivo de LoL y los parches de DBD siguen siendo tema de conversación. <a href="esports.html">La sección de Esports tiene toda la historia ►</a></dd></div>
+      <div><dt>PENDIENT.TXT</dt><dd>Fallout, Oblivion, Baldur's Gate... la lista del PC es interminable. Esta sección crecerá con el tiempo.</dd></div>
+    </dl>
+    <p class="ln cmd last">C:\CASA&gt; <span class="caret">_</span></p>
+  </div>
+</section>
 
-      <!-- Platform header -->
-      <div class="platform-header" style="border-left-color: var(--accent-warn);">
-        <div class="platform-icon">💿</div>
-        <div class="platform-info">
-          <span class="platform-name" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">PLAYSTATION 1</span>
-          <span class="platform-era">SONY — El salto al 3D y los CDs · Era: finales 90s</span>
-        </div>
-        <span class="era-badge">~1997 – 2001</span>
+<!-- ═══ ★ VIDEOCLUB: el canal y los reportajes ════════════════════════════ -->
+<section class="videoclub" id="videoclub" data-world="★" aria-labelledby="t-vc">
+  <header class="stage-head"><span class="stage-n">Fase extra</span><h2 id="t-vc">Videoclub Freakonia</h2><span class="stage-era">Mi canal de YouTube y los reportajes · rebobina antes de devolver</span></header>
+  <nav class="shelf" aria-label="Estantería de cintas">
+    <a class="spine" href="#canal" style="--tc: var(--t-gaming)"><span>@SANPRIETO · El canal</span></a>
+    <a class="spine" href="#ffvii-especial" style="--tc: var(--t-esports)"><span>Final Fantasy VII · Reportaje</span></a>
+    <a class="spine" href="#gothic-especial" style="--tc: var(--t-warhammer)"><span>Gothic Remake · Reportaje</span></a>
+  </nav>
+
+  <!-- Cinta 1: el canal -->
+  <article class="vhs" id="canal" aria-labelledby="t-canal">
+    <header class="vhs-label" style="--tc: var(--t-gaming)"><span class="vhs-tag">VHS · PAL</span><h3 id="t-canal">@SANPRIETO — Mi canal de gaming</h3><span class="vhs-tag">⏳ Rebranding en curso</span></header>
+    <div class="vhs-body">
+      <a class="vhs-cover" href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer"><img class="px" data-pw="200" src="assets/img/canal_gaming.jpg" alt="@SANPRIETO — Canal de YouTube Gaming" loading="lazy"><span class="vhs-play">▶ Ver canal</span></a>
+      <div class="vhs-text">
+        <p>En 2026 decidí reflotar el canal con una nueva identidad. @sanprieto será el espacio donde junto gaming retro, nostalgia de los 90, desarrollo indie con Unity y todo lo que forma parte de Freakonia en formato vídeo. Homenajes, gameplays completos, análisis sin pretensiones y mucho amor por los píxeles.</p>
+        <p class="chips"><span>Gaming retro</span><span>Nostalgia 90s</span><span>GameDev</span><span>Unity</span><span>Freakonia</span></p>
+        <p><a class="fk-btn" href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer">▶ Ver canal</a></p>
       </div>
-
-      <!-- Console image -->
-      <div class="console-img-wrap" data-console="playstation">
-        <img loading="lazy" class="console-img" src="assets/img/Play_station_1.png" alt="PlayStation 1" style="height: 300px; object-fit: fill;"/>
-      </div>
-
-      <!-- Intro -->
-      <div class="platform-intro-card reveal">
-        <p>
-          La <strong style="color:var(--accent-warn);">PlayStation</strong> lo cambió todo. El salto
-          de los cartuchos a los CDs, del 2D al 3D, y una biblioteca de juegos que era como haber
-          ganado la lotería. SONY irrumpió en el mercado con algo que nadie esperaba y lo petó desde
-          el primer día.
-        </p>
-        <p>
-          Aquí llegaron los juegos que de verdad marcaron época: <strong>Tomb Raider</strong> y esa
-          sensación de explorar mundos tridimensionales por primera vez, los <strong>Final Fantasy</strong>
-          con sus historias épicas y sus cinemáticas que te dejaban con la boca abierta. Y por supuesto,
-          los eternos <strong>PES</strong>, <strong>NBA Live</strong> y <strong>NBA 2K</strong> para
-          las tardes multijugador con el mando partido en dos.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4);">
-          <span class="tag gold">SONY</span>
-          <span class="tag gold">3D</span>
-          <span class="tag gold">RPG</span>
-          <span class="tag gold">ACCIÓN</span>
-          <span class="tag gold">DEPORTES</span>
-        </div>
-      </div>
-
-      <!-- Game memory cards -->
-      <div class="grid-3 stagger">
-
-        <!-- Tomb Raider -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-warn);">
-          <div class="memory-card-icon">🏛</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Tomb Raider</h3>
-            <p class="memory-card-desc">
-              Lara Croft escalando, saltando y disparando en entornos 3D que en aquel momento
-              parecían imposibles. La exploración de tumbas, los puzzles y esa mezcla de acción
-              y aventura que no se parecía a nada de lo que había existido antes.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag gold">ACCIÓN</span>
-            <span class="tag gold">AVENTURA</span>
-            <span class="tag gold">3D</span>
-          </div>
-        </div>
-
-        <!-- Final Fantasy -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-warn);">
-          <div class="memory-card-icon">⚔</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Final Fantasy (Serie)</h3>
-            <p class="memory-card-desc">
-              Historias épicas, personajes memorables, sistemas de combate por turnos que
-              podías pasarte horas optimizando. La saga que demostró que los videojuegos
-              podían contar historias tan buenas como cualquier novela o película.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag gold">JRPG</span>
-            <span class="tag gold">TURNO</span>
-            <span class="tag gold">ÉPICO</span>
-          </div>
-        </div>
-
-        <!-- PES / NBA -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-warn);">
-          <div class="memory-card-icon">⚽</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">PES · NBA Live · NBA 2K</h3>
-            <p class="memory-card-desc">
-              Los partidos de fútbol y baloncesto eternos con amigos. El ritual de elegir
-              equipos, los gritos cuando marcabas, las excusas cuando perdías. Los deportivos
-              de PS1 fueron la excusa perfecta para reunir a todo el mundo frente a la tele.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag gold">DEPORTES</span>
-            <span class="tag gold">MULTIJUGADOR</span>
-            <span class="tag gold">FÚTBOL</span>
-          </div>
-        </div>
-
-        <!-- Freakochapa — PS1 biblioteca -->
-        <div class="freakochapa-callout reveal"
-             style="grid-column: 1 / -1; border: 4px solid var(--accent-warn);
-                    background: var(--bg-card); padding: 2rem; margin-top: 1rem;">
-          <div style="display:flex; align-items:center; gap:1rem;
-                      flex-wrap:wrap; margin-bottom:1.5rem;">
-            <span style="font-family:var(--font-primary); font-size:0.45rem;
-                         color:var(--bg); background:var(--accent-warn);
-                         padding:4px 10px;">🗣 FREAKOCHAPA</span>
-            <span style="font-family:var(--font-primary); font-size:0.5rem;
-                         color:var(--accent-warn);">
-              POR QUÉ SU BIBLIOTECA SIGUE SIENDO LA MEJOR DE LA HISTORIA
-            </span>
-          </div>
-          <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
-            <img src="assets/img/PS1/metalgear.jpg"
-                 alt="Metal Gear Solid — PS1"
-                 style="flex:1; min-width:0; width:100%; border: 4px solid var(--accent-warn);
-                        display:block; image-rendering:pixelated;">
-            <img src="assets/img/PS1/tekken3.jpg"
-                 alt="Tekken 3 — PS1"
-                 style="flex:1; min-width:0; width:100%; border: 4px solid var(--accent-warn);
-                        display:block; image-rendering:pixelated;">
-          </div>
-          <p style="font-family:var(--font-secondary); font-size:20px;
-                    color:var(--text); line-height:1.6; margin-bottom:1.5rem;">
-            Verano del 97, el Eroski de toda la vida y una PlayStation de regalo sin tarjeta
-            de memoria. Así empezó todo. Repaso los 14 juegos de PS1 a los que jugué en su
-            momento: Metal Gear Solid, FFVII, Castlevania SotN, Tekken 3, Silent Hill y más.
-            Con puntuaciones Freakcoin incluidas.
-          </p>
-          <a href="articles/freakochapa-ps1-biblioteca-historia-2026.html"
-             class="btn btn-pink"
-             style="font-size:0.4rem; padding:0.75rem 1.25rem;">
-            📖 LEER LA FREAKOCHAPA COMPLETA
-          </a>
-        </div>
-
-      </div><!-- /grid-3 -->
     </div>
-  </section>
+    <h4 class="tape">📹 Últimos vídeos</h4>
+    <ul class="shorts" id="shorts"></ul>
+  </article>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 5 — PC
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section platform-section" id="pc">
-    <div class="container">
-
-      <div class="section-label" style="background:var(--text-dim);">💻 PLATAFORMA 5</div>
-
-      <!-- Platform header -->
-      <div class="platform-header" style="border-left-color: #e0e0e0;">
-        <div class="platform-icon">💻</div>
-        <div class="platform-info">
-          <span class="platform-name" style="color:var(--text-bright);">PC</span>
-          <span class="platform-era">Windows / La plataforma definitiva · Era: 2000s – presente</span>
-        </div>
-        <span class="era-badge">~2000 – Presente</span>
+  <!-- Cinta 2: Final Fantasy VII -->
+  <article class="vhs" id="ffvii-especial" aria-labelledby="t-ff">
+    <header class="vhs-label" style="--tc: var(--t-esports)"><span class="vhs-tag">⚔ Reportaje especial</span><h3 id="t-ff">Final Fantasy VII</h3><span class="vhs-tag">El juego que lo cambió todo — 1997</span></header>
+    <div class="vhs-body">
+      <figure class="vhs-cover"><img class="px" data-pw="200" src="assets/img/FFVIIPortada.webp" alt="Final Fantasy VII — Reportaje especial Freakonia" loading="lazy"></figure>
+      <div class="vhs-text">
+        <p class="lead">Un RPG de Square que llegó a PlayStation en 1997 y no solo redefinió el género: redefinió lo que se podía esperar de un videojuego. La historia de un equipo que lo apostó todo a una tecnología que nadie dominaba aún, y de un juego que casi treinta años después sigue siendo imposible de olvidar.</p>
       </div>
-
-      <!-- Console image -->
-      <div class="console-img-wrap" data-console="pc">
-        <img loading="lazy" class="console-img" src="assets/img/PC_antiguo.jpg" alt="PC" style="height: 300px; object-fit: fill;"/>
-      </div>
-
-      <!-- Intro -->
-      <div class="platform-intro-card reveal">
-        <p>
-          El <strong style="color:var(--text-bright);">PC</strong> lo cambió todo otra vez. Y aquí la
-          historia tiene nombre propio: el mítico ciber <strong>Death Match</strong> de Cáceres, donde
-          con toda la pandilla pasábamos tardes y noches enteras dale que te pego al
-          <strong>Action Quake 2</strong>, al primer <strong>Counter-Strike</strong>al glorioso
-          <strong>Diablo 2</strong>, al mitiquísimo <strong>Unreal</strong> y por supuesto al <strong>Starcraft</strong>. 
-          Esos días en el ciber son irrepetibles, joder qué recuerdos!
-        </p>
-        <p>
-          Luego vinieron los años del gaming en solitario en casa con la compra de un PC::
-          <strong>Gothic</strong>, Fallout, los <strong>Heroes of Might and Magic</strong> del II al V
-          (sí, el V también), Oblivion y Skyrim con mil mods instalados...Son solo unos ejemplos, pero es que la lista de juegos
-          que quemé es inabarcable. El PC te abre una puerta a un mundo infinito de juegos, 
-          géneros y posibilidades que ninguna consola puede igualar.
-        </p>
-        <p>
-          Y ya saben cómo sigue esto: <strong>League of Legends</strong> y
-          <strong>Dead by Daylight</strong>. Ya no los juego, lo juro — pero miro el competitivo
-          y finjo que podría con cualquiera. La sección de Esports tiene todos los detalles.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4);">
-          <span class="tag">PC</span>
-          <span class="tag">FPS</span>
-          <span class="tag">RPG</span>
-          <span class="tag">ESTRATEGIA</span>
-          <span class="tag pink">LoL</span>
-          <span class="tag pink">DBD</span>
-          <span class="tag">ONLINE</span>
-        </div>
-      </div>
-
-      <!-- Subsection: Cybercafe era -->
-      <div style="margin-bottom: var(--sp-5);">
-        <h3 style="font-size:0.6rem; color:var(--accent-tertiary); text-shadow:var(--glow-blue); margin-bottom:var(--sp-4);">
-          ▶ ERA DEL CIBER — DEATH MATCH, CÁCERES
-        </h3>
-      </div>
-
-      <div class="grid-3 stagger">
-
-        <!-- Action Quake 2 -->
-        <div class="memory-card reveal" style="--memory-color: #e0e0e0;">
-          <div class="memory-card-icon">🔫</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Action Quake 2</h3>
-            <p class="memory-card-desc">
-              El mod de Quake 2 que lo tenía todo: carreras por los tejados, caídas con rotura de
-              piernas, armas realistas y partidas frenéticas con los colegas del pueblo en el
-              ciber. El precursor espiritual de lo que vendría después.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag">FPS</span>
-            <span class="tag">MULTIJUGADOR</span>
-            <span class="tag">CIBER</span>
-          </div>
-        </div>
-
-        <!-- Counter-Strike -->
-        <div class="memory-card reveal" style="--memory-color: #e0e0e0;">
-          <div class="memory-card-icon">💣</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Counter-Strike</h3>
-            <p class="memory-card-desc">
-              Terroristas contra antiterroristas. Comprar el AK o la M4, plantar la bomba,
-              defenderla. El CS original que empezó siendo un mod de Half-Life y se convirtió
-              en el FPS competitivo por excelencia de toda una generación.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag">FPS</span>
-            <span class="tag">COMPETITIVO</span>
-            <span class="tag">ONLINE</span>
-          </div>
-        </div>
-
-        <!-- Diablo II -->
-        <div class="memory-card reveal" style="--memory-color: #e0e0e0;">
-          <div class="memory-card-icon">👹</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Diablo II</h3>
-            <p class="memory-card-desc">
-              El hack-and-slash definitivo. Clases, builds, el loot interminable y esa atmósfera
-              oscura e hipnótica que te tenía horas pegada a la pantalla. El Acto 2 con el desierto
-              y Duriel es terrorismo psicológico de primera.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag">HACK & SLASH</span>
-            <span class="tag">RPG</span>
-            <span class="tag">LOOT</span>
-          </div>
-        </div>
-
-      </div><!-- /grid-3 ciber era -->
-
-      <!-- Subsection: Home PC era -->
-      <div style="margin: var(--sp-7) 0 var(--sp-5);">
-        <h3 style="font-size:0.6rem; color:var(--accent-primary); text-shadow:var(--glow-green); margin-bottom:var(--sp-4);">
-          ▶ ERA DEL PC EN CASA — RPGs, ESTRATEGIA Y MUNDOS ABIERTOS
-        </h3>
-      </div>
-
-      <div class="grid-3 stagger">
-
-        <!-- Heroes of Might and Magic -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-warn);">
-          <div class="memory-card-icon">🏰</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Heroes of Might and Magic II – V</h3>
-            <p class="memory-card-desc">
-              La saga de estrategia por turnos que te robaba el fin de semana entero. Construir
-              castillos, reclutar ejércitos, explorar el mapa y esas batallas hexagonales donde
-              cada movimiento contaba. Del II al V, todos buenos a su manera.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag gold">ESTRATEGIA</span>
-            <span class="tag gold">TURNOS</span>
-            <span class="tag gold">FANTASÍA</span>
-          </div>
-        </div>
-
-        <!-- Gothic -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-primary);">
-          <div class="memory-card-icon">⛏</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Gothic</h3>
-            <p class="memory-card-desc">
-              Atrapado en una colonia penitenciaria mágica, sin mapa y con todo el mundo
-              queriendo matarte desde el minuto uno. Un RPG duro, inmersivo y con una
-              atmósfera única. El tipo de juego que se te queda grabado para siempre.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag">RPG</span>
-            <span class="tag">MUNDO ABIERTO</span>
-            <span class="tag">DIFÍCIL</span>
-          </div>
-        </div>
-
-        <!-- Skyrim -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-secondary);">
-          <div class="memory-card-icon">🐉</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">Skyrim (con mil mods)</h3>
-            <p class="memory-card-desc">
-              El Dovahkiin, los dragones y ese mundo abierto que podías explorar durante semanas.
-              Pero la versión real es la de mods: gráficos mejorados, nuevas quests, armas,
-              armaduras... convertir Skyrim en algo nuevo cada vez que lo instalas.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag pink">RPG</span>
-            <span class="tag pink">MUNDO ABIERTO</span>
-            <span class="tag pink">MODS</span>
-          </div>
-        </div>
-
-        <!-- LoL + DBD — link to esports -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-secondary);">
-          <div class="memory-card-icon">🏆</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">League of Legends · Dead by Daylight</h3>
-            <p class="memory-card-desc">
-              El capítulo final del PC gaming personal. Dos juegos muy diferentes que tuvieron
-              su momento. Ya no los juego — pero el competitivo de LoL y los parches de DBD
-              siguen siendo tema de conversación. La sección de Esports tiene toda la historia.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <a href="esports.html" class="btn btn-small btn-pink" style="text-decoration:none;">🏆 VER ESPORTS</a>
-            <span class="tag pink">MOBA</span>
-            <span class="tag pink">HORROR</span>
-          </div>
-        </div>
-
-        <!-- StarCraft -->
-        <div class="memory-card reveal" style="--memory-color: var(--accent-tertiary);">
-          <div class="memory-card-icon">🛸</div>
-          <div class="memory-card-body">
-            <h3 class="memory-card-title">StarCraft</h3>
-            <p class="memory-card-desc">
-              Terran, Zerg o Protoss — cada carrera con su estilo, su curva de aprendizaje y
-              sus estrategias infinitas. El RTS que convirtió la estrategia en tiempo real en
-              un deporte y sentó las bases del gaming competitivo moderno.
-            </p>
-          </div>
-          <div class="memory-card-footer">
-            <span class="tag blue">ESTRATEGIA</span>
-            <span class="tag blue">RTS</span>
-            <span class="tag blue">COMPETITIVO</span>
-          </div>
-        </div>
-
-        <!-- Placeholder -->
-        <div class="more-games-hint reveal">
-          <strong>// MÁS JUEGOS POR AÑADIR</strong>
-          Fallout, Oblivion, Baldurs gate... la lista del PC es interminable. Esta sección crecerá con el tiempo.
-        </div>
-
-      </div><!-- /grid-3 home era -->
-
     </div>
-  </section>
+    <div class="vhs-cols">
+      <div class="vhs-block">
+        <h5>📼 Historia real — Square, la apuesta y PlayStation</h5>
+        <p>En 1995, Square necesitaba dar el salto al 3D para no quedarse atrás. Hironobu Sakaguchi lideró el proyecto; Yoshinori Kitase lo dirigió; Tetsuya Nomura diseñó los personajes. El equipo creció hasta más de 120 personas — el mayor que había trabajado en un videojuego japonés hasta la fecha.</p>
+        <p>La ruptura con Nintendo fue histórica. Square mostró una demo técnica en 3D y ante la tibia respuesta de la Gran N, tomó la decisión que cambiaría la industria: FFVII sería exclusivo de PlayStation. La noticia fue portada en todas las revistas del sector. Nobuo Uematsu compuso más de 60 temas, incluyendo One-Winged Angel — el primer tema con coro de la saga.</p>
+        <p>Lanzado en Japón el 31 de enero de 1997, vendió un millón de copias en tres días. En Norteamérica llegó en septiembre y fue el detonante que convirtió los JRPGs en fenómeno de masas en Occidente.</p>
+      </div>
+      <div class="vhs-block">
+        <h5>🌆 La historia — Cloud, Midgar y la mentira</h5>
+        <p>Cloud Strife es un mercenario que trabaja para AVALANCHE, un grupo eco-terrorista que lucha contra la Corporación Shinra — que drena la energía vital del planeta (Mako) para generar electricidad. La ciudad de Midgar, dividida entre el mundo de arriba para los ricos y los slums sin luz solar, es uno de los diseños de mundo más icónicos de la historia del medio.</p>
+        <p>El pasado de Cloud está fragmentado y lleno de mentiras que ni él mismo reconoce. La revelación sobre lo que ocurrió realmente en Nibelheim es uno de los momentos narrativos más recordados de la historia de los videojuegos. Sephiroth, el General Legendario que enloqueció al descubrir sus verdaderos orígenes, definió el estándar de villano durante décadas.</p>
+        <p>Y luego está Aerith. No hace falta decir más. Quien lo sabe, lo sabe. Quien no... que juegue.</p>
+      </div>
+    </div>
+    <div class="vcr">
+      <p class="vcr-label">▶ Serie completa en @sanprieto</p>
+      <h5>Gameplay de FFVII con mods gráficos + retraducción española</h5>
+      <p>La serie completa del gameplay de Final Fantasy VII: tres vídeos de casi 9 horas cada uno, con los mods gráficos activados y la retraducción española que arregla todos los errores de la localización original. El FFVII que siempre mereció ser jugado así.</p>
+      <p class="chips"><span>3 vídeos</span><span>~9 h cada uno</span><span>Mods gráficos</span><span>Retraducción ES</span></p>
+      <div class="tapes">
+        <figure class="tape-vid"><button type="button" class="yt" data-yt="r5vfnsv_e_A" aria-label="Reproducir aquí: FFVII parte 1"><img class="px" data-pw="160" src="assets/img/Miniatura1_FFVII.jpg" alt="Gameplay FFVII Parte 1 — Sephiroth" loading="lazy"><span class="vhs-play">▶ Cinta 1</span></button><figcaption>Parte 1 · <a href="https://youtu.be/r5vfnsv_e_A" target="_blank" rel="noopener noreferrer">ver en YouTube</a></figcaption></figure>
+        <figure class="tape-vid"><button type="button" class="yt" data-yt="tN3ox-OuOE8" aria-label="Reproducir aquí: FFVII parte 2"><img class="px" data-pw="160" src="assets/img/Miniatura2_FFVII.jpg" alt="Gameplay FFVII Parte 2" loading="lazy"><span class="vhs-play">▶ Cinta 2</span></button><figcaption>Parte 2 · <a href="https://youtu.be/tN3ox-OuOE8" target="_blank" rel="noopener noreferrer">ver en YouTube</a></figcaption></figure>
+        <figure class="tape-vid"><button type="button" class="yt" data-yt="DQYwzVETQc0" aria-label="Reproducir aquí: FFVII parte 3"><img class="px" data-pw="160" src="assets/img/Miniatura3_FFVII.jpg" alt="Gameplay FFVII Parte 3" loading="lazy"><span class="vhs-play">▶ Cinta 3</span></button><figcaption>Parte 3 · <a href="https://youtu.be/DQYwzVETQc0" target="_blank" rel="noopener noreferrer">ver en YouTube</a></figcaption></figure>
+      </div>
+      <p><a class="fk-btn fk-btn--ghost" href="https://www.youtube.com/@sanprieto?sub_confirmation=1" target="_blank" rel="noopener noreferrer">🔔 Suscríbete para no perderte los próximos episodios</a></p>
+    </div>
+  </article>
 
+  <!-- Cinta 3: Gothic Remake -->
+  <article class="vhs" id="gothic-especial" aria-labelledby="t-go">
+    <header class="vhs-label" style="--tc: var(--t-warhammer)"><span class="vhs-tag">⚔ Reportaje especial</span><h3 id="t-go">Gothic Remake</h3><span class="vhs-tag">La redención del clásico — 2024</span></header>
+    <div class="vhs-body">
+      <figure class="vhs-cover"><img class="px" data-pw="200" src="assets/img/gothic/GothicRemakeImagen2.jpg" alt="Gothic Remake — Reportaje especial Freakonia" loading="lazy"></figure>
+      <div class="vhs-text">
+        <p class="lead">Hace casi 25 años, Piranha Bytes creó un mundo de fantasía oscura donde la libertad de exploración pesaba tanto como la propia historia. Gothic llegó antes de que ese estilo se pusiera de moda. Ahora THQ Nordic firma algo que parecía imposible: una revisión que entiende qué hacía único al original y respeta cada rincón de ese reino en penumbra.</p>
+      </div>
+    </div>
+    <div class="vhs-cols">
+      <div class="vhs-block">
+        <h5>🏰 Gothic original — el juego que lo cambió todo</h5>
+        <figure class="inline-px"><img class="px" data-pw="128" src="assets/img/gothic/gothic_1.jpg" alt="Gothic 1 — Original" loading="lazy"></figure>
+        <p>Corría 2001 cuando Piranha Bytes lanzó Gothic. No era el juego más bonito ni el más pulido, pero sí era brutalmente honesto. Un mundo abierto donde los NPCs te ignoraban por defecto y donde explorar demasiado pronto significaba morir contra enemigos que triplicaban tu nivel. No había compasión ni migas de pan que seguir.</p>
+        <p>Su ambientación era, y sigue siendo, irrepetible: castillo medieval en decadencia, colonia carcelaria disfrazada de mina, y un poder corruptor que lo contaminaba todo. Los gráficos envejecieron mal, la cámara era un suplicio y los combates resultaban torpes — pero ese universo de ruinas y sacrificios se quedó grabado en quien lo vivió.</p>
+        <p>Para quien quiera profundizar en lo que significó este juego para mí, escribí hace años un <a href="https://x.com/SanprietoG/status/1632340023008808963?s=20" target="_blank" rel="noopener">hilo completo en Twitter</a> que sigue siendo mi análisis favorito. Porque no fue solo un videojuego — fue una forma de entender cómo debían construirse los mundos abiertos.</p>
+      </div>
+      <div class="vhs-block">
+        <h5>⚔️ Gothic Remake — la redención llegó</h5>
+        <p>THQ Nordic ha logrado algo que parecía imposible: un remake que honra el original sin vivir eternamente a su sombra. Khorinis, Huno y Jharkendar están aquí tal como los recordamos, pero pulidos y rebosantes de vida. No es un juego AA de presupuesto ajustado — es una producción que invierte en cada rincón del mapa.</p>
+        <p>Los desarrolladores entendieron que la oscuridad original nunca fue solo visual, sino existencial. El mundo sigue corrupto, los personajes siguen rotos, y el polvo se distingue incluso a la luz de las antorchas. El remake no intenta embellecer lo que era feo — intenta hacer verdad lo que siempre importó.</p>
+        <p>Las novedades de jugabilidad están muy bien pensadas: el sigilo, el nuevo sistema de hechizos y los combates mejorados encajan como una evolución natural, no como un añadido forzado. Vuelvo a esta saga un cuarto de siglo después y la violencia de un mundo que te odia sigue funcionando exactamente como debería. He disfrutado cada hora como si volviera a tener veinte años, y eso no se puede fingir.</p>
+      </div>
+    </div>
+    <div class="vcr">
+      <p class="vcr-label">▶ En mi canal — gameplay completo de Gothic Remake</p>
+      <h5>Lista de reproducción — gameplay chill sin comentarios</h5>
+      <p>Una lista de reproducción con gameplays completos de Gothic Remake. Sin comentarios, sin interrupciones — solo el juego, la atmósfera y esos momentos que hacen que Gothic sea especial. Perfecto para disfrutar sin ruido de fondo.</p>
+      <div class="tapes">
+        <figure class="tape-vid wide"><a class="yt" href="https://www.youtube.com/watch?v=GPGTiLXfqhc&amp;list=PLQVU14t1eA4Y1r4P_MlzDvVEXUTBAIbtP" target="_blank" rel="noopener noreferrer"><img class="px" data-pw="200" src="assets/img/gothic/GohitRemakeCap1Miniatura.jpg" alt="Gothic Remake — Playlist de YouTube" loading="lazy"><span class="vhs-play">▶ Ver playlist completa</span></a></figure>
+      </div>
+      <p><a class="fk-btn fk-btn--ghost" href="https://www.youtube.com/@sanprieto?sub_confirmation=1" target="_blank" rel="noopener noreferrer">🔔 Suscríbete para no perderte futuros gameplays</a></p>
+    </div>
+  </article>
+</section>
 
 </main>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
-      <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="esports.html">Esports</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="java.html">Java</a></li>
-    </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
+<!-- Inventario: los objetos del cuarto, para ir a otra sección sin volver al cuarto -->
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>El manual de rol</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Quiz retro</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+    <li><a class="fk-inv" href="universo.html" data-spot="12"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Universo</span>La ventana</span></a></li>
+  </ul>
+</nav>
 
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
   </div>
 </footer>
 
-<!-- JS -->
-<script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="js/articles-index.js"></script>
+<script src="js/gaming-history.js"></script>
 <script src="js/youtube.js"></script>
-<script>
-(function() {
-  if (typeof GAMING_HISTORY === 'undefined') return;
-  var today  = new Date();
-  var candidates = [];
-  for (var offset = 0; offset <= 6; offset++) {
-    var d  = new Date(today);
-    d.setDate(today.getDate() - offset);
-    var dk = String(d.getDate()).padStart(2,'0') + '-' +
-             String(d.getMonth()+1).padStart(2,'0');
-    if (GAMING_HISTORY[dk]) {
-      GAMING_HISTORY[dk].forEach(function(ev) {
-        candidates.push({ date: dk, event: ev });
-      });
-    }
-  }
-  var card = document.getElementById('gaming-history-card');
-  if (!card) return;
-  if (!candidates.length) {
-    card.innerHTML =
-      '<span class="gaming-history-emoji">🕹</span>' +
-      '<span class="gaming-history-text" style="color:var(--text-dim);">' +
-      'Esta semana no hay eventos históricos registrados.</span>';
-    return;
-  }
-  var pick = candidates[0];
-  candidates.forEach(function(c) {
-    var cP = c.date.split('-');
-    var pP = pick.date.split('-');
-    var cD = new Date(today.getFullYear(), parseInt(cP[1])-1, parseInt(cP[0]));
-    var pD = new Date(today.getFullYear(), parseInt(pP[1])-1, parseInt(pP[0]));
-    if (Math.abs(today-cD) < Math.abs(today-pD)) pick = c;
-  });
-  var ev     = pick.event;
-  var parts  = pick.date.split('-');
-  var months = ['ENE','FEB','MAR','ABR','MAY','JUN',
-                'JUL','AGO','SEP','OCT','NOV','DIC'];
-  var dateStr = parts[0] + ' ' + months[parseInt(parts[1])-1];
-  var ago     = today.getFullYear() - ev.year;
-  card.innerHTML =
-    '<span class="gaming-history-date">📅 ' + dateStr +
-    ' · HACE ' + ago + ' AÑOS</span>' +
-    '<span class="gaming-history-emoji">' + ev.emoji + '</span>' +
-    '<span class="gaming-history-year">' + ev.year + '</span>' +
-    '<p class="gaming-history-text">' + ev.text + '</p>' +
-    '<div class="gaming-history-nav">' +
-    '<span class="gaming-history-counter">' + candidates.length +
-    ' EVENTO' + (candidates.length > 1 ? 'S' : '') +
-    ' ESTA SEMANA</span></div>';
-})();
-</script>
+<script src="js/fk2/page.js"></script>
+<script src="js/gaming-tv.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>
