@@ -96,6 +96,14 @@
   --w-merp: #2f5a3a; --w-storm: #6b1f2a; --w-cthu: #1f4a4a; --w-sw: #1c2a4a;
   --die: #f2e6c8; --die-ink: #2b211c; --die-crit: #f2c14e; --die-fumble: #b8261c;
 
+  /* Social (social.html, «la minicadena»): tela de altavoz, plástico negro, display VFD, cintas y CD.
+     Texto solo sobre --screen (con --ttx-* o --vfd 13:1), --panel o --clip-paper / --tape-label (con --clip-ink). Los --st-* son decoración. */
+  --hifi-cloth: #2a2730; --hifi-cloth-dot: #36323d; --hifi-cloth-lo: #1a181e;
+  --hifi-body: #1e1d23; --hifi-body-hi: #3a3942; --hifi-body-lo: #0e0d11; --hifi-silver: #b8bcc4; --hifi-silver-lo: #7d8590;
+  --vfd: #7fe8d2; --vfd-dim: #1d3532; --vfd-amber: #f0a04b;
+  --tape-label: #fff3d6; --tape-line: #c8412f; --tape-shell: #2b2630;
+  --st-x: #eadfc8; --st-yt: #c8412f; --st-itch: #e0604c; --st-tw: #8a6cc9; --st-mail: #f2c14e; --st-pirate: #7fd07f;
+
   /* Magic (magic.html, «la carpeta»): el archivador, las fundas, las cartas y los cinco colores. Texto solo sobre --mtg-card (con --clip-ink) o sobre --screen. */
   --mtg-leather: #2e2440; --mtg-leather-hi: #43365c; --mtg-leather-lo: #1d1729; --mtg-page: #1a1720; --mtg-pocket: #262230; --mtg-pocket-hi: #3a3446;
   --mtg-frame: #2b211c; --mtg-card: #efe4cc; --mtg-gold: #c9a13c; --mtg-foil: #9ec7d8;

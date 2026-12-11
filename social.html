@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -12,495 +12,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="description" content="Canal de YouTube, Twitter/X y todas las redes sociales de Karlete (Freakonia). Vídeos, threads y contenido friki sin filtros." />
-  <title>Social — Freakonia | YouTube, Twitter y Redes de Karlete</title>
+  <title>Social — La minicadena | YouTube, X, Twitch e itch.io de Karlete · Freakonia</title>
 
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-
-  <style>
-    /* ── Page header ── */
-    .page-header-social {
-      background: var(--bg-surface);
-      border-bottom: 4px solid var(--accent-primary);
-      padding: var(--sp-7) 0 var(--sp-6);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .page-header-social::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(0,255,65,0.08) 0%, transparent 50%),
-        linear-gradient(225deg, rgba(255,0,255,0.06) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .page-header-social::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 100%; height: 4px;
-      background: linear-gradient(90deg,
-        var(--accent-primary)   0%,
-        var(--accent-secondary) 35%,
-        var(--accent-primary)   65%,
-        var(--accent-secondary) 100%);
-    }
-
-    .page-header-social .container { position: relative; z-index: 1; }
-
-    .page-header-pre {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--accent-primary);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: var(--sp-3);
-    }
-
-    .page-header-title {
-      font-family: var(--font-primary);
-      font-size: clamp(1.2rem, 4vw, 2.4rem);
-      color: var(--text-bright);
-      text-shadow: var(--glow-green);
-      margin-bottom: var(--sp-3);
-    }
-
-    .page-header-sub {
-      font-family: var(--font-secondary);
-      font-size: 22px;
-      color: var(--text-dim);
-      margin-bottom: 0;
-    }
-
-    /* ── Section label strip ── */
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp-3);
-      font-family: var(--font-primary);
-      font-size: 0.55rem;
-      color: #000;
-      background: var(--accent-primary);
-      padding: var(--sp-2) var(--sp-4);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: var(--sp-5);
-    }
-
-    .section-label.pink { background: var(--accent-secondary); color: #fff; }
-    .section-label.gold { background: var(--accent-warn);      color: #000; }
-    .section-label.blue { background: var(--accent-tertiary);  color: #000; }
-    .section-label.dim  { background: #333; color: var(--text-dim); }
-
-    /* ── Intro card ── */
-    .intro-card {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-secondary);
-      box-shadow: var(--glow-pink);
-      padding: var(--sp-5) var(--sp-6);
-      margin-bottom: var(--sp-6);
-    }
-
-    .intro-card p {
-      font-family: var(--font-secondary);
-      font-size: 19px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .intro-card p + p { margin-top: var(--sp-3); }
-
-    /* ══════════════════════════════════════════
-       PLATFORM HUB — componente principal
-    ══════════════════════════════════════════ */
-    .platform-hub {
-      border: 4px solid var(--platform-color, var(--accent-primary));
-      background: var(--bg-card);
-      padding: 0;
-      margin-bottom: 3rem;
-      position: relative;
-      transition: box-shadow 0.3s;
-      overflow: hidden;
-    }
-
-    .platform-hub::before {
-      content: "";
-      display: block;
-      height: 6px;
-      background: var(--platform-color, var(--accent-primary));
-      width: 100%;
-    }
-
-    .platform-hub:hover {
-      box-shadow: 0 0 24px var(--platform-color, var(--accent-primary)),
-                  0 0 48px color-mix(in srgb,
-                  var(--platform-color, var(--accent-primary)) 30%, transparent);
-    }
-
-    .platform-hub-inner {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 0;
-    }
-
-    /* ── Platform identity (left column) ── */
-    .platform-identity {
-      border-right: 4px solid var(--platform-color, var(--accent-primary));
-      padding: 2rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      background: color-mix(in srgb,
-        var(--platform-color, var(--accent-primary)) 8%, var(--bg-card));
-      text-align: center;
-    }
-
-    .platform-icon {
-      font-size: 3rem;
-      line-height: 1;
-      filter: drop-shadow(0 0 8px var(--platform-color, var(--accent-primary)));
-    }
-
-    .platform-name {
-      font-family: var(--font-primary);
-      font-size: 0.55rem;
-      color: var(--platform-color, var(--accent-primary));
-      text-shadow: 0 0 8px var(--platform-color, var(--accent-primary));
-    }
-
-    .platform-handle {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text-dim);
-    }
-
-    /* ── Status badges ── */
-    .status-live {
-      background: var(--accent-primary);
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.35rem;
-      padding: 3px 8px;
-      animation: pixel-pulse 2s infinite;
-    }
-
-    .status-soon {
-      background: var(--accent-warn);
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.35rem;
-      padding: 3px 8px;
-    }
-
-    .status-wip {
-      background: var(--accent-secondary);
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.35rem;
-      padding: 3px 8px;
-    }
-
-    /* ── Platform content (right column) ── */
-    .platform-content {
-      padding: 2rem;
-    }
-
-    .platform-content-title {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--platform-color, var(--accent-primary));
-      margin-bottom: var(--sp-4);
-      display: block;
-      line-height: 1.5;
-    }
-
-    .platform-content p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    .platform-content p + p { margin-top: var(--sp-3); }
-
-    /* ── Content tags (qué encontrarás) ── */
-    .content-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-
-    .content-tag {
-      border: 2px solid var(--platform-color, var(--accent-primary));
-      color: var(--platform-color, var(--accent-primary));
-      font-family: var(--font-secondary);
-      font-size: 16px;
-      padding: 3px 10px;
-    }
-
-    /* ── Mini game row (itch.io) ── */
-    .mini-game-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-
-    .mini-game-card {
-      border: 2px solid var(--platform-color, #fa5c5c);
-      padding: 0.6rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-    }
-
-    .mini-game-title {
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      color: var(--platform-color, #fa5c5c);
-      line-height: 1.5;
-    }
-
-    .mini-game-tag {
-      font-family: var(--font-secondary);
-      font-size: 15px;
-      color: var(--accent-primary);
-    }
-
-    /* ── Twitch teaser box ── */
-    .teaser-box {
-      border: 4px solid var(--platform-color, #9147ff);
-      background: var(--bg);
-      padding: 1rem 1.5rem;
-      margin-top: 1.2rem;
-      position: relative;
-    }
-
-    .teaser-box::before {
-      content: "PRIMER DIRECTO ANUNCIADO";
-      position: absolute;
-      top: -13px;
-      left: 12px;
-      background: #9147ff;
-      color: #fff;
-      font-family: var(--font-primary);
-      font-size: 0.32rem;
-      padding: 2px 8px;
-    }
-
-    .teaser-box-content {
-      font-family: var(--font-primary);
-      font-size: 0.42rem;
-      color: #9147ff;
-      display: block;
-      margin-bottom: var(--sp-2);
-      line-height: 1.6;
-    }
-
-    .teaser-box p {
-      font-family: var(--font-secondary);
-      font-size: 16px;
-      color: var(--text-dim);
-      margin-top: var(--sp-2);
-    }
-
-    /* ── Contact hub (email — full width centered) ── */
-    .contact-hub {
-      border: 4px solid var(--accent-primary);
-      background: var(--bg-card);
-      padding: 3rem 2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow 0.2s;
-      margin-bottom: 3rem;
-    }
-
-    .contact-hub::before {
-      content: "";
-      display: block;
-      height: 6px;
-      background: var(--accent-primary);
-      width: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-
-    .contact-hub:hover { box-shadow: var(--glow-green); }
-
-    .contact-icon {
-      font-size: 2.5rem;
-      display: block;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 8px var(--accent-primary));
-    }
-
-    .contact-title {
-      font-family: var(--font-primary);
-      font-size: clamp(0.45rem, 1.5vw, 0.65rem);
-      color: var(--accent-primary);
-      text-shadow: var(--glow-green);
-      display: block;
-      margin-bottom: var(--sp-4);
-    }
-
-    .contact-hub p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text);
-      line-height: 1.7;
-      max-width: 600px;
-      margin: 0 auto var(--sp-4);
-    }
-
-    .contact-address {
-      font-family: var(--font-primary);
-      font-size: clamp(0.4rem, 1.2vw, 0.55rem);
-      color: var(--accent-primary);
-      text-shadow: 0 0 8px var(--accent-primary);
-      display: block;
-      margin: var(--sp-4) 0;
-      letter-spacing: 0.05em;
-    }
-
-    /* ── Quick links grid (bottom) ── */
-    .quick-links-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .quick-link {
-      border: 2px solid var(--link-color, var(--accent-primary));
-      padding: 1rem 0.5rem;
-      text-align: center;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      transition: box-shadow 0.2s, background 0.2s;
-      background: var(--bg-card);
-    }
-
-    .quick-link:hover {
-      background: var(--bg-surface);
-      box-shadow: 0 0 12px var(--link-color, var(--accent-primary));
-    }
-
-    .quick-link-icon {
-      font-size: 1.5rem;
-    }
-
-    .quick-link-name {
-      font-family: var(--font-primary);
-      font-size: 0.35rem;
-      color: var(--link-color, var(--accent-primary));
-    }
-
-    .quick-link-url {
-      font-family: var(--font-secondary);
-      font-size: 13px;
-      color: var(--text-dim);
-      word-break: break-all;
-    }
-
-    /* ── Stats row fix (contenido largo: @SanprietoG, PRÓXIMO) ── */
-    .stats-row .stat-box {
-      min-height: 110px;
-      height: auto;
-      padding: 1.2rem 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-sizing: border-box;
-      word-break: break-word;
-      overflow: visible;
-    }
-
-    .stats-row .stat-box .stat-value {
-      word-break: break-all;
-      white-space: normal;
-      text-align: center;
-      line-height: 1.3;
-    }
-
-    .stats-row .stat-box .stat-label {
-      white-space: normal;
-      text-align: center;
-      line-height: 1.4;
-      margin-top: 0.4rem;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .quick-links-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    @media (max-width: 768px) {
-      .platform-hub-inner {
-        grid-template-columns: 1fr;
-      }
-      .platform-identity {
-        border-right: none;
-        border-bottom: 4px solid var(--platform-color, var(--accent-primary));
-        padding: 1.5rem;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .quick-links-grid   { grid-template-columns: repeat(2, 1fr); }
-      .mini-game-row      { grid-template-columns: 1fr; }
-      .platform-content   { padding: var(--sp-4); }
-      .contact-hub        { padding: var(--sp-5) var(--sp-4); }
-      .intro-card         { padding: var(--sp-4); }
-    }
-
-    /* ── Footer legal ── */
-    .footer-legal {
-      margin-top: 1.5rem;
-      text-align: center;
-    }
-    .footer-copyright {
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-      color: var(--accent-primary);
-      margin-bottom: 0.8rem;
-    }
-    .footer-trademark {
-      font-family: var(--font-secondary);
-      font-size: 14px;
-      color: #555;
-      line-height: 1.5;
-      margin-bottom: 0.5rem;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .footer-notice {
-      font-family: var(--font-secondary);
-      font-size: 14px;
-      color: #444;
-      line-height: 1.5;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/social-hifi.css" />
   <link rel="canonical" href="https://freakonia.com/social.html">
 
 
@@ -509,7 +28,7 @@
   <meta property="og:site_name"    content="Freakonia">
   <meta property="og:url"          content="https://freakonia.com/social.html">
   <meta property="og:title"        content="Social — Freakonia">
-  <meta property="og:description"  content="YouTube, Twitch y Twitter/X. Todos los canales de Freakonia.">
+  <meta property="og:description"  content="La minicadena de Freakonia: gira el dial y sintoniza mi YouTube, X, Twitch, itch.io y el correo. Con emisoras piratas, doble pletina y un CD rayado.">
   <meta property="og:image"        content="https://freakonia.com/assets/img/freakonia_banner.jpg">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -519,7 +38,7 @@
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:site"        content="@SanprietoG">
   <meta name="twitter:title"       content="Social — Freakonia">
-  <meta name="twitter:description" content="YouTube, Twitch y Twitter/X. Todos los canales de Freakonia.">
+  <meta name="twitter:description" content="La minicadena de Freakonia: gira el dial y sintoniza mi YouTube, X, Twitch, itch.io y el correo. Con emisoras piratas, doble pletina y un CD rayado.">
   <meta name="twitter:image"       content="https://freakonia.com/assets/img/freakonia_banner.jpg">
 
 
@@ -529,435 +48,363 @@
   "@type": "WebPage",
   "name": "Social — Freakonia",
   "url": "https://freakonia.com/social.html",
-  "description": "Canal de YouTube, Twitter/X y todas las redes sociales de sanprieto (Freakonia). Vídeos, threads y contenido friki sin filtros.",
-  "author": { "@type": "Person", "name": "sanprieto", "url": "https://freakonia.com" },
+  "description": "Canal de YouTube, Twitter/X y todas las redes sociales de Karlete (Freakonia). Vídeos, threads y contenido friki sin filtros.",
+  "author": { "@type": "Person", "name": "Karlete", "url": "https://freakonia.com" },
   "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
 }
 </script>
 </head>
-<body>
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
+<body data-time="day" data-spot="9" class="boot">
 
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header-social">
-  <div class="container">
-    <p class="page-header-pre">📡 ENCUÉNTRAME EN LA RED</p>
-    <h1 class="page-header-title">📡 SOCIAL HUB</h1>
-    <p class="page-header-sub">"Hay que morir... Pero de risa!"</p>
-  </div>
+<header class="hud hifi-hud" aria-label="Marcador: el display de la minicadena">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell" title="La emisora que tienes puesta"><span class="lbl">📻 FM</span> <b class="val" id="h-fm">--.-</b></p>
+  <p class="hud-cell" title="El volumen (va hasta el 11)"><span class="lbl">🔊 Vol</span> <i class="vbar" id="h-vbar" aria-hidden="true"></i> <b class="val" id="h-vol">4</b></p>
+  <p class="hud-cell" title="Oyentes: explorar y trastear te da audiencia"><span class="lbl">👂 Oyentes</span> <b class="val" id="h-fans">0</b></p>
+  <p class="hud-cell" title="Emisoras piratas encontradas"><span class="lbl">🏴 Piratas</span> <b class="val" id="h-pir">0/8</b></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 
-<main>
+<nav class="remote" id="rail" aria-label="El mando a distancia: capítulos">
+  <p class="rm-ir" aria-hidden="true"></p>
+  <a class="rail-top" href="#cadena" title="Volver al principio"><b>⏏</b><span>Al principio</span></a>
+  <ol><li><a href="#emisoras"><b>1</b><span>La guía de emisoras</span></a></li><li><a href="#pletina"><b>2</b><span>La doble pletina</span></a></li><li><a href="#cds"><b>3</b><span>El cargador de CD</span></a></li><li><a href="#dedicatorias"><b>4</b><span>Dedicatorias</span></a></li><li><a href="#trasera"><b>5</b><span>La parte de atrás</span></a></li></ol>
+  <p class="rm-brand" aria-hidden="true">FK</p>
+</nav>
 
-  <!-- ─── Stats overview ──────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-    <div class="container">
-      <div class="stats-row">
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-primary);text-shadow:var(--glow-green);">5</span>
-          <span class="stat-label">Plataformas activas</span>
+<main id="main">
+
+  <!-- ═══ LA MINICADENA ══════════════════════════════════════════════════ -->
+  <section class="hero" id="cadena" aria-labelledby="t-cad">
+    <div class="plate">
+      <p class="pl-k">📡 Social · El objeto 9 del cuarto</p>
+      <h1 id="t-cad">La minicadena</h1>
+      <p class="pl-lead">Mi minicadena de tres pisos: doble pletina, ecualizador y un CD rayado que solo suena en la pista 3. Si la enciendes, sale todo lo que comparto por ahí. A todo volumen.</p>
+      <p class="pl-tip">Dale a <b>▶ Darle al play</b> y gira el dial. Entre emisora y emisora hay ruido… y alguna emisora pirata que no sale en la guía.</p>
+    </div>
+
+    <div class="hifi" id="hifi">
+      <div class="spk l" aria-hidden="true"><canvas id="spk-l" width="40" height="72"></canvas></div>
+      <div class="tower">
+        <div class="unit u-cd">
+          <p class="brand">FREAKSONIC <span>FK-3000 · 3 Disc Changer</span></p>
+          <div class="cd-row">
+            <button type="button" class="cd-win" id="cd-win" title="El cargador de CD"><canvas id="carousel-mini" width="72" height="20" aria-hidden="true"></canvas><span class="sr">Ir al cargador de CD</span></button>
+            <p class="u-btns" role="group" aria-label="Discos"><button type="button" class="key disc-k" data-disc="0">1</button><button type="button" class="key disc-k" data-disc="1">2</button><button type="button" class="key disc-k" data-disc="2">3</button></p>
+          </div>
         </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--text-bright);font-size:clamp(0.5rem,1.2vw,0.7rem);">@SanprietoG</span>
-          <span class="stat-label">En X / Twitter</span>
+        <div class="unit u-tuner">
+          <div class="vfd" id="vfd">
+            <p class="vfd-top"><span class="vfd-band" id="vfd-band">FM</span> <b class="vfd-f" id="vfd-f">--.-</b> <span class="vfd-mhz">MHz</span> <span class="vfd-ind" id="vfd-st">STEREO</span> <span class="vfd-ind" id="vfd-tune">TUNED</span></p>
+            <p class="vfd-m"><span id="vfd-m">— APAGADA —</span></p>
+            <canvas id="eq" width="64" height="16" aria-hidden="true"></canvas>
+          </div>
+          <div class="dial">
+            <p class="scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></p>
+            <label class="sr" for="fm">Dial de la radio (FM)</label>
+            <input type="range" id="fm" min="875" max="1080" step="1" value="875" aria-valuetext="87.5 MHz">
+          </div>
+          <p class="u-btns tuner-k"><button type="button" class="key" id="seek-d" title="Buscar la emisora anterior">◄◄ Seek</button><button type="button" class="key power" id="power" aria-pressed="false">▶ Darle al play</button><button type="button" class="key" id="seek-u" title="Buscar la emisora siguiente">Seek ►►</button></p>
+          <p class="vol"><label for="vol">Volume</label> <input type="range" id="vol" min="0" max="11" step="1" value="4"> <span class="vol-n" id="vol-n">4</span></p>
         </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">2025</span>
-          <span class="stat-label">Año de relanzamiento</span>
+        <div class="unit u-tape">
+          <button type="button" class="deck" id="deck-a" title="La pletina A"><canvas id="mini-a" width="48" height="24" aria-hidden="true"></canvas><span>Deck A · Rec</span></button>
+          <button type="button" class="deck" id="deck-b" title="La pletina B"><canvas id="mini-b" width="48" height="24" aria-hidden="true"></canvas><span>Deck B · Play</span></button>
         </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:#fa5c5c;">UNITY</span>
-          <span class="stat-label">Juegos en itch.io</span>
+      </div>
+      <div class="spk r" aria-hidden="true"><canvas id="spk-r" width="40" height="72"></canvas></div>
+    </div>
+
+    <aside class="onair" id="onair" aria-live="polite">
+      <p class="oa-k" id="oa-k">📻 En antena</p>
+      <p class="oa-t" id="oa-t">La cadena está apagada.</p>
+      <p class="oa-p" id="oa-p">Dale al botón de encendido. O pulsa «Sintonizar» en cualquier emisora de la guía.</p>
+      <p class="oa-l" id="oa-l"></p>
+    </aside>
+  </section>
+
+  <!-- ═══ 1 · LA GUÍA DE EMISORAS ═════════════════════════════════════════ -->
+  <section class="part" id="emisoras" aria-labelledby="t-emi">
+    <header class="p-head"><p class="p-k">📻 1 · La parrilla</p><h2 id="t-emi">La guía de emisoras</h2></header>
+    <div class="guide">
+      <p class="g-intro">Llevo años creando cosas en silencio: juegos, opiniones, recuerdos de frikismo sin filtro. Esta web es el centro de todo, pero el contenido vive repartido por el dial. Aquí tienes mis cinco emisoras: sintonízame donde quieras. O en todas. No me quejo.</p>
+      <div class="stations">
+      <article class="station st-x" id="st-x" data-f="91.3" data-id="x">
+        <header class="st-h">
+          <p class="st-f"><b>91.3</b> <span>FM</span></p>
+          <div class="st-t"><h3>Radio Tuit</h3><p class="st-net">X / Twitter · <span>@SanprietoG</span></p></div>
+          <p class="stamp live">● En antena</p>
+        </header>
+        <p class="st-slogan">Pensamientos en 280 caracteres</p>
+        <p>X es mi red de ruido blanco productivo. Por ahí suelto lo que no da para un vídeo pero sí para un tuit: actualizaciones de los juegos que estoy desarrollando en Unity, memes del LoL que solo entiende quien ha sufrido la Grieta del Invocador, cositas de gaming retro y la nostalgia de los 90 que a veces no puedo evitar.</p>
+        <p>Sin algoritmo de por medio, sin producción, sin guion. Solo lo que pienso en el momento. El formato más honesto. Por eso es la única emisora del dial que se oye con ruido a propósito.</p>
+        <p class="st-k">// Suena</p>
+        <ul class="chips"><li>🎮 GameDev</li><li>😂 Memes LoL</li><li>👾 Gaming</li><li>📟 Nostalgia 90s</li><li>🔧 Unity dev</li></ul>
+        
+        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="91.3">📻 Sintonizar</button> <a class="fk-btn" href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer">✖ Seguir en X ↗</a></p>
+      </article>
+      <article class="station st-yt" id="st-yt" data-f="95.0" data-id="yt">
+        <header class="st-h">
+          <p class="st-f"><b>95.0</b> <span>FM</span></p>
+          <div class="st-t"><h3>Play FM</h3><p class="st-net">YouTube · <span>@sanprieto</span></p></div>
+          <p class="stamp soon">◐ Relanzando</p>
+        </header>
+        <p class="st-slogan">El canal generalista. De vuelta</p>
+        <p>Tengo un canal de YouTube desde hace tiempo, pero ha estado bastante dormido. Eso está a punto de cambiar. Con la web ya en marcha, el plan es subir contenido friki variado de verdad: gaming, gamedev, nostalgia, análisis sin pretensiones y todo lo que surja.</p>
+        <p>Es el canal generalista: todo lo que no cabe en un formato concreto acaba aquí. Suscríbete antes de que empiece a subir: así luego puedes decir que estabas desde el principio.</p>
+        <p class="st-k">// Suena</p>
+        <ul class="chips"><li>🎮 Gaming</li><li>👾 GameDev</li><li>📼 Nostalgia</li><li>🎲 Frikismo</li><li>🔜 Próximamente</li></ul>
+        
+        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="95.0">📻 Sintonizar</button> <a class="fk-btn" href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer">▶ Ver el canal ↗</a></p>
+      </article>
+      <article class="station st-itch" id="st-itch" data-f="98.4" data-id="itch">
+        <header class="st-h">
+          <p class="st-f"><b>98.4</b> <span>FM</span></p>
+          <div class="st-t"><h3>Itch FM</h3><p class="st-net">itch.io · <span>sanprieto.itch.io</span></p></div>
+          <p class="stamp live">● 2 juegos</p>
+        </header>
+        <p class="st-slogan">Mis juegos, hechos en Unity</p>
+        <p>Itch.io es donde viven los juegos que he hecho. Dos publicados hasta ahora, <em>Samurai Kitchen</em> y <em>Stars Lander</em>, y <em>Fallen Valkyrie</em> en desarrollo. Todos hechos desde cero en Unity: aprendiendo, rompiendo cosas, arreglándolas y publicando igual.</p>
+        <p>Pásate, juega y, si algo te gusta, un comentario vale más que mil descargas para seguir motivado. Están los dos en el cargador de CD de aquí abajo.</p>
+        <p class="st-k">// Suena</p>
+        <ul class="chips"><li>🍣 Samurai Kitchen</li><li>🚀 Stars Lander</li><li>🗡 Fallen Valkyrie (en obras)</li><li>🔧 Unity</li><li>👾 Indie</li></ul>
+        
+        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="98.4">📻 Sintonizar</button> <a class="fk-btn" href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer">🕹 Ver mis juegos ↗</a></p>
+      </article>
+      <article class="station st-tw" id="st-tw" data-f="101.1" data-id="tw">
+        <header class="st-h">
+          <p class="st-f"><b>101.1</b> <span>FM</span></p>
+          <div class="st-t"><h3>Directo FM</h3><p class="st-net">Twitch · <span>twitch.tv/sanprieto</span></p></div>
+          <p class="stamp test">▲ Emisión en pruebas</p>
+        </header>
+        <p class="st-slogan">Directos. Arrancando en breve</p>
+        <p>Twitch es el siguiente paso. Todavía no he hecho ningún directo, pero el plan está claro: en cuanto la web esté publicada, empiezo. Por eso en el dial solo se oye la carta de ajuste: «piiiiii».</p>
+        <p>Sígueme ya para que te avise cuando arranque. No te quiero perder cuando pulse por primera vez el botón de «Ir en directo». Lo que salga en directo acabará también en YouTube: para eso está la doble pletina.</p>
+        <p class="st-k">// Suena</p>
+        <ul class="chips"><li>🔜 Próximamente</li><li>🎮 FFVII con mods</li><li>📜 Retraducción</li><li>🎙 Directos</li><li>📼 → YouTube</li></ul>
+        <div class="jcard"><p class="jc-k">Primer directo anunciado</p><p class="jc-t">🎮 Final Fantasy VII · versión con mods + retraducción</p><p class="jc-q">«El clásico de clásicos. Como debe jugarse. Completo.»</p></div>
+        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="101.1">📻 Sintonizar</button> <a class="fk-btn" href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer">🎙 Seguir en Twitch ↗</a></p>
+      </article>
+      <article class="station st-mail" id="st-mail" data-f="104.6" data-id="mail">
+        <header class="st-h">
+          <p class="st-f"><b>104.6</b> <span>FM</span></p>
+          <div class="st-t"><h3>Línea directa</h3><p class="st-net">Correo · <span>sanprietogamer@gmail.com</span></p></div>
+          <p class="stamp live">● Leo todo</p>
+        </header>
+        <p class="st-slogan">Llama a la radio (por escrito)</p>
+        <p>¿Tienes algo que decirme? ¿Una colaboración, una pregunta sobre los juegos, feedback o simplemente quieres hablar de frikismo? Escríbeme. Leo todos los mensajes.</p>
+        <p>Y si quieres hacerlo como en la radio de antes, más abajo puedes escribir una dedicatoria con canción incluida. La leo en antena. Bueno, la lee tu navegador.</p>
+        <p class="st-k">// Suena</p>
+        <ul class="chips"><li>🤝 Colaboraciones</li><li>🎮 Dudas de los juegos</li><li>💬 Feedback</li><li>🎲 Frikismo</li></ul>
+        
+        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="104.6">📻 Sintonizar</button> <a class="fk-btn" href="mailto:sanprietogamer@gmail.com">✉ Escribirme</a> <a class="fk-btn fk-btn--ghost" href="#dedicatorias">💌 Dedicatoria</a></p>
+      </article>
+      </div>
+    </div>
+    <div class="pirates">
+      <div class="pir-h"><h3>🏴 Emisoras piratas</h3><p>No salen en la guía y el «Seek» se las salta. Se encuentran girando el dial a mano. Cada una emite desde otro rincón del cuarto. Llevas <b id="pir-n">0</b> de 8.</p></div>
+      <ol class="pir-list" id="pir-list"></ol>
+    </div>
+  </section>
+
+  <!-- ═══ 2 · LA DOBLE PLETINA ════════════════════════════════════════════ -->
+  <section class="part" id="pletina" aria-labelledby="t-ple">
+    <header class="p-head"><p class="p-k">📼 2 · Twitch → YouTube</p><h2 id="t-ple">La doble pletina</h2></header>
+    <div class="tapes">
+      <div class="deckbox">
+        <canvas id="decks" width="192" height="88" role="img" aria-label="La doble pletina: la cinta A graba los directos y la B guarda las copias para YouTube"></canvas>
+        <p class="counter" aria-hidden="true">TAPE COUNTER <b id="counter">000</b></p>
+        <p class="tp-btns" role="group" aria-label="Mandos de la pletina"><button type="button" class="key rec" id="t-rec">● Rec</button><button type="button" class="key" id="t-play">▶ Play</button><button type="button" class="key" id="t-rew">◄◄ Rew</button><button type="button" class="key" id="t-dub">⏩ Copia a alta velocidad</button><button type="button" class="key" id="t-stop">■ Stop</button></p>
+        <p class="tp-pen" id="tp-pen" hidden><button type="button" class="fk-btn" id="pen">✏ Rebobinar con el boli</button> <span id="pen-n"></span></p>
+        <p class="tp-out" id="tp-out" aria-live="polite">Cinta A: virgen (aún no he hecho ningún directo). Cinta B: la del canal, esperando copias.</p>
+      </div>
+      <div class="tape-txt">
+        <div class="cass-label a">
+          <p class="cl-k">Cara A · Twitch</p>
+          <h3>Los directos (grabando… pronto)</h3>
+          <p>La pletina A es Twitch: lo que pase en directo, sin cortes y sin repetir tomas. Todavía está virgen, como la cinta recién sacada del celofán.</p>
+          <p>El primer directo ya tiene juego: <strong>Final Fantasy VII</strong> con mods y retraducción. El clásico de clásicos, como debe jugarse. Completo.</p>
         </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:#9147ff;">PRÓXIMO</span>
-          <span class="stat-label">Directo en Twitch</span>
+        <div class="cass-label b">
+          <p class="cl-k">Cara B · YouTube</p>
+          <h3>Las copias (para el canal)</h3>
+          <p>La pletina B es YouTube: lo mejor de los directos, copiado a alta velocidad, más los vídeos de siempre del canal generalista. Como hacíamos con las cintas de los amigos, pero legal.</p>
+          <p>Y si la cinta se engancha, se rebobina con un boli. Así se ha hecho toda la vida.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ─── Intro ────────────────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-6); padding-bottom: var(--sp-5);">
-    <div class="container">
-      <div class="intro-card reveal">
-        <p>
-          Llevo años creando cosas en silencio: juegos, opiniones, recuerdos de frikismo
-          sin filtro. Esta web es el hub central, pero el contenido vive repartido por la red.
+  <!-- ═══ 3 · EL CARGADOR DE CD ═══════════════════════════════════════════ -->
+  <section class="part" id="cds" aria-labelledby="t-cds">
+    <header class="p-head"><p class="p-k">💿 3 · itch.io y algo más</p><h2 id="t-cds">El cargador de tres CD</h2></header>
+    <div class="changer">
+      <div class="tray">
+        <canvas id="carousel" width="128" height="72" role="img" aria-label="La bandeja giratoria con tres discos"></canvas>
+        <p class="tray-k" role="tablist" aria-label="Elige disco">
+          <button type="button" role="tab" class="key disc-b" id="disc-0" data-disc="0" aria-selected="true" aria-controls="bk-0">💿 1</button><button type="button" role="tab" class="key disc-b" id="disc-1" data-disc="1" aria-selected="false" aria-controls="bk-1">💿 2</button><button type="button" role="tab" class="key disc-b" id="disc-2" data-disc="2" aria-selected="false" aria-controls="bk-2">💿 3</button>
         </p>
-        <p>
-          Aquí tienes todos mis rincones digitales — desde los juegos que publico en itch.io
-          hasta el canal de YouTube que voy a resucitar con energía renovada, pasando por X
-          para las reflexiones breves y Twitch, que está a punto de arrancar.
-        </p>
-        <p>
-          Sígueme donde quieras. O en todos. No me quejo.
-        </p>
+        <p class="tray-d" id="tray-d" aria-live="polite">DISC 1 · TRACK 01</p>
+      </div>
+      <div class="booklets">
+        <article class="booklet" id="bk-0" role="tabpanel" aria-labelledby="disc-0">
+          <figure class="bk-cover"><img class="px" data-pw="160" src="assets/img/social/samurai_kitchen.webp" alt="Samurai Kitchen: el menú principal con el cocinero y las cajas de ingredientes" width="480" height="269" loading="lazy"></figure>
+          <div class="bk-txt">
+            <p class="bk-k">Disco 1 · Publicado ✓</p>
+            <h3>🍣 Samurai Kitchen</h3>
+            <p>Un pequeño simulador de cocina en 3D: muévete por la cocina, coge los ingredientes de las cajas y prepara platos de sushi.</p>
+            <p class="bk-m">Unity · 3D · PC / Web</p>
+            <p><a class="fk-btn" href="https://sanprieto.itch.io/samurai-kitchen" target="_blank" rel="noopener noreferrer">🎮 Jugar en itch.io ↗</a></p>
+          </div>
+        </article>
+        <article class="booklet" id="bk-1" role="tabpanel" aria-labelledby="disc-1">
+          <figure class="bk-cover"><img class="px" data-pw="160" src="assets/img/social/stars_lander.webp" alt="Stars Lander: la nave volando entre rocas, con estrellas y la barra de energía" width="480" height="228" loading="lazy"></figure>
+          <div class="bk-txt">
+            <p class="bk-k">Disco 2 · Publicado ✓</p>
+            <h3>🚀 Stars Lander</h3>
+            <p>Un juego de naves de habilidad en 2D de inspiración retro. Pilota entre las rocas, recoge las estrellas y vigila la energía para no acabar convertido en chatarra espacial.</p>
+            <p class="bk-m">Unity · 2D · PC / Web</p>
+            <p><a class="fk-btn" href="https://sanprieto.itch.io/starslander" target="_blank" rel="noopener noreferrer">🎮 Jugar en itch.io ↗</a></p>
+          </div>
+        </article>
+        <article class="booklet cdr" id="bk-2" role="tabpanel" aria-labelledby="disc-2">
+          <div class="bk-txt">
+            <p class="bk-k">Disco 3 · CD-R grabado en casa · Rayado</p>
+            <h3>Freakonia · Grandes éxitos</h3>
+            <p>El recopilatorio del cuarto, una pista por rincón. Escrito con rotulador y rayado de tanto usarlo: elijas la que elijas, salta a la pista 3. Dicen que con un golpe en el sitio justo se arregla.</p>
+            <ol class="tracks" id="tracks">
+              <li><a href="gaming.html" data-n="1"><span class="tn">01</span><span class="tt">La tele y la consola</span><span class="ts">Gaming</span><span class="td">4:12</span></a></li>
+              <li><a href="esports.html" data-n="2"><span class="tn">02</span><span class="tt">La partida</span><span class="ts">Esports</span><span class="td">3:58</span></a></li>
+              <li class="here"><a href="social.html" data-n="3"><span class="tn">03</span><span class="tt">La minicadena</span><span class="ts">Social (esta)</span><span class="td">∞</span></a></li>
+              <li><a href="nba.html" data-n="4"><span class="tn">04</span><span class="tt">La pista</span><span class="ts">NBA</span><span class="td">2:24</span></a></li>
+              <li><a href="got.html" data-n="5"><span class="tn">05</span><span class="tt">La estantería</span><span class="ts">Juego de Tronos</span><span class="td">8:00</span></a></li>
+              <li><a href="warhammer.html" data-n="6"><span class="tn">06</span><span class="tt">La mesa de pintar</span><span class="ts">Warhammer</span><span class="td">5:06</span></a></li>
+              <li><a href="magic.html" data-n="7"><span class="tn">07</span><span class="tt">La carpeta</span><span class="ts">Magic</span><span class="td">1:93</span></a></li>
+              <li><a href="rol.html" data-n="8"><span class="tn">08</span><span class="tt">La mesa de rol</span><span class="ts">Rol</span><span class="td">3:20</span></a></li>
+              <li><a href="gamedev.html" data-n="9"><span class="tn">09</span><span class="tt">Freakonia OS</span><span class="ts">GameDev</span><span class="td">6:40</span></a></li>
+              <li><a href="news.html" data-n="10"><span class="tn">10</span><span class="tt">El corcho</span><span class="ts">Noticias</span><span class="td">3:03</span></a></li>
+              <li><a href="quiz.html" data-n="11"><span class="tn">11</span><span class="tt">El póster del caballero</span><span class="ts">Quiz retro</span><span class="td">2:05</span></a></li>
+              <li><a href="universo.html" data-n="12"><span class="tn">12</span><span class="tt">La ventana</span><span class="ts">Universo (pista oculta)</span><span class="td">?:??</span></a></li>
+            </ol>
+            <p class="hit" id="hit-wrap" hidden><button type="button" class="fk-btn" id="hit">👊 Darle un golpe a la cadena</button></p>
+          </div>
+        </article>
+        <p class="disc4">💿 ¿Y el disco 4? No cabe: <a href="gamedev.html">Fallen Valkyrie</a> sigue en el estudio de grabación.</p>
       </div>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       PLATAFORMAS
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-    <div class="container">
-
-      <div class="section-label">📡 MIS PLATAFORMAS</div>
-      <h2 class="section-title" style="color:var(--accent-primary);text-shadow:var(--glow-green);">DÓNDE ENCONTRARME</h2>
-
-      <!-- ── 1. YOUTUBE ─────────────────────────────────────────────────── -->
-      <div class="platform-hub reveal" style="--platform-color: #ff0000;">
-        <div class="platform-hub-inner">
-          <div class="platform-identity">
-            <span class="platform-icon">▶</span>
-            <span class="platform-name">YOUTUBE</span>
-            <span class="platform-handle">@sanprieto</span>
-            <span class="platform-handle" style="font-size:15px;">youtube.com/@sanprieto</span>
-            <span class="status-wip">RELANZANDO</span>
-            <a href="https://www.youtube.com/@sanprieto"
-               class="btn btn-pink btn-small"
-               target="_blank" rel="noopener noreferrer">▶ VER CANAL</a>
-          </div>
-          <div class="platform-content">
-            <span class="platform-content-title">CANAL GAMING — DE VUELTA</span>
-            <p>
-              Tengo un canal de YouTube desde hace tiempo, pero ha estado bastante dormido.
-              Eso está a punto de cambiar. Con la web ya en marcha, el plan es empezar a subir
-              contenido friki variado de verdad: gaming, gamedev, nostalgia, análisis sin
-              pretensiones y todo lo que surja.
-            </p>
-            <p>
-              Es el canal generalista: todo lo que no cabe en un formato específico acaba aquí.
-              Suscríbete antes de que empiece a subir — así luego puedes decir que estabas
-              desde el principio.
-            </p>
-            <div class="content-tags stagger">
-              <span class="content-tag">🎮 Gaming</span>
-              <span class="content-tag">👾 GameDev</span>
-              <span class="content-tag">📼 Nostalgia</span>
-              <span class="content-tag">🎲 Frikismo</span>
-              <span class="content-tag">🔜 Próximamente</span>
-            </div>
-          </div>
+  <!-- ═══ 4 · DEDICATORIAS ════════════════════════════════════════════════ -->
+  <section class="part" id="dedicatorias" aria-labelledby="t-ded">
+    <header class="p-head"><p class="p-k">✉ 4 · Línea directa</p><h2 id="t-ded">Dedicatorias y contestador</h2></header>
+    <div class="ded">
+      <form class="ded-form" id="ded-form" autocomplete="off">
+        <p class="who">// Como en la radio de antes</p>
+        <p>Escribe tu dedicatoria, elige canción y la leo en antena. Si quieres que me llegue de verdad, mándamela por correo: se abre tu programa de correo con todo escrito y la envías tú. Aquí no se guarda nada.</p>
+        <p class="f"><label for="d-from">De parte de</label><input id="d-from" maxlength="40" placeholder="Tu nombre o tu nick"></p>
+        <p class="f"><label for="d-to">Para</label><input id="d-to" maxlength="40" value="Karlete"></p>
+        <p class="f"><label for="d-song">Que suene</label><select id="d-song"><option>La tele y la consola</option><option>La partida</option><option>La minicadena</option><option>La pista</option><option>La estantería</option><option>La mesa de pintar</option><option>La carpeta</option><option>La mesa de rol</option><option>Freakonia OS</option><option>El corcho</option><option>El póster del caballero</option><option>La ventana</option></select></p>
+        <p class="f"><label for="d-msg">El mensaje</label><textarea id="d-msg" rows="3" maxlength="280" placeholder="Para el que me dejó el Final Fantasy VII y nunca se lo devolví…"></textarea></p>
+        <p class="ded-btns"><button type="submit" class="fk-btn" id="d-air">📻 Leerla en antena</button> <a class="fk-btn fk-btn--ghost" id="d-mail" href="mailto:sanprietogamer@gmail.com">✉ Mandármela de verdad</a></p>
+        <p class="vfd ded-vfd" aria-live="polite"><span id="d-vfd">FREAKONIA FM · DEDICATORIAS · 104.6</span></p>
+      </form>
+      <div class="phone">
+        <div class="am" id="am">
+          <p class="am-k">Contestador automático</p>
+          <p class="am-led" id="am-led" aria-hidden="true">1</p>
+          <p class="am-btns"><button type="button" class="key" id="am-play">▶ Escuchar mensajes</button></p>
+          <p class="am-out" id="am-out" aria-live="polite">Tienes 1 mensaje nuevo.</p>
+        </div>
+        <div class="fk-note mailnote">
+          <p>✉ <strong>sanprietogamer@gmail.com</strong></p>
+          <p>Colaboraciones, dudas de los juegos, feedback o frikismo. Contesto a todo. A veces tarde, pero contesto.</p>
         </div>
       </div>
-
-      <!-- ── 2. X / TWITTER ────────────────────────────────────────────── -->
-      <div class="platform-hub reveal" style="--platform-color: #ffffff;">
-        <div class="platform-hub-inner">
-          <div class="platform-identity">
-            <span class="platform-icon">✖</span>
-            <span class="platform-name">X / TWITTER</span>
-            <span class="platform-handle">@SanprietoG</span>
-            <span class="platform-handle" style="font-size:15px;">x.com/SanprietoG</span>
-            <span class="status-live">● ACTIVO</span>
-            <a href="https://x.com/SanprietoG"
-               class="btn btn-small"
-               target="_blank" rel="noopener noreferrer">➜ SEGUIR EN X</a>
-          </div>
-          <div class="platform-content">
-            <span class="platform-content-title">PENSAMIENTOS EN 280 CARACTERES</span>
-            <p>
-              X es mi red de ruido blanco productivo. Por ahí suelto lo que no da para un vídeo
-              pero sí para un tuit: actualizaciones de los juegos que estoy desarrollando en Unity,
-              memes del LoL que solo entiende quien ha sufrido el Abismo del Invocador, cositas de
-              gaming retro y la nostalgia de los 90 que a veces no puedo evitar.
-            </p>
-            <p>
-              Sin algoritmo de por medio, sin producción, sin guión. Solo lo que pienso en el
-              momento. El formato más honesto.
-            </p>
-            <div class="content-tags stagger">
-              <span class="content-tag">🎮 GameDev</span>
-              <span class="content-tag">😂 Memes LoL</span>
-              <span class="content-tag">👾 Gaming</span>
-              <span class="content-tag">📟 Nostalgia 90s</span>
-              <span class="content-tag">🔧 Unity dev</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 3. ITCH.IO ─────────────────────────────────────────────────── -->
-      <div class="platform-hub reveal" style="--platform-color: #fa5c5c;">
-        <div class="platform-hub-inner">
-          <div class="platform-identity">
-            <span class="platform-icon">🕹</span>
-            <span class="platform-name">ITCH.IO</span>
-            <span class="platform-handle">sanprieto.itch.io</span>
-            <span class="platform-handle" style="font-size:15px;">sanprieto.itch.io</span>
-            <span class="status-live">● 2 PUBLICADOS</span>
-            <a href="https://sanprieto.itch.io/"
-               class="btn btn-pink btn-small"
-               target="_blank" rel="noopener noreferrer">🕹 VER JUEGOS</a>
-          </div>
-          <div class="platform-content">
-            <span class="platform-content-title">MIS JUEGOS — HECHOS EN UNITY</span>
-            <p>
-              Itch.io es donde viven los juegos que he creado. Dos publicados hasta ahora
-              —Samurai Kitchen y Stars Lander— y Fallen Valkyrie en desarrollo activo. Todos
-              hechos desde cero en Unity 2D, aprendiendo, rompiendo cosas, arreglándolas
-              y publicando igual.
-            </p>
-            <p>
-              Pásate, juega, y si algo te gusta, un comentario vale más que mil descargas
-              para seguir motivado.
-            </p>
-            <div class="content-tags stagger">
-              <span class="content-tag">⚔️ Samurai Kitchen</span>
-              <span class="content-tag">🚀 Stars Lander</span>
-              <span class="content-tag">🏰 Fallen Valkyrie WIP</span>
-              <span class="content-tag">🔧 Unity 2D</span>
-              <span class="content-tag">👾 Indie</span>
-            </div>
-            <div class="mini-game-row">
-              <div class="mini-game-card">
-                <span class="mini-game-title">SAMURAI KITCHEN</span>
-                <span class="mini-game-tag">Publicado ✓</span>
-              </div>
-              <div class="mini-game-card">
-                <span class="mini-game-title">STARS LANDER</span>
-                <span class="mini-game-tag">Publicado ✓</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 4. TWITCH ──────────────────────────────────────────────────── -->
-      <div class="platform-hub reveal" style="--platform-color: #9147ff;">
-        <div class="platform-hub-inner">
-          <div class="platform-identity">
-            <span class="platform-icon">🎙</span>
-            <span class="platform-name">TWITCH</span>
-            <span class="platform-handle">sanprieto</span>
-            <span class="platform-handle" style="font-size:15px;">twitch.tv/sanprieto</span>
-            <span class="status-soon">⏳ MUY PRONTO</span>
-            <a href="https://www.twitch.tv/sanprieto"
-               class="btn btn-blue btn-small"
-               target="_blank" rel="noopener noreferrer">📺 VER CANAL</a>
-          </div>
-          <div class="platform-content">
-            <span class="platform-content-title">DIRECTOS — ARRANCANDO EN BREVE</span>
-            <p>
-              Twitch es el siguiente paso. Todavía no he hecho ningún directo, pero el plan
-              está claro: en cuanto la web esté publicada, empiezo.
-            </p>
-            <p>
-              Sígueme en Twitch ya para que te avise cuando arranque. No te quiero perder
-              cuando pulse el botón de "Ir en directo" por primera vez.
-            </p>
-            <div class="content-tags stagger">
-              <span class="content-tag" style="--platform-color:#9147ff;">🔜 Próximamente</span>
-              <span class="content-tag" style="--platform-color:#9147ff;">🎮 FFVII con mods</span>
-              <span class="content-tag" style="--platform-color:#9147ff;">📜 Retradución</span>
-              <span class="content-tag" style="--platform-color:#9147ff;">🎙 Directos</span>
-              <span class="content-tag" style="--platform-color:#9147ff;">📼 → YouTube</span>
-            </div>
-            <div class="teaser-box">
-              <span class="teaser-box-content">🎮 FINAL FANTASY VII — VERSIÓN MODS + RETRADUCIÓN</span>
-              <p>"El clásico de clásicos. Como debe jugarse. Completo."</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ── 5. EMAIL / CONTACTO ──────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label">✉ CONTACTO DIRECTO</div>
-      <h2 class="section-title" style="color:var(--accent-primary);text-shadow:var(--glow-green);">¿TIENES ALGO QUE DECIRME?</h2>
-
-      <div class="contact-hub reveal">
-        <span class="contact-icon">✉</span>
-        <span class="contact-title">EMAIL — LÍNEA DIRECTA</span>
-        <p>
-          ¿Tienes algo que decirme? ¿Una colaboración, una pregunta sobre los juegos,
-          feedback, o simplemente quieres hablar de frikismo? Escríbeme. Leo todos
-          los mensajes.
-        </p>
-        <span class="contact-address">sanprietogamer@gmail.com</span>
-        <a href="mailto:sanprietogamer@gmail.com" class="btn" style="font-size:0.45rem;">✉ ESCRIBIR UN EMAIL</a>
+  <!-- ═══ 5 · LA PARTE DE ATRÁS ═══════════════════════════════════════════ -->
+  <section class="part" id="trasera" aria-labelledby="t-tra">
+    <header class="p-head"><p class="p-k">🔌 5 · Cables, pegatinas y una percha</p><h2 id="t-tra">La parte de atrás</h2></header>
+    <div class="back">
+      <div class="backplate">
+        <p class="bp-warn">⚠ No abrir. Riesgo de nostalgia. Sin piezas reparables por el usuario (salvo con un golpe).</p>
+        <p class="bp-ser">FREAKSONIC FK-3000 · Nº de serie FK-0009 · Fabricado en el cuarto</p>
+        <p class="bp-ant">📡 Antena FM: una percha doblada. Coge mejor que la original.</p>
       </div>
-
+      <div class="sticker">
+        <h3>Todas mis emisoras (la pegatina)</h3>
+        <ul class="links">
+          <li><a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer"><b>▶ YouTube</b><span>youtube.com/@sanprieto</span></a></li>
+          <li><a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer"><b>✖ X / Twitter</b><span>x.com/SanprietoG</span></a></li>
+          <li><a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer"><b>🕹 itch.io</b><span>sanprieto.itch.io</span></a></li>
+          <li><a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer"><b>🎙 Twitch</b><span>twitch.tv/sanprieto</span></a></li>
+          <li><a href="mailto:sanprietogamer@gmail.com"><b>✉ Correo</b><span>sanprietogamer@gmail.com</span></a></li>
+        </ul>
+      </div>
     </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN FINAL — TODOS LOS LINKS EN UN VISTAZO
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" style="padding-top: var(--sp-6); padding-bottom: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label dim">⚡ ACCESO RÁPIDO</div>
-      <h2 class="section-title" style="color:var(--accent-primary);text-shadow:var(--glow-green);">TODOS LOS LINKS</h2>
-
-      <div class="quick-links-grid stagger">
-        <a class="quick-link reveal"
-           href="https://www.youtube.com/@sanprieto"
-           target="_blank" rel="noopener noreferrer"
-           style="--link-color: #ff0000;">
-          <span class="quick-link-icon">▶</span>
-          <span class="quick-link-name">YOUTUBE</span>
-          <span class="quick-link-url">youtube.com/@sanprieto</span>
-        </a>
-        <a class="quick-link reveal"
-           href="https://x.com/SanprietoG"
-           target="_blank" rel="noopener noreferrer"
-           style="--link-color: #ffffff;">
-          <span class="quick-link-icon">✖</span>
-          <span class="quick-link-name">X / TWITTER</span>
-          <span class="quick-link-url">x.com/SanprietoG</span>
-        </a>
-        <a class="quick-link reveal"
-           href="https://sanprieto.itch.io/"
-           target="_blank" rel="noopener noreferrer"
-           style="--link-color: #fa5c5c;">
-          <span class="quick-link-icon">🕹</span>
-          <span class="quick-link-name">ITCH.IO</span>
-          <span class="quick-link-url">sanprieto.itch.io</span>
-        </a>
-        <a class="quick-link reveal"
-           href="https://www.twitch.tv/sanprieto"
-           target="_blank" rel="noopener noreferrer"
-           style="--link-color: #9147ff;">
-          <span class="quick-link-icon">🎙</span>
-          <span class="quick-link-name">TWITCH</span>
-          <span class="quick-link-url">twitch.tv/sanprieto</span>
-        </a>
-        <a class="quick-link reveal"
-           href="mailto:sanprietogamer@gmail.com"
-           style="--link-color: var(--accent-primary);">
-          <span class="quick-link-icon">✉</span>
-          <span class="quick-link-name">EMAIL</span>
-          <span class="quick-link-url">sanprietogamer@gmail.com</span>
-        </a>
-      </div>
-
-      <div style="margin-top: var(--sp-7); display:flex; flex-wrap:wrap; gap:var(--sp-3);">
-        <a href="./"    class="btn">🏠 VOLVER AL INICIO</a>
-        <a href="gamedev.html"  class="btn btn-pink btn-small">🎮 VER GAMEDEV</a>
-        <a href="nba.html"      class="btn btn-gold btn-small">🏀 VER NBA</a>
-      </div>
-
-    </div>
+    <blockquote class="fk-note closing"><p>📻 «Hay que morir… pero de risa.»</p><p class="by">Lo que suena en esta casa, en bucle, desde los 90.</p></blockquote>
+    <p class="end-btns"><button type="button" class="fk-btn" id="eleven">🔊 Subirlo hasta el 11</button> <a class="fk-btn" href="gamedev.html">🎮 Ver GameDev</a> <a class="fk-btn" href="news.html">📰 Ver el corcho</a> <a class="fk-btn fk-btn--ghost" href="./" data-back>🏠 Volver al cuarto</a></p>
   </section>
 
 </main>
+<div class="bang" id="bang" aria-live="polite" hidden></div>
+<div class="disco" id="disco" aria-hidden="true"></div>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>El manual de rol</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Quiz retro</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+    <li><a class="fk-inv" href="universo.html" data-spot="12"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Universo</span>La ventana</span></a></li>
+  </ul>
+</nav>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
       <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="esports.html">Esports</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="warhammer.html">Warhammer</a></li>
-      <li><a href="magic.html">MtG</a></li>
-      <li><a href="rol.html">Rol</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="nba.html">NBA</a></li>
-      <li><a href="java.html">Java</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
     </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
-
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/social-hifi.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>
