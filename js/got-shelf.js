@@ -230,17 +230,46 @@
     arryn: 'Arryn. Tan alto como el honor. La Puerta de la Luna, más alta todavía.',
     greyjoy: 'Greyjoy. Lo que está muerto no puede morir. Lo que está pintado de negro, tampoco.'
   };
+  // ── El escudo del título: dos espadas cruzadas (y el color de tu casa) ──
+  function paintCrest(h) {
+    var cv = document.getElementById('crest-c'); if (!cv) return; var x = cv.getContext('2d'); x.clearRect(0, 0, 32, 32);
+    var cs = getComputedStyle(document.body), fill = h ? cs.getPropertyValue('--h-' + h).trim() : '';
+    function px(a, b, c) { x.fillStyle = c; x.fillRect(a, b, 1, 1); }
+    function sword(dir) {   // dir 1: empuñadura abajo-izquierda; -1: abajo-derecha
+      var X = function (v) { return dir > 0 ? v : 31 - v; };
+      for (var i = 0; i < 22; i++) { px(X(7 + i), 24 - i, '#b8bcc4'); px(X(8 + i), 24 - i, '#f4f8fb'); px(X(7 + i), 25 - i, '#5a5550'); }
+      for (i = -3; i <= 3; i++) { px(X(6 + i), 23 + i, '#c9a13c'); px(X(7 + i), 23 + i, '#745d25'); }
+      for (i = 0; i < 3; i++) { px(X(4 + i), 27 - i, '#6b4528'); px(X(5 + i), 27 - i, '#4a2f1e'); }
+      px(X(3), 28, '#c9a13c'); px(X(2), 29, '#c9a13c'); px(X(3), 29, '#745d25');
+    }
+    sword(1); sword(-1);
+    var rows = []; for (var y = 6; y <= 26; y++) { var w = y <= 19 ? 7 : 7 - (y - 19); if (w > 0) rows.push([y, 16 - w, 15 + w]); }
+    rows.forEach(function (r) { for (var xx = r[1] - 1; xx <= r[2] + 1; xx++) px(xx, r[0], '#2b211c'); });
+    px(9, 5, '#2b211c'); for (var t = 9; t <= 22; t++) px(t, 5, '#2b211c');
+    rows.forEach(function (r, k) { for (var xx = r[1]; xx <= r[2]; xx++) { var c = fill || (xx < 16 ? '#3c5a8f' : '#8f1d17'); if (xx === r[1] || xx === r[2] || k === 0) c = '#c9a13c'; px(xx, r[0], c); } });
+    if (!fill) { var cr = ['..g..g..g..', '..ggggggg..', '..gyggggg..', '..ggggggg..']; cr.forEach(function (r, y) { for (var xx = 0; xx < r.length; xx++) if (r[xx] !== '.') px(10 + xx, 12 + y, r[xx] === 'y' ? '#f4f8fb' : '#c9a13c'); }); }
+    for (y = 8; y <= 17; y++) px(10, y, 'rgba(255,255,255,.25)');
+    var bn = h && document.querySelector('.bn[data-h="' + h + '"] .bn-ico'); document.getElementById('crest-ico').textContent = bn ? bn.textContent : '';
+  }
+  var crestB = document.getElementById('crest');
+  crestB.addEventListener('click', function () {
+    crestB.classList.remove('clang'); void crestB.offsetWidth; crestB.classList.add('clang'); sfx('crack'); sfx('tap');
+    say(save.house ? 'Mi escudo, con los colores de mi casa. Que se entere todo Poniente.' : 'Un escudo sin casa: medio hielo, medio fuego. Jura por una en los estandartes y lo pinto.');
+  });
+  if (window.FK && FK.onTime) FK.onTime(function () { paintCrest(save.house); });
+
   var houseB = $('house-b');
   function setHouse(h, quiet) {
     var bn = document.querySelector('.bn[data-h="' + h + '"]'); if (!bn) return;
     all('.bn').forEach(function (b) { var on = b === bn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     houseB.textContent = bn.querySelector('.bn-ico').textContent + ' ' + bn.querySelector('.bn-name').textContent;
+    paintCrest(h);
     if (quiet) return;
     save.house = h; persist(); sfx('flag'); say(HOUSE_SAY[h]);
     achieve('oath', 'Juramento', 'Has jurado lealtad a una casa. Ya puedes traicionarla en la temporada siguiente.');
   }
   all('.bn').forEach(function (b) { b.addEventListener('click', function () { setHouse(b.dataset.h); }); });
-  if (save.house) setHouse(save.house, true);
+  if (save.house) setHouse(save.house, true); else paintCrest();
 
   // ── Los huevos de dragón ─────────────────────────────────────────────
   var eggMsg = $('egg-msg'), born = 0, EGG_SAY = ['Se ha movido. Juraría que se ha movido.', '¡Crac! Algo arde por dentro.', ''];

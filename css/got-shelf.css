@@ -80,6 +80,13 @@ h2.era { font-size: 18px; }
 .plaque { padding: var(--sp-5); background: var(--got-page); color: var(--clip-ink); border: 4px solid var(--clip-ink); box-shadow: inset 0 0 0 6px var(--got-page), inset 0 0 0 8px var(--got-gold), 8px 8px 0 rgba(0, 0, 0, .4); }
 .pl-pre { margin: 0; font-family: var(--font-title); font-size: 12px; text-transform: uppercase; color: var(--got-blood); }
 .plaque h1 { margin: var(--sp-2) 0 0; font-family: var(--font-title); font-weight: 400; font-size: 56px; line-height: 1; text-transform: uppercase; }
+.pl-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.crest { position: relative; flex: none; width: 136px; height: 136px; padding: 0; background: none; border: 0; }
+.crest canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.crest-ico { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); font-size: 30px; line-height: 1; }
+.crest:hover canvas, .crest:focus-visible canvas { transform: translateY(-4px); }
+.crest.clang canvas { animation: got-shake .3s steps(3); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .plaque h1 .ice { display: block; color: var(--bk-1); text-shadow: 4px 4px 0 var(--got-ice), 7px 7px 0 var(--clip-ink); }
 .plaque h1 .fire { display: block; color: var(--got-blood); text-shadow: 4px 4px 0 var(--got-gold), 7px 7px 0 var(--clip-ink); }
 .pl-sub { margin: var(--sp-4) 0; font-size: var(--fs-lead); }
@@ -315,6 +322,8 @@ body.burning main { animation: got-burn .9s steps(3) 2; }
 @media (max-width: 720px) {
   main { padding: 0 12px; }
   .plaque h1 { font-size: 40px; }
+  .crest { width: 88px; height: 88px; }
+  .crest-ico { font-size: 20px; }
   .p-head h2 { font-size: 20px; }
   .books-row { height: 190px; }
   .spine { width: 44px; }
