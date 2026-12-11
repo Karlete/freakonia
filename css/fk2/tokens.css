@@ -82,6 +82,12 @@
   /* Warhammer (warhammer.html, «la mesa de pintar»): alfombrilla de corte, pergamino, Bretonia y el fin. Texto solo sobre --wh-parch (con --clip-ink), --panel o --screen. */
   --wh-mat: #2f5a46; --wh-mat-hi: #3e6b55; --wh-mat-lo: #1f3f31; --wh-parch: #efe0bc; --wh-parch-lo: #d9c38f;
   --bret-blue: #2f4a8f; --bret-red: #b8322a; --wh-gold: #c9a13c; --wh-green: #4f7a3a; --wh-blood: #7a1a14; --wh-sky: #6fa8c8; --wh-ash: #2a2224;
+  /* GoT (got.html, «la estantería»): la estantería de madera, lomos de libro, hielo y fuego, estandartes. Texto solo sobre --got-page (con --clip-ink), --panel o --screen. */
+  --shelf: #4a2f1e; --shelf-hi: #6b4528; --shelf-lo: #2e1c12; --shelf-board: #8a5a3b; --got-page: #f1e6cc; --got-page-lo: #d8c7a0;
+  --got-ice: #bfe3f0; --got-snow: #f4f8fb; --got-fire: #e0602c; --got-blood: #8f1d17; --got-gold: #c9a13c;
+  --bk-1: #3c5a8f; --bk-2: #9b2a1f; --bk-3: #2f6a8a; --bk-4: #2b2630; --bk-5: #6b1f2a; --bk-6: #b8bcc4;
+  --h-stark: #7d8590; --h-lannister: #9b1c1c; --h-targaryen: #1e1414; --h-baratheon: #c9921c; --h-tyrell: #4f7a3a; --h-martell: #c8642a; --h-tully: #2f5a8f; --h-arryn: #5f97b8; --h-greyjoy: #3a3a3a;
+
   /* Magic (magic.html, «la carpeta»): el archivador, las fundas, las cartas y los cinco colores. Texto solo sobre --mtg-card (con --clip-ink) o sobre --screen. */
   --mtg-leather: #2e2440; --mtg-leather-hi: #43365c; --mtg-leather-lo: #1d1729; --mtg-page: #1a1720; --mtg-pocket: #262230; --mtg-pocket-hi: #3a3446;
   --mtg-frame: #2b211c; --mtg-card: #efe4cc; --mtg-gold: #c9a13c; --mtg-foil: #9ec7d8;
