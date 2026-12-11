@@ -962,6 +962,35 @@
   }, 700);
 
   renderClips();
+
+  // ── Sin scroll en las columnas: el inventario se compacta hasta caber entero
+  // y en el corcho solo se quedan los recortes que caben completos ──────────
+  function fitPanels() {
+    var side = body.classList.contains('wide') || body.classList.contains('mid');
+    ['cols2', 'compact', 'tiny', 'cols3'].forEach(function (k) { inv.classList.remove(k); });
+    if (side) {
+      var steps = ['cols2', 'compact', 'cols3', 'tiny'];
+      for (var i = 0; i < steps.length && inv.scrollHeight > inv.clientHeight + 1; i++) {
+        if (steps[i] === 'cols3' && inv.clientWidth < 3 * 150) continue;
+        inv.classList.add(steps[i]);
+      }
+    }
+    var cork = document.querySelector('.cork'); if (!cork || !clipsEl) return;
+    var lis = clipsEl.children;
+    for (var j = 0; j < lis.length; j++) lis[j].classList.remove('off');
+    if (!body.classList.contains('wide')) return;
+    clipsEl.classList.add('measuring');   // medir apilados arriba y luego repartir los que caben
+    var limit = cork.clientHeight - 8;
+    for (var k = 0; k < lis.length; k++) if (k > 0 && lis[k].offsetTop + lis[k].offsetHeight > limit) {
+      for (var m = k; m < lis.length; m++) lis[m].classList.add('off'); break;
+    }
+    clipsEl.classList.remove('measuring');
+  }
+  Array.prototype.forEach.call(inv.querySelectorAll('.inv-item'), function (b) { var sp = SPOTS[b.dataset.spot]; if (sp) b.title = sp.key + ' · ' + sp.name; });
+  fitPanels();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPanels);
+  addEventListener('load', fitPanels);
+  addEventListener('resize', function () { clearTimeout(fitPanels.t); fitPanels.t = setTimeout(fitPanels, 120); });
   ready = true; tickClock(); drawCursor(0);
   if (body.dataset.time === 'night' && hasHover) drawDark(-999, -999);
 })();

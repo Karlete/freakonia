@@ -209,8 +209,10 @@ body.wide .desk {
 }
 body.wide .cork-col, body.wide .room-col, body.wide .inventory { order: 0; }
 body.wide .cork-col { width: auto; padding: 0; margin: 0; height: calc(264px * var(--s) + 36px); display: flex; flex-direction: column; }
-body.wide .cork { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: var(--sp-4) var(--sp-3) var(--sp-3); }
-body.wide .clips { grid-template-columns: 1fr; gap: var(--sp-4); }
+body.wide .cork { flex: 1; min-height: 0; overflow: hidden; position: relative; padding: var(--sp-4) var(--sp-3) var(--sp-3); }
+body.wide .clips li.off { display: none; }   /* recortes que no caben enteros: se quedan en «Todas las noticias» */
+body.wide .clips { display: flex; flex-direction: column; justify-content: space-evenly; gap: var(--sp-4); height: 100%; }
+body.wide .clips.measuring { justify-content: flex-start; height: auto; }
 body.wide .clips li { margin-top: 0; }
 body.wide .clips li:nth-child(even) { margin-left: 10px; }
 body.wide .clips li:nth-child(odd) { margin-right: 10px; }
@@ -222,7 +224,7 @@ body.wide .clips li:first-child .sum { display: none; }
 body.wide .clip .cb { padding: 8px 10px 10px; gap: 4px; min-width: 0; }
 body.wide .cork-col .more, body.wide .cork-col .tape { align-self: flex-start; }
 body.wide .inventory {
-  width: auto; margin: 0; height: calc(264px * var(--s) + 36px); overflow-y: auto; scrollbar-width: thin;
+  width: auto; margin: 0; max-height: calc(264px * var(--s) + 36px); overflow: hidden;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; padding: 0 6px 6px 0;
 }
 body.wide .inventory .inv-item { font-size: 16px; padding: 3px 6px; gap: 8px; }
@@ -234,12 +236,22 @@ body.wide .tape { margin-bottom: var(--sp-2); }
 body.mid .hud { width: 100%; padding: 12px 24px 10px; }
 body.mid .desk { display: grid; grid-template-columns: auto minmax(300px, 1fr); gap: 0 24px; align-items: start; padding: 0 24px; }
 body.mid .room-col { grid-column: 1; grid-row: 1; }
-body.mid .inventory { grid-column: 2; grid-row: 1; width: auto; margin: 0; height: calc(264px * var(--s) + 36px); overflow-y: auto; scrollbar-width: thin;
+body.mid .inventory { grid-column: 2; grid-row: 1; width: auto; margin: 0; max-height: calc(264px * var(--s) + 36px); overflow: hidden;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; padding: 0 6px 6px 0; }
 body.mid .inventory .inv-item { font-size: 16px; padding: 3px 6px; gap: 8px; }
 body.mid .inventory .ico { width: 36px; height: 36px; }
 body.mid .cork-col { grid-column: 1 / -1; grid-row: 2; width: 100%; padding: 0; margin-top: var(--sp-4); }
 body.mid .below, body.mid .site-foot .foot-in { width: min(1100px, 100%); }
+
+/* Inventario que no cabe: room.js le pone .compact (nombre en una línea) y, si hace falta, .tiny */
+body .inventory.compact .inv-item { padding: 2px 6px; gap: 6px; }
+body .inventory.compact .ico { width: 30px; height: 30px; }
+body .inventory.compact .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .inventory.compact .inv-item .k { margin-bottom: 0; }
+body .inventory.tiny .inv-item .k { display: none; }
+body .inventory.tiny .ico { width: 26px; height: 26px; }
+body .inventory.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body .inventory.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ── Debajo: sobre mí ── */
 .below { width: calc(448px * var(--s)); max-width: 100%; padding: 0 12px; margin: var(--sp-5) 0 var(--sp-7); }
