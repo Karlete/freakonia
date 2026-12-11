@@ -175,15 +175,59 @@
     });
   }
 
-  // ── Últimos recortes (debajo del cuarto) ─────────────────────────────
+  // ── Últimos recortes: el corcho ──────────────────────────────────────
+  // Cada recorte lleva su foto «pixelada» como el cuarto (canvas pequeño + tramado),
+  // la banda y la chincheta del color de su sección, y al pasar por encima
+  // se ilumina en el cuarto el objeto de esa sección.
   var clipsEl = document.getElementById('clips');
-  if (clipsEl) ARTS.slice(0, 6).forEach(function (a) {
-    var el = document.createElement('a'); el.href = 'articles/' + a.id + '.html';
-    var art = document.createElement('article'); art.className = 'fk-clip';
-    var k = document.createElement('div'); k.className = 'fk-kicker'; k.textContent = (a.badgeLabel || a.topic || '') + ' · ' + (a.date || '');
-    var h = document.createElement('h3'); h.textContent = a.title;
-    art.appendChild(k); art.appendChild(h); el.appendChild(art); clipsEl.appendChild(el);
-  });
+  var TOPIC_VAR = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1 };
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function pixelPhoto(src, box, big) {
+    var im = new Image();
+    im.onload = function () {
+      var w = big ? 128 : 80, h = big ? 72 : 45, c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d'), r = im.width / im.height, sw = im.width, sh = im.height, sx = 0, sy = 0;
+      if (r > w / h) { sw = im.height * w / h; sx = (im.width - sw) / 2; } else { sh = im.width * h / w; sy = (im.height - sh) / 2; }
+      x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+      var d = x.getImageData(0, 0, w, h), p = d.data, lv = 6, step = 255 / (lv - 1);
+      for (var i = 0; i < p.length; i += 4) {   // posterizado con tramado ordenado (Bayer 4×4)
+        var px = (i / 4) % w, py = ((i / 4) / w) | 0, t = (BAYER[(py % 4) * 4 + px % 4] / 16 - 0.5) * step * 0.55;
+        for (var k = 0; k < 3; k++) p[i + k] = Math.max(0, Math.min(255, Math.round((p[i + k] + t) / step) * step));
+      }
+      x.putImageData(d, 0, 0); box.innerHTML = ''; box.appendChild(c);
+    };
+    im.src = src;
+  }
+  function relDay(d) { var n = Math.floor(daysSince(d)); return n <= 0 ? tr('hoy') : n === 1 ? tr('ayer') : tr('hace {n} días', { n: n }); }
+  function renderClips() { if (clipsEl) ARTS.slice(0, 6).forEach(function (a, idx) {
+    var d = parseDate(a.date), topic = TOPIC_VAR[a.topic] ? a.topic : 'gaming';
+    var li = document.createElement('li'), el = document.createElement('a');
+    el.className = 'clip'; el.href = 'articles/' + a.id + '.html';
+    el.style.setProperty('--tc', 'var(--t-' + topic + ')'); el.style.setProperty('--ton', 'var(--t-' + topic + '-on)');
+    var th = document.createElement('span'); th.className = 'thumb';
+    th.innerHTML = '<span class="emoji" aria-hidden="true"></span>'; th.firstChild.textContent = a.emoji || '🗞️';
+    var cb = document.createElement('span'); cb.className = 'cb';
+    var kick = document.createElement('span'); kick.className = 'kick';
+    var band = document.createElement('span'); band.className = 'band'; band.textContent = a.badgeLabel || a.topic;
+    var when = document.createElement('time'); when.className = 'when'; when.textContent = d ? relDay(d) : (a.date || '');
+    if (d) when.dateTime = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    kick.appendChild(band); kick.appendChild(when);
+    var hl = document.createElement('span'); hl.className = 'hl'; hl.textContent = a.title;
+    var sum = document.createElement('span'); sum.className = 'sum'; sum.textContent = a.summary || '';
+    cb.appendChild(kick); cb.appendChild(hl); cb.appendChild(sum);
+    el.appendChild(th); el.appendChild(cb);
+    if (d && (d.getTime() > cutoff || daysSince(d) <= 3)) {
+      var stp = document.createElement('span'); stp.className = 'stamp'; stp.textContent = tr('¡nuevo!'); el.appendChild(stp);
+    }
+    var spot = TOPIC_SPOT[a.topic] || 22;
+    function on() { highlight(spot); line.innerHTML = '<span class="verb">' + tr('Leer') + '</span> '; line.appendChild(document.createTextNode('«' + cut(a.title, 70) + '»')); }
+    function off() { highlight(0); line.innerHTML = '&nbsp;'; }
+    el.addEventListener('mouseenter', on); el.addEventListener('focus', on);
+    el.addEventListener('mouseleave', off); el.addEventListener('blur', off);
+    li.appendChild(el); clipsEl.appendChild(li);
+    if (a.img) pixelPhoto(a.img, th, idx === 0);
+  }); }
+
   requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.remove('boot'); }); });
 
   function tickClock() {
@@ -249,7 +293,15 @@
       if (W * sl > innerWidth - 170) sl = Math.max(1, sl - 1);
       document.documentElement.style.setProperty('--s', sl); body.classList.remove('pannable'); return;
     }
-    var s = Math.max(1, Math.floor(Math.min((innerWidth - 24) / W, (innerHeight - 190) / H)));
+    // Pantalla ancha: corcho | cuarto | inventario (si el cuarto cabe al menos a ×2 dejando 300 px a cada lado)
+    var sw = Math.floor(Math.min((innerWidth - 2 * 300 - 96) / W, (innerHeight - 100) / H));
+    var wide = !touch && sw >= 2;
+    // Pantalla mediana (portátil): cuarto | inventario, y el corcho debajo
+    var sm = Math.floor(Math.min((innerWidth - 300 - 72) / W, (innerHeight - 100) / H));
+    var mid = !wide && !touch && sm >= 2;
+    body.classList.toggle('wide', wide); body.classList.toggle('mid', mid);
+    if (wide || mid) { document.documentElement.style.setProperty('--s', Math.min(wide ? sw : sm, 4)); body.classList.remove('pannable'); return; }
+    var s = Math.max(1, Math.floor(Math.min((innerWidth - 24) / W, (innerHeight - 100) / H)));
     // Móvil en vertical: el cuarto más grande y se recorre deslizando (como un escenario de aventura)
     if (touch && innerHeight > innerWidth) s = innerHeight >= 640 ? 2 : 1;
     s = Math.min(s, 4);
@@ -680,6 +732,18 @@
   function buildIcons() {
     if (!mask) return;
     var data = roomData(body.dataset.time); if (!data) { setTimeout(buildIcons, 200); return; }
+    // Polaroid de «Sobre mí»: Kinder recortado del propio cuarto (con su trozo de alfombra)
+    var pc = document.getElementById('kinder-pic'), kb = bbox[14];
+    if (pc && kb) {
+      var m = 10, x0 = Math.max(0, kb.x0 - m), y0 = Math.max(0, kb.y0 - m), x1 = Math.min(W - 1, kb.x1 + m), y1 = Math.min(H - 1, kb.y1 + m);
+      var pw = x1 - x0 + 1, ph = y1 - y0 + 1; pc.width = pw; pc.height = ph;
+      var px = pc.getContext('2d'), pim = px.createImageData(pw, ph);
+      for (var yy = 0; yy < ph; yy++) for (var xx = 0; xx < pw; xx++) {
+        var si = ((y0 + yy) * W + (x0 + xx)) * 4, di = (yy * pw + xx) * 4;
+        pim.data[di] = data[si]; pim.data[di + 1] = data[si + 1]; pim.data[di + 2] = data[si + 2]; pim.data[di + 3] = 255;
+      }
+      px.putImageData(pim, 0, 0);
+    }
     Array.prototype.forEach.call(inv.querySelectorAll('.inv-item'), function (btn) {
       var id = +btn.dataset.spot, box = btn.querySelector('.ico'), b = mainPiece(id); if (!b || !box) return;
       var w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, k = Math.max(1, Math.ceil(Math.max(w, h) / 48));
@@ -897,6 +961,7 @@
     say('Karlete', msg, '', null);
   }, 700);
 
+  renderClips();
   ready = true; tickClock(); drawCursor(0);
   if (body.dataset.time === 'night' && hasHover) drawDark(-999, -999);
 })();

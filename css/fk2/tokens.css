@@ -48,6 +48,24 @@
 }
 
 /* ☀ «Sábado por la mañana» ─────────────────────────────────────────── */
+/* ── Color de cada sección (bandas de los recortes, chinchetas, etiquetas) ──
+   Igual de día y de noche: siempre van sobre papel. --t-*-on = texto encima (≥ 4,7:1). */
+:root {
+  --t-gaming: #3c5a8f;    --t-gaming-on: #fff8e6;
+  --t-esports: #c9a13c;   --t-esports-on: #2b211c;
+  --t-nba: #d9772b;       --t-nba-on: #2b211c;
+  --t-warhammer: #902f22; --t-warhammer-on: #fff8e6;
+  --t-got: #4f6272;       --t-got-on: #fff8e6;
+  --t-magic: #6b4c8f;     --t-magic-on: #fff8e6;
+  --t-rol: #8a6a1f;       --t-rol-on: #fff8e6;
+  --t-gamedev: #3e6b50;   --t-gamedev-on: #fff8e6;
+  /* Corcho y marco de madera (el del cuarto) */
+  --cork: #b98a55; --cork-dot: #9c7040; --cork-frame: #6b4528;
+  /* Papel de los recortes y fotos (sobre el corcho, también de noche) */
+  --clip-paper: #fff8e6; --clip-ink: #2b211c; --clip-soft: #5a5550;
+  --stamp: #c8412f; --stamp-on: #fff8e6;
+}
+
 [data-time="day"] {
   /* Paleta base */
   --c-paper: #efe4cc; --c-wood: #8a5a3b; --c-ink: #2b211c; --c-felt: #3e6b50; --c-red: #c8412f;
@@ -68,6 +86,8 @@
   --ok: var(--c-felt);         /* éxito / «build OK» (4,9:1) */
   --wood: var(--c-wood);
   --hl: var(--c-postit);       /* contorno al pasar el ratón por un objeto */
+  --on-note: #2b211c;           /* texto sobre --note (cinta, post-it) */
+  --wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='2' height='2' fill='%23d9cbb0'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23e3d6bc'/%3E%3C/svg%3E");
   --toast-title: var(--c-postit); /* título de logro sobre fondo --ink (8,9:1) */
 }
 
@@ -88,6 +108,10 @@
   --ok: #5a8f5e;
   --wood: var(--c-wood);
   --hl: var(--c-lamp);
+  --on-note: #14121a;
+  --clip-paper: #d8ccb2;   /* papel bajo la luz del flexo */
+  --cork: #6e5136; --cork-dot: #59412b; --cork-frame: #3a2a1c;
+  --wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='2' height='2' fill='%231c1a24'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23232030'/%3E%3C/svg%3E");
   --c-red-72: #80291f;
   --toast-title: var(--c-red-72); /* de noche el aviso es claro: título en rojo oscuro */
   /* Prohibido como color de texto de noche: --c-red, --c-steel, --c-wood, --c-blue (< 3,2:1) */

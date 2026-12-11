@@ -76,9 +76,20 @@
   <span class="clock" id="clock"></span>
 </header>
 
+<div class="desk" id="desk">
+
+<aside class="cork-col" aria-labelledby="t-latest">
+  <h2 class="tape" id="t-latest" data-i18n="latest">Últimos recortes</h2>
+  <div class="cork">
+    <ol class="clips" id="clips"></ol>
+  </div>
+  <a class="more" href="news.html" data-i18n="latestMore">Todas las noticias ▸</a>
+</aside>
+
+<div class="room-col">
 <p class="pan-hint" id="pan-hint" data-i18n="hint">⟷ Desliza para recorrer el cuarto · toca cualquier cosa para mirarla</p>
 <div class="stage-wrap" id="stage-wrap">
-<div class="stage" id="stage" role="img" aria-label="El cuarto de Karlete: una habitación en pixel art con tele y consola, mesa de pintar miniaturas, estantería, minicadena, pósters, calendario, ventana, planta, acuario, papelera, una carpeta de cartas, un corcho de noticias, un PC antiguo y Kinder, un perrete negro dormido. Usa el inventario de abajo para navegar con el teclado.">
+<div class="stage" id="stage" role="img" aria-label="El cuarto de Karlete: una habitación en pixel art con tele y consola, mesa de pintar miniaturas, estantería, minicadena, pósters, calendario, ventana, planta, acuario, papelera, una carpeta de cartas, un corcho de noticias, un PC antiguo y Kinder, un perrete negro dormido. Usa el inventario para navegar con el teclado.">
   <img class="room-day" alt="">
   <img class="room-night" alt="">
   <canvas id="glow" width="448" height="264"></canvas>
@@ -100,41 +111,43 @@
 
 </div>
 <div class="action-line" id="action-line" aria-hidden="true">&nbsp;</div>
+</div>
 
 <nav class="inventory" id="inventory" aria-label="Inventario: las secciones de Freakonia">
-  <h2 data-i18n="inventory">Inventario</h2>
+  <h2 class="tape" data-i18n="inventory">Inventario</h2>
 </nav>
 
-
+</div>
 
 <main class="below">
-  <section aria-labelledby="t-latest">
-    <h2 id="t-latest" data-i18n="latest">Últimos recortes</h2>
-    <div class="clips fk" id="clips"></div>
-    <a class="more" href="news.html" data-i18n="latestMore">Todas las noticias ▸</a>
-  </section>
   <section class="about" id="sobre-mi" aria-labelledby="t-about">
-    <h2 id="t-about" data-i18n="aboutTitle">Sobre mí</h2>
-    <p data-i18n="aboutText">Soy <strong>Karlete</strong>: desarrollador Java de día, indie dev de noche y friki acérrimo las 24 horas. Esto es <strong>Freakonia</strong>, mi rincón de internet, donde se juntan la nostalgia gamer de los 90 y los 2000, el fandom (GoT, Warhammer, Magic, rol), el baloncesto y el código. Sin filtros y sin patrocinios.</p>
-    <p data-i18n="aboutGame">Ahora mismo estoy haciendo <a href="gamedev.html">Fallen Valkyrie</a>, un metroidvania 2D inspirado en Ghouls 'n Ghosts.</p>
+    <figure class="polaroid" aria-hidden="true"><canvas id="kinder-pic" width="1" height="1"></canvas><figcaption data-i18n="polaroid">Kinder, jefe de seguridad del cuarto</figcaption></figure>
+    <div class="note">
+      <h2 class="tape" id="t-about" data-i18n="aboutTitle">Sobre mí</h2>
+      <p data-i18n="aboutText">Soy <strong>Karlete</strong>: desarrollador Java de día, indie dev de noche y friki acérrimo las 24 horas. Esto es <strong>Freakonia</strong>, mi rincón de internet, donde se juntan la nostalgia gamer de los 90 y los 2000, el fandom (GoT, Warhammer, Magic, rol), el baloncesto y el código. Sin filtros y sin patrocinios.</p>
+      <p data-i18n="aboutGame">Ahora mismo estoy haciendo <a href="gamedev.html">Fallen Valkyrie</a>, un metroidvania 2D inspirado en Ghouls 'n Ghosts.</p>
+      <p class="sign">— Karlete</p>
+    </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <ul>
-    <li><a href="news.html" data-i18n="footerNews">Noticias</a></li>
-    <li><a href="gamedev.html">GameDev</a></li>
-    <li><a href="universo.html" data-i18n="footerUniverse">Universo</a></li>
-    <li><a href="clasico.html" data-i18n="footerOld">La web de antes</a></li>
-    <li><a href="privacidad.html" data-i18n="footerPrivacy">Privacidad</a></li>
-  </ul>
-  <p>
-    <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
-    <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
-    <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-    <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-  </p>
-  <p>© 2026 Freakonia — Karlete</p>
+  <div class="foot-in">
+    <ul>
+      <li><a href="news.html" data-i18n="footerNews">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="universo.html" data-i18n="footerUniverse">Universo</a></li>
+      <li><a href="clasico.html" data-i18n="footerOld">La web de antes</a></li>
+      <li><a href="privacidad.html" data-i18n="footerPrivacy">Privacidad</a></li>
+    </ul>
+    <p>
+      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+    </p>
+    <p>© 2026 Freakonia — Karlete</p>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
