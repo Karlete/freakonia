@@ -67,6 +67,15 @@
   --stamp: #c8412f; --stamp-on: #fff8e6;
 }
 
+/* ── «La partida»: la Grieta pixel de esports.html (es una pantalla: igual de día y de noche) ──
+   Texto siempre sobre --screen con --ttx-* (contraste ya comprobado); estos son de decoración. */
+:root {
+  --rift-grass: #2f5a3e; --rift-grass-hi: #3e6b50; --rift-grass-lo: #213f2c;
+  --rift-lane: #8a7a5a;  --rift-lane-hi: #a89878; --rift-river: #34507a; --rift-river-hi: #4a6c9a;
+  --rift-stone: #8f8a80; --rift-stone-lo: #5a5550;
+  --team-blue: #6fc3c9;  --team-red: #e0604c;    --rift-gold: #f2c14e;
+}
+
 /* ── «Freakonia OS»: el PC del cuarto por dentro (gamedev.html) ──
    Contrastes: barra activa 6,5:1 · inactiva 8,6:1 · etiquetas del escritorio 5,2:1 (noche 6,2 / 12,6). */
 [data-time="day"] {

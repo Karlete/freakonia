@@ -93,6 +93,7 @@ Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus deri
 | `.fk-inv` (`__ico`, `__key`) | Objeto del inventario | Menú accesible (icono recortado del cuarto) |
 | `.pocket` + `.pocket-list` | El inventario al pie | En las páginas interiores: los objetos del cuarto como enlaces a cada sección (`js/fk2/inventory.js` pinta los iconos; `data-spot` = id del objeto) |
 | `.fk-bang` | «!» de misión | Novedad |
+| `.hud` (`.hud-btn`, `.hud-cell`) + `.pts-layer`/`.pt` + `.trophy` | Marcador arcade | Barra fija de las páginas-juego (gaming, esports): puntos, oro, sonido, flexo |
 | `.fk-label` · `.fk-soft` · `.fk-steps` | — | Utilidades |
 
 Componentes propios de una página: en su CSS, con prefijo `.fk-` y usando solo tokens. Antes de crear uno, mirar los que ya hay.
@@ -166,7 +167,8 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
 | `gamedev.html` | Hub único: Fallen Valkyrie (partida en curso + registro de hitos) + **devlog** «save points» + demos itch.io + mi historia |
 | `gaming.html` | **La tele y la consola** (2.0, `css/gaming-tv.css` + `js/gaming-tv.js`): marcador arcade (puntos, récord, créditos), tele con canales (1 = minijuego *Kinder Run*, 2 = teletexto con las últimas de gaming de `ARTICLES_INDEX`, 3 = efemérides de `GAMING_HISTORY`; teclear 100/150/888…), mapa del mundo y una fase por consola con la pantalla de su época (Master System, Game Boy, SNES, PlayStation, MS-DOS) + videoclub (YouTube con fachada, nocookie). Fotos pixeladas al vuelo (`img.px`). Partida en localStorage `fk_gaming` |
-| `esports.html` · `got.html` · `warhammer.html` · `magic.html` · `rol.html` · `nba.html` · `java.html` · `social.html` | Secciones temáticas |
+| `esports.html` | **La partida** (2.0, `css/esports-rift.css` + `js/esports-rift.js`): pantalla de carga 5 contra 5, perfil del invocador, notas del parche, el Tribunal (jugable), el chat de Twitch y la Grieta: cada temporada es una torre que cae al bajar, minimapa en pantallas anchas, ¡Victoria! en la S14. Logros en localStorage `fk_esports` |
+| `got.html` · `warhammer.html` · `magic.html` · `rol.html` · `nba.html` · `java.html` · `social.html` | Secciones temáticas |
 | `news.html` | **El corcho en grande** (2.0, `css/news-board.css` + `js/news-board.js`): lee `ARTICLES_INDEX`; caja de chinchetas = filtro por topic (`#gaming`), lupa = búsqueda, capas = paginación, «hilo rojo» une recortes con tags en común |
 | `articles/[id].html` | Un HTML estático por noticia. Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap) |
 | `quiz.html` + `quiz-*.html` | Quiz retro (5 arquetipos, chico/chica); los `quiz-*` son redirecciones con OG propio para compartir |

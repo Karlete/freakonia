@@ -16,10 +16,11 @@
 
 
   <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/esports.css" />
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/esports-rift.css" />
   <link rel="canonical" href="https://freakonia.com/esports.html">
 
 
@@ -55,902 +56,665 @@
 }
 </script>
 </head>
-<body>
+<!-- ESPORTS = «LA PARTIDA»: enciendes la consola portátil del cuarto y estás en una partida.
+     · Pantalla de carga 5 contra 5 (mi equipo contra mis demonios) y mi perfil de invocador.
+     · Notas del parche de mi vida, el Tribunal de reportes (jugable) y el chat de Twitch de toda la vida.
+     · La Grieta: al bajar empujas la línea central; cada temporada es una torre que cae, hasta el nexo.
+     · Arriba, el marcador de la partida (oro, torres, reloj); en pantallas anchas, el minimapa. -->
+<body data-time="day" data-spot="16" class="boot">
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
-
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header-esports">
-  <div class="container">
-    <p class="page-header-pre">// KARLETE.EXE — MODO ESPECTADORA ACTIVADO</p>
-    <h1 class="page-header-title">🏆 ESPORTS</h1>
-    <p class="page-header-sub">League of Legends — 14 temporadas de historia, Worlds épicos y una época oscura.</p>
-  </div>
+<header class="hud" aria-label="Marcador de la partida">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell"><span class="lbl">Oro</span> <span class="val" id="gold">500</span></p>
+  <p class="hud-cell"><span class="lbl">Torres</span> <span class="val" id="towers">0/14</span></p>
+  <p class="hud-cell hide-s"><span class="lbl">Tribunal</span> <span class="val" id="kda">0/0</span></p>
+  <p class="hud-cell"><span class="lbl">⏱</span> <span class="val" id="clock">00:00</span></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 
 <main>
 
-  <!-- ─── Stats overview ──────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-    <div class="container">
-      <div class="stats-row">
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">2009</span>
-          <span class="stat-label">Lanzamiento LoL</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value">14</span>
-          <span class="stat-label">Temporadas</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">NaBr III</span>
-          <span class="stat-label">Rango Máximo</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">100M+</span>
-          <span class="stat-label">Viewers Worlds Pico</span>
+  <!-- ═══ PANTALLA DE CARGA ═══════════════════════════════════════════════ -->
+  <section class="loading" aria-labelledby="t-esports">
+    <div class="ld-top">
+      <p class="ld-pre">// Karlete.exe — modo espectador activado</p>
+      <h1 id="t-esports">Esports</h1>
+      <p class="ld-sub">League of Legends — 14 temporadas de historia, Worlds épicos y una época oscura.</p>
+      <p class="ld-title">Más bien <em>League of Lemurs</em></p>
+    </div>
+    <div class="ld-teams">
+      <div class="team team-blue">
+        <h2 class="team-h">Equipo azul <span>· el mío</span></h2>
+        <ol class="team-list"><li><button type="button" class="pl pl-blue" data-p="karlete"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Mid</span><span class="pl-name">Karlete</span><span class="pl-rank">Aliento de vagabundo III</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-blue" data-p="jungle"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Jungla</span><span class="pl-name">El jungla</span><span class="pl-rank">Tiene la culpa. Siempre.</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-blue" data-p="seta"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Top</span><span class="pl-name">Un Teemo</span><span class="pl-rank">Reportado</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-blue" data-p="ping"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">ADC</span><span class="pl-name">Uno de LATAM</span><span class="pl-rank">300 ms de ping</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-blue" data-p="kinder"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Support</span><span class="pl-name">Kinder</span><span class="pl-rank">No pone wards: los mea</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li></ol>
+      </div>
+      <p class="vs" aria-hidden="true">VS</p>
+      <div class="team team-red">
+        <h2 class="team-h">Equipo rojo <span>· mis demonios</span></h2>
+        <ol class="team-list"><li><button type="button" class="pl pl-red" data-p="tilt"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Mid</span><span class="pl-name">El tilt</span><span class="pl-rank">99 %</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-red" data-p="rage"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Jungla</span><span class="pl-name">La rage</span><span class="pl-rank">1200 %</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-red" data-p="toxic"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Top</span><span class="pl-name">La toxicidad</span><span class="pl-rank">Mecha corta</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-red" data-p="gavel"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">ADC</span><span class="pl-name">El Tribunal</span><span class="pl-rank">20 casos al día</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li><li><button type="button" class="pl pl-red" data-p="hands"><canvas class="pl-ico" width="10" height="10" aria-hidden="true"></canvas><span class="pl-role">Support</span><span class="pl-name">Mis manos</span><span class="pl-rank">Nivel 0 %</span><span class="pl-load" aria-hidden="true"><i></i></span></button></li></ol>
+      </div>
+    </div>
+    <p class="ld-tip" id="ld-tip"><b>Consejo:</b> los arbustos no te protegen del tilt.</p>
+    <p class="ld-go" id="ld-go" hidden><a href="#perfil">¡Bienvenido a la partida! ▼</a></p>
+  </section>
+
+  <!-- ═══ PERFIL DEL INVOCADOR ════════════════════════════════════════════ -->
+  <section class="profile" id="perfil" aria-labelledby="t-perfil">
+    <h2 class="tape" id="t-perfil">Perfil del invocador</h2>
+    <div class="pf">
+      <figure class="pf-img"><img class="px" data-pw="200" src="assets/img/league_of_legends.jpg" alt="League of Legends — Más bien League of Lemurs" width="480" height="270"></figure>
+      <div class="pf-card">
+        <p class="pf-k">▶ Mi rango máximo alcanzado</p>
+        <p class="pf-rank"><span class="pf-medal" aria-hidden="true"></span>Aliento de vagabundo III</p>
+        <p class="pf-txt">También conocido como Elo Alto o high Elo. El tier donde la gente juega a lo jumanji y el planeta de los simios, no sabe que es un ward y menos colocarlos, y donde el jungla siempre tiene la culpa de todo. Mi cénit. Mi legado. Mi trauma. Perdió su vida en el lol, como uno de tantos de su generación! XD</p>
+        <dl class="pf-stats">
+          <div><dt>Lanzamiento LoL</dt><dd>2009</dd></div>
+          <div><dt>Temporadas</dt><dd>14</dd></div>
+          <div><dt>Rango máximo</dt><dd>NaBr III</dd></div>
+          <div><dt>Viewers Worlds pico</dt><dd>100M+</dd></div>
+        </dl>
+        <div class="pf-bars">
+          <p class="bar"><span>Nivel de manos</span><b>0 %</b><i style="--v:0%"></i></p>
+          <p class="bar rage"><span>Nivel rage</span><b>1200 %</b><i style="--v:100%"></i></p>
+          <p class="bar"><span>Nivel tilt</span><b>99 %</b><i style="--v:99%"></i></p>
         </div>
       </div>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ─── LoL Intro ─────────────────────────────────────────────────────── -->
-  <section class="section" id="lol-intro" style="padding-bottom: var(--sp-5);">
-    <div class="container">
-
-      <div class="section-label">🏆 LEAGUE OF LEGENDS</div>
-      <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">MÁS BIEN LEAGUE OF LEMURS</h2>
-
-      <div class="esports-hero-img-wrap">
-        <img fetchpriority="high"
-          src="assets/img/league_of_legends.jpg"
-          alt="League of Legends — Más bien League of Lemurs"
-          class="esports-hero-img"
-        >
-      </div>
-
-      <!-- Mi rango -->
-      <div class="rank-display reveal">
-        <div class="rank-icon">🥉</div>
-        <div class="rank-info">
-          <span class="rank-label">▶ MI RANGO MÁXIMO ALCANZADO</span>
-          <span class="rank-value">Aliento de vagabundo III</span>
-          <span class="rank-sub">
-            También conocido como Elo Alto o high Elo. El tier donde la gente juega a lo jumanji y el planeta de los simios, no sabe que es un ward y menos colocarlos,
-            y donde el jungla siempre tiene la culpa de todo. Mi cénit. Mi legado. Mi trauma.Perdió su vida en el lol, como uno de tantos de su generación! XD
-          </span>
-        </div>
-        <div style="text-align:center; flex-shrink:0;">
-          <div class="bar-container" style="width:160px;">
-            <div class="bar-label"><span>NIVEL DE MANOS</span><span>0%</span></div>
-            <div class="bar-track"><div class="bar-fill gold" data-fill="0"></div></div>
-          </div>
-          <div class="bar-container" style="width:160px;">
-            <div class="bar-label"><span>NIVEL RAGE</span><span>1200%</span></div>
-            <div class="bar-track"><div class="bar-fill blue" data-fill="100"></div></div>
-          </div>
-          <div class="bar-container" style="width:160px;">
-            <div class="bar-label"><span>NIVEL TILT</span><span>99%</span></div>
-            <div class="bar-track"><div class="bar-fill pink" data-fill="99"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Intro quote 1 -->
-      <div class="quote-card reveal">
-        <p>
-          Este puto juego es <strong>inclasificable</strong>; para mí ya es un <strong>pozo de bilis y enfermedades
-            infectas</strong>,
-          al que no me acerco jamás, aunque alguna vez me lo he vuelto a instalar para echar unos
-          ARAMs o URFs, todo hay que decirlo.
-          El juego es un estilo MOBA, un multijugador online de arena de batalla, que se basa en partidas 5vs5, con una gran
-          variedad de personajes para elegir, cada uno con habilidades únicas,
-          y que tiene un modo principal muy adictivo y competitivo.
-          A mí me pilló viniendo de jugar al <strong>DOTA ALL STARS</strong>, un mod de Warcraft 3, y me enganchó enseguida,
-          porque yo jugaba al Dota contra gente de LATAM con mucho ping y era un infierno; en el LoL había servidores de Europa
-          y todo era más cómodo.
-            <br>
-            <br>
-          Como venía del Dota no me costó mucho adaptarme, pero enseguida la toxicidad se apoderó de mí y yo, que soy de mecha
-          corta, recibí muchos reportes y baneos,
-          en cero coma. ¡Qué recuerdos aquel <strong>tribunal de reportes</strong>! ¿Lo recordáis?
-          ¡Qué putas risas! Podías acceder a casos de reportes, creo que eran 20 al día, y dictar sentencias favorables
-          o desfavorables en los reportes de otros jugadores. Yo votaba negativo siempre a todos los <strong>Teemos</strong>.
-          Esto fue allá por 2011.
-        <br><br>
-          También recuerdo las runas, que ibas accediendo a ellas con puntos de influencia y te las ibas asignando con un máximo
-          de 8 runas por campo,
-          y cada runa te podía añadir en plan +0,5% de velocidad de ataque, regeneración de vida, armadura, resistencia mágica,
-          etc. Y las maestrías, que eran como un árbol de habilidades pasivas
-          que ibas desbloqueando con puntos de maestría y te daban bonificaciones a tus stats o habilidades.
-        <br><br>
-          La verdad es que era bonito al principio ir jugando partidas para ganar los puntos y comprar tu siguiente champ.
-          También estaba el <strong>Bosque Retorcido</strong>, era un 3vs3. Creo que tengo el emblema que me dieron por jugar un
-          montón en este modo; lo quitaron
-          y nunca más hemos sabido de él.
-        <br><br>
-          Con la edad, te vas viciando cada vez menos y le echas más el ojo al competitivo, a los esports, a los mundiales, y es
-          una pasada la cantidad de gente que mueve, la cantidad de dinero que hay detrás y el nivel de juego que hay en las
-          competiciones profesionales.
-        </p>
-
-      </div>
-
-      <!-- Intro quote 2 -->
-      <div class="quote-card reveal">
-        <p>
-          El competitivo de League of Legends es un fenómeno global que ha evolucionado enormemente desde sus humildes
-          comienzos. Desde los primeros torneos organizados por la comunidad hasta los eventos masivos de hoy en día,
-          los esports de LoL han crecido en popularidad y profesionalismo, convirtiéndose en una parte integral de la cultura
-          del gaming. Las competiciones de LoL no solo ofrecen entretenimiento de alta calidad,
-          sino que también han impulsado la innovación en la industria del gaming, inspirando a otros juegos a seguir su ejemplo
-          y creando una comunidad global apasionada por el juego competitivo.
-        <br><br>
-          Yo me inicié en el competitivo enseguida, allá por 2014, ¡qué lejos queda eso! Con la <strong>ESL</strong>, donde
-          estaban <strong>Kuentin</strong> (¡cabronazo! No sabía que ha hablado conmigo y comentaba conmigo ya por entonces en el chat
-          de Twitch de la ESL desde hace eones, solo que no me llamaba sanprieto.
-          El muy notas me llamó random en un directo de hace poco tiempo. Random que no lleva ni 6 meses suscrito a su canal dijo... Pero, Kuentin,
-          joder, si llevo siguiéndote y hablando en tu chat desde 2013/2014 :( , jamás se lo perdonaré XD. Jajaj, Kuentin es un
-          grande, ¡los pantalones de Kuentin!),
-          <strong>Rarum, Keireth, Sitox</strong> y alguno más que no recuerdo ahora, porque estoy hablando de memoria. Eran
-          tardes y noches de vicio con ellos; ¡si hasta daban la LCS norteamericana! ¡Qué buenos tiempos!
-        <br><br>
-          Después vino la <strong>LVP</strong>, y que recuerde también de memoria, cuando yo me enganché a ellos sobre
-          2015/2016, estaban <strong>Ulises, BarbeQ, Ibai, Cobos, Future, Toad</strong> y alguno más que no recuerdo ahora, pero
-          que también eran unos cracks. La LVP se centraba también más en el competitivo nacional,
-          con equipos españoles compitiendo entre sí, y era genial para seguir la escena local y apoyar a los equipos de nuestro
-          país.
-        <br><br>
-          Con el paso del tiempo unos fueron saliendo y luego entraron más como <strong>Wolk, BebéCaster, Noah, Cardenete,
-            Champi, Mfreak, CabraMaravilla (miénteme, Cabra)</strong>, y muchos más como <strong>Mellado</strong>, que ahora no
-          recuerdo, pero que también aportaron mucho al crecimiento del competitivo en España y a la comunidad de fans.
-          Igual los estoy mezclando, pero ahora mismo también tengo que mencionar a Esportmaniacos y toda su gente, que aportan
-          tanto a la escena de esports local. <strong>Jordi, Kharasu, Buckstrike</strong>, ¡joder, si es que sois muy buenos!
-        <br><br>
-          Por otro lado, también me influyeron mucho <strong>Knekro</strong>, allá por 2014/2015. Tremendos vídeos los suyos con
-          el “¡que me quitan el GORDETE, LOKO!”.
-          Y, por supuesto, <strong>REVENANT</strong>, que tuvo su tiempo de vicio puro y duro, con su shaquete.
-          El <strong>tío Barry</strong>, otro ser legendario de la escena. Joder, ya ves que sí, menudo clásico el viejo Barry,
-          y ahí sigue a día de hoy impartiendo cátedra a diario en la Grieta del Invocador.
-        <br><br>
-          Fan número uno de <strong>Mfreak</strong> y su LCK, cómo no. Mister Frío, ¡qué grande eres!
-          Seguidor incondicional de <strong>CabraMaravilla</strong>; su contenido analítico es el mejor del mundo, y no hay más
-          que hablar. Hay partida de LoL: si Cabra enciende el stream y pone la radio, ese día es sagrado, no hay otro plan.
-          Por último, soy y me declaro <strong>MAULA PROFESIONAL, don TOAD AMARILLO PARERA</strong>. Ha conseguido que siga
-          viendo el competitivo, y mira que a veces ya me la suda y solo quiero ver los Worlds, si acaso, pero este señor, con
-          toda la pasión que le mete,
-          tiene LoL en las venas y consigue que siga todavía enganchado.
-        <br><br>
-          Igual me dejo a gente por nombrar. Otro día que esté fresco vuelvo y repaso un poco esto.
-          Gran resumen de la escena del LoL en general con el paso del tiempo. ¡Menudo tochaco acabo de meter!
-          Como se puede observar yo también llevo LOL en las venas!
-          ¡A diez!
-        </p>
-
-      </div>
-
-      <!-- Era quick-nav -->
-      <nav class="era-quicknav" aria-label="Saltar a temporada">
-        <span style="font-family:var(--font-primary);font-size:0.4rem;color:var(--text-dim);align-self:center;">▶ TEMPORADA:</span>
-        <a href="#s1">S1</a><a href="#s2">S2</a><a href="#s3">S3</a>
-        <a href="#s4">S4</a><a href="#s5">S5</a><a href="#s6">S6</a><a href="#s7">S7</a>
-        <a href="#s8">S8</a><a href="#s9">S9</a><a href="#s10">S10</a>
-        <a href="#s11">S11</a><a href="#s12">S12</a><a href="#s13">S13</a><a href="#s14">S14</a>
-      </nav>
-
+  <!-- ═══ NOTAS DEL PARCHE (mi historia con el LoL) ═══════════════════════ -->
+  <section class="patch" aria-labelledby="t-patch">
+    <h2 class="tape" id="t-patch">Notas del parche · mi vida en la Grieta</h2>
+    <div class="patch-doc">
+      <article class="pn">
+        <header><p class="pn-v">Parche 1.0</p><h3>El origen</h3><ul class="pn-d"><li class="buff">+ Servidores en Europa</li><li class="nerf">− Ping de LATAM</li></ul></header>
+        <p>Este puto juego es <strong>inclasificable</strong>; para mí ya es un <strong>pozo de bilis y enfermedades infectas</strong>, al que no me acerco jamás, aunque alguna vez me lo he vuelto a instalar para echar unos ARAMs o URFs, todo hay que decirlo. El juego es un estilo MOBA, un multijugador online de arena de batalla, que se basa en partidas 5vs5, con una gran variedad de personajes para elegir, cada uno con habilidades únicas, y que tiene un modo principal muy adictivo y competitivo. A mí me pilló viniendo de jugar al <strong>DOTA ALL STARS</strong>, un mod de Warcraft 3, y me enganchó enseguida, porque yo jugaba al Dota contra gente de LATAM con mucho ping y era un infierno; en el LoL había servidores de Europa y todo era más cómodo.</p>
+      </article>
+      <article class="pn">
+        <header><p class="pn-v">Parche 1.1</p><h3>Tribunal de reportes</h3><ul class="pn-d"><li class="buff">+ Reportes recibidos</li><li class="nerf">− Mecha (ya corta)</li></ul></header>
+        <p>Como venía del Dota no me costó mucho adaptarme, pero enseguida la toxicidad se apoderó de mí y yo, que soy de mecha corta, recibí muchos reportes y baneos, en cero coma. ¡Qué recuerdos aquel <strong>tribunal de reportes</strong>! ¿Lo recordáis? ¡Qué putas risas! Podías acceder a casos de reportes, creo que eran 20 al día, y dictar sentencias favorables o desfavorables en los reportes de otros jugadores. Yo votaba negativo siempre a todos los <strong>Teemos</strong>. Esto fue allá por 2011.</p>
+      </article>
+      <article class="pn">
+        <header><p class="pn-v">Parche 1.2</p><h3>Runas y maestrías</h3><ul class="pn-d"><li class="buff">+0,5 % velocidad de ataque</li><li class="buff">+ Puntos de influencia</li></ul></header>
+        <p>También recuerdo las runas, que ibas accediendo a ellas con puntos de influencia y te las ibas asignando con un máximo de 8 runas por campo, y cada runa te podía añadir en plan +0,5% de velocidad de ataque, regeneración de vida, armadura, resistencia mágica, etc. Y las maestrías, que eran como un árbol de habilidades pasivas que ibas desbloqueando con puntos de maestría y te daban bonificaciones a tus stats o habilidades.</p>
+      </article>
+      <article class="pn">
+        <header><p class="pn-v">Parche 1.3</p><h3>Bosque Retorcido</h3><ul class="pn-d"><li class="chg">Modo retirado</li><li class="chg">Emblema conservado</li></ul></header>
+        <p>La verdad es que era bonito al principio ir jugando partidas para ganar los puntos y comprar tu siguiente champ. También estaba el <strong>Bosque Retorcido</strong>, era un 3vs3. Creo que tengo el emblema que me dieron por jugar un montón en este modo; lo quitaron y nunca más hemos sabido de él.</p>
+      </article>
+      <article class="pn">
+        <header><p class="pn-v">Parche 1.4</p><h3>Modo espectador</h3><ul class="pn-d"><li class="buff">+ Competitivo</li><li class="nerf">− Horas de soloQ</li></ul></header>
+        <p>Con la edad, te vas viciando cada vez menos y le echas más el ojo al competitivo, a los esports, a los mundiales, y es una pasada la cantidad de gente que mueve, la cantidad de dinero que hay detrás y el nivel de juego que hay en las competiciones profesionales.</p>
+      </article>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       TEMPORADAS — EARLY ERA (S1–S3)
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="early-era" style="padding-top: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label green">▶ ERA CLÁSICA</div>
-
-      <div class="era-header">
-        <h2 class="era-title" style="color:var(--accent-primary);text-shadow:var(--glow-green);">⚔ TEMPORADAS 1 – 3 · LOS ORÍGENES</h2>
-        <span class="era-badge">2011 – 2013</span>
+  <!-- ═══ EL TRIBUNAL (jugable) ════════════════════════════════════════════ -->
+  <section class="tribunal" id="tribunal" aria-labelledby="t-trib">
+    <h2 class="tape" id="t-trib">El Tribunal de reportes · 2011</h2>
+    <div class="trib">
+      <div class="trib-intro">
+        <p>Podías entrar a casos de reportes, unos 20 al día, y dictar sentencia sobre otros jugadores. Yo votaba negativo siempre a todos los Teemos. <b>Te toca.</b></p>
+        <p class="trib-n" id="trib-n">Caso 1 de 20</p>
       </div>
-
-      <div class="esports-section-img-wrap" data-era="clasica">
-        <img loading="lazy"
-          src="assets/img/launcher.jpg"
-          alt="League of Legends — Temporadas 1-3 Los Orígenes"
-          class="esports-section-img"
-        >
+      <div class="case" id="case" aria-live="polite">
+        <noscript><p>El Tribunal necesita JavaScript. Como el de verdad necesitaba paciencia.</p></noscript>
       </div>
-
-      <div class="grid-2 stagger">
-
-        <!-- ── S1 ── -->
-        <div class="season-card reveal" id="s1" style="--card-accent: var(--accent-primary);">
-          <div class="season-card-header">
-            <div>
-              <span class="season-number" style="color:var(--accent-primary);text-shadow:var(--glow-green);">S1</span>
-              <span class="season-year"> · 2011</span>
-            </div>
-            <span class="tag gold">FUNDACIONAL</span>
-          </div>
-          <div class="season-card-body">
-
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Nace el ranked oficial con Elo público (¡tilt máximo!), ladders abiertos y rotaciones gratis de champs. Meta early-game agresivo con dives y snowball; jungle simple sin smite inicial fuerte. Primeras regiones: NA / EU / KR.</p>
-            </div>
-
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Lee Sin</span>
-                <span class="champ-tag">Ahri</span>
-                <span class="champ-tag">Caitlyn</span>
-                <span class="champ-tag">Viktor</span>
-                <span class="champ-tag">Maokai</span>
-                <span class="champ-tag">Swain</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Lee Sin y Viktor dominaron Worlds con picks/bans altos. Solo 40 champs totales en el juego.</p>
-            </div>
-
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>Primer skin Victorious (Jarvan IV) para top rankeds. Worlds en DreamHack Summer como side-event; Phreak castea desde un sótano. Elo visible causó ragequits masivos.</p>
-            </div>
-
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2011 — JÖNKÖPING, SUECIA</span>
-              <span class="worlds-result-winner">🥇 Fnatic (EU) 2-1 against All authority</span>
-              <p class="worlds-result-detail">18-20 junio · MVP: Shushei · 1.6M viewers totales, 210k peak · Premio: $100k · Único título EU. TSM 3º. El año que Europa dominó el mundo.</p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- ── S2 ── -->
-        <div class="season-card reveal" id="s2" style="--card-accent: var(--accent-primary);">
-          <div class="season-card-header">
-            <div>
-              <span class="season-number" style="color:var(--accent-primary);text-shadow:var(--glow-green);">S2</span>
-              <span class="season-year"> · 2012</span>
-            </div>
-            <span class="tag gold">EXPANSIÓN</span>
-          </div>
-          <div class="season-card-body">
-
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Expansión a LMS/TW; ARAM customs populares (luego oficial). Meta de dives locos y snowball mid-game. Primer prize pool millonario en Worlds.</p>
-            </div>
-
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Ziggs</span>
-                <span class="champ-tag">Vi</span>
-                <span class="champ-tag">Lulu</span>
-                <span class="champ-tag">Zed</span>
-                <span class="champ-tag">Kha'Zix</span>
-                <span class="champ-tag">Rengar</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Lulu/Zed tiltaron el soloQ; Vi fue pick pro frecuente.</p>
-            </div>
-
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>TPA underdogs de LMS; primer 1M de espectadores concurrentes. El outplay de xPeke con Kassadin vs Froggen en base enemiga quedó en la historia del esports. Premio total $2M (1M a los ganadores).</p>
-            </div>
-
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2012 — LOS ÁNGELES, USA</span>
-              <span class="worlds-result-winner">🥇 Taipei Assassins (TW) 3-1 Azubu Frost</span>
-              <p class="worlds-result-detail">Galen Center · 8M viewers, 1.1M peak, 10k fans en sala · Único título LMS hasta hoy.</p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- ── S3 ── -->
-        <div class="season-card reveal" id="s3" style="--card-accent: var(--accent-primary);">
-          <div class="season-card-header">
-            <div>
-              <span class="season-number" style="color:var(--accent-primary);text-shadow:var(--glow-green);">S3</span>
-              <span class="season-year"> · 2013</span>
-            </div>
-            <span class="tag pink">FAKER DEBUT</span>
-          </div>
-          <div class="season-card-body">
-
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Jungle rework con smite buff importante, Cleavers + Warmog generando el tanky meta conocido como <em>"League of Cleavers"</em> por los nerfs fallidos que tardaron demasiado en llegar.</p>
-            </div>
-
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Yasuo</span>
-                <span class="champ-tag">Jinx</span>
-                <span class="champ-tag">Lucian</span>
-                <span class="champ-tag">Thresh</span>
-                <span class="champ-tag">Quinn</span>
-                <span class="champ-tag">Fizz</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Thresh/Yasuo revolucionaron el support y los duelos. Thresh es todavía hoy un pick relevante.</p>
-            </div>
-
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>Debut de Faker: el outplay de Zed vs Dade que todavía se comenta. Fnatic llega top 4. 32M viewers totales en el torneo. El mundo empieza a entender que Corea es un nivel aparte.</p>
-            </div>
-
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2013 — LOS ÁNGELES, STAPLES CENTER</span>
-              <span class="worlds-result-winner">🥇 SK Telecom T1 3-0 Royal Club</span>
-              <p class="worlds-result-detail">8.5M peak · Primer anillo de Faker · El inicio de la dinastía SKT.</p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Placeholder S3 extra -->
-        <div style="display:flex; align-items:center; justify-content:center; border: 3px dashed #1e1e1e; padding: var(--sp-6); color: var(--text-dim); font-family: var(--font-secondary); font-size: 17px; text-align:center;" class="reveal">
-          <div>
-            <div style="font-family:var(--font-primary);font-size:0.4rem;color:#333;margin-bottom:var(--sp-3);">// ERA CLÁSICA</div>
-            S1–S3: los años donde Europa y Asia del Este empezaron la guerra por la corona del MOBA más jugado del mundo. Fnatic campeón del mundo, TPA como underdogs legendarios, y el nacimiento de la leyenda Faker.
-          </div>
-        </div>
-
-      </div><!-- /grid-2 early -->
+      <div class="trib-btns">
+        <button type="button" class="fk-btn verdict pardon" id="pardon" disabled>Perdonar</button>
+        <button type="button" class="fk-btn verdict punish" id="punish" disabled>Castigar</button>
+      </div>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       TEMPORADAS — MID ERA (S4–S7)
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="mid-era" style="padding-top: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label">▶ ERA MEDIA</div>
-
-      <div class="era-header">
-        <h2 class="era-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">⚔ TEMPORADAS 4 – 7 · LA DOMINACIÓN COREANA</h2>
-        <span class="era-badge">2014 – 2017</span>
+  <!-- ═══ EL CHAT (casters y creadores) ════════════════════════════════════ -->
+  <section class="chat-sec" aria-labelledby="t-chat">
+    <h2 class="tape" id="t-chat">El chat · de la ESL a hoy</h2>
+    <div class="stream">
+      <div class="stream-v">
+        <p class="live"><span class="dot" aria-hidden="true"></span> En directo</p>
+        <p class="stream-t">Competitivo de LoL · desde 2014</p>
+        <canvas id="caster" width="64" height="36" aria-hidden="true"></canvas>
+        <p class="stream-s">Mesa de casters (de memoria, que es como yo lo cuento)</p>
       </div>
-
-      <div class="esports-section-img-wrap" data-era="media">
-        <img loading="lazy"
-          src="assets/img/samsung_white.jpg"
-          alt="League of Legends — Temporadas 4-7 La Dominación Coreana"
-          class="esports-section-img"
-          style="height: 700px;"
-        >
-      </div>
-
-      <div class="grid-2 stagger">
-
-        <!-- ── S4 ── -->
-        <div class="season-card reveal" id="s4">
-          <div class="season-card-header">
-            <div><span class="season-number">S4</span><span class="season-year"> · 2014</span></div>
-            <span class="tag gold">MACRO META</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Primer Worlds en Corea. Nace el MSI (Mid-Season Invitational). Meta macro con split-push como herramienta táctica principal. El juego empieza a crecer exponencialmente en viewership.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Azir</span>
-                <span class="champ-tag">Kalista</span>
-                <span class="champ-tag">Gnar</span>
-                <span class="champ-tag">Vel'Koz</span>
-                <span class="champ-tag">Ryze</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Azir con 100% ban rate durante semanas. La definición de "necesita un nerf urgente".</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>40k fans en el estadio de Seúl. Imagine Dragons con "Warriors" como tema del Worlds, estableciendo el estándar de la música de los campeonatos. 27M viewers totales.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2014 — SEÚL, COREA</span>
-              <span class="worlds-result-winner">🥇 Samsung White 3-1 Star Horn Royal Club</span>
-              <p class="worlds-result-detail">MVP: Mata · 11M peak · Samsung domina a domicilio. SKT cae en semifinales.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── S5 ── -->
-        <div class="season-card reveal" id="s5">
-          <div class="season-card-header">
-            <div><span class="season-number">S5</span><span class="season-year"> · 2015</span></div>
-            <span class="tag gold">EU HYPE</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>LCS expande a 10 equipos. EU logra doble top 4 (Fnatic y Origen), generando el mayor hype europeo de la historia hasta ese momento. Meta de carries late-game.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Bard</span>
-                <span class="champ-tag">Ekko</span>
-                <span class="champ-tag">Kindred</span>
-                <span class="champ-tag">Illaoi</span>
-                <span class="champ-tag">Gangplank</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Bard y Ekko fueron picks innovadores que cambiaron cómo se pensaba el diseño de campeones.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>Origen vs Fnatic en semifinales fue el partido más esperado del torneo para EU. El hype europeo llegó a cotas que tardaron años en volver. 36M viewers.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2015 — BERLÍN Y BRUSELAS</span>
-              <span class="worlds-result-winner">🥇 SKT T1 3-1 KOO Tigers</span>
-              <p class="worlds-result-detail">MVP: MaRin · Primera final all-KR. SKT vuelve al trono. Faker recupera la corona.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── S6 ── -->
-        <div class="season-card reveal" id="s6">
-          <div class="season-card-header">
-            <div><span class="season-number">S6</span><span class="season-year"> · 2016</span></div>
-            <span class="tag pink">BACK-TO-BACK</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Prep de Runes Reforged (que llegará en S8). Formato Bo1 en grupos. Meta de teamfight agresivo con dives coordinados. El juego alcanza su pico de popularidad.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Jhin</span>
-                <span class="champ-tag">Camille</span>
-                <span class="champ-tag">Aurelion Sol</span>
-                <span class="champ-tag">Taliyah</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Jhin y Camille redefinieron sus roles y se convirtieron en picks meta durante temporadas.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>Rox Tigers casi upset a SKT en semifinales (5 games épicos). Albus NoX Luna como wildcard en cuartos. 43M viewers — el Worlds más visto hasta entonces.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2016 — LOS ÁNGELES</span>
-              <span class="worlds-result-winner">🥇 SKT T1 3-2 Samsung Galaxy</span>
-              <p class="worlds-result-detail">MVP: Faker · Primer back-to-back en la historia del Worlds. Faker confirma que es el mejor de todos los tiempos.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── S7 ── -->
-        <div class="season-card reveal" id="s7">
-          <div class="season-card-header">
-            <div><span class="season-number">S7</span><span class="season-year"> · 2017</span></div>
-            <span class="tag blue">REVENGE ARC</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>24 equipos en el Worlds. China sede del torneo. Meta de engage supports con utility alta. El formato crece y se internacionaliza más que nunca.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Rakan</span>
-                <span class="champ-tag">Xayah</span>
-                <span class="champ-tag">Zoe</span>
-                <span class="champ-tag">Ornn</span>
-                <span class="champ-tag">Kayn</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">El duo amantes Rakan/Xayah fueron picks prácticamente obligatorios cuando estaban disponibles. Diseño de pareja único en el juego.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>SSG vence 3-0 a Faker, la historia del revenge arc más satisfactoria del LoL competitivo. La ceremonia del dragón CGI en el estadio fue un espectáculo a otro nivel. 60M viewers.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2017 — BEIJING, BIRD'S NEST</span>
-              <span class="worlds-result-winner">🥇 Samsung Galaxy 3-0 SKT T1</span>
-              <p class="worlds-result-detail">MVP: Ruler · El dominio de SKT cae. SSG se venga de la derrota del año anterior con un barrido histórico.</p>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /grid-2 mid -->
+      <ol class="chat" id="chat">
+        <li class="msg me"><span class="ts">2014</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">El competitivo de League of Legends es un fenómeno global que ha evolucionado enormemente desde sus humildes comienzos. Desde los primeros torneos organizados por la comunidad hasta los eventos masivos de hoy en día, los esports de LoL han crecido en popularidad y profesionalismo, convirtiéndose en una parte integral de la cultura del gaming. Las competiciones de LoL no solo ofrecen entretenimiento de alta calidad, sino que también han impulsado la innovación en la industria del gaming, inspirando a otros juegos a seguir su ejemplo y creando una comunidad global apasionada por el juego competitivo.</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">wardero_92:</b> <span class="tx">buenas chat</span></li>
+        <li class="msg me"><span class="ts">2014</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">Yo me inicié en el competitivo enseguida, allá por 2014, ¡qué lejos queda eso! Con la <strong>ESL</strong>, donde estaban <strong>Kuentin</strong> (¡cabronazo! No sabía que ha hablado conmigo y comentaba conmigo ya por entonces en el chat de Twitch de la ESL desde hace eones, solo que no me llamaba sanprieto. El muy notas me llamó random en un directo de hace poco tiempo. Random que no lleva ni 6 meses suscrito a su canal dijo... Pero, Kuentin, joder, si llevo siguiéndote y hablando en tu chat desde 2013/2014 :( , jamás se lo perdonaré XD. Jajaj, Kuentin es un grande, ¡los pantalones de Kuentin!), <strong>Rarum, Keireth, Sitox</strong> y alguno más que no recuerdo ahora, porque estoy hablando de memoria. Eran tardes y noches de vicio con ellos; ¡si hasta daban la LCS norteamericana! ¡Qué buenos tiempos!</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">pochito:</b> <span class="tx">¡A DIEZ!</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">minion_47:</b> <span class="tx">F</span></li>
+        <li class="msg me"><span class="ts">2015</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">Después vino la <strong>LVP</strong>, y que recuerde también de memoria, cuando yo me enganché a ellos sobre 2015/2016, estaban <strong>Ulises, BarbeQ, Ibai, Cobos, Future, Toad</strong> y alguno más que no recuerdo ahora, pero que también eran unos cracks. La LVP se centraba también más en el competitivo nacional, con equipos españoles compitiendo entre sí, y era genial para seguir la escena local y apoyar a los equipos de nuestro país.</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">jungla_culpable:</b> <span class="tx">no fui yo</span></li>
+        <li class="msg me"><span class="ts">2016</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">Con el paso del tiempo unos fueron saliendo y luego entraron más como <strong>Wolk, BebéCaster, Noah, Cardenete, Champi, Mfreak, CabraMaravilla (miénteme, Cabra)</strong>, y muchos más como <strong>Mellado</strong>, que ahora no recuerdo, pero que también aportaron mucho al crecimiento del competitivo en España y a la comunidad de fans. Igual los estoy mezclando, pero ahora mismo también tengo que mencionar a Esportmaniacos y toda su gente, que aportan tanto a la escena de esports local. <strong>Jordi, Kharasu, Buckstrike</strong>, ¡joder, si es que sois muy buenos!</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">seta_en_rio:</b> <span class="tx">jajajaja</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">mana_0:</b> <span class="tx">qué recuerdos</span></li>
+        <li class="msg me"><span class="ts">2014</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">Por otro lado, también me influyeron mucho <strong>Knekro</strong>, allá por 2014/2015. Tremendos vídeos los suyos con el “¡que me quitan el GORDETE, LOKO!”. Y, por supuesto, <strong>REVENANT</strong>, que tuvo su tiempo de vicio puro y duro, con su shaquete. El <strong>tío Barry</strong>, otro ser legendario de la escena. Joder, ya ves que sí, menudo clásico el viejo Barry, y ahí sigue a día de hoy impartiendo cátedra a diario en la Grieta del Invocador.</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">baron_nashor_fan:</b> <span class="tx">GG</span></li>
+        <li class="msg me"><span class="ts">hoy</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">Fan número uno de <strong>Mfreak</strong> y su LCK, cómo no. Mister Frío, ¡qué grande eres! Seguidor incondicional de <strong>CabraMaravilla</strong>; su contenido analítico es el mejor del mundo, y no hay más que hablar. Hay partida de LoL: si Cabra enciende el stream y pone la radio, ese día es sagrado, no hay otro plan. Por último, soy y me declaro <strong>MAULA PROFESIONAL, don TOAD AMARILLO PARERA</strong>. Ha conseguido que siga viendo el competitivo, y mira que a veces ya me la suda y solo quiero ver los Worlds, si acaso, pero este señor, con toda la pasión que le mete, tiene LoL en las venas y consigue que siga todavía enganchado.</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">tilteado_ii:</b> <span class="tx">más tocho que el baron</span></li>
+        <li class="msg filler" aria-hidden="true"><b class="who">report_teemo:</b> <span class="tx">PogChamp</span></li>
+        <li class="msg me"><span class="ts">hoy</span> <span class="badge" aria-hidden="true">SUB</span><b class="who">sanprieto:</b> <span class="tx">Igual me dejo a gente por nombrar. Otro día que esté fresco vuelvo y repaso un poco esto. Gran resumen de la escena del LoL en general con el paso del tiempo. ¡Menudo tochaco acabo de meter! Como se puede observar yo también llevo LOL en las venas! ¡A diez!</span></li>
+      </ol>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+  <!-- ═══ LA GRIETA: una torre por temporada ═══════════════════════════════ -->
+  <div class="rift" id="rift">
+    <nav class="era-nav" aria-label="Saltar a temporada">
+      <span>▶ Temporada:</span><a href="#s1">S1</a><a href="#s2">S2</a><a href="#s3">S3</a><a href="#s4">S4</a><a href="#s5">S5</a><a href="#s6">S6</a><a href="#s7">S7</a><a href="#s8">S8</a><a href="#s9">S9</a><a href="#s10">S10</a><a href="#s11">S11</a><a href="#s12">S12</a><a href="#s13">S13</a><a href="#s14">S14</a>
+    </nav>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       TEMPORADAS — MODERN ERA (S8–S14)
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="modern-era" style="padding-top: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label blue">▶ ERA MODERNA</div>
-
-      <div class="era-header">
-        <h2 class="era-title" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">⚔ TEMPORADAS 8 – 14 · CHINA, OCCIDENTE Y EL ETERNO FAKER</h2>
-        <span class="era-badge">2018 – 2024</span>
+  <!-- ═══ FASE DE LÍNEAS · S1–S3 ═══════════════════════════════ -->
+  <section class="era" id="early-era" data-era="1" aria-labelledby="t-era1">
+    <header class="era-head">
+      <div class="era-txt">
+        <p class="era-phase"><span>Fase de líneas</span> Torres exteriores</p>
+        <h2 id="t-era1">Temporadas 1 – 3 · Los orígenes</h2>
+        <p class="era-years">2011 – 2013</p>
+        <p class="era-sum">S1–S3: los años donde Europa y Asia del Este empezaron la guerra por la corona del MOBA más jugado del mundo. Fnatic campeón del mundo, TPA como underdogs legendarios, y el nacimiento de la leyenda Faker.</p>
       </div>
+      <figure class="era-img"><img class="px" data-pw="220" src="assets/img/launcher.jpg" alt="League of Legends — Temporadas 1-3 Los Orígenes" loading="lazy" width="440" height="248"></figure>
+    </header>
+    <div class="lane">
 
-      <div class="esports-section-img-wrap" data-era="moderna">
-        <img loading="lazy"
-          src="assets/img/faker.jpg"
-          alt="League of Legends — Temporadas 8-14 China, Occidente y el Eterno Faker"
-          class="esports-section-img"
-        >
-      </div>
-
-      <div class="grid-2 stagger">
-
-        <!-- ── S8 ── -->
-        <div class="season-card reveal" id="s8" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S8</span><span class="season-year"> · 2018</span></div>
-            <span class="tag gold">RUNES REFORGED</span>
+      <article class="season" id="s1" data-s="1" aria-labelledby="t-s1">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S1</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s1"><span class="sn">S1</span> <span class="sy">2011</span></h3>
+            <span class="sc-tag">FUNDACIONAL</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Nace el ranked oficial con Elo público (¡tilt máximo!), ladders abiertos y rotaciones gratis de champs. Meta early-game agresivo con dives y snowball; jungle simple sin smite inicial fuerte. Primeras regiones: NA / EU / KR.</p>
           </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Llegada definitiva de Runes Reforged, el mayor cambio de sistema del juego. Por primera vez KR no tiene ningún equipo en top 4. Meta de assassins con burst alto y kills en early.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Pyke</span>
-                <span class="champ-tag">Kai'Sa</span>
-                <span class="champ-tag">Neeko</span>
-                <span class="champ-tag">Akali</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Pyke con su mecánica de generación de gold para el equipo fue considerado roto durante meses. Akali rework la hizo una de las más jugadas.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>C9 y G2 llegan a semifinales — el mayor hype de Occidente hasta ese momento. K/DA debuta con "Pop/Stars" y bate récords como fenómeno musical. 99M viewers.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2018 — INCHEON, COREA</span>
-              <span class="worlds-result-winner">🥇 Invictus Gaming 3-0 Fnatic</span>
-              <p class="worlds-result-detail">MVP: Ning · Primer título de China (LPL). Fnatic llega a la final pero cae barrido. IG celebra con el mundo.</p>
-            </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Le</span>Lee Sin</li><li><span class="pk" aria-hidden="true">Ah</span>Ahri</li><li><span class="pk" aria-hidden="true">Ca</span>Caitlyn</li><li><span class="pk" aria-hidden="true">Vi</span>Viktor</li><li><span class="pk" aria-hidden="true">Ma</span>Maokai</li><li><span class="pk" aria-hidden="true">Sw</span>Swain</li></ul>
+            <p>Lee Sin y Viktor dominaron Worlds con picks/bans altos. Solo 40 champs totales en el juego.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>Primer skin Victorious (Jarvan IV) para top rankeds. Worlds en DreamHack Summer como side-event; Phreak castea desde un sótano. Elo visible causó ragequits masivos.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2011 — JÖNKÖPING, SUECIA</p>
+            <p class="pl-win">🥇 Fnatic (EU) 2-1 against All authority</p>
+            <p class="pl-det">18-20 junio · MVP: Shushei · 1.6M viewers totales, 210k peak · Premio: $100k · Único título EU. TSM 3º. El año que Europa dominó el mundo.</p>
           </div>
         </div>
+      </article>
 
-        <!-- ── S9 ── -->
-        <div class="season-card reveal" id="s9" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S9</span><span class="season-year"> · 2019</span></div>
-            <span class="tag blue">EU STRONG</span>
+      <article class="season" id="s2" data-s="2" aria-labelledby="t-s2">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S2</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s2"><span class="sn">S2</span> <span class="sy">2012</span></h3>
+            <span class="sc-tag">EXPANSIÓN</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Expansión a LMS/TW; ARAM customs populares (luego oficial). Meta de dives locos y snowball mid-game. Primer prize pool millonario en Worlds.</p>
           </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>24 equipos; EU llega fuerte al Worlds. Meta de enchanters dominando el support. G2 llega a la final, el mayor logro europeo en años.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Sylas</span>
-                <span class="champ-tag">Qiyana</span>
-                <span class="champ-tag">Yuumi</span>
-                <span class="champ-tag">Senna</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Sylas robando ults fue la mecánica más polémica del año. Yuumi el gato adjunto dividió la comunidad desde su lanzamiento.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>G2 rompe la "maldición EU" ganando a SKT en semifinales — pero luego cae 3-0 en final. La ilusión duró lo que tardó FPX en aparecer. 100M+ viewers.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2019 — PARÍS, FRANCIA</span>
-              <span class="worlds-result-winner">🥇 FunPlus Phoenix 3-0 G2 Esports</span>
-              <p class="worlds-result-detail">MVP: Tian · LPL back-to-back. G2 cae en la final; EU rompe el techo de cristal a medias.</p>
-            </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Zi</span>Ziggs</li><li><span class="pk" aria-hidden="true">Vi</span>Vi</li><li><span class="pk" aria-hidden="true">Lu</span>Lulu</li><li><span class="pk" aria-hidden="true">Ze</span>Zed</li><li><span class="pk" aria-hidden="true">Kh</span>Kha'Zix</li><li><span class="pk" aria-hidden="true">Re</span>Rengar</li></ul>
+            <p>Lulu/Zed tiltaron el soloQ; Vi fue pick pro frecuente.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>TPA underdogs de LMS; primer 1M de espectadores concurrentes. El outplay de xPeke con Kassadin vs Froggen en base enemiga quedó en la historia del esports. Premio total $2M (1M a los ganadores).</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2012 — LOS ÁNGELES, USA</p>
+            <p class="pl-win">🥇 Taipei Assassins (TW) 3-1 Azubu Frost</p>
+            <p class="pl-det">Galen Center · 8M viewers, 1.1M peak, 10k fans en sala · Único título LMS hasta hoy.</p>
           </div>
         </div>
+      </article>
 
-        <!-- ── S10 ── -->
-        <div class="season-card reveal" id="s10" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S10</span><span class="season-year"> · 2020</span></div>
-            <span class="tag pink">COVID ERA</span>
+      <article class="season" id="s3" data-s="3" aria-labelledby="t-s3">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S3</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s3"><span class="sn">S3</span> <span class="sy">2013</span></h3>
+            <span class="sc-tag">FAKER DEBUT</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Jungle rework con smite buff importante, Cleavers + Warmog generando el tanky meta conocido como <em>"League of Cleavers"</em> por los nerfs fallidos que tardaron demasiado en llegar.</p>
           </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>COVID obliga a jugar en burbuja sanitaria en Shanghái. Meta de flex picks y adaptabilidad táctica. El formato aguanta el golpe sorprendentemente bien.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Sett</span>
-                <span class="champ-tag">Samira</span>
-                <span class="champ-tag">Rell</span>
-                <span class="champ-tag">Lillia</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Sett fue OP desde el día 1. Samira llegó con winrate del 70% y tuvo que ser parchada de urgencia.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>Problemas de visado impiden la llegada de equipos de Vietnam y Taiwán. Primer pentakill en una final de Worlds (Bin). 46M peak en una final sin estadio lleno.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2020 — SHANGHÁI, CHINA</span>
-              <span class="worlds-result-winner">🥇 DAMWON KIA 3-1 Suning</span>
-              <p class="worlds-result-detail">MVP: Canyon · DWK domine con coordinación impecable. All-LPL final por segunda vez.</p>
-            </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Ya</span>Yasuo</li><li><span class="pk" aria-hidden="true">Ji</span>Jinx</li><li><span class="pk" aria-hidden="true">Lu</span>Lucian</li><li><span class="pk" aria-hidden="true">Th</span>Thresh</li><li><span class="pk" aria-hidden="true">Qu</span>Quinn</li><li><span class="pk" aria-hidden="true">Fi</span>Fizz</li></ul>
+            <p>Thresh/Yasuo revolucionaron el support y los duelos. Thresh es todavía hoy un pick relevante.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>Debut de Faker: el outplay de Zed vs Dade que todavía se comenta. Fnatic llega top 4. 32M viewers totales en el torneo. El mundo empieza a entender que Corea es un nivel aparte.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2013 — LOS ÁNGELES, STAPLES CENTER</p>
+            <p class="pl-win">🥇 SK Telecom T1 3-0 Royal Club</p>
+            <p class="pl-det">8.5M peak · Primer anillo de Faker · El inicio de la dinastía SKT.</p>
           </div>
         </div>
-
-        <!-- ── S11 ── -->
-        <div class="season-card reveal" id="s11" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S11</span><span class="season-year"> · 2021</span></div>
-            <span class="tag gold">EDG HISTORIA</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Islandia como sede por segunda vez (COVID). Sin público. Meta de split-push y carries top. El juego está en un punto de complejidad táctica muy alto.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Viego</span>
-                <span class="champ-tag">Gwen</span>
-                <span class="champ-tag">Akshan</span>
-                <span class="champ-tag">Fiora</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Viego fue la mecánica más rota del año — poseer al campeón enemigo muerto era demasiado poderoso desde el diseño.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>EDG rompe con el "LPL choke" de 6 títulos sin ganar el Worlds. 73M peak — el más alto de la historia hasta ese momento con estadio vacío.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2021 — REYKJAVÍK, ISLANDIA</span>
-              <span class="worlds-result-winner">🥇 EDward Gaming 3-2 DAMWON KIA</span>
-              <p class="worlds-result-detail">MVP: Scout · Final épica de 5 partidas. EDG rompe el choke de LPL en el Worlds.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── S12 ── -->
-        <div class="season-card reveal" id="s12" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S12</span><span class="season-year"> · 2022</span></div>
-            <span class="tag gold">UNDERDOG STORY</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Play-In se vuelve un formato viable para underdog runs. NA expande a formato multi-ciudad. Meta de tanks y frontlines en late. El formato crece en complejidad.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Bel'Veth</span>
-                <span class="champ-tag">K'Santé</span>
-                <span class="champ-tag">Renata</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Bel'Veth llegó con unas estadísticas base absurdas. K'Santé fue objeto de debate eterno por su kit "all-in o nada".</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>DRX arranca desde Play-Ins y llega a la final — la underdog run más épica de la historia del Worlds. Deft gana frente a su ex-compañero de colegio Faker. Lil Nas X con el tema del torneo.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2022 — SAN FRANCISCO, USA</span>
-              <span class="worlds-result-winner">🥇 DRX 3-2 T1</span>
-              <p class="worlds-result-detail">MVP: Kingen · La final más épica de los últimos años. DRX desde Play-Ins hasta el título. Deft llora en el escenario.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── S13 ── -->
-        <div class="season-card reveal" id="s13" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S13</span><span class="season-year"> · 2023</span></div>
-            <span class="tag pink">FAKER 4TH RING</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Introducción del Swiss Stage en Worlds (22 equipos). Meta dominado por ADCs con alto impacto en las peleas de equipo. El formato Swiss añade más partidos de alta calidad.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Briar</span>
-                <span class="champ-tag">Hwei</span>
-                <span class="champ-tag">Milio</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Hwei fue el campeón flex definitivo de la temporada — podía adaptarse a múltiples roles y builds según el contexto.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>T1 gana su primer Worlds desde 2016. Zeus es MVP siendo el rookie más dominante del torneo. Faker recibe su cuarto anillo y consolida su estatus como el mejor de todos los tiempos.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2023 — SEÚL, COREA</span>
-              <span class="worlds-result-winner">🥇 T1 3-0 Weibo Gaming</span>
-              <p class="worlds-result-detail">MVP: Zeus · Faker logra su 4º anillo. T1 barre en final ante su público en casa. El mejor de todos los tiempos confirma su legado.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── S14 ── -->
-        <div class="season-card reveal" id="s14" style="--card-accent: var(--accent-tertiary);">
-          <div class="season-card-header">
-            <div><span class="season-number" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">S14</span><span class="season-year"> · 2024</span></div>
-            <span class="tag gold">BACK-TO-BACK</span>
-          </div>
-          <div class="season-card-body">
-            <div class="season-sub">
-              <span class="season-sub-label gold">▶ META Y CAMBIOS CLAVE</span>
-              <p>Tour europeo para el Worlds (5 ciudades). 3 seeds por región. Preparación de Fearless Draft. T1 llega como 4ª seed de LCK tras una regular season irregular que nadie esperaba.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label green">▶ CAMPEONES DESTACADOS</span>
-              <div class="champ-strip">
-                <span class="champ-tag">Smolder</span>
-                <span class="champ-tag">Aurora</span>
-                <span class="champ-tag">Ambessa</span>
-              </div>
-              <p style="margin-top:var(--sp-2);">Smolder el dragón bebé llegó con hype enorme. Aurora como campeona nueva tuvo impacto inmediato en pro play.</p>
-            </div>
-            <div class="season-sub">
-              <span class="season-sub-label blue">▶ ANÉCDOTAS Y CURIOSIDADES</span>
-              <p>T1 desde 4ª seed a back-to-back — la historia más increíble de la temporada. La jugada de Faker con Galio en el game 5 contra BLG se convierte en mito instantáneo. Arcane Season 2 coincide con el torneo y dispara el hype al máximo.</p>
-            </div>
-            <div class="worlds-result">
-              <span class="worlds-result-label">🏆 WORLDS 2024 — LONDRES, UK</span>
-              <span class="worlds-result-winner">🥇 T1 3-2 Bilibili Gaming</span>
-              <p class="worlds-result-detail">T1 back-to-back · La jugada del Galio de Faker en el game 5 queda en la historia. 5º anillo para el GOAT. T1 como la primera dinastía del LoL moderno.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Resumen / cierre -->
-        <div class="card reveal" style="border-color: var(--accent-warn); box-shadow: 4px 4px 0 var(--accent-warn);">
-          <h3 class="card-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">🏆 EL LEGADO DEL MOBA</h3>
-          <div class="card-body">
-            <p>14 temporadas, 14 campeones del mundo, y un juego que sigue siendo el más visto del esports global. Faker con 5 títulos Worlds, DRX con la run underdog más épica, Fnatic con el único título europeo de la historia.</p>
-            <p>Y yo con mi Bromuro de Sodio III, viendo todo desde la barrera. Sin ward en el río, sin jungla trackeada, pero con el corazón puesto en cada final.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-4);">
-              <span class="tag gold">14 TEMPORADAS</span>
-              <span class="tag gold">FAKER GOAT</span>
-              <span class="tag">SKT/T1 — 5 TÍTULOS</span>
-              <span class="tag blue">EU 1 TÍTULO</span>
-              <span class="tag">LPL 4 TÍTULOS</span>
-              <span class="tag pink">LMS 1 TÍTULO</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a href="gaming.html#pc" class="btn btn-small btn-gold">🕹 VER HISTORIAL GAMING</a>
-          </div>
-        </div>
-
-      </div><!-- /grid-2 modern -->
+      </article>
     </div>
   </section>
+
+  <!-- ═══ MID GAME · S4–S7 ═══════════════════════════════ -->
+  <section class="era" id="mid-era" data-era="2" aria-labelledby="t-era2">
+    <header class="era-head">
+      <div class="era-txt">
+        <p class="era-phase"><span>Mid game</span> Torres interiores</p>
+        <h2 id="t-era2">Temporadas 4 – 7 · La dominación coreana</h2>
+        <p class="era-years">2014 – 2017</p>
+        <p class="era-sum">S4–S7: Corea deja de ser un rumor y se convierte en una ley de la física. Yo, mientras tanto, aprendiendo a poner un ward. Sin éxito.</p>
+      </div>
+      <figure class="era-img"><img class="px" data-pw="220" src="assets/img/samsung_white.jpg" alt="League of Legends — Temporadas 4-7 La Dominación Coreana" loading="lazy" width="440" height="248"></figure>
+    </header>
+    <div class="lane">
+
+      <article class="season" id="s4" data-s="4" aria-labelledby="t-s4">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S4</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s4"><span class="sn">S4</span> <span class="sy">2014</span></h3>
+            <span class="sc-tag">MACRO META</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Primer Worlds en Corea. Nace el MSI (Mid-Season Invitational). Meta macro con split-push como herramienta táctica principal. El juego empieza a crecer exponencialmente en viewership.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Az</span>Azir</li><li><span class="pk" aria-hidden="true">Ka</span>Kalista</li><li><span class="pk" aria-hidden="true">Gn</span>Gnar</li><li><span class="pk" aria-hidden="true">Ve</span>Vel'Koz</li><li><span class="pk" aria-hidden="true">Ry</span>Ryze</li></ul>
+            <p>Azir con 100% ban rate durante semanas. La definición de "necesita un nerf urgente".</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>40k fans en el estadio de Seúl. Imagine Dragons con "Warriors" como tema del Worlds, estableciendo el estándar de la música de los campeonatos. 27M viewers totales.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2014 — SEÚL, COREA</p>
+            <p class="pl-win">🥇 Samsung White 3-1 Star Horn Royal Club</p>
+            <p class="pl-det">MVP: Mata · 11M peak · Samsung domina a domicilio. SKT cae en semifinales.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s5" data-s="5" aria-labelledby="t-s5">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S5</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s5"><span class="sn">S5</span> <span class="sy">2015</span></h3>
+            <span class="sc-tag">EU HYPE</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>LCS expande a 10 equipos. EU logra doble top 4 (Fnatic y Origen), generando el mayor hype europeo de la historia hasta ese momento. Meta de carries late-game.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Ba</span>Bard</li><li><span class="pk" aria-hidden="true">Ek</span>Ekko</li><li><span class="pk" aria-hidden="true">Ki</span>Kindred</li><li><span class="pk" aria-hidden="true">Il</span>Illaoi</li><li><span class="pk" aria-hidden="true">Ga</span>Gangplank</li></ul>
+            <p>Bard y Ekko fueron picks innovadores que cambiaron cómo se pensaba el diseño de campeones.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>Origen vs Fnatic en semifinales fue el partido más esperado del torneo para EU. El hype europeo llegó a cotas que tardaron años en volver. 36M viewers.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2015 — BERLÍN Y BRUSELAS</p>
+            <p class="pl-win">🥇 SKT T1 3-1 KOO Tigers</p>
+            <p class="pl-det">MVP: MaRin · Primera final all-KR. SKT vuelve al trono. Faker recupera la corona.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s6" data-s="6" aria-labelledby="t-s6">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S6</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s6"><span class="sn">S6</span> <span class="sy">2016</span></h3>
+            <span class="sc-tag">BACK-TO-BACK</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Prep de Runes Reforged (que llegará en S8). Formato Bo1 en grupos. Meta de teamfight agresivo con dives coordinados. El juego alcanza su pico de popularidad.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Jh</span>Jhin</li><li><span class="pk" aria-hidden="true">Ca</span>Camille</li><li><span class="pk" aria-hidden="true">Au</span>Aurelion Sol</li><li><span class="pk" aria-hidden="true">Ta</span>Taliyah</li></ul>
+            <p>Jhin y Camille redefinieron sus roles y se convirtieron en picks meta durante temporadas.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>Rox Tigers casi upset a SKT en semifinales (5 games épicos). Albus NoX Luna como wildcard en cuartos. 43M viewers — el Worlds más visto hasta entonces.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2016 — LOS ÁNGELES</p>
+            <p class="pl-win">🥇 SKT T1 3-2 Samsung Galaxy</p>
+            <p class="pl-det">MVP: Faker · Primer back-to-back en la historia del Worlds. Faker confirma que es el mejor de todos los tiempos.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s7" data-s="7" aria-labelledby="t-s7">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S7</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s7"><span class="sn">S7</span> <span class="sy">2017</span></h3>
+            <span class="sc-tag">REVENGE ARC</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>24 equipos en el Worlds. China sede del torneo. Meta de engage supports con utility alta. El formato crece y se internacionaliza más que nunca.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Ra</span>Rakan</li><li><span class="pk" aria-hidden="true">Xa</span>Xayah</li><li><span class="pk" aria-hidden="true">Zo</span>Zoe</li><li><span class="pk" aria-hidden="true">Or</span>Ornn</li><li><span class="pk" aria-hidden="true">Ka</span>Kayn</li></ul>
+            <p>El duo amantes Rakan/Xayah fueron picks prácticamente obligatorios cuando estaban disponibles. Diseño de pareja único en el juego.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>SSG vence 3-0 a Faker, la historia del revenge arc más satisfactoria del LoL competitivo. La ceremonia del dragón CGI en el estadio fue un espectáculo a otro nivel. 60M viewers.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2017 — BEIJING, BIRD'S NEST</p>
+            <p class="pl-win">🥇 Samsung Galaxy 3-0 SKT T1</p>
+            <p class="pl-det">MVP: Ruler · El dominio de SKT cae. SSG se venga de la derrota del año anterior con un barrido histórico.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ LATE GAME · S8–S14 ═══════════════════════════════ -->
+  <section class="era" id="modern-era" data-era="3" aria-labelledby="t-era3">
+    <header class="era-head">
+      <div class="era-txt">
+        <p class="era-phase"><span>Late game</span> Inhibidor y nexo</p>
+        <h2 id="t-era3">Temporadas 8 – 14 · China, Occidente y el eterno Faker</h2>
+        <p class="era-years">2018 – 2024</p>
+        <p class="era-sum">S8–S14: China asalta el trono, Occidente sueña y un señor coreano sigue ganando anillos como quien colecciona chapas. Inhibidor a la vista.</p>
+      </div>
+      <figure class="era-img"><img class="px" data-pw="220" src="assets/img/faker.jpg" alt="League of Legends — Temporadas 8-14 China, Occidente y el Eterno Faker" loading="lazy" width="440" height="248"></figure>
+    </header>
+    <div class="lane">
+
+      <article class="season" id="s8" data-s="8" aria-labelledby="t-s8">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S8</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s8"><span class="sn">S8</span> <span class="sy">2018</span></h3>
+            <span class="sc-tag">RUNES REFORGED</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Llegada definitiva de Runes Reforged, el mayor cambio de sistema del juego. Por primera vez KR no tiene ningún equipo en top 4. Meta de assassins con burst alto y kills en early.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Py</span>Pyke</li><li><span class="pk" aria-hidden="true">Ka</span>Kai'Sa</li><li><span class="pk" aria-hidden="true">Ne</span>Neeko</li><li><span class="pk" aria-hidden="true">Ak</span>Akali</li></ul>
+            <p>Pyke con su mecánica de generación de gold para el equipo fue considerado roto durante meses. Akali rework la hizo una de las más jugadas.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>C9 y G2 llegan a semifinales — el mayor hype de Occidente hasta ese momento. K/DA debuta con "Pop/Stars" y bate récords como fenómeno musical. 99M viewers.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2018 — INCHEON, COREA</p>
+            <p class="pl-win">🥇 Invictus Gaming 3-0 Fnatic</p>
+            <p class="pl-det">MVP: Ning · Primer título de China (LPL). Fnatic llega a la final pero cae barrido. IG celebra con el mundo.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s9" data-s="9" aria-labelledby="t-s9">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S9</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s9"><span class="sn">S9</span> <span class="sy">2019</span></h3>
+            <span class="sc-tag">EU STRONG</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>24 equipos; EU llega fuerte al Worlds. Meta de enchanters dominando el support. G2 llega a la final, el mayor logro europeo en años.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Sy</span>Sylas</li><li><span class="pk" aria-hidden="true">Qi</span>Qiyana</li><li><span class="pk" aria-hidden="true">Yu</span>Yuumi</li><li><span class="pk" aria-hidden="true">Se</span>Senna</li></ul>
+            <p>Sylas robando ults fue la mecánica más polémica del año. Yuumi el gato adjunto dividió la comunidad desde su lanzamiento.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>G2 rompe la "maldición EU" ganando a SKT en semifinales — pero luego cae 3-0 en final. La ilusión duró lo que tardó FPX en aparecer. 100M+ viewers.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2019 — PARÍS, FRANCIA</p>
+            <p class="pl-win">🥇 FunPlus Phoenix 3-0 G2 Esports</p>
+            <p class="pl-det">MVP: Tian · LPL back-to-back. G2 cae en la final; EU rompe el techo de cristal a medias.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s10" data-s="10" aria-labelledby="t-s10">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S10</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s10"><span class="sn">S10</span> <span class="sy">2020</span></h3>
+            <span class="sc-tag">COVID ERA</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>COVID obliga a jugar en burbuja sanitaria en Shanghái. Meta de flex picks y adaptabilidad táctica. El formato aguanta el golpe sorprendentemente bien.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Se</span>Sett</li><li><span class="pk" aria-hidden="true">Sa</span>Samira</li><li><span class="pk" aria-hidden="true">Re</span>Rell</li><li><span class="pk" aria-hidden="true">Li</span>Lillia</li></ul>
+            <p>Sett fue OP desde el día 1. Samira llegó con winrate del 70% y tuvo que ser parchada de urgencia.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>Problemas de visado impiden la llegada de equipos de Vietnam y Taiwán. Primer pentakill en una final de Worlds (Bin). 46M peak en una final sin estadio lleno.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2020 — SHANGHÁI, CHINA</p>
+            <p class="pl-win">🥇 DAMWON KIA 3-1 Suning</p>
+            <p class="pl-det">MVP: Canyon · DWK domine con coordinación impecable. All-LPL final por segunda vez.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s11" data-s="11" aria-labelledby="t-s11">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S11</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s11"><span class="sn">S11</span> <span class="sy">2021</span></h3>
+            <span class="sc-tag">EDG HISTORIA</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Islandia como sede por segunda vez (COVID). Sin público. Meta de split-push y carries top. El juego está en un punto de complejidad táctica muy alto.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Vi</span>Viego</li><li><span class="pk" aria-hidden="true">Gw</span>Gwen</li><li><span class="pk" aria-hidden="true">Ak</span>Akshan</li><li><span class="pk" aria-hidden="true">Fi</span>Fiora</li></ul>
+            <p>Viego fue la mecánica más rota del año — poseer al campeón enemigo muerto era demasiado poderoso desde el diseño.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>EDG rompe con el "LPL choke" de 6 títulos sin ganar el Worlds. 73M peak — el más alto de la historia hasta ese momento con estadio vacío.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2021 — REYKJAVÍK, ISLANDIA</p>
+            <p class="pl-win">🥇 EDward Gaming 3-2 DAMWON KIA</p>
+            <p class="pl-det">MVP: Scout · Final épica de 5 partidas. EDG rompe el choke de LPL en el Worlds.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s12" data-s="12" aria-labelledby="t-s12">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S12</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s12"><span class="sn">S12</span> <span class="sy">2022</span></h3>
+            <span class="sc-tag">UNDERDOG STORY</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Play-In se vuelve un formato viable para underdog runs. NA expande a formato multi-ciudad. Meta de tanks y frontlines en late. El formato crece en complejidad.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Be</span>Bel'Veth</li><li><span class="pk" aria-hidden="true">KS</span>K'Santé</li><li><span class="pk" aria-hidden="true">Re</span>Renata</li></ul>
+            <p>Bel'Veth llegó con unas estadísticas base absurdas. K'Santé fue objeto de debate eterno por su kit "all-in o nada".</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>DRX arranca desde Play-Ins y llega a la final — la underdog run más épica de la historia del Worlds. Deft gana frente a su ex-compañero de colegio Faker. Lil Nas X con el tema del torneo.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2022 — SAN FRANCISCO, USA</p>
+            <p class="pl-win">🥇 DRX 3-2 T1</p>
+            <p class="pl-det">MVP: Kingen · La final más épica de los últimos años. DRX desde Play-Ins hasta el título. Deft llora en el escenario.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s13" data-s="13" aria-labelledby="t-s13">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S13</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s13"><span class="sn">S13</span> <span class="sy">2023</span></h3>
+            <span class="sc-tag">FAKER 4TH RING</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Introducción del Swiss Stage en Worlds (22 equipos). Meta dominado por ADCs con alto impacto en las peleas de equipo. El formato Swiss añade más partidos de alta calidad.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Br</span>Briar</li><li><span class="pk" aria-hidden="true">Hw</span>Hwei</li><li><span class="pk" aria-hidden="true">Mi</span>Milio</li></ul>
+            <p>Hwei fue el campeón flex definitivo de la temporada — podía adaptarse a múltiples roles y builds según el contexto.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>T1 gana su primer Worlds desde 2016. Zeus es MVP siendo el rookie más dominante del torneo. Faker recibe su cuarto anillo y consolida su estatus como el mejor de todos los tiempos.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2023 — SEÚL, COREA</p>
+            <p class="pl-win">🥇 T1 3-0 Weibo Gaming</p>
+            <p class="pl-det">MVP: Zeus · Faker logra su 4º anillo. T1 barre en final ante su público en casa. El mejor de todos los tiempos confirma su legado.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="season" id="s14" data-s="14" aria-labelledby="t-s14">
+        <div class="tower-slot" aria-hidden="true"><canvas class="tower" width="14" height="22"></canvas><span class="tw-n">S14</span></div>
+        <div class="sc">
+          <header class="sc-head">
+            <h3 id="t-s14"><span class="sn">S14</span> <span class="sy">2024</span></h3>
+            <span class="sc-tag">BACK-TO-BACK</span>
+          </header>
+          <div class="sc-b">
+            <h4>Meta y cambios clave</h4>
+            <p>Tour europeo para el Worlds (5 ciudades). 3 seeds por región. Preparación de Fearless Draft. T1 llega como 4ª seed de LCK tras una regular season irregular que nadie esperaba.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Campeones destacados</h4>
+            <ul class="picks"><li><span class="pk" aria-hidden="true">Sm</span>Smolder</li><li><span class="pk" aria-hidden="true">Au</span>Aurora</li><li><span class="pk" aria-hidden="true">Am</span>Ambessa</li></ul>
+            <p>Smolder el dragón bebé llegó con hype enorme. Aurora como campeona nueva tuvo impacto inmediato en pro play.</p>
+          </div>
+          <div class="sc-b">
+            <h4>Anécdotas y curiosidades</h4>
+            <p>T1 desde 4ª seed a back-to-back — la historia más increíble de la temporada. La jugada de Faker con Galio en el game 5 contra BLG se convierte en mito instantáneo. Arcane Season 2 coincide con el torneo y dispara el hype al máximo.</p>
+          </div>
+          <div class="plaque">
+            <p class="pl-where">🏆 WORLDS 2024 — LONDRES, UK</p>
+            <p class="pl-win">🥇 T1 3-2 Bilibili Gaming</p>
+            <p class="pl-det">T1 back-to-back · La jugada del Galio de Faker en el game 5 queda en la historia. 5º anillo para el GOAT. T1 como la primera dinastía del LoL moderno.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+    <!-- ═══ NEXO: VICTORIA ════════════════════════════════════════════════ -->
+    <section class="victory" id="legado" aria-labelledby="t-legado">
+      <p class="vic-banner" id="vic" aria-hidden="true">¡Victoria!</p>
+      <div class="vic-card">
+        <h2 id="t-legado">🏆 El legado del MOBA</h2>
+        <p>14 temporadas, 14 campeones del mundo, y un juego que sigue siendo el más visto del esports global. Faker con 5 títulos Worlds, DRX con la run underdog más épica, Fnatic con el único título europeo de la historia.</p>
+        <p>Y yo con mi Bromuro de Sodio III, viendo todo desde la barrera. Sin ward en el río, sin jungla trackeada, pero con el corazón puesto en cada final.</p>
+        <ul class="vic-tags"><li>14 temporadas</li><li>Faker GOAT</li><li>SKT/T1 — 5 títulos</li><li>EU 1 título</li><li>LPL 4 títulos</li><li>LMS 1 título</li></ul>
+        <p class="vic-btns"><a class="fk-btn" href="gaming.html#pc">🕹 Ver historial gaming</a> <a class="fk-btn fk-btn--ghost" href="#t-esports" id="again">↺ Otra partida</a></p>
+      </div>
+    </section>
+  </div>
 
 </main>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
-      <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="esports.html">Esports</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="java.html">Java</a></li>
-    </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
+<!-- Minimapa (pantallas anchas): la línea central con las 14 torres -->
+<nav class="minimap" id="minimap" aria-label="Minimapa: temporadas">
+  <canvas id="mm-c" width="64" height="64" aria-hidden="true"></canvas>
+  <ol class="mm-list"><li><a href="#s1">S1</a></li><li><a href="#s2">S2</a></li><li><a href="#s3">S3</a></li><li><a href="#s4">S4</a></li><li><a href="#s5">S5</a></li><li><a href="#s6">S6</a></li><li><a href="#s7">S7</a></li><li><a href="#s8">S8</a></li><li><a href="#s9">S9</a></li><li><a href="#s10">S10</a></li><li><a href="#s11">S11</a></li><li><a href="#s12">S12</a></li><li><a href="#s13">S13</a></li><li><a href="#s14">S14</a></li></ol>
+</nav>
 
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>El manual de rol</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Quiz retro</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+    <li><a class="fk-inv" href="universo.html" data-spot="12"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Universo</span>La ventana</span></a></li>
+  </ul>
+</nav>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
   </div>
 </footer>
 
-<!-- JS -->
-<script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+<p class="announcer" id="announcer" aria-hidden="true"></p>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/esports-rift.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>
