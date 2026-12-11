@@ -20,18 +20,19 @@
   function persist() { try { localStorage.setItem('fk_got', JSON.stringify(save)); } catch (e) {} }
 
   // ── Sonido ───────────────────────────────────────────────────────────
+  var GAIN = 1.9;   // esta página suena un poco más alta que el resto
   function ac() { var c = window.FK && FK.sound ? FK.sound.ctx() : null; return c && c.state === 'running' ? c : null; }
   function tone(type, f0, f1, vol, dur, at) {
     var c = ac(); if (!c) return; var t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .02);
+    g.gain.setValueAtTime(vol * GAIN, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .02);
   }
   var nbuf = null;
   function noise(dur, vol, freq, at, type) {
     var c = ac(); if (!c) return; var t = c.currentTime + (at || 0);
     if (!nbuf) { nbuf = c.createBuffer(1, c.sampleRate, c.sampleRate); var d = nbuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = nbuf; f.type = type || 'lowpass'; f.frequency.value = freq || 4000;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t + dur + .02);
+    g.gain.setValueAtTime(vol * GAIN, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t + dur + .02);
   }
   function notes(seq, type, vol, step) { seq.forEach(function (f, i) { if (f) tone(type || 'square', f, f, vol || .05, (step || .09) * .95, i * (step || .09)); }); }
   var SFX = {
@@ -48,6 +49,13 @@
     climb: function () { notes([523, 659], 'square', .04, .06); },
     fall: function () { tone('square', 600, 80, .06, .6); noise(.4, .08, 600, .3); },
     reveal: function () { notes([392, 494, 587, 784], 'triangle', .05, .12); },
+    theme: function () {
+      var c = ac(); if (!c) return;
+      var B = .2, MEL = [[62, 2], [69, 1], [70, 1], [69, 1], [67, 1], [65, 2], [64, 1], [62, 1], [57, 2], [0, 1], [58, 1], [60, 1], [62, 1], [65, 2], [64, 1], [60, 1], [62, 4]];
+      var BASS = [38, 38, 34, 34, 36, 36, 38, 38], f = function (m) { return 440 * Math.pow(2, (m - 69) / 12); }, t = 0;
+      MEL.forEach(function (n) { if (n[0]) { tone('square', f(n[0]), f(n[0]), .05, n[1] * B * .9, t); tone('triangle', f(n[0] + 12), f(n[0] + 12), .02, n[1] * B * .5, t); } t += n[1] * B; });
+      BASS.forEach(function (m, i) { tone('sawtooth', f(m), f(m), .035, B * 2.6, i * B * 3); noise(.08, .08, 180, i * B * 3); if (i % 2) noise(.05, .05, 1200, i * B * 3 + B * 1.5); });
+    },
     trophy: function () { notes([784, 988, 1175, 1568], 'square', .04, .06); }
   };
   function sfx(n) { try { SFX[n](); } catch (e) {} }
@@ -253,7 +261,7 @@
   }
   var crestB = document.getElementById('crest');
   crestB.addEventListener('click', function () {
-    crestB.classList.remove('clang'); void crestB.offsetWidth; crestB.classList.add('clang'); sfx('crack'); sfx('tap');
+    crestB.classList.remove('clang'); void crestB.offsetWidth; crestB.classList.add('clang'); sfx('crack'); setTimeout(function () { sfx('theme'); }, 200);
     say(save.house ? 'Mi escudo, con los colores de mi casa. Que se entere todo Poniente.' : 'Un escudo sin casa: medio hielo, medio fuego. Jura por una en los estandartes y lo pinto.');
   });
   if (window.FK && FK.onTime) FK.onTime(function () { paintCrest(save.house); });
@@ -270,6 +278,49 @@
   }
   all('.bn').forEach(function (b) { b.addEventListener('click', function () { setHouse(b.dataset.h); }); });
   if (save.house) setHouse(save.house, true); else paintCrest();
+
+  // ── Cuervos posados por la página: se espantan al pulsarlos y traen carta ──
+  var PERCHED = [
+    '.......kk...', '......khkk..', '......kykbb.', '......kkkk..', '...kkhkkk...', '..kkhhkkk...', '.kkhkkkkk...', 'kkkkkkkk....', 'kkk.kkkk....', '.....g.g....', '.....g.g....'
+  ];
+  var LETTERS = [
+    'Carta de Invernalia: «Se acerca el invierno». Llevan ocho temporadas diciéndolo.',
+    'Carta de Desembarco del Rey: «Un Lannister siempre paga sus deudas». Adjunta factura.',
+    'Carta del Muro: «Mi guardia ha terminado». Firmado: un hermano juramentado.',
+    'Carta de Antigua: los maestres confirman que ha llegado el invierno. Con retraso.',
+    'Carta de Santa Fe: «The Winds of Winter va bien». Sin fecha. Como siempre.',
+    'Carta de Los Gemelos: estás invitado a una boda. Yo no iría.',
+    'Carta de Rocadragón: «Dracarys». Solo pone eso. Mejor no contestar.',
+    'Carta de Nido de Águilas: Robin quiere ver volar a alguien. No te acerques a la puerta.'
+  ];
+  var perches = all('.plaque, .shelf, .p-head, .valar'), raven = null, ravenAt = -1, ravenT = 0;
+  function paintRaven(cv, f, three) {
+    var x = cv.getContext('2d'), P = { k: '#14121a', h: '#34507a', y: three ? '#e0604c' : '#f2c14e', b: '#5a5550', g: '#5a5550' };
+    x.clearRect(0, 0, 12, 12);
+    PERCHED.forEach(function (r, y) { for (var i = 0; i < 12; i++) { var c = r[i]; if (c === '.') continue; if (f === 2 && c === 'y') c = 'k'; var yy = (f === 1 && y < 4) ? y + 1 : y; x.fillStyle = P[c]; x.fillRect(i, yy, 1, 1); } });
+    if (three && f !== 2) { x.fillStyle = P.y; x.fillRect(8, 0 + (f === 1 ? 1 : 0), 1, 1); }
+  }
+  function landRaven() {
+    if (!perches.length) return;
+    var k; do { k = (Math.random() * perches.length) | 0; } while (k === ravenAt && perches.length > 1);
+    ravenAt = k; var host = perches[k], three = Math.random() < .2;
+    raven = document.createElement('button'); raven.type = 'button'; raven.className = 'perch' + (three ? ' three' : '');
+    raven.setAttribute('aria-label', three ? 'El cuervo de tres ojos (púlsalo)' : 'Un cuervo posado (púlsalo)');
+    var cv = document.createElement('canvas'); cv.width = 12; cv.height = 12; cv.setAttribute('aria-hidden', 'true'); raven.appendChild(cv);
+    raven.style.left = (55 + Math.random() * 35) + '%'; host.appendChild(raven);
+    var fr = 0; paintRaven(cv, 0, three);
+    clearInterval(ravenT); if (!reduced) ravenT = setInterval(function () { if (document.hidden) return; fr = Math.random() < .25 ? 1 : Math.random() < .15 ? 2 : 0; paintRaven(cv, fr, three); }, 700);
+    raven.addEventListener('click', function () {
+      clearInterval(ravenT); var r = raven.getBoundingClientRect(); raven.remove(); raven = null; sfx('caw');
+      if (!reduced) fly(RAVEN, { k: '#14121a', y: three ? '#e0604c' : '#f2c14e' }, { top: Math.max(0, r.top - 90), w: 60, dur: 1800 });
+      save.caught = (save.caught || 0) + 1; persist();
+      say(three ? 'El cuervo de tres ojos. Ya sabía que lo ibas a pulsar. Y sabe cómo acaba la T8, el pobre.' : LETTERS[(save.caught - 1) % LETTERS.length]);
+      if (three) achieve('3eyes', 'El cuervo de tres ojos', 'Lo has visto. Él te vio a ti primero. Hace mil años.');
+      if (save.caught === 5) achieve('ravens5', 'Maestre de los cuervos', 'Cinco cuervos espantados y cinco cartas leídas. La Ciudadela te quiere en plantilla.');
+      setTimeout(landRaven, reduced ? 4000 : 6000 + Math.random() * 6000);
+    });
+  }
+  landRaven();
 
   // ── Los huevos de dragón ─────────────────────────────────────────────
   var eggMsg = $('egg-msg'), born = 0, EGG_SAY = ['Se ha movido. Juraría que se ha movido.', '¡Crac! Algo arde por dentro.', ''];
