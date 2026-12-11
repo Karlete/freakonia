@@ -23,14 +23,85 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 
 - **Si el prompt menciona `task.md` o noticias:** ir directo al FLUJO DE NOTICIAS (no leer nada más).
 - **Si la tarea toca HTML/CSS/JS:** leer el código existente equivalente antes de escribir. No inferir, no inventar: copiar el patrón existente y aplicar los datos nuevos.
-- **Al cerrar:** entrada nueva arriba en `commit.md` (`## Sesión N — YYYY-MM-DD`), commit y push a `main`.
+- **Al cerrar:** `node _gen_presence.js` (el aviso «conectado / ha ido a por pizza» de la portada), entrada nueva arriba en `commit.md` (`## Sesión N — YYYY-MM-DD`), commit y push a `main`.
 - Al final de cada sesión el código lo revisan ChatGPT y Grok.
 
 ---
 
 ## Design system
 
-### Colores (variables en `css/main.css` — no cambiar los hex, no usar colores sueltos)
+Conviven dos sistemas mientras dura el rediseño: la **portada (`index.html`) ya es la 2.0 «El Cuarto»**; el resto de páginas siguen con el diseño clásico hasta que se migren (F4 del plan). **No mezclarlos en la misma página.**
+
+### Design system 2.0 «El Cuarto» (portada y páginas migradas)
+
+#### Concepto
+- **Una sola metáfora: el cuarto.** Cada sección es un objeto; cada componente es algo físico del cuarto (papel, post-it, caja, cinta, tecla de consola). Si no puedes decir qué objeto es, no es un componente de Freakonia.
+- **Pixel art retro, nunca realista.** Nada de degradados suaves, desenfoques, redondeos ni imágenes de otro estilo.
+
+#### Ficheros
+| Fichero | Qué tiene |
+|---|---|
+| `css/fk2/tokens.css` | Fuentes, paletas día/noche, tipografía, medidas, movimiento, capas. **Única fuente de colores.** |
+| `css/fk2/components.css` | Componentes `.fk-*` (ver abajo). Requiere `tokens.css`. |
+| `css/room.css` · `js/room*.js` | La portada (El Cuarto). Textos en inglés en `js/room-i18n.js`. |
+
+#### Dos paletas según la hora real
+`data-time="day"` (8:00–20:00) / `data-time="night"`: en `<body>` (lo pone JS; el flexo del cuarto lo cambia a mano). **Nunca colores sueltos: solo `var(--…)`.**
+
+| Token semántico | ☀ Día «Sábado por la mañana» | ☾ Noche «Las 3 de la madrugada» | Uso |
+|---|---|---|---|
+| `--bg` | `#efe4cc` papel | `#14121a` oscuridad | Fondo de página |
+| `--panel` | `#fff8e6` papel claro | `#2a2430` sombra | Diálogos, tarjetas |
+| `--ink` | `#2b211c` tinta | `#eadfc8` texto | Texto y bordes |
+| `--ink-soft` | `#5a5550` | `#a8a090` | Texto secundario |
+| `--accent` | `#c8412f` dado | `#f0a04b` flexo | **Decoración** (sombras, marcas, bordes «nuevo») |
+| `--accent-ink` | `#902f22` | `#f0a04b` | Acento **para texto** |
+| `--link` | `#3c5a8f` vaquero | `#6fc3c9` tele | Enlaces |
+| `--note` / `--note-ink` | `#f2c14e` / `#745d25` | `#c9a13c` / `#c9a13c` | Resaltado (post-it) / dorado para texto |
+| `--ok` | `#3e6b50` | `#5a8f5e` | Éxito |
+| `--toast-title` | `#f2c14e` | `#80291f` | Título de logro |
+
+Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus derivados ×0.72 y ×0.48.
+**Contraste:** todo texto ≥ 4,5:1 (AA). De día `--accent` da 3,9:1 → **nunca para texto pequeño** (usa `--accent-ink`). De noche, **prohibidos para texto**: `--c-red`, `--c-steel`, `--c-wood`, `--c-blue`.
+
+#### Tipografía
+- Títulos, UI, botones, etiquetas → `var(--font-title)` → **Silkscreen**, siempre en MAYÚSCULAS. Nítida a 16 · 24 · 32 px en titulares.
+- Cuerpo y diálogos → `var(--font-body)` → **Pixelify Sans**, mínimo 16 px.
+- Escala: `--fs-label` 11 · `--fs-ui` 13 · `--fs-h3` 16 · `--fs-h2` 24 · `--fs-h1` 32 · `--fs-small` 16 · `--fs-body` 20 · `--fs-lead` 22.
+- Fuentes autoalojadas (licencia OFL). **Nunca** Google Fonts ni CDNs.
+
+#### Reglas visuales
+- **Sin redondeos** (`border-radius: 0`). Esquinas «escalonadas» con `.fk-steps`.
+- Bordes de 2 px (`--bd`) o 4 px (`--bd-thick`). Sombras **duras**, sin desenfoque (`3px 3px 0`).
+- Medidas en múltiplos de 4 px (`--sp-1` … `--sp-7`).
+- Movimiento siempre **a pasos** (`--t-fast`, `--t-med`, `--t-slow`, `steps()`); animaciones a 10 fps. `prefers-reduced-motion` las apaga todas.
+- Foco de teclado visible: marco discontinuo en `--accent`.
+- Arte del cuarto: escala **entera** con `image-rendering: pixelated`.
+
+#### Componentes (`css/fk2/components.css`)
+| Clase | Objeto | Para qué |
+|---|---|---|
+| `.fk` | — | Contenedor base (fondo, tinta, tipografía) |
+| `.fk-btn` (`--ghost`, `--hud`) | Tecla de consola | Botones y acciones |
+| `.fk-panel` + `.fk-dialog` (`.fk-who`, `.fk-say`, `.fk-live`, `.fk-actions`) | Cuadro de diálogo RPG | Textos de MIRAR, avisos |
+| `.fk-toast` | Aviso de trofeo | Logros |
+| `.fk-clip` (`.fk-kicker`) | Recorte de periódico con chincheta | Noticias |
+| `.fk-postit` (`--blue`) | Post-it | Avisos cortos, devlog, «nuevo» |
+| `.fk-box` (`__body`, `__band`) | Caja de juego con lomo | Juegos, demos, secciones |
+| `.fk-note` | Nota con celo | Citas, avisos importantes, «sobre mí» |
+| `.fk-tag` (`--new`, `--fill`) | Etiqueta | Topics y tags |
+| `.fk-inv` (`__ico`, `__key`) | Objeto del inventario | Menú accesible (icono recortado del cuarto) |
+| `.fk-bang` | «!» de misión | Novedad |
+| `.fk-label` · `.fk-soft` · `.fk-steps` | — | Utilidades |
+
+Componentes propios de una página: en su CSS, con prefijo `.fk-` y usando solo tokens. Antes de crear uno, mirar los que ya hay.
+
+#### Textos
+Primera persona, en masculino, con humor y **trolleo** (Karlete es así). Los textos de MIRAR escalan al repetir. Ningún texto genérico: errores, botones y avisos hablan el idioma del cuarto. No inventar datos personales de Karlete ni de Kinder.
+
+### Diseño clásico (resto de páginas, hasta migrarlas a la 2.0)
+
+#### Colores (variables en `css/main.css` — no cambiar los hex, no usar colores sueltos)
 
 | Variable | Valor | Uso |
 |---|---|---|
@@ -45,24 +116,24 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 
 Glows: `--glow-green`, `--glow-pink`, `--glow-blue`, `--glow-gold` (para `box-shadow` en hover).
 
-### Tipografía
+#### Tipografía
 - Títulos, UI, botones, labels: `var(--font-primary)` → **Press Start 2P** (mínimo `0.45rem`).
 - Cuerpo y párrafos: `var(--font-secondary)` → **VT323** (mínimo `16px`).
 - Las fuentes se sirven desde `assets/fonts/` (woff2 locales). **Nunca** Google Fonts ni CDNs.
 
-### Reglas visuales
+#### Reglas visuales
 - **Sin `border-radius` en ningún sitio.** Todo cuadrado o escalonado.
 - Borde estándar: `border: 4px solid var(--accent-primary)`; acento/hover: `border-color: var(--accent-secondary)`.
 - Hover: glow neón con `box-shadow`.
 - Sin librerías externas; no redefinir clases globales en el CSS de una página.
 
-### Componentes reutilizables
+#### Componentes reutilizables
 - `css/components.css`: `.btn` (`-pink` `-blue` `-gold` `-green` `-small` `-block`), `.card*`, `.game-card*`, `.bar-container/.bar-track/.bar-fill.(green|pink|blue|gold)`, `.stats-row/.stat-box`, navbar y dropdowns, `.scroll-to-top`, footer.
 - `css/main.css`: `.section-title`, `.pixel-divider`, `.tag`, `.status-badge`, `.page-header`, `.crt-overlay`, `.reveal`.
 - `css/animations.css`: keyframes, `.glitch`, `.stagger`.
 - Componentes propios de una página viven en su `css/[página].css` o en su `<style>` inline: búscalos ahí antes de crear uno nuevo.
 
-### Esqueleto de una página (raíz)
+#### Esqueleto de una página (raíz)
 ```html
 <head>  main.css + components.css + animations.css + css/[página].css · canonical · OG/Twitter (og:image absoluta) · JSON-LD </head>
 <body>
@@ -71,14 +142,14 @@ Glows: `--glow-green`, `--glow-pink`, `--glow-blue`, `--glow-gold` (para `box-sh
   <nav class="navbar">…</nav>            <!-- menú de abajo -->
   page-header o hero propio
   <main> secciones .section > .container </main>
-  <footer class="site-footer">…</footer> <!-- copiar de index.html -->
+  <footer class="site-footer">…</footer> <!-- copiar de clasico.html -->
   <script src="js/main.js"></script>
   <script src="js/analytics.js" defer></script>
 </body>
 ```
 
-### Menú (igual en todas las páginas)
-Copiar el `<ul class="nav-menu">` de `index.html` (en `articles/` las rutas llevan `../`; la plantilla ya lo tiene). Estructura:
+#### Menú (igual en todas las páginas)
+Copiar el `<ul class="nav-menu">` de `clasico.html` (en `articles/` las rutas llevan `../`; la plantilla ya lo tiene). Estructura:
 
 `🏠 Inicio` · `🎮 GameDev` · **🕹 Gaming ▾** (Gaming, Esports, 🎯 Quiz Retro) · **🐉 Fantasía ▾** (GoT, Warhammer, MtG, Rol) · `🏀 NBA` · **📡 Comunidad ▾** (Java, Social) · `📰 News` · `🗺 Universo` · botón `🌐 EN`
 
@@ -90,7 +161,8 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 
 | Página | Notas |
 |---|---|
-| `index.html` | Hero + sprite, slider «¿Qué se cuece?» (lee `ARTICLES_INDEX`), banner `.fv-feature`, tarjeta `.last-devlog`, Pixel Patron, widget de efemérides, quiz CTA. i18n ES/EN completo |
+| `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares, novedades, dado) y `presence.json`. Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
+| `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
 | `gamedev.html` | Hub único: Fallen Valkyrie (partida en curso + registro de hitos) + **devlog** «save points» + demos itch.io + mi historia |
 | `gaming.html` · `esports.html` · `got.html` · `warhammer.html` · `magic.html` · `rol.html` · `nba.html` · `java.html` · `social.html` | Secciones temáticas |
 | `news.html` | Lista de noticias: lee `ARTICLES_INDEX`, filtros por topic, búsqueda y paginación |
@@ -101,8 +173,9 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `fallen-valkyrie.html` | Solo redirección → `gamedev.html#devlog` |
 | `article.html` | ⚠ Obsoleto, no se enlaza desde ningún sitio. Pendiente de borrar |
 
-JS: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `article-page.js` · `news.js` · `freakcoin.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
-Scripts de mantenimiento en la raíz: `_gen_sitemap.js`, `_gen_favicons.js`, `_seo_patch.js`, `_update_imgs2.js`.
+JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js`. Arte: `assets/room/` (se genera en Blender; al regenerarlo, subir `ART_V` en `room.js`).
+JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `article-page.js` · `news.js` · `freakcoin.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
+Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_sitemap.js`, `_gen_favicons.js`, `_seo_patch.js`, `_update_imgs2.js`.
 
 ---
 
@@ -188,18 +261,18 @@ Mismo flujo, con estos campos en el índice:
 ### Entrada nueva del devlog de Fallen Valkyrie (`gamedev.html`)
 1. Copiar un `<article class="save" id="save-NN">` justo debajo de `<div class="savelog" id="savelog">` (la más reciente arriba).
 2. Darle la clase `latest`; a la anterior quitársela y cambiar su «★ ÚLTIMO GUARDADO» por «💾 SAVE POINT».
-3. Actualizar `.fv-save-time`, el botón «Última sesión» (`#save-NN`) y, en `index.html`, la tarjeta `.last-devlog` (ES y EN).
+3. Actualizar `.fv-save-time` y el botón «Última sesión» (`#save-NN`). La portada lo lee sola vía `presence.json` (post-it azul del cuarto).
 4. **La fecha nunca puede ser anterior a la de la última entrada.**
 
 Datos fijos de FV: **metroidvania 2D inspirado en Ghouls 'n Ghosts** (no «2D RPG»), protagonista Kirsa, en Unity. El progreso se muestra con el registro de hitos `.quest-track` (`.done` / `.current`), no con barras de porcentaje.
 
-### Pixel Patron (lluvia de donantes en la portada)
+### Pixel Patron (lluvia de donantes; desde la F3 solo en `clasico.html`, pendiente de llevarlo al cuarto)
 El donante paga 5 € por PayPal con su nick en el concepto → añadir un objeto a `PIXEL_DONORS` en `js/pixels-data.js` → push.
 
 ---
 
 ## Pendientes
-- **Rediseño «El Cuarto» (Freakonia 2.0) en marcha:** antes de tocarlo, leer `docs/PLAN_REDISENO.md` (estado, reglas, fases; privado, gitignored). Hasta la F2 del plan, el design system de este fichero sigue vigente para la web actual.
+- **Rediseño «El Cuarto» (Freakonia 2.0) en marcha:** antes de tocarlo, leer `docs/PLAN_REDISENO.md` (estado, reglas, fases; privado, gitignored). Portada publicada (F3); quedan las páginas interiores (F4).
 - Borrar `article.html` (obsoleto).
 - i18n ES/EN en el resto de páginas (hoy solo la portada está completa).
 - Probar el layout en móviles reales.

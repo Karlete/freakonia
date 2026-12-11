@@ -1,0 +1,121 @@
+/* Freakonia 2.0 · EL CUARTO — textos en inglés.
+   El español es el idioma base (está en room.js). Aquí van:
+   · str:    frase española exacta → traducción ({n}, {d}, {m}… son huecos que rellena room.js)
+   · spots:  nombre, clave, acción y textos de MIRAR de cada objeto
+   · trolls / any / floor: frases troll en inglés (sustituyen a las españolas)
+   · html:   textos fijos de la página (data-i18n="clave")
+   Las noticias se quedan en español: son los titulares reales de la web. */
+window.ROOM_I18N = {
+  en: {
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    str: {
+      // Barra y navegación
+      '● Karlete: conectado': '● Karlete: online',
+      '○ Karlete: ha ido a por pizza': '○ Karlete: went out for pizza',
+      '🔊 Sonido: sí': '🔊 Sound: on',
+      '🔈 Sonido: no': '🔈 Sound: off',
+      'Mirar': 'Look at',
+      '¡nuevo!': 'new!',
+      '¡Hay novedades! ': 'Something new! ',
+      '¡Copiado!': 'Copied!',
+      // Datos en vivo
+      '📺 Ahora en la tele:': '📺 Now on TV:',
+      '⚔️ Última del Viejo Mundo:': '⚔️ Latest from the Old World:',
+      '🎲 En la mesa de rol:': '🎲 At the RPG table:',
+      '🐉 Desde Poniente:': '🐉 From Westeros:',
+      '🏀 Última de la NBA:': '🏀 Latest NBA news:',
+      '🏆 Última de esports:': '🏆 Latest esports news:',
+      '🎮 Último de gamedev:': '🎮 Latest gamedev news:',
+      '✨ Del multiverso:': '✨ From the multiverse:',
+      '🗞️ Recorte más reciente:': '🗞️ Latest clipping:',
+      '💾 Último guardado de Fallen Valkyrie: {when}{fresh}.': '💾 Last Fallen Valkyrie save point: {when}{fresh}.',
+      'hoy': 'today', 'ayer': 'yesterday', 'hace {n} días': '{n} days ago',
+      ' (post-it azul recién pegado)': ' (fresh blue post-it on the wall)',
+      // Acciones
+      '¡Guau! (Mueve la cola, abre un ojo y vuelve a dormirse con cara de felicidad.)': 'Woof! (Wags his tail, opens one eye and goes back to sleep looking very happy.)',
+      '¡Guau, guau! (Se pone panza arriba. Has ganado esta partida.)': 'Woof, woof! (Belly up. You win this round.)',
+      '(Cola a toda velocidad. Sigue sin levantarse, pero se nota que le caes bien.)': '(Tail at full speed. Still not getting up, but he clearly likes you.)',
+      'El calendario': 'The calendar',
+      'Hoy es {d} de {m}. Arrancas la hoja y, por detrás, hay algo apuntado a boli…': 'Today is {m} {d}. You tear off the page and there is something scribbled on the back…',
+      'Lo último que he subido es esto. ¿Le echas un ojo?': 'This is the last thing I posted. Want a look?',
+      'Ahora mismo no hay nada nuevo. Vuelve en un rato.': 'Nothing new right now. Come back later.',
+      'Leerlo ▸': 'Read it ▸',
+      'Glu, glu, glu… La de la esquina ha estirado una hoja. Creo que te ha saludado.': 'Glug, glug, glug… The one in the corner just stretched a leaf. I think it waved at you.',
+      'Echas una pizca de comida… y los tres suben como si fuera el día de lanzamiento de un juego.': 'You drop a pinch of food… and all three rush up like it is launch day for a new game.',
+      'Encuentras: un boceto de la web antigua, un ticket de una pizza y un d6 que juraría que estaba trucado. El boceto aún funciona, por si te pica la nostalgia.': 'You find: a sketch of the old website, a pizza receipt and a d6 I swear was loaded. The sketch still works, if you feel nostalgic.',
+      'Ver la web de antes ▸': 'See the old website ▸',
+      '¡CRÍTICO! Sale un 20. Los dioses del rol te sonríen…': 'CRITICAL! A natural 20. The RPG gods smile upon you…',
+      'Pifia. Sale un 1. El dado rueda bajo la mesa y despierta a Kinder.': 'Fumble. A 1. The die rolls under the desk and wakes Kinder up.',
+      'Sale un {n}. El destino te lleva a…': 'You roll a {n}. Fate takes you to…',
+      'El d20': 'The d20',
+      'Ir allí ▸': 'Go there ▸',
+      'Prueba': 'Test',
+      '(Aquí entrarías en «{k}». En modo prueba te quedas en el cuarto: sigue explorando.)': '(You would enter “{k}” here. In test mode you stay in the room: keep exploring.)',
+      // Logros
+      '🏆 Logro desbloqueado: ': '🏆 Achievement unlocked: ',
+      'Explorador del vacío': 'Void explorer', 'Has clicado doce veces en la nada. La nada te lo agradece.': 'You clicked on nothing twelve times. Nothing thanks you.',
+      'Explorador del cuarto': 'Room explorer', 'Lo has mirado todo. Hasta la papelera.': 'You looked at everything. Even the bin.',
+      'Mejor amigo': 'Best friend', 'Has acariciado a Kinder. Ya eres de la familia.': 'You petted Kinder. You are family now.',
+      'Pesado con Kinder': 'Kinder’s stalker', 'Lo has acariciado {n} veces. Ahora te sigue a todas partes.': 'You petted him {n} times. Now he follows you everywhere.',
+      'Jardinero friki': 'Geeky gardener', 'Has regado las plantas de un desconocido. Ellas te lo agradecen.': 'You watered a stranger’s plants. They are grateful.',
+      'Hora de comer': 'Feeding time', 'Píxel, Byte y Bug suben a por su comida.': 'Pixel, Byte and Bug come up for food.',
+      'Rebuscador': 'Bin diver', 'Has rebuscado en la papelera de un desconocido.': 'You rummaged through a stranger’s bin.',
+      '¡Crítico!': 'Critical!', 'Has sacado un 20 natural en el cuarto.': 'You rolled a natural 20 in the room.',
+      'Noctámbulo': 'Night owl', 'Visitar el cuarto entre las 2 y las 5 de la mañana.': 'Visit the room between 2 and 5 a.m.',
+      'Hacker de la vieja escuela': 'Old-school hacker', '↑↑↓↓←→←→BA. Aquí irá el zoom infinito.': '↑↑↓↓←→←→BA. Infinite zoom coming soon.',
+      // Pestaña, inactividad, saludo
+      '¡Eh! ¿A dónde vas? 👀': 'Hey! Where are you going? 👀',
+      'Sabía que volverías': 'I knew you would come back',
+      '¿Sigues ahí? ¿Te has dormido como Kinder?': 'Still there? Did you fall asleep like Kinder?',
+      '¡Hombre, una visita! Pasa, pasa… y no pises las miniaturas. Esto es mi cuarto: haz clic en lo que quieras para MIRARLO, y si te gusta, ENTRA.': 'Oh, a visitor! Come in, come in… and mind the miniatures. This is my room: click anything to LOOK at it, and if you like it, ENTER.',
+      'Otra vez por aquí (visita nº {n}). ': 'Back again (visit #{n}). ',
+      'Desde la última vez he subido {n} noticia.': 'Since last time I posted {n} news item.',
+      'Desde la última vez he subido {n} noticias.': 'Since last time I posted {n} news items.',
+      'No he subido nada nuevo desde tu última visita… estaba pintando.': 'Nothing new since your last visit… I was painting.',
+      ' (Nota en la puerta: «He ido a por pizza, vuelvo en 5 min». La nota es de hace {n} días.)': ' (Note on the door: “Went out for pizza, back in 5 min”. The note is {n} days old.)'
+    },
+    spots: {
+      1: { name: 'the TV and the console', key: 'Gaming', use: 'Turn on the console', looks: ['My CRT TV. Weighs as much as a dwarf from Khazad-dûm and still works better than many flat screens.', 'The red cartridge has been blown into more times than my grandma has had birthday candles.', 'No, you can’t have the controller. Well… maybe. But the red one is mine.'] },
+      2: { name: 'the painting desk', key: 'Warhammer', use: 'Sit down and paint', looks: ['My painting desk. The Bretonnian regiment has looked like this since 2019.', 'The red one is the Grand Master. Don’t touch it, the paint is still wet.', 'I said no.', '…OK, fine, it has been wet since 2019 too.'] },
+      3: { name: 'the open RPG rulebook', key: 'RPG', use: 'Read the rulebook', looks: ['An RPG rulebook open at the critical hits table. As it should be.', 'It has a soda stain from ’98. Most consulted page in the book.'] },
+      4: { name: 'the desk lamp', key: 'Day / night', use: 'Flip the switch', looks: ['My desk lamp. At 3 a.m. it is the only light in the room. And the street.', 'Flip it and you change the time in the room. Yes, I have that power.'] },
+      5: { name: 'the bookshelf', key: 'Game of Thrones', use: 'Grab a book', looks: ['My bookshelf. Two A Song of Ice and Fire books are missing… and not the ones I lent.', 'Winter is coming. The book, not so much.'] },
+      6: { name: 'the dice', key: 'Random', use: 'Roll the d20', looks: ['My full set: d4, two d6, a d8 and the red d20. The d20 is cursed: it only rolls ones when I play.', 'Roll it and fate will take you to a random news item.'] },
+      7: { name: 'the knight poster', key: 'Retro quiz', use: 'Accept the challenge', looks: ['A pixel knight. I drew it myself. Lie: a computer rendered it.', 'They say if you stare at it, it asks what kind of geek you are.', '…see? It is staring back. Accept the challenge, coward.'] },
+      8: { name: 'the basketball poster', key: 'NBA', use: 'Shoot a hoop', looks: ['My basketball poster. Every playoff night I light a candle for it.', 'Relax, the candle is fake. The suffering is not.'] },
+      9: { name: 'the stereo', key: 'Social', use: 'Press play', looks: ['My three-deck stereo. Double tape deck, equalizer and a scratched CD that only plays track 3.', 'Turn it on and everything I share out there comes out. At full volume.'] },
+      10: { name: 'the calendar', key: 'On this day', use: 'Tear off the page', looks: ['The calendar. Today is circled in red, like release days.', 'Every day has its own geeky story. Literally: I wrote them down.'] },
+      11: { name: 'the post-its', key: 'Devlog', use: 'Read the post-its', looks: ['Post-its with ideas for Fallen Valkyrie. One says “fix the jump”. It has been there for six months.', 'The pink one says “DO NOT TOUCH THE CODE AT 3 AM”. It was written at 3 a.m.'] },
+      12: { name: 'the window', key: 'Universe', use: 'Look outside', looks: ['Through the window you can see the world. Someday there will be a map out there to walk around.', 'At night you can see the city lights. Either that, or there is a dragon.'] },
+      13: { name: 'the bin', key: 'Bin', use: 'Rummage', looks: ['The bin. Two paper balls on the floor: my three-point percentage, more or less.', 'This is where old designs of this website end up. Pixel rain included.', 'Still digging through the trash? Respect.'] },
+      14: { name: 'Kinder', key: 'Pet', use: 'Pet him', looks: ['This is Kinder, my dog. He sleeps 20 hours a day and spends the other 4 making sure nobody touches the miniatures.', 'He is as black as a 90s desktop background. At night you can only find him by the snoring.', 'Say “walk” and he wakes up. Say “Warhammer” and he does not.'] },
+      15: { name: 'the chair', key: 'About me', use: 'Sit down', looks: ['My chair. This is where I spend hours between Unity, the brush and the NBA.', 'Sit down and I will tell you who I am. It is short, I promise.'] },
+      16: { name: 'the handheld', key: 'Esports', use: 'Play a round', looks: ['A handheld with half-dead batteries. The competitive mode of the 90s.', 'I trained with this for esports that did not exist yet.'] },
+      17: { name: 'the plants', key: 'Water', use: 'Water them', looks: ['My plants. The one in the corner survives in spite of me. The one by the window, thanks to the sun.', 'I talk to them while I paint. They know more about Warhammer than many forums.'] },
+      18: { name: 'the aquarium', key: 'Pets', use: 'Feed them', looks: ['My aquarium. Their names are Pixel, Byte and Bug. Bug always swims backwards.', 'I play the stereo for them at night. They dance, I swear.', 'No, it is not a screensaver. Well… a bit.'] },
+      19: { name: 'Karlete', key: 'The owner', use: 'Ask what is new', looks: ['Hey! I am giving the Grand Master the final coat. Don’t shake the desk.'] },
+      20: { name: 'the PC', key: 'GameDev', use: 'Open Unity', looks: ['My PC. Beige case, CRT monitor and a fan that sounds like an asthmatic dragon.', 'This is where Fallen Valkyrie is born. The green LED means “compiling”. Most of the time.', 'Don’t look at the desktop. It has 400 folders called “new folder”.'] },
+      21: { name: 'the Magic binder', key: 'Magic', use: 'Open a booster', looks: ['My card binder. Sorted by colour, as it should be. Rares in double sleeves.', 'That booster is still sealed. I am saving it for a special day. Or for Friday.'] },
+      22: { name: 'the cork board', key: 'News', use: 'Read the clippings', looks: ['My news cork board. If something big happens in the geek world, it ends up here with a red pin.', 'Red pins are the new stuff. The ones without a pin are from before I had pins.'] }
+    },
+    any: ['Again? You are wearing it out.', 'If you keep looking at it you will polish it.', 'You really like clicking. Have you tried entering?',
+      'This object has nothing else to tell you. Well, maybe it does. But I won’t.', 'Click number… I lost count. So did you, right?',
+      'Achievement unlocked: looking at the same thing many times. Lie, there is no achievement. Yet.', 'Keep going. Every click earns me a Freakcoin. Joking. Or not.',
+      'OK, that’s enough. Kinder is giving you a weird look.', 'Click it again and it might explode. Try it. (It won’t.)', 'I know I am fascinating, but there is more stuff in the room.'],
+    floor: ['That is the floor. Very nice, yes. I swept it in 2023.', 'You clicked on nothing. Nothing stares back.', 'There is nothing there. Well, a dust bunny. His name is Gerald.',
+      'It is a wall. A very good wall. Holds the ceiling up and everything.', 'Looking for something? Try the shiny stuff. This is not shiny.',
+      'Click into the void. Very existential. Very 3 a.m.', 'Keep clicking the floor and you will make a hole and fall downstairs. (Downstairs does not exist yet.)',
+      'Nothing here… nothing there… still nothing.', 'That corner is cursed. Not even Kinder goes near it.'],
+    html: {
+      'hint': '⟷ Swipe to explore the room · tap anything to look at it',
+      'inventory': 'Inventory',
+      'close': 'Close', 'enter': 'Enter',
+      'latest': 'Latest clippings', 'latestMore': 'All the news ▸',
+      'aboutTitle': 'About me',
+      'aboutText': 'I am <strong>Karlete</strong>: Java developer by day, indie dev by night and a hardcore geek 24/7. This is <strong>Freakonia</strong>, my corner of the internet, where 90s and 2000s gaming nostalgia, fandom (GoT, Warhammer, Magic, tabletop RPGs), basketball and code all meet. No filters, no sponsors.',
+      'aboutGame': 'Right now I am making <a href="gamedev.html">Fallen Valkyrie</a>, a 2D metroidvania inspired by Ghouls ’n Ghosts.',
+      'footerPrivacy': 'Privacy', 'footerOld': 'The old website', 'footerNews': 'News', 'footerUniverse': 'Universe',
+      'noscript': 'The room needs JavaScript to come alive, but everything is in the inventory and the links below.'
+    }
+  }
+};

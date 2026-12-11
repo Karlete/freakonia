@@ -1,0 +1,149 @@
+/* ════════════════════════════════════════════════════════════════════
+   FREAKONIA 2.0 «El Cuarto» — COMPONENTES
+   Requiere tokens.css. Prefijo .fk- para no chocar con el CSS antiguo
+   mientras convivan las dos webs.
+   Reglas: sin border-radius · sombras duras · bordes de 2/4 px ·
+   transiciones a pasos · todo color sale de var(--…).
+   Cada componente es un OBJETO del cuarto: si no puedes decir qué objeto
+   es (papel, post-it, caja, cinta…), no es un componente de Freakonia.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+.fk {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body);
+  transition: background-color var(--t-slow), color var(--t-slow);
+}
+.fk h1, .fk h2, .fk h3, .fk-title {
+  font-family: var(--font-title); font-weight: 400; text-transform: uppercase;
+  letter-spacing: var(--tracking-title); line-height: 1.15; margin: 0 0 var(--sp-3);
+}
+.fk h1 { font-size: var(--fs-h1); color: var(--accent-ink); }
+.fk h2 { font-size: var(--fs-h2); }
+.fk h3 { font-size: var(--fs-h3); }
+.fk p { margin: 0 0 var(--sp-3); }
+.fk small, .fk-soft { color: var(--ink-soft); font-size: var(--fs-small); }
+
+/* Enlaces: subrayado grueso; al pasar, «rotulador fosforito» */
+.fk a { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.fk a:hover { background: var(--note); color: var(--c-ink, var(--bg)); text-decoration-color: transparent; }
+
+/* Foco visible y coherente (teclado): marco discontinuo en el acento */
+.fk :focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+/* Etiqueta pequeña en mayúsculas (claves, fechas, «quién habla») */
+.fk-label { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: var(--tracking-title); color: var(--ink-soft); }
+
+/* Esquinas escalonadas en píxel (sustituyen a cualquier redondeo) */
+.fk-steps {
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+}
+
+/* ── Botón = tecla de consola ─────────────────────────────────────── */
+.fk-btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-title); font-size: var(--fs-ui); text-transform: uppercase; letter-spacing: var(--tracking-title);
+  background: var(--ink); color: var(--panel); border: 0; padding: var(--sp-2) var(--sp-3);
+  box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--accent); cursor: pointer; text-decoration: none;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.fk-btn:hover, .fk-btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent); }
+.fk-btn:active { transform: translate(var(--shadow-off), var(--shadow-off)); box-shadow: none; }
+.fk-btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 var(--bd) var(--ink); }
+.fk-btn--ghost:hover, .fk-btn--ghost:focus-visible { box-shadow: inset 0 0 0 var(--bd) var(--ink), 3px 3px 0 var(--accent); }
+.fk-btn--hud { background: none; color: var(--ink); border: var(--bd) solid var(--ink); padding: var(--sp-1) var(--sp-2); box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--ink); }
+.fk-btn[aria-pressed="true"] { background: var(--note); color: var(--c-ink, var(--bg)); }
+
+/* ── Panel / diálogo RPG ──────────────────────────────────────────── */
+.fk-panel {
+  background: var(--panel); color: var(--ink);
+  border: var(--bd-thick) solid var(--ink);
+  box-shadow: 0 0 0 var(--bd-thick) var(--panel), 6px 6px 0 var(--bd-thick) rgba(0, 0, 0, .35);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+}
+.fk-dialog .fk-who { font-family: var(--font-title); font-size: var(--fs-ui); text-transform: uppercase; color: var(--accent-ink); margin-bottom: var(--sp-1); }
+.fk-dialog .fk-say { font-size: var(--fs-lead); min-height: 2.6em; }
+.fk-dialog .fk-live { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--link); }
+.fk-dialog .fk-actions { display: flex; gap: var(--sp-3); justify-content: flex-end; margin-top: var(--sp-3); }
+.fk-caret { display: inline-block; animation: fk-blink 1s steps(2) infinite; }
+@keyframes fk-blink { 50% { opacity: 0; } }
+
+/* ── Toast de logro (como un aviso de trofeo) ─────────────────────── */
+.fk-toast {
+  max-width: 320px; background: var(--ink); color: var(--bg); padding: var(--sp-3) var(--sp-4);
+  box-shadow: 4px 4px 0 var(--accent); font-size: var(--fs-small);
+}
+.fk-toast b { display: block; font-family: var(--font-title); font-size: var(--fs-ui); font-weight: 400; text-transform: uppercase; color: var(--toast-title); margin-bottom: 2px; }
+
+/* ── Recorte de periódico (noticias) ──────────────────────────────── */
+/* Papel con borde de abajo rasgado en píxel y chincheta roja arriba. */
+.fk-clip {
+  --paper: var(--c-paper-light, var(--panel));
+  position: relative; background: var(--paper); color: var(--c-ink, var(--ink));
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+  box-shadow: var(--shadow-off) var(--shadow-off) 0 rgba(0, 0, 0, .25);
+  /* rasgado: dientes de 6 px en escalera */
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) bottom / 12px 6px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) bottom / 12px 6px repeat-x;
+}
+.fk-clip::before { /* chincheta */
+  content: ''; position: absolute; top: 6px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+  background: var(--c-red, var(--accent)); box-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
+}
+.fk-clip .fk-kicker { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; border-bottom: var(--bd) solid currentColor; padding-bottom: 2px; margin-bottom: var(--sp-2); display: flex; justify-content: space-between; }
+.fk-clip h3 { font-size: var(--fs-h3); margin-bottom: var(--sp-2); color: inherit; }
+.fk-clip p { font-size: var(--fs-small); margin: 0; }
+[data-time="night"] .fk-clip { --paper: #a8a090; color: var(--c-dark); }   /* papel bajo la luz del flexo, tinta oscura (7,7:1) */
+
+/* ── Post-it (avisos cortos, devlog, «nuevo») ─────────────────────── */
+.fk-postit {
+  position: relative; background: var(--c-postit, var(--note)); color: var(--c-ink, #2b211c);
+  padding: var(--sp-4) var(--sp-4) var(--sp-5); max-width: 220px; font-size: var(--fs-small);
+  box-shadow: var(--shadow-off) var(--shadow-off) 0 rgba(0, 0, 0, .25);
+  /* esquina doblada en escalera abajo a la derecha */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) 100%, 0 100%);
+}
+.fk-postit::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px; background: rgba(0, 0, 0, .18); }
+.fk-postit--blue { background: var(--c-sky, var(--link)); }
+[data-time="night"] .fk-postit { background: var(--c-gold); }
+
+/* ── Caja de juego (tarjetas de juego, demos, secciones) ──────────── */
+.fk-box { display: grid; grid-template-columns: 14px 1fr; background: var(--panel); border: var(--bd) solid var(--ink); box-shadow: var(--shadow-off) var(--shadow-off) 0 var(--ink); }
+.fk-box::before { content: ''; background: repeating-linear-gradient(var(--accent) 0 8px, var(--ink) 8px 10px); } /* lomo */
+.fk-box__body { padding: var(--sp-3) var(--sp-4); }
+.fk-box__band { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; background: var(--ink); color: var(--panel); padding: 2px var(--sp-2); display: inline-block; margin-bottom: var(--sp-2); }
+
+/* ── Nota con celo (citas, avisos importantes, «sobre mí») ────────── */
+.fk-note { position: relative; background: var(--panel); border: var(--bd) solid var(--ink); padding: var(--sp-5) var(--sp-4) var(--sp-4); margin-top: var(--sp-3); }
+.fk-note::before, .fk-note::after {
+  content: ''; position: absolute; top: -8px; width: 40px; height: 14px;
+  background: var(--note); opacity: .75; border-left: 2px dotted rgba(0, 0, 0, .25); border-right: 2px dotted rgba(0, 0, 0, .25);
+}
+.fk-note::before { left: 14px; } .fk-note::after { right: 14px; }
+
+/* ── Etiquetas (topics, tags) ─────────────────────────────────────── */
+.fk-tag { display: inline-block; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; padding: 2px 6px; border: var(--bd) solid currentColor; color: var(--ink); }
+.fk-tag--new { color: var(--accent-ink); }
+.fk-tag--fill { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+
+/* ── Objeto del inventario (icono recortado del cuarto + clave + nombre) ── */
+.fk-inv { display: flex; align-items: center; gap: var(--sp-3); text-align: left; background: transparent; color: var(--ink); border: var(--bd) solid var(--ink); padding: var(--sp-2); font: inherit; font-size: var(--fs-small); cursor: pointer; }
+.fk-inv__ico { flex: none; width: 52px; height: 52px; display: grid; place-items: center; }
+.fk-inv__ico canvas, .fk-inv__ico img { image-rendering: pixelated; }
+.fk-inv__key { display: block; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--ink-soft); }
+.fk-inv:hover, .fk-inv:focus-visible { background: var(--ink); color: var(--bg); }
+.fk-inv:hover .fk-inv__key, .fk-inv:focus-visible .fk-inv__key { color: var(--bg); }
+.fk-inv.is-new { border-color: var(--accent); }
+
+/* ── Marca «!» de novedad (misión de RPG) ─────────────────────────── */
+.fk-bang { display: inline-grid; place-items: center; width: 16px; height: 20px; background: #2b211c; color: #f2c14e;  /* igual que en el cuarto, de día y de noche */ font-family: var(--font-title); font-size: 14px; animation: fk-bob 1s steps(2) infinite; }
+@keyframes fk-bob { 50% { transform: translateY(-2px); } }
+
+/* ── Accesibilidad: menos movimiento = sin animaciones ni transiciones ── */
+@media (prefers-reduced-motion: reduce) {
+  .fk *, .fk *::before, .fk *::after { animation: none !important; transition: none !important; }
+}

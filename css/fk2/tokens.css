@@ -1,0 +1,94 @@
+/* ════════════════════════════════════════════════════════════════════
+   FREAKONIA 2.0 «El Cuarto» — TOKENS
+   Fuente única de colores, tipografía, medidas y movimiento.
+   Dos paletas según la hora: [data-time="day"] / [data-time="night"]
+   (en <body> o en cualquier contenedor, p. ej. la guía de estilo).
+   Regla de oro: NADA de colores sueltos en el CSS de una página: solo var(--…).
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Fuentes (autoalojadas, woff2 recortadas al latín; licencia OFL en assets/fonts/fk2/) ── */
+@font-face { font-family: 'Silkscreen'; src: url('../../assets/fonts/fk2/silkscreen.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Pixelify'; src: url('../../assets/fonts/fk2/pixelify-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  /* Tipografía
+     Títulos / UI / etiquetas → Silkscreen, SIEMPRE en mayúsculas, a 12–16 px en UI
+     (nítida de verdad a múltiplos de 8: 16 · 24 · 32 para titulares).
+     Cuerpo y diálogos → Pixelify Sans, mínimo 16 px. */
+  --font-title: 'Silkscreen', monospace;
+  --font-body: 'Pixelify', monospace;
+  --fs-label: 11px;   /* etiquetas pequeñas (clave del inventario) — único tamaño < 12 */
+  --fs-ui: 13px;      /* botones, quién habla, toasts */
+  --fs-h3: 16px;
+  --fs-h2: 24px;
+  --fs-h1: 32px;
+  --fs-small: 16px;   /* texto secundario (cuerpo) */
+  --fs-body: 20px;    /* cuerpo normal */
+  --fs-lead: 22px;    /* diálogos y entradillas */
+  --lh-body: 1.3;
+  --tracking-title: 1px;
+
+  /* Medidas: todo en múltiplos de 2 px (la «rejilla» de la interfaz) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --bd: 2px;          /* borde normal */
+  --bd-thick: 4px;    /* paneles y diálogos */
+  --radius: 0;        /* sin redondeos. Nunca. Las esquinas «escalonadas» van con .fk-steps */
+  --shadow-off: 3px;  /* sombras duras, sin desenfoque */
+
+  /* Movimiento: siempre a pasos (steps), como una consola; nada de easing suave */
+  --t-fast: .15s steps(3);
+  --t-med: .35s steps(5);
+  --t-slow: .8s steps(5);
+
+  /* Capas */
+  --z-stage: 1; --z-dialog: 6; --z-hud: 10; --z-toast: 20; --z-modal: 30;
+
+  /* Escala del cuarto (la calcula JS, siempre entera) */
+  --s: 2;
+}
+
+/* ☀ «Sábado por la mañana» ─────────────────────────────────────────── */
+[data-time="day"] {
+  /* Paleta base */
+  --c-paper: #efe4cc; --c-wood: #8a5a3b; --c-ink: #2b211c; --c-felt: #3e6b50; --c-red: #c8412f;
+  --c-denim: #3c5a8f; --c-postit: #f2c14e; --c-orange: #d98c3a; --c-sky: #9ec7d8; --c-grey: #5a5550;
+  /* Derivados permitidos (×0.72 · ×0.48) + papel claro (el blanco cálido del arte) */
+  --c-red-72: #902f22; --c-postit-48: #745d25; --c-paper-light: #fff8e6;
+
+  /* Semánticos (los que se usan en componentes) */
+  --bg: var(--c-paper);        /* fondo de página */
+  --panel: var(--c-paper-light); /* diálogos, tarjetas */
+  --ink: var(--c-ink);         /* texto y bordes (12,4:1 sobre --bg) */
+  --ink-soft: var(--c-grey);   /* texto secundario (5,8:1) */
+  --accent: var(--c-red);      /* decoración, marcas, sombras de botón — NO texto pequeño (3,9:1) */
+  --accent-ink: var(--c-red-72); /* acento para TEXTO (6,4:1) */
+  --link: var(--c-denim);      /* enlaces (5,5:1) */
+  --note: var(--c-postit);     /* resaltado de fondo (post-it), con --ink encima */
+  --note-ink: var(--c-postit-48); /* dorado para texto (5,0:1) */
+  --ok: var(--c-felt);         /* éxito / «build OK» (4,9:1) */
+  --wood: var(--c-wood);
+  --hl: var(--c-postit);       /* contorno al pasar el ratón por un objeto */
+  --toast-title: var(--c-postit); /* título de logro sobre fondo --ink (8,9:1) */
+}
+
+/* ☾ «Las 3 de la madrugada» ────────────────────────────────────────── */
+[data-time="night"] {
+  --c-dark: #14121a; --c-shadow: #2a2430; --c-text: #eadfc8; --c-lamp: #f0a04b; --c-tv: #6fc3c9;
+  --c-red: #b23a2b; --c-gold: #c9a13c; --c-steel: #2e3a4a; --c-wood: #5a4a3a; --c-blue: #34507a;
+
+  --bg: var(--c-dark);
+  --panel: var(--c-shadow);
+  --ink: var(--c-text);        /* 14:1 */
+  --ink-soft: #a8a090;         /* --c-text ×0.72 (7,6:1) */
+  --accent: var(--c-lamp);     /* la luz del flexo (8,7:1: vale también para texto) */
+  --accent-ink: var(--c-lamp);
+  --link: var(--c-tv);         /* 9,1:1 */
+  --note: var(--c-gold);
+  --note-ink: var(--c-gold);   /* 7,6:1 */
+  --ok: #5a8f5e;
+  --wood: var(--c-wood);
+  --hl: var(--c-lamp);
+  --c-red-72: #80291f;
+  --toast-title: var(--c-red-72); /* de noche el aviso es claro: título en rojo oscuro */
+  /* Prohibido como color de texto de noche: --c-red, --c-steel, --c-wood, --c-blue (< 3,2:1) */
+}

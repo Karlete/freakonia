@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="description" content="Web personal friki con estética pixel art. GameDev, Gaming, Game of Thrones, Warhammer, Magic, Rol, NBA, Java y noticias. Sin filtros." />
+  <title>Freakonia — Pixel Art, Gaming &amp; Fandom · Web de Karlete</title>
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/news.css" />
+  <link rel="stylesheet" href="css/pixels.css" />
+
+  <!-- News data (global ARTICLES_INDEX array) -->
+  <script src="js/articles-index.js"></script>
+  <script src="js/gaming-history.js"></script>
+  <script src="js/pixels-data.js"></script>
+  <link rel="canonical" href="https://freakonia.com/clasico.html">
+  <meta name="robots" content="noindex, follow"><!-- portada antigua (antes de «El Cuarto»), se conserva como «la web de antes» -->
+
+  <!-- Open Graph / WhatsApp / Telegram -->
+  <meta property="og:type"         content="website">
+  <meta property="og:site_name"    content="Freakonia">
+  <meta property="og:url"          content="https://freakonia.com/">
+  <meta property="og:title"        content="Freakonia — El Reino Friki · Web Personal">
+  <meta property="og:description"  content="Web personal friki con estética pixel art. GameDev, Gaming, Game of Thrones, Warhammer, Magic, Rol, NBA, Java y noticias. Sin filtros.">
+  <meta property="og:image"        content="https://freakonia.com/assets/img/freakonia_banner.jpg">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale"       content="es_ES">
+
+  <!-- Twitter/X Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        content="@SanprietoG">
+  <meta name="twitter:title"       content="Freakonia — El Reino Friki · Web Personal">
+  <meta name="twitter:description" content="Web personal friki con estética pixel art. GameDev, Gaming, Game of Thrones, Warhammer, Magic, Rol, NBA, Java y noticias. Sin filtros.">
+  <meta name="twitter:image"       content="https://freakonia.com/assets/img/freakonia_banner.jpg">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "sanprieto",
+  "url": "https://freakonia.com",
+  "description": "Desarrollador indie, gamer retro y friki sin filtros. Creador de Freakonia y del juego Fallen Valkyrie. Apasionado de Gaming, GameDev, Game of Thrones, Warhammer Fantasy, Magic: The Gathering, Rol, NBA y Java.",
+  "sameAs": [
+    "https://www.youtube.com/@sanprieto",
+    "https://twitter.com/SanprietoG",
+    "https://sanprieto.itch.io",
+    "https://github.com/sanprieto"
+  ],
+  "knowsAbout": [
+    "Game Development",
+    "Unity",
+    "Retro Gaming",
+    "Game of Thrones",
+    "Warhammer Fantasy Battle",
+    "Magic: The Gathering",
+    "NBA",
+    "Java"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://freakonia.com"
+  }
+}
+</script>
+  <style>
+.gaming-history-card {
+  background: var(--bg-card);
+  border: 4px solid var(--accent-tertiary);
+  padding: 2rem;
+  max-width: 700px;
+  position: relative;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.gaming-history-card:hover {
+  box-shadow: var(--glow-blue);
+}
+.gaming-history-empty {
+  border-color: #333;
+}
+.gaming-history-date {
+  font-family: var(--font-primary);
+  font-size: 0.45rem;
+  color: var(--accent-tertiary);
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  display: block;
+}
+.gaming-history-emoji {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+.gaming-history-year {
+  font-family: var(--font-primary);
+  font-size: clamp(0.9rem, 3vw, 1.4rem);
+  color: var(--accent-secondary);
+  text-shadow: var(--glow-pink);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.gaming-history-text {
+  font-family: var(--font-secondary);
+  font-size: 22px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.gaming-history-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gaming-history-counter {
+  font-family: var(--font-primary);
+  font-size: 0.4rem;
+  color: var(--text-dim);
+  margin-left: auto;
+}
+
+/* ── Sobre mí condensado ── */
+.sobre-mi-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  margin-top: 0.5rem;
+}
+.tagline-pill {
+  font-family: var(--font-primary);
+  font-size: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid;
+  letter-spacing: 1px;
+}
+.tagline-pill--green { color: var(--accent-primary);   border-color: var(--accent-primary); }
+.tagline-pill--gold  { color: var(--accent-warn);      border-color: var(--accent-warn); }
+.tagline-pill--pink  { color: var(--accent-secondary); border-color: var(--accent-secondary); }
+.tagline-pill--blue  { color: var(--accent-tertiary);  border-color: var(--accent-tertiary); }
+
+/* ── Two-column layout for About section ── */
+.sobre-mi-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.sobre-mi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sobre-mi-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Último devlog card — «último guardado» de Fallen Valkyrie ── */
+.last-devlog {
+  display: block;
+  position: relative;
+  background: var(--bg-card);
+  border: 4px solid var(--accent-secondary);
+  padding: 1.25rem;
+  box-shadow: 6px 6px 0 rgba(255, 0, 255, 0.25);
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.last-devlog:hover,
+.last-devlog:focus-visible {
+  box-shadow: 6px 6px 0 var(--accent-secondary), var(--glow-pink);
+  transform: translate(-3px, -3px);
+}
+.last-devlog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.last-devlog-badge {
+  font-family: var(--font-primary);
+  font-size: 0.5rem;
+  color: var(--accent-secondary);
+  letter-spacing: 2px;
+}
+.last-devlog-new {
+  font-family: var(--font-primary);
+  font-size: 0.42rem;
+  color: #000;
+  background: var(--accent-warn);
+  padding: 4px 8px;
+  animation: ld-blink 1s steps(1) infinite;
+}
+@keyframes ld-blink { 50% { background: var(--accent-secondary); } }
+.last-devlog-shot {
+  position: relative;
+  display: block;
+  background: #000;
+  border: 2px solid #333;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.last-devlog-img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.last-devlog:hover .last-devlog-img { transform: scale(1.06); }
+.last-devlog-mystery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  font-family: var(--font-primary);
+  font-size: 3.5rem;
+  color: var(--accent-warn);
+  text-shadow: 5px 5px 0 rgba(255,0,255,0.45), var(--glow-gold);
+}
+.last-devlog-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 4px);
+  pointer-events: none;
+}
+.last-devlog-num {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 1;
+  font-family: var(--font-primary);
+  font-size: 0.42rem;
+  color: #000;
+  background: var(--accent-secondary);
+  padding: 5px 8px;
+}
+.last-devlog-date {
+  position: absolute;
+  bottom: 0; right: 0;
+  z-index: 1;
+  font-family: var(--font-secondary);
+  font-size: 18px;
+  color: var(--accent-primary);
+  background: rgba(0,0,0,0.85);
+  padding: 2px 8px;
+}
+.last-devlog-game {
+  font-family: var(--font-primary);
+  font-size: 0.4rem;
+  color: var(--accent-warn);
+  letter-spacing: 1px;
+}
+.last-devlog-title {
+  font-family: var(--font-primary);
+  font-size: 0.65rem;
+  line-height: 1.6;
+  color: var(--text-bright);
+  text-shadow: 0 0 10px rgba(255,0,255,0.6);
+  margin: 0.5rem 0 0.75rem;
+}
+.last-devlog-desc {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+/* Barra de la demo por bloques, como una barra de vida */
+.last-devlog-demo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-primary);
+  font-size: 0.4rem;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+}
+.last-devlog-segs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.last-devlog-segs i {
+  height: 12px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 6px rgba(0,255,65,0.55);
+}
+.last-devlog-demo b { color: var(--accent-primary); font-weight: normal; }
+.last-devlog-cta {
+  display: block;
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: 0.5rem;
+  color: #000;
+  background: var(--accent-secondary);
+  padding: 0.75rem;
+  transition: background 0.15s;
+}
+.last-devlog:hover .last-devlog-cta { background: var(--accent-warn); }
+
+@media (max-width: 1024px) {
+  .sobre-mi-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ── Character Stats Panel (Game UI Style) ── */
+.character-stats {
+  background: var(--bg-card);
+  border: 4px solid var(--accent-primary);
+  padding: 2rem;
+  box-shadow: 4px 4px 0 rgba(0, 255, 65, 0.2);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.character-stats.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.character-stats-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--accent-primary);
+}
+
+.character-stats-title {
+  font-family: var(--font-primary);
+  font-size: 0.55rem;
+  color: var(--accent-primary);
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+}
+
+.character-stat-item {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  opacity: 0;
+  animation: statItemFadeIn 0.6s ease-out forwards;
+}
+.character-stats.revealed .character-stat-item:nth-child(2) { animation-delay: 0.15s; }
+.character-stats.revealed .character-stat-item:nth-child(3) { animation-delay: 0.3s; }
+.character-stats.revealed .character-stat-item:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes statItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.character-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.character-stat-icon {
+  font-size: 1.4rem;
+  display: block;
+}
+
+.character-stat-name {
+  font-family: var(--font-primary);
+  font-size: 0.48rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.character-stat-value {
+  font-family: var(--font-primary);
+  font-size: 0.5rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.character-stat-bar {
+  height: 28px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 3px solid;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+.character-stat-bar--green { border-color: var(--accent-primary); }
+.character-stat-bar--pink { border-color: var(--accent-secondary); }
+.character-stat-bar--blue { border-color: var(--accent-tertiary); }
+
+.character-stat-bar:hover {
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+.character-stat-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.05s linear;
+}
+.character-stats.revealed .character-stat-fill {
+  animation: statFill 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.character-stats.revealed .character-stat-item:nth-child(2) .character-stat-fill { animation-delay: 0.4s; }
+.character-stats.revealed .character-stat-item:nth-child(3) .character-stat-fill { animation-delay: 0.55s; }
+.character-stats.revealed .character-stat-item:nth-child(4) .character-stat-fill { animation-delay: 0.7s; }
+
+@keyframes statFill {
+  from { width: 0; }
+  to { width: var(--stat-fill, 80%); }
+}
+
+.character-stat-bar--green .character-stat-fill {
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-primary) 90%, rgba(0, 255, 65, 0.5) 100%);
+  box-shadow: inset 0 0 8px rgba(0, 255, 65, 0.4), 0 0 16px rgba(0, 255, 65, 0.3);
+}
+.character-stat-bar--pink .character-stat-fill {
+  background: linear-gradient(90deg, var(--accent-secondary) 0%, var(--accent-secondary) 90%, rgba(255, 0, 255, 0.5) 100%);
+  box-shadow: inset 0 0 8px rgba(255, 0, 255, 0.4), 0 0 16px rgba(255, 0, 255, 0.3);
+}
+.character-stat-bar--blue .character-stat-fill {
+  background: linear-gradient(90deg, var(--accent-tertiary) 0%, var(--accent-tertiary) 90%, rgba(0, 191, 255, 0.5) 100%);
+  box-shadow: inset 0 0 8px rgba(0, 191, 255, 0.4), 0 0 16px rgba(0, 191, 255, 0.3);
+}
+
+.sobre-mi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.sobre-mi-text p {
+  font-family: var(--font-secondary);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+@media (max-width: 700px) {
+  .sobre-mi-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Social hero cards ── */
+.social-hero-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.social-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 4px solid;
+  text-decoration: none;
+  background: var(--bg-card);
+  transition: transform 0.1s steps(2), box-shadow 0.1s;
+}
+.social-hero-card--yt { border-color: #ff0000; }
+.social-hero-card--yt:hover { box-shadow: 0 0 20px rgba(255,0,0,0.35); transform: translate(-2px,-2px); }
+.social-hero-card--x  { border-color: #ffffff; }
+.social-hero-card--x:hover  { box-shadow: 0 0 20px rgba(255,255,255,0.2); transform: translate(-2px,-2px); }
+.social-hero-icon {
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.social-hero-card--yt .social-hero-icon { color: #ff0000; }
+.social-hero-card--x  .social-hero-icon { color: #ffffff; }
+.social-hero-body { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.social-hero-platform { font-family: var(--font-primary); font-size: 0.55rem; letter-spacing: 2px; }
+.social-hero-card--yt .social-hero-platform { color: #ff0000; }
+.social-hero-card--x  .social-hero-platform { color: #ffffff; }
+.social-hero-handle { font-family: var(--font-secondary); font-size: 22px; color: var(--text-dim); }
+.social-hero-desc { font-family: var(--font-secondary); font-size: 19px; color: var(--text); line-height: 1.5; margin-top: 0.25rem; }
+.social-hero-cta { font-family: var(--font-primary); font-size: 0.42rem; letter-spacing: 1px; margin-top: 0.5rem; align-self: flex-start; }
+.social-hero-card--yt .social-hero-cta { color: #ff0000; }
+.social-hero-card--x  .social-hero-cta { color: #ffffff; }
+@media (max-width: 700px) {
+  .social-hero-row { grid-template-columns: 1fr; }
+}
+
+/* ── Proyecto actual: banner de Fallen Valkyrie ── */
+.fv-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem 2rem;
+  border: 4px solid var(--accent-secondary);
+  box-shadow: 8px 8px 0 rgba(255,0,255,0.25), 0 0 40px rgba(255,0,255,0.15);
+  overflow: hidden;
+  margin-bottom: var(--sp-6);
+}
+.fv-feature-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.fv-feature-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.fv-feature-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 50%, rgba(10,10,10,0.45) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 4px);
+}
+.fv-feature-content,
+.fv-feature-clip { position: relative; z-index: 1; }
+.fv-feature-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.fv-feature-demo {
+  font-family: var(--font-primary);
+  font-size: 0.45rem;
+  color: #000;
+  background: var(--accent-primary);
+  padding: 6px 10px;
+  box-shadow: 0 0 12px rgba(0,255,65,0.6);
+}
+.fv-feature-title {
+  font-family: var(--font-primary);
+  font-size: clamp(1.3rem, 4.5vw, 2.4rem);
+  line-height: 1.3;
+  color: var(--text-bright);
+  text-shadow: 0 0 16px var(--accent-secondary), 0 0 40px rgba(255,0,255,0.5);
+  margin-bottom: 0.75rem;
+}
+.fv-feature-tagline {
+  font-family: var(--font-secondary);
+  font-size: 24px;
+  color: var(--accent-secondary);
+  margin-bottom: 1rem;
+}
+.fv-feature-desc {
+  font-family: var(--font-secondary);
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  max-width: 560px;
+}
+.fv-feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-bottom: 1.5rem;
+}
+.fv-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.fv-feature-release {
+  font-family: var(--font-primary);
+  font-size: 0.42rem;
+  color: var(--accent-warn);
+}
+/* Clip del jefe como «pantalla» con marco */
+.fv-feature-clip {
+  display: block;
+  border: 4px solid var(--accent-primary);
+  background: #000;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(0,255,65,0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fv-feature-clip:hover,
+.fv-feature-clip:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--accent-primary), 0 0 24px rgba(0,255,65,0.5);
+}
+.fv-feature-clip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.fv-feature-clip span {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.42rem;
+  color: #000;
+  background: var(--accent-primary);
+  padding: 8px 10px;
+}
+@media (max-width: 900px) {
+  .fv-feature { grid-template-columns: 1fr; padding: 1.75rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .last-devlog-new { animation: none; }
+}
+  </style>
+</head>
+<body>
+
+<!-- CRT overlay -->
+<div class="crt-overlay" aria-hidden="true"></div>
+
+<!-- Scroll to top button -->
+<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
+
+<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
+<nav class="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="container">
+    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" data-i18n-aria="nav.toggleAria">▼ MENU</button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="./" class="nav-link" data-i18n="nav.home">🏠 Inicio</a></li>
+      <li><a href="gamedev.html" class="nav-link" data-i18n="nav.gamedev">🎮 GameDev</a></li>
+      <li class="nav-dropdown">
+        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
+        <ul class="nav-submenu">
+          <li><a href="gaming.html">🕹 Gaming</a></li>
+          <li><a href="esports.html">🏆 Esports</a></li>
+          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown">
+        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
+        <ul class="nav-submenu">
+          <li><a href="got.html">🐉 GoT</a></li>
+          <li><a href="warhammer.html">⚙ Warhammer</a></li>
+          <li><a href="magic.html">✨ MtG</a></li>
+          <li><a href="rol.html">🎲 Rol</a></li>
+        </ul>
+      </li>
+      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
+      <li class="nav-dropdown">
+        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
+        <ul class="nav-submenu">
+          <li><a href="java.html">☕ Java</a></li>
+          <li><a href="social.html">📡 Social</a></li>
+        </ul>
+      </li>
+      <li><a href="news.html" class="nav-link">📰 News</a></li>
+      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
+      <li>
+        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
+          🌐 EN
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── Hero ───────────────────────────────────────────────────────────── -->
+<div class="patron-rain-wrap">
+<canvas id="patron-rain-canvas" aria-hidden="true"></canvas>
+<section class="hero">
+  <!-- Background decorations -->
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-bg-vignette" aria-hidden="true"></div>
+
+  <!-- Falling pixel particles -->
+  <div class="pixel-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-shield" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="hero-pre" data-i18n="hero.pre">// JUGADOR UNO HA ENTRADO AL JUEGO</p>
+
+      <h1 class="hero-title glitch" data-text="FREAKONIA">
+        FREAK<span class="line-accent">ONIA</span>
+      </h1>
+
+      <p class="hero-tagline cursor-blink" id="hero-tagline"></p>
+
+      <div class="hero-actions">
+        <a href="gamedev.html" class="btn"           data-i18n="hero.btnGames">🎮 MIS JUEGOS</a>
+        <a href="gaming.html"  class="btn btn-pink"  data-i18n="hero.btnGaming">🕹 HISTORIAL GAMER</a>
+        <a href="got.html"     class="btn btn-gold"  data-i18n="hero.btnGot">🐉 GOT</a>
+      </div>
+    </div>
+
+    <!-- Pixel art character (CSS-drawn) -->
+    <div class="hero-sprite-wrap" aria-hidden="true">
+      <div class="pixel-char">
+        <!-- Row 1: hair top -->
+        <div class="p _"></div><div class="p K"></div><div class="p K"></div><div class="p K"></div><div class="p K"></div><div class="p K"></div><div class="p K"></div><div class="p K"></div><div class="p _"></div><div class="p _"></div>
+        <!-- Row 2: hair -->
+        <div class="p K"></div><div class="p K"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p K"></div><div class="p K"></div><div class="p _"></div>
+        <!-- Row 3: face -->
+        <div class="p K"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p K"></div><div class="p _"></div>
+        <!-- Row 4: eyes -->
+        <div class="p _"></div><div class="p H"></div><div class="p K"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p K"></div><div class="p H"></div><div class="p _"></div><div class="p _"></div>
+        <!-- Row 5: nose/mouth -->
+        <div class="p _"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p h"></div><div class="p H"></div><div class="p H"></div><div class="p H"></div><div class="p _"></div><div class="p _"></div>
+        <!-- Row 6: shoulders -->
+        <div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p _"></div>
+        <!-- Row 7: torso -->
+        <div class="p a"></div><div class="p A"></div><div class="p S"></div><div class="p A"></div><div class="p A"></div><div class="p A"></div><div class="p S"></div><div class="p A"></div><div class="p a"></div><div class="p _"></div>
+        <!-- Row 8: torso 2 -->
+        <div class="p a"></div><div class="p A"></div><div class="p A"></div><div class="p E"></div><div class="p A"></div><div class="p A"></div><div class="p E"></div><div class="p A"></div><div class="p a"></div><div class="p _"></div>
+        <!-- Row 9: belt -->
+        <div class="p _"></div><div class="p A"></div><div class="p a"></div><div class="p a"></div><div class="p a"></div><div class="p a"></div><div class="p a"></div><div class="p A"></div><div class="p _"></div><div class="p _"></div>
+        <!-- Row 10: legs -->
+        <div class="p _"></div><div class="p a"></div><div class="p A"></div><div class="p _"></div><div class="p _"></div><div class="p _"></div><div class="p A"></div><div class="p a"></div><div class="p _"></div><div class="p _"></div>
+        <!-- Row 11: boots -->
+        <div class="p _"></div><div class="p K"></div><div class="p K"></div><div class="p _"></div><div class="p _"></div><div class="p _"></div><div class="p K"></div><div class="p K"></div><div class="p _"></div><div class="p _"></div>
+      </div>
+      <span class="sprite-name">SANPRIETO</span>
+      <span class="sprite-level" data-i18n="hero.spriteLevel">NVL 99 GAMER</span>
+
+      <!-- HP bar -->
+      <div class="bar-container" style="width:120px;">
+        <div class="bar-label">
+          <span>HP</span>
+          <span>99/99</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill green" data-fill="99"></div>
+        </div>
+      </div>
+
+      <!-- XP bar -->
+      <div class="bar-container" style="width:120px;">
+        <div class="bar-label">
+          <span>XP</span>
+          <span>MAX</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill pink" data-fill="88"></div>
+        </div>
+      </div>
+      <!-- Pixel Patron anchor button -->
+      <a
+        href="#pixel-patron"
+        class="btn btn-gold btn-small"
+        style="margin-top:0.75rem;animation:patron-btn-pulse 2s ease-in-out infinite;display:inline-block;text-align:center;"
+        title="Aparece en la lluvia de Freakonia"
+      >
+        🏅 PIXEL PATRON
+      </a>
+    </div>
+  </div>
+</section>
+</div><!-- end .patron-rain-wrap -->
+
+<main>
+
+  <!-- ─── Sobre mí — condensado ──────────────────────────────────────── -->
+  <section class="section" id="sobre-mi-condensado">
+    <div class="container">
+      <p class="hero-pre" style="margin-bottom:0.5rem;">// QUIÉN HAY DETRÁS DEL REINO</p>
+      <h2 class="section-title">SOBRE MÍ</h2>
+      <div class="pixel-divider"></div>
+
+      <p class="sobre-mi-tagline">
+        <span class="tagline-pill tagline-pill--green">🕹 NOSTALGIA GAMING</span>
+        <span class="tagline-pill tagline-pill--gold">⚔ DESDE 1993</span>
+        <span class="tagline-pill tagline-pill--pink">💾 FFVII FOREVER</span>
+        <span class="tagline-pill tagline-pill--blue">🎮 INDIE DEV</span>
+      </p>
+
+      <!-- Two-column layout: Text + Stats on left, Character Stats on right -->
+      <div class="sobre-mi-layout">
+        <!-- LEFT COLUMN -->
+        <div class="sobre-mi-left">
+          <div class="sobre-mi-text reveal">
+            <p>
+              Soy <strong>Karlete</strong> — desarrollador Java de día, indie dev de noche
+              y friki acérrimo las 24 horas. Esto es <strong>Freakonia</strong>: mi rincón
+              personal donde confluyen la nostalgia gamer de los 90s-2000s, el fandom
+              (GoT, Warhammer, MtG, Rol), el baloncesto y el código.
+              Sin filtros, sin patrocinios, solo amor puro al friquismo.
+            </p>
+            <p style="font-size:0.95rem;color:var(--text-dim);line-height:1.6;">
+              Desde <strong>1993</strong> (Doom en casa del primo, Game Boy, Master System 2 — mi primer consola) pasé por <strong>SNES</strong>, <strong>PlayStation</strong>, <strong>PC</strong> (tardes épicas en Death Match de Cáceres: Action Quake 2, Counter-Strike, Diablo 2). Arcade purist, StarCraft, Unreal, Gothic, Fallout, Heroes of Might and Magic II-V, Oblivion, Skyrim, y después el abismo competitivo (LoL, DBD — ahora espectador). Coleccionista de cartas MTG, devoto de Warhammer Fantasy, fan eterno de ASOIAF y rol de mesa. <strong>Cada píxel cuenta una historia.</strong>
+            </p>
+            <div class="hero-actions" style="margin-top:var(--sp-4);">
+              <a href="#about" class="btn btn-small">📖 LEER MÁS</a>
+              <a href="gaming.html" class="btn btn-small btn-pink">🎮 MI HISTORIAL</a>
+            </div>
+          </div>
+
+          <div class="sobre-mi-stats reveal">
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-value">1993</span>
+                <span class="stat-label">PRIMER JUEGO</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">5+</span>
+                <span class="stat-label">Consolas</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">∞</span>
+                <span class="stat-label">Horas Épicas</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">1</span>
+                <span class="stat-label">Juego en Dev</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="sobre-mi-right">
+          <!-- Character Stats Panel -->
+          <div class="character-stats reveal">
+            <div class="character-stats-header">
+              <span class="character-stats-title">⚔ CHARACTER STATS</span>
+            </div>
+
+            <div class="character-stat-item">
+              <div class="character-stat-label">
+                <span class="character-stat-icon">🎮</span>
+                <span class="character-stat-name">GAMER</span>
+              </div>
+              <div class="character-stat-value">99%</div>
+              <div class="character-stat-bar character-stat-bar--green">
+                <div class="character-stat-fill" style="--stat-fill: 99%;"></div>
+              </div>
+            </div>
+
+            <div class="character-stat-item">
+              <div class="character-stat-label">
+                <span class="character-stat-icon">🔥</span>
+                <span class="character-stat-name">FREAK</span>
+              </div>
+              <div class="character-stat-value">98%</div>
+              <div class="character-stat-bar character-stat-bar--pink">
+                <div class="character-stat-fill" style="--stat-fill: 98%;"></div>
+              </div>
+            </div>
+
+            <div class="character-stat-item">
+              <div class="character-stat-label">
+                <span class="character-stat-icon">💾</span>
+                <span class="character-stat-name">DEVELOPER</span>
+              </div>
+              <div class="character-stat-value">85%</div>
+              <div class="character-stat-bar character-stat-bar--blue">
+                <div class="character-stat-fill" style="--stat-fill: 85%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Último devlog — Fallen Valkyrie -->
+          <!-- Al publicar un devlog nuevo: cambiar #save-NN, número, fecha, imagen, título y texto -->
+          <a href="gamedev.html#save-19" class="last-devlog reveal">
+            <div class="last-devlog-header">
+              <span class="last-devlog-badge">💾 ÚLTIMO DEVLOG</span>
+              <span class="last-devlog-new">NEW!</span>
+            </div>
+            <span class="last-devlog-shot">
+              <span class="last-devlog-mystery" role="img" aria-label="Captura secreta: contenido fuera de la DEMO">?</span>
+              <span class="last-devlog-num">SAVE #19</span>
+              <span class="last-devlog-date">22–23 · NOV · 2026</span>
+            </span>
+            <span class="last-devlog-game">⚔ FALLEN VALKYRIE</span>
+            <h3 class="last-devlog-title">UN JEFE QUE SE RESISTE</h3>
+            <p class="last-devlog-desc">
+              El jefe final de este sector me está dando guerra en el diseño,
+              pero el pulido del nivel avanza a muy buen ritmo.
+              ¡El jefe acabará cayendo, como todos!
+            </p>
+            <div class="last-devlog-demo">
+              <span>DEMO</span>
+              <span class="last-devlog-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <b>100% ✔</b>
+            </div>
+            <span class="last-devlog-cta">▶ LEER LA SESIÓN COMPLETA</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+<!-- ─── ¿Qué se cuece? — News Preview Slider ───────────────────────── -->
+  <section class="section news-preview-section" id="que-se-cuece">
+    <div class="container">
+      <h2 class="section-title">&gt; &#191;QU&#201; SE CUECE?</h2>
+      <p class="news-preview-sub">// últimas noticias del frikiverse //</p>
+      <div class="pixel-divider"></div>
+
+      <div class="news-slider-wrapper">
+        <button class="slider-arrow slider-prev" aria-label="Anterior">&#9668;</button>
+        <div class="news-slider-track" id="news-slider-track">
+          <!-- cards generadas por JS -->
+        </div>
+        <button class="slider-arrow slider-next" aria-label="Siguiente">&#9658;</button>
+      </div>
+
+      <div class="slider-dots" id="slider-dots">
+        <!-- dots generados por JS -->
+      </div>
+
+      <div class="news-preview-cta">
+        <a href="news.html" class="btn btn-pink btn-block">&gt;&gt; VER TODAS LAS NOTICIAS</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ─── Navigation Hub ────────────────────────────────────────────────── -->
+  <section class="section" id="hub">
+    <div class="container">
+      <h2 class="section-title center" data-i18n="hub.title">ELIGE TU DESTINO</h2>
+    </div>
+
+    <div class="hub-universe-wrap">
+      <canvas id="hub-canvas" aria-label="Mapa interactivo del universo Freakonia"></canvas>
+    </div>
+    <p class="hub-universe-hint">HOVER PARA EXPLORAR · CLICK PARA ENTRAR</p>
+
+    <div id="hub-panel" class="hub-panel" role="complementary" aria-label="Información del sector">
+      <button id="hub-panel-close" class="hub-panel-close" aria-label="Cerrar panel">✕</button>
+      <div class="hub-panel-header">
+        <span class="hub-panel-emoji" id="hub-panel-emoji"></span>
+        <h2 class="hub-panel-title" id="hub-panel-title"></h2>
+      </div>
+      <p class="hub-panel-tagline" id="hub-panel-tagline"></p>
+      <div class="hub-panel-news" id="hub-panel-news"></div>
+      <a class="btn hub-panel-btn" id="hub-panel-btn" href="#">▶ ENTRAR</a>
+    </div>
+  </section>
+  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+
+  <!-- ─── Canal & Redes — destacado ──────────────────────────────────── -->
+  <section class="section" id="social-destacado">
+    <div class="container">
+      <h2 class="section-title center">📡 SÍGUEME EN LA RED</h2>
+      <p style="font-family:var(--font-secondary);font-size:20px;color:var(--text);text-align:center;margin-bottom:2rem;">
+        Donde publico gameplay, análisis y todo lo que sale del reino.
+      </p>
+      <div class="pixel-divider"></div>
+
+      <!-- Fila principal: YouTube + X grandes -->
+      <div class="social-hero-row">
+        <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer"
+           class="social-hero-card social-hero-card--yt">
+          <span class="social-hero-icon">▶</span>
+          <div class="social-hero-body">
+            <span class="social-hero-platform">YOUTUBE</span>
+            <span class="social-hero-handle">@sanprieto</span>
+            <span class="social-hero-desc">Gaming retro, gameplays y devlogs de Fallen Valkyrie. Suscríbete al canal.</span>
+          </div>
+          <span class="social-hero-cta">▶ VER CANAL</span>
+        </a>
+        <a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer"
+           class="social-hero-card social-hero-card--x">
+          <span class="social-hero-icon">✖</span>
+          <div class="social-hero-body">
+            <span class="social-hero-platform">X / TWITTER</span>
+            <span class="social-hero-handle">@SanprietoG</span>
+            <span class="social-hero-desc">Opiniones sin filtro, hilos frikis y actualizaciones de Freakonia en tiempo real.</span>
+          </div>
+          <span class="social-hero-cta">✖ SEGUIR</span>
+        </a>
+      </div>
+
+      <!-- Fila secundaria -->
+      <div class="social-quick-grid stagger" style="margin-top:1.5rem;">
+        <a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer"
+           class="social-quick-card reveal" style="--card-color: #fa5c5c">
+          <span class="social-card-icon">🕹</span>
+          <span class="social-card-name">ITCH.IO</span>
+          <span class="social-card-handle">sanprieto.itch.io</span>
+        </a>
+        <a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer"
+           class="social-quick-card reveal" style="--card-color: #9147ff">
+          <span class="social-card-icon">📺</span>
+          <span class="social-card-name">TWITCH</span>
+          <span class="social-card-handle">twitch.tv/sanprieto</span>
+        </a>
+        <a href="mailto:sanprietogamer@gmail.com"
+           class="social-quick-card reveal" style="--card-color: var(--accent-primary)">
+          <span class="social-card-icon">✉</span>
+          <span class="social-card-name">EMAIL</span>
+          <span class="social-card-handle">sanprietogamer@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+
+
+  <!-- ── Esta semana en la historia del gaming ───────────── -->
+  <section class="section" id="gaming-history-widget">
+    <div class="container">
+      <h2 class="section-title">&gt; ESTA SEMANA EN LA HISTORIA</h2>
+      <p class="news-preview-sub">// hoy en la historia del gaming //</p>
+      <div id="gaming-history-card" class="gaming-history-card">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+
+  <!-- ─── Current project spotlight ────────────────────────────────────── -->
+  <section class="section" id="featured">
+    <div class="container">
+      <h2 class="section-title" data-i18n="featured.currentTitle">PROYECTO ACTUAL</h2>
+
+      <div class="fv-feature reveal">
+        <div class="fv-feature-bg" aria-hidden="true">
+          <img src="assets/img/gamedev/fv-devlog-hasta-hoy.jpg" alt="" loading="lazy">
+        </div>
+
+        <div class="fv-feature-content">
+          <div class="fv-feature-badges">
+            <span class="status-badge wip" data-i18n="featured.inDev">EN DESARROLLO</span>
+            <span class="fv-feature-demo" data-i18n="featured.demoDone">✔ DEMO TERMINADA</span>
+          </div>
+          <h3 class="fv-feature-title">FALLEN VALKYRIE</h3>
+          <p class="fv-feature-tagline" data-i18n="featured.tagline">Metroidvania 2D · inspirado en Ghouls 'n Ghosts</p>
+          <p class="fv-feature-desc" data-i18n="featured.fallenDesc">
+            Guía a Kirsa por un castillo oscuro lleno de enemigos hasta el dragón azul.
+            Hecho en <strong>Unity</strong> con pixel art. ¡La DEMO ya está terminada!
+          </p>
+          <div class="fv-feature-chips">
+            <span class="tag">METROIDVANIA</span>
+            <span class="tag blue">UNITY</span>
+            <span class="tag pink">PIXEL ART</span>
+            <span class="tag gold" data-i18n="tag.action">ACCIÓN</span>
+          </div>
+          <div class="fv-feature-actions">
+            <a href="gamedev.html#fallen-valkyrie" class="btn btn-pink" data-i18n="featured.btnSeeMore">⚔ VER EL JUEGO</a>
+            <a href="gamedev.html#devlog" class="btn" data-i18n="featured.btnDevlog">💾 LEER EL DEVLOG</a>
+          </div>
+          <p class="fv-feature-release" data-i18n="featured.estRelease">▶ DEMO EN STEAM: MUY PRONTO</p>
+        </div>
+
+        <a href="gamedev.html#save-11" class="fv-feature-clip">
+          <img src="assets/img/gamedev/FallenValkyrie_Boss1.gif"
+               alt="Kirsa contra el dragón azul, el jefe del nivel 1"
+               loading="lazy">
+          <span data-i18n="featured.bossClip">▶ JEFE: EL DRAGÓN AZUL</span>
+        </a>
+      </div>
+
+      <h2 class="section-title" style="margin-top: var(--sp-7);" data-i18n="featured.finishedTitle">PROYECTOS TERMINADOS</h2>
+
+      <div class="grid-2 stagger" style="max-width: 700px;">
+
+        <!-- Samurai Kitchen -->
+        <div class="game-card reveal">
+          <img loading="lazy" src="assets/img/Samurai Kitchen Screenshot.jpg" alt="Samurai Kitchen screenshot" class="game-card-thumb" />
+          <div class="game-card-body">
+            <h3 class="game-card-title">SAMURAI KITCHEN</h3>
+            <p class="game-card-desc" data-i18n="games.samuraiDesc">
+              Un pequeño simulador de cocina en 3D: coge los ingredientes y prepara platos de sushi.
+            </p>
+            <div class="game-card-tags">
+              <span class="tag gold" data-i18n="tag.released">PUBLICADO</span>
+              <span class="tag pink" data-i18n="tag.cooking">COCINA</span>
+              <span class="tag blue">ARCADE</span>
+            </div>
+          </div>
+          <div class="game-card-footer">
+            <span class="status-badge done" data-i18n="tag.done">TERMINADO</span>
+            <a href="https://sanprieto.itch.io/samurai-kitchen" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-pink">
+              🎮 ITCH.IO
+            </a>
+            <button
+              class="btn btn-small btn-green play-embed-btn"
+              data-game-id="15920008"
+              data-game-name="Samurai Kitchen"
+              onclick="toggleGameEmbed(this)"
+            >
+              ▶ JUGAR
+            </button>
+          </div>
+        </div>
+        <div class="game-embed-container" id="embed-15920008" style="display:none;">
+          <div class="game-embed-header">
+            <span class="game-embed-title">▶ SAMURAI KITCHEN — JUGANDO EN EXPLORADOR</span>
+            <button
+              class="game-embed-close"
+              onclick="toggleGameEmbed(document.querySelector('[data-game-id=\'15920008\']'))"
+            >
+              ✕ CERRAR
+            </button>
+          </div>
+          <div class="game-embed-frame-wrap">
+            <iframe
+              data-src="https://itch.io/embed-upload/15920008?color=000000"
+              allowfullscreen
+              allow="fullscreen"
+              frameborder="0"
+              class="game-embed-iframe"
+              title="Samurai Kitchen"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Stars Lander -->
+        <div class="game-card reveal">
+          <img loading="lazy" src="assets/img/Starslander screenshot.jpg" alt="Stars Lander screenshot" class="game-card-thumb" />
+          <div class="game-card-body">
+            <h3 class="game-card-title">STARS LANDER</h3>
+            <p class="game-card-desc" data-i18n="games.starsDesc">
+              Un lander espacial de inspiración retro. Navega campos gravitacionales y aterriza sin explotar. Más difícil de lo que parece.
+            </p>
+            <div class="game-card-tags">
+              <span class="tag gold" data-i18n="tag.released">PUBLICADO</span>
+              <span class="tag" data-i18n="tag.space">ESPACIO</span>
+              <span class="tag blue" data-i18n="tag.physics">FÍSICA</span>
+            </div>
+          </div>
+          <div class="game-card-footer">
+            <span class="status-badge done" data-i18n="tag.done">TERMINADO</span>
+            <a href="https://sanprieto.itch.io/starslander" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-pink">
+              🎮 ITCH.IO
+            </a>
+            <button
+              class="btn btn-small btn-green play-embed-btn"
+              data-game-id="15830656"
+              data-game-name="Stars Lander"
+              onclick="toggleGameEmbed(this)"
+            >
+              ▶ JUGAR
+            </button>
+          </div>
+        </div>
+        <div class="game-embed-container" id="embed-15830656" style="display:none;">
+          <div class="game-embed-header">
+            <span class="game-embed-title">▶ STARS LANDER — JUGANDO EN EXPLORADOR</span>
+            <button
+              class="game-embed-close"
+              onclick="toggleGameEmbed(document.querySelector('[data-game-id=\'15830656\']'))"
+            >
+              ✕ CERRAR
+            </button>
+          </div>
+          <div class="game-embed-frame-wrap">
+            <iframe
+              data-src="https://itch.io/embed-upload/15830656?color=000000"
+              allowfullscreen
+              allow="fullscreen"
+              frameborder="0"
+              class="game-embed-iframe"
+              title="Stars Lander"
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Quiz Gamer CTA ──────────────────────────────────────────────────── -->
+  <section class="section" id="quiz-cta">
+    <div class="container">
+
+      <p class="quiz-pre anim-blink">// NUEVO RETO DESBLOQUEADO</p>
+      <h2 class="section-title center">🎯 ¿CUÁL ES TU ARQUETIPO GAMER?</h2>
+      <p class="quiz-sub">7 preguntas. Sin trampa. La verdad sobre lo que eres.</p>
+
+      <div class="quiz-archetypes">
+
+        <div class="quiz-archetype-card">
+          <img src="assets/img/quiz/boy_arcadepurist.png"
+               alt="Arcade Purist" class="quiz-archetype-img" />
+          <span class="quiz-archetype-name">PURIST</span>
+        </div>
+
+        <div class="quiz-archetype-card">
+          <img src="assets/img/quiz/boy_coleccionista.png"
+               alt="Coleccionista" class="quiz-archetype-img" />
+          <span class="quiz-archetype-name">COLECCIONISTA</span>
+        </div>
+
+        <div class="quiz-archetype-card quiz-archetype-center">
+          <div class="quiz-unknown-wrap">
+            <span class="quiz-unknown">?</span>
+          </div>
+          <span class="quiz-archetype-name">TÚ</span>
+        </div>
+
+        <div class="quiz-archetype-card">
+          <img src="assets/img/quiz/girl_rpgaddict.jpg"
+               alt="RPG Addict" class="quiz-archetype-img" />
+          <span class="quiz-archetype-name">RPG ADDICT</span>
+        </div>
+
+        <div class="quiz-archetype-card">
+          <img src="assets/img/quiz/girl_speedrunner.jpg"
+               alt="Speedrunner" class="quiz-archetype-img" />
+          <span class="quiz-archetype-name">SPEEDRUNNER</span>
+        </div>
+
+      </div>
+
+      <div class="quiz-cta-wrap">
+        <div class="quiz-pills">
+          <span class="quiz-pill">🎮 7 PREGUNTAS</span>
+          <span class="quiz-pill">🏆 5 ARQUETIPOS</span>
+          <span class="quiz-pill">⚡ 2 MINUTOS</span>
+        </div>
+        <a href="quiz.html" class="btn quiz-cta-btn">
+          ▶ ACEPTAR EL RETO
+        </a>
+        <p class="quiz-insert-coin anim-blink">// INSERT COIN TO CONTINUE</p>
+        <div class="quiz-coin" aria-hidden="true">
+          <span class="quiz-coin-inner">C</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+
+  <!-- ─── Pixel Patron Rain ────────────────────────────────────────────────── -->
+  <section class="section" id="pixel-patron">
+  <div
+    class="container"
+    style="display:flex;flex-direction:column;align-items:center;gap:2rem;"
+  >
+    <div style="text-align:center;">
+      <h2 class="section-title">&gt; PIXEL PATRON RAIN</h2>
+      <div class="pixel-divider"></div>
+    </div>
+
+    <!-- Achievement card -->
+    <div class="patron-achievement-card">
+      <div class="patron-achievement-icon">🏅</div>
+      <div class="patron-achievement-title">[ PIXEL PATRON RAIN ]</div>
+      <div class="patron-achievement-desc" data-i18n="patron.achievementDesc">
+        ¿Quieres ser un Freakoni@ real? 🔥<br /><br />
+        Dona 5€ y tu nombre caerá para siempre en la lluvia de Freakonia.<br /><br />
+        Esto no es una donación random.<br />
+        Detrás de cada post, cada devlog de Fallen Valkyrie, cada gameplay retro y cada hora que le echo al reino hay tiempo, curro, café y pasta.<br /><br />
+        Tú, siendo Pixel Patron, estás colaborando de verdad: ayudas a que la tormenta siga cayendo densa y que Freakonia no sea solo un blog, sino nuestro reino friki.<br /><br />
+        A más patrons, más lloverá.<br />
+        <strong
+          style="color:var(--accent-warn);font-family:var(--font-primary);font-size:0.55rem;display:block;margin-top:0.5rem;"
+        >
+          Tu nombre. Tu pixel. Tu legado eterno en el reino.
+        </strong>
+        <span style="font-family:var(--font-secondary);font-size:1.1rem;display:block;margin-top:0.5rem;">
+          ¡Hagamos que esto crezca juntos! Pim pam plim orejudo 💥
+        </span>
+      </div>
+
+      <div class="patron-counter">
+        <div class="patron-counter-number" id="patron-count">0</div>
+        <div class="patron-counter-label" data-i18n="patron.counterLabel">
+          <strong>PIXEL PATRONS</strong>
+          han donado 5€ y viven en la lluvia
+        </div>
+      </div>
+
+      <div class="patron-intensity">
+        <div class="patron-intensity-label">
+          <span data-i18n="patron.intensityTitle">INTENSIDAD DE LLUVIA</span>
+          <span id="patron-intensity-label">SILENCIOSA</span>
+        </div>
+        <div class="bar-track">
+          <div
+            class="bar-fill green"
+            id="patron-intensity-bar"
+            style="width:2%;transition:width 0.8s ease;"
+          ></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+        <a
+          href="https://paypal.me/sanprieto/5"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+        >
+          <span data-i18n="patron.donateBtn">💳 DONAR 5€ VÍA PAYPAL</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Donor list -->
+    <div class="patron-donor-list-wrap">
+      <div class="patron-donor-list-header">
+        <span data-i18n="patron.listHeader">▶ PIXEL PATRONS EN LA LLUVIA</span>
+        <span id="patron-list-count">0 registrados</span>
+      </div>
+      <div class="patron-donor-scroll" id="patron-donor-list">
+        <div
+          style="padding:1.2rem;text-align:center;font-family:var(--font-secondary);color:var(--text-dim);font-size:1.1rem;"
+        >
+          ¡Sé el primero en aparecer en la lluvia!
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="patron-how-grid">
+      <div class="patron-how-card">
+        <div class="patron-how-num">01</div>
+        <div class="patron-how-title" data-i18n="patron.how1Title">DONAS 5€</div>
+        <div class="patron-how-desc" data-i18n="patron.how1Desc">
+          Vía PayPal. Pon tu nick en el concepto del pago.
+        </div>
+      </div>
+      <div class="patron-how-card">
+        <div class="patron-how-num">02</div>
+        <div class="patron-how-title" data-i18n="patron.how2Title">RECIBES EMAIL</div>
+        <div class="patron-how-desc" data-i18n="patron.how2Desc">
+          Se te confirma que eres Pixel Patron oficial de Freakonia en pocos minutos.
+        </div>
+      </div>
+      <div class="patron-how-card">
+        <div class="patron-how-num">03</div>
+        <div class="patron-how-title" data-i18n="patron.how3Title">TU NOMBRE CAE</div>
+        <div class="patron-how-desc" data-i18n="patron.how3Desc">
+          Tu nick aparece en la lluvia de la portada. Para siempre.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      <li><a href="./"    data-i18n="nav.home2">Inicio</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="gaming.html">Gaming</a></li>
+      <li><a href="got.html">GoT</a></li>
+      <li><a href="social.html">Social</a></li>
+      <li><a href="java.html">Java</a></li>
+    </ul>
+    <p>⚔ FREAKONIA — KARLETE</p>
+    <p style="color:#444;" data-i18n="footer.made">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
+    <p style="color:#333;">◄ INSERT COIN ►</p>
+
+    <p class="footer-contact">
+      FREAKONIA · VALENCIA (46110) ·
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+    </p>
+    <p class="footer-contact">
+      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+      <a href="privacidad.html">Privacidad y cookies</a>
+    </p>
+
+    <div class="footer-legal">
+      <div class="pixel-divider"></div>
+      <p class="footer-copyright">
+        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
+      </p>
+      <p class="footer-trademark">
+        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
+        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
+        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
+        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
+        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
+      </p>
+      <p class="footer-notice">
+        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
+        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
+        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="js/main.js"></script>
+  <script src="js/analytics.js" defer></script>
+<script>
+  // ─── typeWriter fallback (por si main.js no carga, ej. proxy corporativo) ──
+    if (typeof typeWriter === 'undefined') {
+      window.typeWriter = function (el, text, speed, callback) {
+        speed = speed || 60;
+        let i = 0;
+        el.textContent = '';
+        el.style.visibility = 'visible';
+        (function tick() {
+          if (i < text.length) {
+            el.textContent += text[i++];
+            setTimeout(tick, speed);
+          } else if (callback) {
+            callback();
+          }
+        })();
+      };
+    }
+  // ─── i18n translations ────────────────────────────────────────────────
+  const translations = {
+    es: {
+      'nav.home':         '🏠 Inicio',
+      'nav.home2':        'Inicio',
+      'nav.gamedev':      '🎮 GameDev',
+      'nav.gaming':       '🕹 Gaming',
+      'nav.esports':      '🏆 Esports',
+      'nav.got':          '🐉 GoT',
+      'nav.warhammer':    '⚙ Warhammer',
+      'nav.magic':        '✨ MtG',
+      'nav.rol':          '🎲 Rol',
+      'nav.social':       '📡 Social',
+      'nav.toggleAria':   'Abrir menú',
+      'hero.pre':         '// JUGADOR UNO HA ENTRADO AL JUEGO',
+      'hero.btnGames':    '🎮 MIS JUEGOS',
+      'hero.btnGaming':   '🕹 HISTORIAL GAMER',
+      'hero.btnGot':      '🐉 GOT',
+      'hero.spriteLevel': 'NVL 99 GAMER',
+      'about.title':      'SOBRE MÍ',
+      'about.p1':         'Bienvenido a <strong>Freakonia</strong> — mi rincón personal en internet donde la historia del gaming, la obsesión por el fandom y el desarrollo indie se fusionan.',
+      'about.p2':         'Soy <strong>Karlete</strong>, y la historia viene de lejos: todo empezó con el <strong>Doom</strong> en casa de mi primo siendo un renacuajo. De ahí vinieron Alex Kid, Sonic, <strong>Super Mario World</strong>, Mortal Kombat y todas las arcades del mundo; la <strong>Game Boy</strong> con Super Mario Land 2, y la <strong>Master System 2</strong>, mi primera consola propia. Con la <strong>Super Nintendo</strong> y la <strong>PlayStation</strong> llegaron Tomb Raider, los <strong>Final Fantasy</strong>, PES, NBA Live y NBA 2K. Y luego el PC — y con él, las tardes interminables en el mítico ciber <strong>Death Match</strong> de Cáceres, donde con toda la pandilla del pueblo le dábamos caña al <strong>Action Quake 2</strong>, Counter-Strike y <strong>Diablo 2</strong>. Luego vinieron StarCraft, Unreal, Gothic, Fallout, <strong>Heroes of Might and Magic</strong> del II al V, Oblivion, Skyrim con mil mods instalados... y ya saben cómo termina esto: <strong>League of Legends</strong> y <strong>Dead by Daylight</strong>. Aunque ya no los juego, lo juro — hoy me limito a ver competitivo y a fingir que aún podría. ¡Así que dale, que allá voy!',
+      'about.p3':         'Pero el friquismo no se queda solo en los videojuegos. Soy fan acérrimo de <strong>Juego de Tronos</strong> — los libros y la serie hasta la sexta temporada; las dos últimas, en este sitio, jamás existieron. También le he dado mucha caña al <strong>Warhammer Fantasy</strong> y al rol de mesa: <strong>El Señor de los Anillos</strong>, <strong>Stormbringer</strong>, <strong>La Llamada de Cthulhu</strong>... y todavía conservo mi colección de cartas de <strong>Magic: The Gathering</strong>. Sí, el friquismo me invade y me alegra que así sea.',
+      'about.p4':         'Cuando no estoy viendo pros hacer lo que yo solía hacer, estoy construyendo — actualmente desarrollando <strong>Fallen Valkyrie</strong>, un Metroidvania 2D en Unity.',
+      'about.btnProjects':'📁 MIS PROYECTOS',
+      'about.btnHistory': '🎮 MI HISTORIAL',
+      'about.statLoreLabel': 'FANÁTICO LORE',
+      'about.statDbdVal': 'UNAS POCAS',
+      'about.statConsoles':'Consolas',
+      'about.statHours':  'Horas Épicas',
+      'about.statWip':    'Juego en Dev',
+      'hub.title':        'ELIGE TU DESTINO',
+      'hub.gamedev':      'Proyectos indie, Fallen Valkyrie y devlogs',
+      'hub.gaming':       'Historial de consolas desde SMS2 hasta PC',
+      'hub.esports':      'LoL competitivo, DBD y noticias',
+      'hub.got':          'Libros ASOIAF, serie y teorías',
+      'hub.warhammer':    '40K, Age of Sigmar y galería de pintura',
+      'hub.magic':        'Mazos, cartas favoritas y colecciones',
+      'hub.rolLabel':     'ROL',
+      'hub.rol':          'LOTR, Stormbringer, Cthulhu y más',
+      'hub.java':         'Desarrollo profesional, JavaDevBible y más',
+      'hub.social':       'Feed de YouTube y Twitter/X',
+      'featured.currentTitle': 'PROYECTO ACTUAL',
+      'featured.inDev':   'EN DESARROLLO',
+      'featured.fallenDesc': 'Guía a Kirsa por un castillo oscuro lleno de enemigos hasta el dragón azul. Hecho en <strong>Unity</strong> con pixel art. ¡La DEMO ya está terminada!',
+      'featured.tagline':   'Metroidvania 2D · inspirado en Ghouls \'n Ghosts',
+      'featured.demoDone':  '✔ DEMO TERMINADA',
+      'featured.btnDevlog': '💾 LEER EL DEVLOG',
+      'featured.bossClip':  '▶ JEFE: EL DRAGÓN AZUL',
+      'featured.btnSeeMore':  '⚔ VER EL JUEGO',
+      'featured.estRelease':  '▶ DEMO EN STEAM: MUY PRONTO',
+      'featured.finishedTitle': 'PROYECTOS TERMINADOS',
+      'games.samuraiDesc': 'Un pequeño simulador de cocina en 3D: coge los ingredientes y prepara platos de sushi.',
+      'games.starsDesc':   'Un lander espacial de inspiración retro. Navega campos gravitacionales y aterriza sin explotar. Más difícil de lo que parece.',
+      'tag.action':        'ACCIÓN',
+      'tag.released':      'PUBLICADO',
+      'tag.cooking':       'COCINA',
+      'tag.done':          'TERMINADO',
+      'tag.space':         'ESPACIO',
+      'tag.physics':       'FÍSICA',
+      'footer.made':       'HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS',
+      'patron.achievementDesc': '¿Quieres ser un Freakoni@ real? 🔥<br /><br />Dona 5€ y tu nombre caerá para siempre en la lluvia de Freakonia.<br /><br />Esto no es una donación random.<br />Detrás de cada post, cada devlog de Fallen Valkyrie, cada gameplay retro y cada hora que le echo al reino hay tiempo, curro, café y pasta.<br /><br />Tú, siendo Pixel Patron, estás colaborando de verdad: ayudas a que la tormenta siga cayendo densa y que Freakonia no sea solo un blog, sino nuestro reino friki.<br /><br />A más patrons, más lloverá.<br /><strong style="color:var(--accent-warn);font-family:var(--font-primary);font-size:0.55rem;display:block;margin-top:0.5rem;">Tu nombre. Tu pixel. Tu legado eterno en el reino.</strong><span style="font-family:var(--font-secondary);font-size:1.1rem;display:block;margin-top:0.5rem;">¡Hagamos que esto crezca juntos! Pim pam plim orejudo 💥</span>',
+      'patron.counterLabel':    '<strong>PIXEL PATRONS</strong> han donado 5€ y viven en la lluvia',
+      'patron.intensityTitle':  'INTENSIDAD DE LLUVIA',
+      'patron.donateBtn':       '💳 DONAR 5€ VÍA PAYPAL',
+      'patron.listHeader':      '▶ PIXEL PATRONS EN LA LLUVIA',
+      'patron.how1Title':       'DONAS 5€',
+      'patron.how1Desc':        'Vía PayPal. Pon tu nick en el concepto del pago.',
+      'patron.how2Title':       'RECIBES EMAIL',
+      'patron.how2Desc':        'Se te confirma que eres Pixel Patron oficial de Freakonia en pocos minutos.',
+      'patron.how3Title':       'TU NOMBRE CAE',
+      'patron.how3Desc':        'Tu nick aparece en la lluvia de la portada. Para siempre.',
+    },
+    en: {
+      'nav.home':         '🏠 Home',
+      'nav.home2':        'Home',
+      'nav.gamedev':      '🎮 GameDev',
+      'nav.gaming':       '🕹 Gaming',
+      'nav.esports':      '🏆 Esports',
+      'nav.got':          '🐉 GoT',
+      'nav.warhammer':    '⚙ Warhammer',
+      'nav.magic':        '✨ MtG',
+      'nav.rol':          '🎲 RPG',
+      'nav.social':       '📡 Social',
+      'nav.toggleAria':   'Toggle menu',
+      'hero.pre':         '// PLAYER ONE HAS ENTERED THE GAME',
+      'hero.btnGames':    '🎮 MY GAMES',
+      'hero.btnGaming':   '🕹 GAMING HISTORY',
+      'hero.btnGot':      '🐉 GOT',
+      'hero.spriteLevel': 'LVL 99 GAMER',
+      'about.title':      'ABOUT ME',
+      'about.p1':         'Welcome to <strong>Freakonia</strong> — my personal corner of the internet where gaming history, fandom obsession, and indie game development collide.',
+      'about.p2':         "I'm <strong>Karlete</strong>, and my gaming story goes way back — it all started with <strong>Doom</strong> at my cousin's house as a kid. From there came Alex Kid, Sonic, <strong>Super Mario World</strong>, Mortal Kombat and every arcade machine in sight; the <strong>Game Boy</strong> with Super Mario Land 2, and the <strong>Master System 2</strong>, my first very own console. With the <strong>Super Nintendo</strong> and the <strong>PlayStation</strong> came Tomb Raider, the <strong>Final Fantasy</strong> series, PES, NBA Live and NBA 2K. Then the PC — and with it, endless afternoons at the legendary <strong>Death Match</strong> cybercafé in Cáceres, where the whole crew from town would gather for <strong>Action Quake 2</strong>, Counter-Strike and <strong>Diablo 2</strong>. After that came StarCraft, Unreal, Gothic, Fallout, <strong>Heroes of Might and Magic</strong> II through V, Oblivion, Skyrim with a thousand mods... and you know how this ends: <strong>League of Legends</strong> and <strong>Dead by Daylight</strong>. I don't play them anymore, I swear — these days I stick to watching competitive and pretending I could still play. So here we go!",
+      'about.p3':         "But the geekery doesn't stop at video games. I'm a hardcore <strong>Game of Thrones</strong> fan — the books and the show up to season six; the last two seasons, on this site, never happened. I've also put serious time into <strong>Warhammer Fantasy</strong> and tabletop RPGs: <strong>Lord of the Rings</strong>, <strong>Stormbringer</strong>, <strong>Call of Cthulhu</strong>... and I still have my <strong>Magic: The Gathering</strong> card collection. Yes, the geekery runs deep — and I wouldn't have it any other way.",
+      'about.p4':         "When I'm not watching pros do what I used to do, I'm building — currently developing <strong>Fallen Valkyrie</strong>, a 2D Metroidvania in Unity.",
+      'about.btnProjects':'📁 MY PROJECTS',
+      'about.btnHistory': '🎮 MY HISTORY',
+      'about.statLoreLabel': 'LORE NERD',
+      'about.statDbdVal': 'A FEW',
+      'about.statConsoles':'Consoles',
+      'about.statHours':  'Epic Hours',
+      'about.statWip':    'Game WIP',
+      'hub.title':        'SELECT YOUR DESTINATION',
+      'hub.gamedev':      'Indie projects, Fallen Valkyrie & devlogs',
+      'hub.gaming':       'Console history from SMS2 to PC',
+      'hub.esports':      'LoL competitive, DBD and news',
+      'hub.got':          'ASOIAF books, series & theories',
+      'hub.warhammer':    '40K, Age of Sigmar & painting',
+      'hub.magic':        'Decks, cards & collections',
+      'hub.rolLabel':     'RPG',
+      'hub.rol':          'LOTR, Stormbringer, Cthulhu & more',
+      'hub.java':         'Professional dev, JavaDevBible & more',
+      'hub.social':       'YouTube & Twitter/X feed',
+      'featured.currentTitle': 'CURRENT PROJECT',
+      'featured.inDev':   'IN DEVELOPMENT',
+      'featured.fallenDesc': 'Guide Kirsa through a dark castle full of enemies all the way to the blue dragon. Built in <strong>Unity</strong> with pixel art. The DEMO is finished!',
+      'featured.tagline':   '2D Metroidvania · inspired by Ghouls \'n Ghosts',
+      'featured.demoDone':  '✔ DEMO FINISHED',
+      'featured.btnDevlog': '💾 READ THE DEVLOG',
+      'featured.bossClip':  '▶ BOSS: THE BLUE DRAGON',
+      'featured.btnSeeMore':  '⚔ SEE THE GAME',
+      'featured.estRelease':  '▶ DEMO ON STEAM: VERY SOON',
+      'featured.finishedTitle': 'FINISHED PROJECTS',
+      'games.samuraiDesc': 'A small 3D cooking sim: grab the ingredients and make sushi dishes.',
+      'games.starsDesc':   'A retro-inspired space lander. Navigate gravitational fields and touch down without blowing up. Easier said than done.',
+      'tag.action':        'ACTION',
+      'tag.released':      'RELEASED',
+      'tag.cooking':       'COOKING',
+      'tag.done':          'DONE',
+      'tag.space':         'SPACE',
+      'tag.physics':       'PHYSICS',
+      'footer.made':       'MADE WITH PIXEL LOVE & TOO MANY ENERGY DRINKS',
+      'patron.achievementDesc': 'Want to be a real Freakoni@? 🔥<br /><br />Donate €5 and your name will rain down on Freakonia forever.<br /><br />This isn\'t a random donation.<br />Behind every post, every Fallen Valkyrie devlog, every retro gameplay and every hour I put into the realm there\'s time, work, coffee and money.<br /><br />By becoming a Pixel Patron you\'re genuinely contributing: you help keep the storm falling thick and make Freakonia not just a blog, but our geeky kingdom.<br /><br />More patrons, more rain.<br /><strong style="color:var(--accent-warn);font-family:var(--font-primary);font-size:0.55rem;display:block;margin-top:0.5rem;">Your name. Your pixel. Your eternal legacy in the realm.</strong><span style="font-family:var(--font-secondary);font-size:1.1rem;display:block;margin-top:0.5rem;">Let\'s make this grow together! 💥</span>',
+      'patron.counterLabel':    '<strong>PIXEL PATRONS</strong> donated €5 and live in the rain',
+      'patron.intensityTitle':  'RAIN INTENSITY',
+      'patron.donateBtn':       '💳 DONATE €5 VIA PAYPAL',
+      'patron.listHeader':      '▶ PIXEL PATRONS IN THE RAIN',
+      'patron.how1Title':       'DONATE €5',
+      'patron.how1Desc':        'Via PayPal. Put your nick in the payment note.',
+      'patron.how2Title':       'GET EMAIL',
+      'patron.how2Desc':        'You\'re confirmed as official Freakonia Pixel Patron in minutes.',
+      'patron.how3Title':       'YOUR NAME FALLS',
+      'patron.how3Desc':        'Your nick appears in the homepage rain. Forever.',
+    },
+  };
+
+  const taglines = {
+    es: [
+      'GAMER. DESARROLLADOR. FANÁTICO DEL LORE.',
+      'MASTER SYSTEM → PC → GAME DEV',
+      'LOL BROMURO DE SODIO IV | DBD ESPECTADOR',
+      'EL INVIERNO LLEGARÁ... ALGÚN DÍA.',
+    ],
+    en: [
+      'GAMER. DEVELOPER. LORE NERD.',
+      'MASTER SYSTEM → PC → GAME DEV',
+      'LOL SODIUM BROMIDE IV | DBD SPECTATOR',
+      'WINTER IS COMING... EVENTUALLY.',
+    ],
+  };
+
+  // ─── Language engine ──────────────────────────────────────────────────
+  let currentLang = localStorage.getItem('sp-lang') || 'es';
+  let taglineIndex = 0;
+  let taglineTimer = null;
+  const taglineEl = document.getElementById('hero-tagline');
+  const langToggleBtn = document.getElementById('lang-toggle');
+
+  function applyLang(lang) {
+    const t = translations[lang];
+    // Update all data-i18n elements (innerHTML so <strong> works)
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    // Update html lang attribute
+    document.documentElement.lang = lang;
+    // Refresh dynamic patron UI strings (intensity labels, count, empty state)
+    if (typeof window.refreshPatronUI === 'function') window.refreshPatronUI(lang);
+    // Update toggle button label
+    langToggleBtn.textContent = lang === 'es' ? '🌐 EN' : '🌐 ES';
+    langToggleBtn.title = lang === 'es' ? 'Switch to English' : 'Cambiar a Español';
+    // Restart tagline in new language
+    restartTagline(lang);
+  }
+
+  function restartTagline(lang) {
+    if (taglineTimer) clearTimeout(taglineTimer);
+    if (taglineEl._typewriterAbort) taglineEl._typewriterAbort = true;
+    taglineIndex = 0;
+    taglineEl.textContent = '';
+    setTimeout(() => cycleTagline(lang), 100);
+  }
+
+  function cycleTagline(lang) {
+    const lines = taglines[lang];
+    typeWriter(taglineEl, lines[taglineIndex], 55, () => {
+      taglineIndex = (taglineIndex + 1) % lines.length;
+      taglineTimer = setTimeout(() => cycleTagline(lang), 2500);
+    });
+  }
+
+  langToggleBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'es' ? 'en' : 'es';
+    localStorage.setItem('sp-lang', currentLang);
+    applyLang(currentLang);
+  });
+
+  // Init
+  applyLang(currentLang);
+</script>
+
+<!-- ── News Preview Slider ──────────────────────────────────────────── -->
+<script>
+(function () {
+  var section  = document.getElementById('que-se-cuece');
+  var track    = document.getElementById('news-slider-track');
+  var dotsWrap = document.getElementById('slider-dots');
+  var prevBtn  = document.querySelector('.slider-prev');
+  var nextBtn  = document.querySelector('.slider-next');
+
+  if (!section || !track || typeof ARTICLES_INDEX === 'undefined' || !ARTICLES_INDEX.length) {
+    if (section) section.style.display = 'none';
+    return;
+  }
+
+  /* Sort by date descending */
+  function parseDate(d) {
+    var p = d.split('/');
+    return new Date(+p[2], +p[1] - 1, +p[0]);
+  }
+  var sorted = ARTICLES_INDEX.slice().sort(function (a, b) {
+    return parseDate(b.date) - parseDate(a.date);
+  });
+  var items = sorted.slice(0, 6);
+
+  /* Build preview cards */
+  items.forEach(function (n) {
+    var card = document.createElement('article');
+    card.className = 'news-preview-card';
+    card.style.setProperty('--news-accent', n.accent || '#00ff41');
+    var href = 'articles/' + n.id + '.html';
+    card.innerHTML =
+      '<div class="news-preview-header">' +
+        '<span class="news-topic-badge">' + n.emoji + ' ' + (n.badgeLabel || n.topic).toUpperCase() + '</span>' +
+        '<span class="news-date">' + n.date + '</span>' +
+      '</div>' +
+      '<h3 class="news-preview-title">' + n.title + '</h3>' +
+      '<p class="news-preview-body">' + n.summary + '</p>' +
+      '<a href="' + href + '" class="btn btn-small">&gt;&gt; LEER</a>';
+    track.appendChild(card);
+  });
+
+  var currentPage = 0;
+
+  function perPage()     { return window.innerWidth >= 768 ? 3 : 1; }
+  function totalPages()  { return Math.ceil(items.length / perPage()); }
+
+  function updateSlider() {
+    var pp    = perPage();
+    var total = totalPages();
+    if (currentPage >= total) currentPage = total - 1;
+
+    var cards = track.querySelectorAll('.news-preview-card');
+    var start = currentPage * pp;
+    var end   = start + pp;
+    cards.forEach(function (c, i) {
+      c.style.display = (i >= start && i < end) ? '' : 'none';
+    });
+
+    /* Dots */
+    dotsWrap.innerHTML = '';
+    for (var i = 0; i < total; i++) {
+      var dot = document.createElement('button');
+      dot.className = 'dot' + (i === currentPage ? ' active' : '');
+      dot.setAttribute('aria-label', 'Página ' + (i + 1));
+      (function (p) {
+        dot.addEventListener('click', function () { currentPage = p; updateSlider(); });
+      })(i);
+      dotsWrap.appendChild(dot);
+    }
+
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage >= total - 1;
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (currentPage > 0) { currentPage--; updateSlider(); }
+  });
+  nextBtn.addEventListener('click', function () {
+    if (currentPage < totalPages() - 1) { currentPage++; updateSlider(); }
+  });
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { currentPage = 0; updateSlider(); }, 200);
+  });
+
+  updateSlider();
+})();
+</script>
+<style>
+@keyframes patron-btn-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 6px var(--accent-warn),
+      0 0 12px rgba(255, 204, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 14px var(--accent-warn),
+      0 0 28px rgba(255, 204, 0, 0.6);
+  }
+}
+
+/* ── Quiz CTA Section ── */
+.quiz-pre {
+  font-family: var(--font-primary);
+  font-size: 0.5rem;
+  color: var(--accent-primary);
+  text-align: center;
+  margin-bottom: var(--sp-3);
+  letter-spacing: 2px;
+}
+
+.quiz-sub {
+  font-family: var(--font-secondary);
+  font-size: 1.3rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin-bottom: var(--sp-6);
+}
+
+.quiz-archetypes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--sp-4);
+  margin: var(--sp-6) 0;
+  flex-wrap: wrap;
+}
+
+.quiz-archetype-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  background: var(--bg-card);
+  border: 4px solid var(--border-color);
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  width: 110px;
+  transition: border-color 0s steps(1), box-shadow 0.1s steps(2), transform 0s steps(1);
+  cursor: default;
+  position: relative;
+}
+
+.quiz-archetype-card:hover {
+  border-color: var(--accent-secondary);
+  transform: translate(-3px, -3px);
+  box-shadow:
+    3px 3px 0 var(--accent-secondary),
+    0 0 12px rgba(255, 0, 255, 0.3);
+}
+
+.quiz-archetype-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: grayscale(0.3);
+  transition: filter 0s steps(1);
+}
+
+.quiz-archetype-card:hover .quiz-archetype-img {
+  filter: grayscale(0) drop-shadow(0 0 6px var(--accent-secondary));
+}
+
+.quiz-archetype-center {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 14px rgba(0,255,65,0.25);
+  transform: translateY(-8px);
+  width: 120px;
+}
+
+.quiz-archetype-center:hover {
+  border-color: var(--accent-primary);
+  transform: translate(-3px, -11px);
+  box-shadow:
+    3px 3px 0 var(--accent-primary),
+    0 0 18px rgba(0, 255, 65, 0.4);
+}
+
+.quiz-unknown-wrap {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,255,65,0.05);
+  border: 2px solid var(--accent-primary);
+}
+
+.quiz-unknown {
+  font-family: var(--font-primary);
+  font-size: 2rem;
+  color: var(--accent-primary);
+  text-shadow: var(--glow-green);
+  animation: blink 1.2s step-end infinite;
+}
+
+.quiz-archetype-name {
+  font-family: var(--font-primary);
+  font-size: 0.38rem;
+  color: var(--text-dim);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.quiz-archetype-center .quiz-archetype-name {
+  color: var(--accent-primary);
+  text-shadow: var(--glow-green);
+}
+
+.quiz-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.quiz-pills {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.quiz-pill {
+  font-family: var(--font-primary);
+  font-size: 0.4rem;
+  color: var(--accent-tertiary);
+  border: 2px solid var(--accent-tertiary);
+  padding: var(--sp-1) var(--sp-3);
+  letter-spacing: 1px;
+}
+
+.quiz-cta-btn {
+  font-size: 0.75rem;
+  padding: var(--sp-4) var(--sp-7);
+  animation: patron-btn-pulse 2s ease-in-out infinite;
+  border-color: var(--accent-primary);
+}
+
+.quiz-insert-coin {
+  font-family: var(--font-primary);
+  font-size: 0.45rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.quiz-coin {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-warn);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    30% 0%, 70% 0%,
+    100% 30%, 100% 70%,
+    70% 100%, 30% 100%,
+    0% 70%, 0% 30%
+  );
+  box-shadow: 0 0 10px rgba(255,204,0,0.5);
+  animation: coinFlip 1.8s steps(4) infinite;
+  margin-top: var(--sp-1);
+}
+
+.quiz-coin-inner {
+  font-family: var(--font-primary);
+  font-size: 0.55rem;
+  color: #000;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@keyframes coinFlip {
+  0%   { transform: scaleX(1);   background: var(--accent-warn); }
+  25%  { transform: scaleX(0.15); background: #997a00; }
+  50%  { transform: scaleX(1);   background: var(--accent-warn); }
+  75%  { transform: scaleX(0.15); background: #997a00; }
+  100% { transform: scaleX(1);   background: var(--accent-warn); }
+}
+
+@media (max-width: 600px) {
+  .quiz-archetypes { gap: var(--sp-2); }
+  .quiz-archetype-card { width: 80px; padding: var(--sp-2); }
+  .quiz-archetype-img { width: 52px; height: 52px; }
+  .quiz-archetype-center { width: 90px; transform: translateY(-6px); }
+  .quiz-unknown-wrap { width: 52px; height: 52px; }
+  .quiz-unknown { font-size: 1.4rem; }
+}
+
+/* ── Hub Universe Map ─────────────────────────────────────────────────── */
+.hub-universe-wrap {
+  position: relative;
+  width: 100%;
+  height: 56vh;
+  min-height: 380px;
+  max-height: 600px;
+  overflow: hidden;
+  margin-top: var(--sp-4);
+  background: #0a0a0a;
+}
+#hub-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+.hub-universe-hint {
+  font-family: var(--font-primary);
+  font-size: 0.38rem;
+  color: #444444;
+  text-align: center;
+  margin: var(--sp-3) 0 0;
+  animation: blink 3s infinite;
+  pointer-events: none;
+}
+.hub-panel {
+  position: fixed;
+  top: 80px;
+  right: -380px;
+  width: 320px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  background: #111111;
+  border: 4px solid #00ff41;
+  z-index: 200;
+  padding: 20px;
+  transition: right 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #00ff41 #111111;
+}
+.hub-panel.visible { right: 20px; }
+.hub-panel-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: 2px solid #888888;
+  color: #888888;
+  font-family: var(--font-primary);
+  font-size: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  line-height: 1;
+  transition: border-color 0.15s, color 0.15s;
+}
+.hub-panel-close:hover { border-color: #ffffff; color: #ffffff; }
+.hub-panel-header { display: flex; align-items: center; gap: 12px; padding-right: 24px; }
+.hub-panel-emoji { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+.hub-panel-title { font-family: var(--font-primary); font-size: 0.55rem; color: #ffffff; line-height: 1.5; margin: 0; }
+.hub-panel-tagline {
+  font-family: var(--font-secondary);
+  font-size: 20px;
+  color: #888888;
+  line-height: 1.3;
+  border-left: 3px solid #00ff41;
+  padding-left: 12px;
+  margin: 0;
+}
+.hub-panel-news { display: flex; flex-direction: column; gap: 8px; }
+.hub-news-label {
+  font-family: var(--font-primary);
+  font-size: 0.4rem;
+  color: #555555;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.hub-news-card {
+  background: #161616;
+  border: 2px solid #2a2a2a;
+  padding: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  text-decoration: none;
+  display: block;
+}
+.hub-news-card:hover { border-color: #555555; }
+.hub-news-card-title {
+  font-family: var(--font-primary);
+  font-size: 0.38rem;
+  color: #e0e0e0;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 6px;
+}
+.hub-news-card-date { font-family: var(--font-secondary); font-size: 16px; color: #555555; }
+.hub-panel-btn { font-size: 0.5rem; text-align: center; text-decoration: none; display: block; margin-top: 4px; }
+
+@media (max-width: 768px) {
+  .hub-panel {
+    top: auto;
+    right: 0 !important;
+    bottom: -460px;
+    width: 100%;
+    max-height: 55vh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    transition: bottom 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .hub-panel.visible { bottom: 0; }
+  .hub-universe-wrap { height: 50vh; min-height: 320px; }
+  .hub-universe-hint { display: none; }
+}
+</style>
+<script src="js/pixels-rain.js"></script>
+<script>
+(function() {
+  if (typeof GAMING_HISTORY === 'undefined') return;
+
+  var today   = new Date();
+  var dd      = String(today.getDate()).padStart(2, '0');
+  var mm      = String(today.getMonth() + 1).padStart(2, '0');
+  var key     = dd + '-' + mm;
+
+  // Build a 7-day window: today ± 3 days
+  var candidates = [];
+  for (var offset = 0; offset <= 6; offset++) {
+    var d   = new Date(today);
+    d.setDate(today.getDate() - offset);
+    var dk  = String(d.getDate()).padStart(2, '0') + '-' +
+              String(d.getMonth() + 1).padStart(2, '0');
+    if (GAMING_HISTORY[dk]) {
+      GAMING_HISTORY[dk].forEach(function(ev) {
+        candidates.push({ date: dk, event: ev });
+      });
+    }
+  }
+
+  var card = document.getElementById('gaming-history-card');
+  if (!card) return;
+
+  if (!candidates.length) {
+    card.classList.add('gaming-history-empty');
+    card.innerHTML =
+      '<span class="gaming-history-emoji">🕹</span>' +
+      '<span class="gaming-history-text" style="color:var(--text-dim);">' +
+      'Esta semana no hay eventos históricos registrados. ' +
+      '¡Pronto añadiremos más fechas al archivo!</span>';
+    return;
+  }
+
+  // Pick one: prefer exact today, else most recent
+  var pick = candidates[0];
+  candidates.forEach(function(c) {
+    var cParts = c.date.split('-');
+    var cDate  = new Date(today.getFullYear(), parseInt(cParts[1]) - 1, parseInt(cParts[0]));
+    var pParts = pick.date.split('-');
+    var pDate  = new Date(today.getFullYear(), parseInt(pParts[1]) - 1, parseInt(pParts[0]));
+    if (Math.abs(today - cDate) < Math.abs(today - pDate)) pick = c;
+  });
+
+  var ev      = pick.event;
+  var parts   = pick.date.split('-');
+  var months  = ['ENE','FEB','MAR','ABR','MAY','JUN',
+                 'JUL','AGO','SEP','OCT','NOV','DIC'];
+  var dateStr = parts[0] + ' ' + months[parseInt(parts[1]) - 1];
+  var ago     = today.getFullYear() - ev.year;
+
+  card.innerHTML =
+    '<span class="gaming-history-date">📅 ' + dateStr + ' · HACE ' + ago + ' AÑOS</span>' +
+    '<span class="gaming-history-emoji">' + ev.emoji + '</span>' +
+    '<span class="gaming-history-year">' + ev.year + '</span>' +
+    '<p class="gaming-history-text">' + ev.text + '</p>' +
+    '<div class="gaming-history-nav">' +
+    '  <a href="gaming.html" class="btn btn-blue" ' +
+    '     style="font-size:0.4rem; padding:0.6rem 1rem;">' +
+    '    🕹 VER SECCIÓN GAMING</a>' +
+    '  <span class="gaming-history-counter">' + candidates.length +
+    ' EVENTO' + (candidates.length > 1 ? 'S' : '') + ' ESTA SEMANA</span>' +
+    '</div>';
+
+})();
+</script>
+
+<!-- ── Hub Universe Map ──────────────────────────────────────────────── -->
+<script>
+(function () {
+  "use strict";
+
+  var NODES = [
+    { id: "gamedev",   label: "GAMEDEV",              emoji: "🎮", href: "gamedev.html",   topic: "gamedev",   color: "#00ff41", tagline: "Fallen Valkyrie en construcción. Unity y café.",       xRatio: 0.30, yRatio: 0.20, baseRadius: 28 },
+    { id: "gaming",    label: "GAMING",               emoji: "🕹", href: "gaming.html",    topic: "gaming",    color: "#ff00ff", tagline: "Desde 1993. Memoria pixelada y músculo arcade.",      xRatio: 0.20, yRatio: 0.45, baseRadius: 26 },
+    { id: "esports",   label: "ESPORTS",              emoji: "🏆", href: "esports.html",   topic: "esports",   color: "#00bfff", tagline: "14 temporadas de LoL. Más espectador que jugador.",  xRatio: 0.27, yRatio: 0.71, baseRadius: 22 },
+    { id: "got",       label: "GAME OF THRONES",      emoji: "🐉", href: "got.html",       topic: "got",       color: "#cc2200", tagline: "ASOIAF S1-S6. El Norte recuerda. GRRM, escribe.",   xRatio: 0.67, yRatio: 0.20, baseRadius: 26 },
+    { id: "warhammer", label: "WARHAMMER",            emoji: "⚙",  href: "warhammer.html", topic: "warhammer", color: "#ffcc00", tagline: "Bretonia, 5ª edición, 1996. El Viejo Mundo vive.", xRatio: 0.78, yRatio: 0.43, baseRadius: 24 },
+    { id: "magic",     label: "MAGIC: THE GATHERING", emoji: "✨", href: "magic.html",     topic: "magic",     color: "#cc44ff", tagline: "Ice Age a Tempest. Clan MDK. Torneos de viernes.",   xRatio: 0.71, yRatio: 0.66, baseRadius: 22 },
+    { id: "rol",       label: "ROL",                  emoji: "🎲", href: "rol.html",       topic: "rol",       color: "#ff8800", tagline: "JOC Internacional. MERP, Stormbringer, Cthulhu.",   xRatio: 0.59, yRatio: 0.79, baseRadius: 20 },
+    { id: "nba",       label: "NBA",                  emoji: "🏀", href: "nba.html",       topic: "nba",       color: "#ff6600", tagline: "25 años. Kobe. La Taberna del Boxscore.",            xRatio: 0.38, yRatio: 0.79, baseRadius: 22 },
+    { id: "java",      label: "JAVA",                 emoji: "☕", href: "java.html",      topic: "java",      color: "#1eb8d0", tagline: "Dev profesional. JavaDevBible en construcción.",      xRatio: 0.50, yRatio: 0.88, baseRadius: 20 },
+    { id: "freakonia", label: "FREAKONIA",            emoji: "⚔",  href: "index.html",     topic: null,        color: "#00ff41", tagline: "El reino friki de Karlete. Sin filtros desde 1993.", xRatio: 0.50, yRatio: 0.47, baseRadius: 36 },
+  ];
+
+  var LINES = [
+    ["gamedev","gaming"],["gaming","esports"],["got","warhammer"],
+    ["warhammer","magic"],["magic","rol"],["esports","nba"],
+    ["nba","java"],["java","rol"],["gamedev","got"],
+    ["freakonia","gamedev"],["freakonia","gaming"],["freakonia","got"],
+    ["freakonia","nba"],["freakonia","java"],["freakonia","rol"],
+  ];
+
+  var canvas, ctx, stars = [], shootingStars = [], time = 0, hoveredNode = null;
+
+  function computePositions() {
+    var w = canvas.width, h = canvas.height;
+    NODES.forEach(function (n) { n.x = n.xRatio * w; n.y = n.yRatio * h; });
+  }
+
+  function initParticles() {
+    NODES.forEach(function (n) {
+      n.particles = [
+        { angle: Math.random() * Math.PI * 2, orbitRadius: n.baseRadius + 14, speed: 0.012 + Math.random() * 0.01, size: 2 },
+        { angle: Math.random() * Math.PI * 2, orbitRadius: n.baseRadius + 22, speed: 0.007 + Math.random() * 0.008, size: 2 },
+      ];
+      n.pulseRing = { progress: Math.random(), speed: 0.004 + Math.random() * 0.003 };
+    });
+  }
+
+  function initStars() {
+    stars = [];
+    for (var i = 0; i < 250; i++) {
+      var bright = Math.random() < 0.05;
+      stars.push({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: bright ? 2.5 + Math.random() * 0.5 : 0.5 + Math.random() * 1.5,
+        baseAlpha: bright ? 0.9 + Math.random() * 0.1 : 0.3 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2, speed: 0.001 + Math.random() * 0.003,
+      });
+    }
+  }
+
+  function drawStars() {
+    stars.forEach(function (s) {
+      var a = s.baseAlpha * (0.5 + 0.5 * Math.sin(time * s.speed * 60 + s.phase));
+      ctx.fillStyle = "rgba(255,255,255," + a + ")";
+      ctx.fillRect(Math.floor(s.x), Math.floor(s.y), Math.ceil(s.size), Math.ceil(s.size));
+    });
+  }
+
+  function updateShootingStars() {
+    if (Math.random() < 0.0007) {
+      shootingStars.push({ x: Math.random() * canvas.width * 0.7, y: Math.random() * canvas.height * 0.5, vx: 4 + Math.random() * 3, vy: 1.5 + Math.random() * 2, length: 60 + Math.random() * 80, life: 1 });
+    }
+    shootingStars = shootingStars.filter(function (s) {
+      s.x += s.vx; s.y += s.vy; s.life -= 0.018;
+      if (s.life <= 0) return false;
+      ctx.save(); ctx.globalAlpha = s.life * 0.8; ctx.strokeStyle = "#fff"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * (s.length / 5), s.y - s.vy * (s.length / 5)); ctx.stroke();
+      ctx.globalAlpha = s.life; ctx.fillStyle = "#fff"; ctx.fillRect(Math.floor(s.x), Math.floor(s.y), 2, 2);
+      ctx.restore(); return true;
+    });
+  }
+
+  function drawNebulae() {
+    [
+      { cx: canvas.width * 0.23, cy: canvas.height * 0.46, r: canvas.width * 0.16, inner: "rgba(255,0,255,0.06)",   outer: "rgba(255,0,255,0)" },
+      { cx: canvas.width * 0.72, cy: canvas.height * 0.44, r: canvas.width * 0.18, inner: "rgba(255,204,0,0.05)",   outer: "rgba(204,34,0,0)" },
+      { cx: canvas.width * 0.49, cy: canvas.height * 0.82, r: canvas.width * 0.14, inner: "rgba(255,102,0,0.04)",   outer: "rgba(0,191,255,0)" },
+      { cx: canvas.width * 0.50, cy: canvas.height * 0.47, r: canvas.width * 0.10, inner: "rgba(0,255,65,0.05)",    outer: "rgba(0,255,65,0)" },
+    ].forEach(function (b) {
+      var g = ctx.createRadialGradient(b.cx, b.cy, 0, b.cx, b.cy, b.r);
+      g.addColorStop(0, b.inner); g.addColorStop(1, b.outer);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.cx, b.cy, b.r, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function drawLines() {
+    ctx.save();
+    LINES.forEach(function (pair, idx) {
+      var from = null, to = null;
+      NODES.forEach(function (n) { if (n.id === pair[0]) from = n; if (n.id === pair[1]) to = n; });
+      if (!from || !to) return;
+      ctx.beginPath(); ctx.setLineDash([]); ctx.strokeStyle = from.color + "18"; ctx.lineWidth = 4;
+      ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+      ctx.beginPath(); ctx.setLineDash([6,5]); ctx.lineDashOffset = -(time * 14);
+      ctx.strokeStyle = "rgba(0,255,65,0.20)"; ctx.lineWidth = 1.5;
+      ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+      ctx.setLineDash([]);
+      var t = ((time * 0.3 + idx * 0.17) % 1);
+      ctx.globalAlpha = 0.6; ctx.fillStyle = "#fff";
+      ctx.fillRect(Math.floor(from.x + (to.x - from.x) * t) - 1, Math.floor(from.y + (to.y - from.y) * t) - 1, 3, 3);
+      ctx.globalAlpha = 1;
+    });
+    ctx.setLineDash([]); ctx.restore();
+  }
+
+  function drawNode(node, r, isHovered, breathe) {
+    var isCenter = node.id === "freakonia";
+    ctx.save();
+    ctx.shadowColor = node.color;
+    ctx.shadowBlur = isCenter ? (isHovered ? 60 : 40) : (isHovered ? 45 : 18);
+    ctx.beginPath(); ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = node.color + "22"; ctx.fill();
+    ctx.beginPath(); ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
+    ctx.strokeStyle = node.color; ctx.lineWidth = isHovered ? 3 : 2; ctx.stroke();
+    if (isCenter) {
+      ctx.beginPath(); ctx.arc(node.x, node.y, node.baseRadius + 8 + breathe, 0, Math.PI * 2);
+      ctx.strokeStyle = "#00ff4133"; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    if (isHovered) {
+      ctx.beginPath(); ctx.arc(node.x, node.y, r + 18, 0, Math.PI * 2);
+      ctx.strokeStyle = node.color + "55"; ctx.lineWidth = 1; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+      var scanY = node.y - r + ((time * 60) % (r * 2));
+      if (scanY >= node.y - r && scanY <= node.y + r) {
+        ctx.beginPath(); ctx.strokeStyle = node.color + "40"; ctx.lineWidth = 1;
+        ctx.moveTo(node.x - r, scanY); ctx.lineTo(node.x + r, scanY); ctx.stroke();
+      }
+      ctx.font = '6px "Press Start 2P",monospace'; ctx.fillStyle = node.color + "aa";
+      ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText("[" + Math.floor(node.xRatio * 100) + ":" + Math.floor(node.yRatio * 100) + "]", node.x, node.y - r - 16);
+    }
+    ctx.font = Math.floor(r * 0.75) + "px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.globalAlpha = 1; ctx.fillStyle = "#fff"; ctx.fillText(node.emoji, node.x, node.y);
+    ctx.font = '7px "Press Start 2P",monospace'; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillStyle = isHovered ? node.color : "#666";
+    ctx.shadowColor = isHovered ? node.color : "transparent"; ctx.shadowBlur = isHovered ? 8 : 0;
+    var lbl = node.label.length > 12 ? node.label.slice(0, 12) + "…" : node.label;
+    ctx.fillText(lbl, node.x, node.y + r + 10);
+    ctx.shadowBlur = 0; ctx.restore();
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.016;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawStars(); updateShootingStars(); drawNebulae(); drawLines();
+    NODES.forEach(function (node, i) {
+      var isHov = hoveredNode && hoveredNode.id === node.id;
+      var breatheAmp = node.id === "freakonia" ? 6 : 3;
+      var breathe = Math.sin(time * 0.8 + i * 1.3) * breatheAmp;
+      var r = node.baseRadius + breathe + (isHov ? 10 : 0);
+      node.pulseRing.progress = (node.pulseRing.progress + node.pulseRing.speed) % 1;
+      var pp = node.pulseRing.progress;
+      ctx.save(); ctx.beginPath(); ctx.arc(node.x, node.y, r + pp * 35, 0, Math.PI * 2);
+      ctx.strokeStyle = node.color; ctx.globalAlpha = (1 - pp) * 0.5; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+      node.particles.forEach(function (part) {
+        part.angle += part.speed;
+        ctx.fillStyle = node.color; ctx.globalAlpha = 0.55;
+        ctx.fillRect(Math.floor(node.x + Math.cos(part.angle) * (r + part.orbitRadius - node.baseRadius)), Math.floor(node.y + Math.sin(part.angle) * (r + part.orbitRadius - node.baseRadius)), part.size, part.size);
+        ctx.globalAlpha = 1;
+      });
+      drawNode(node, r, isHov, breathe);
+    });
+  }
+
+  function handleMove(mx, my) {
+    var found = null;
+    NODES.forEach(function (n) { if (Math.hypot(mx - n.x, my - n.y) < n.baseRadius + 20) found = n; });
+    if (found !== hoveredNode) {
+      hoveredNode = found;
+      canvas.style.cursor = found ? "pointer" : "default";
+      if (found) showPanel(found);
+    }
+  }
+
+  function showPanel(node) {
+    var panel = document.getElementById("hub-panel");
+    panel.style.borderColor = node.color;
+    document.getElementById("hub-panel-emoji").textContent = node.emoji;
+    var titleEl = document.getElementById("hub-panel-title");
+    titleEl.textContent = node.label; titleEl.style.color = node.color;
+    var tagEl = document.getElementById("hub-panel-tagline");
+    tagEl.textContent = node.tagline; tagEl.style.borderLeftColor = node.color; tagEl.style.color = "#aaaaaa";
+    var newsEl = document.getElementById("hub-panel-news");
+    newsEl.innerHTML = "";
+    var lbl = document.createElement("p"); lbl.className = "hub-news-label"; lbl.textContent = "— ÚLTIMAS NOTICIAS —"; newsEl.appendChild(lbl);
+    if (typeof ARTICLES_INDEX !== "undefined" && node.topic) {
+      var items = ARTICLES_INDEX.filter(function (a) { return a.topic === node.topic; }).slice(0, 2);
+      if (!items.length) {
+        var empty = document.createElement("p"); empty.style.cssText = "font-family:VT323,monospace;font-size:18px;color:#444;"; empty.textContent = "Sin noticias recientes."; newsEl.appendChild(empty);
+      } else {
+        items.forEach(function (a) {
+          var card = document.createElement("a"); card.className = "hub-news-card"; card.href = "articles/" + a.id + ".html";
+          card.innerHTML = '<span class="hub-news-card-title">' + a.title + '</span><span class="hub-news-card-date">' + a.date + '</span>';
+          newsEl.appendChild(card);
+        });
+      }
+    } else {
+      var center = document.createElement("p"); center.style.cssText = "font-family:VT323,monospace;font-size:18px;color:#444;"; center.textContent = "El corazón del reino."; newsEl.appendChild(center);
+    }
+    var btn = document.getElementById("hub-panel-btn");
+    btn.href = node.href; btn.textContent = "▶ ENTRAR A " + node.label;
+    btn.style.background = node.color; btn.style.color = "#000"; btn.style.borderColor = node.color;
+    panel.classList.add("visible");
+  }
+
+  function resizeCanvas() {
+    var wrap = canvas.parentElement;
+    canvas.width  = wrap.offsetWidth  || 800;
+    canvas.height = wrap.offsetHeight || 480;
+    computePositions();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    canvas = document.getElementById("hub-canvas");
+    if (!canvas) return;
+    ctx = canvas.getContext("2d");
+    resizeCanvas(); initParticles(); initStars(); animate();
+
+    canvas.addEventListener("mousemove", function (e) {
+      var r = canvas.getBoundingClientRect(); handleMove(e.clientX - r.left, e.clientY - r.top);
+    });
+    canvas.addEventListener("click", function () { if (hoveredNode) window.location.href = hoveredNode.href; });
+    canvas.addEventListener("touchstart", function (e) {
+      e.preventDefault(); var t = e.touches[0]; var r = canvas.getBoundingClientRect(); handleMove(t.clientX - r.left, t.clientY - r.top);
+    }, { passive: false });
+    canvas.addEventListener("touchend", function (e) {
+      e.preventDefault(); if (hoveredNode) window.location.href = hoveredNode.href;
+    }, { passive: false });
+
+    document.getElementById("hub-panel-close").addEventListener("click", function () {
+      document.getElementById("hub-panel").classList.remove("visible");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") document.getElementById("hub-panel").classList.remove("visible");
+    });
+    window.addEventListener("resize", resizeCanvas);
+  });
+})();
+</script>
+</body>
+</html>

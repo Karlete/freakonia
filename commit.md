@@ -2,6 +2,28 @@
 
 ---
 
+## Sesión 87 — 2026-12-11
+
+### feat: nueva portada «El Cuarto» (Freakonia 2.0, F1–F3)
+
+La portada pasa a ser el cuarto de Karlete en pixel art: un point & click donde cada objeto es una sección (tele → Gaming, mesa de pintar → Warhammer, corcho → News, PC → GameDev…), con día/noche según la hora real, animaciones, sonido opcional, frases troll, logros y novedades marcadas en los objetos.
+
+**New files:**
+- `index.html`: El Cuarto + últimos recortes, sobre mí y pie (SEO, OG, JSON-LD y analítica sin cookies mantenidos).
+- `css/fk2/tokens.css`, `css/fk2/components.css`: design system 2.0 (paletas día/noche con contraste AA, tipografía, componentes `.fk-*`).
+- `css/room.css`, `js/room.js`, `js/room-anim.js`, `js/room-i18n.js` (inglés).
+- `assets/room/`: arte del cuarto (día, noche y mapa de zonas). `assets/fonts/fk2/`: Silkscreen y Pixelify Sans en woff2 recortadas (OFL).
+- `_gen_presence.js` → `presence.json`: fecha de la última publicación y del último save point (aviso «conectado / ha ido a por pizza»).
+
+**Modified files:**
+- `index.html` → `clasico.html` (noindex): la web de antes, enlazada desde la papelera y el pie.
+- `CLAUDE.md`: design system 2.0 para la portada, el clásico para el resto hasta migrarlo; mapa del sitio y cierre de sesión con `node _gen_presence.js`.
+- `sitemap.xml`: lastmod de la portada.
+
+Peso de la primera carga: ~190 KB comprimido (la imagen de noche se descarga después).
+
+---
+
 ## Sesión 86 — 2026-12-10
 
 ### docs: arranque del rediseño «El Cuarto» (Freakonia 2.0)
