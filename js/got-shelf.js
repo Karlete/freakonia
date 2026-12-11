@@ -384,7 +384,7 @@
       // El Muro
       t.fillStyle = '#2b211c'; for (var w = 0; w <= 36; w++) { var wy = Math.round(87.3 - w * 4.8 / 36); t.fillRect(156 + w, wy - 1, 1, 3); }
       t.fillStyle = '#f4f8fb'; for (w = 0; w <= 36; w++) { wy = Math.round(87.3 - w * 4.8 / 36); t.fillRect(156 + w, wy, 1, 1); }
-      terrainReady.forEach(function (f) { f(); }); terrainReady = 'done';
+      var cbs = terrainReady; terrainReady = 'done'; cbs.forEach(function (f) { f(); });
     };
     img.src = 'assets/img/got/poniente.png';
   })();
@@ -523,7 +523,7 @@
   var route = $('route'), rtTab = $('rt-tab'), rtC = $('rt-c'), rtx = rtC.getContext('2d'), rtK = $('rt-knight'), rtKx = rtK.getContext('2d');
   var CROP = [290, 160, 480, 1040];   // x, y, ancho, alto en el sistema del mapa
   var stops = all('.rt-stops a').map(function (a) {
-    var li = a.parentNode; return { a: a, li: li, sec: document.querySelector(a.getAttribute('href')), x: parseFloat(li.style.getPropertyValue('--x')), y: parseFloat(li.style.getPropertyValue('--y')), cap: a.dataset.cap };
+    var li = a.parentNode, sx = parseFloat(li.style.getPropertyValue('--x')); if (sx < 30) li.classList.add('a-l'); else if (sx > 70) li.classList.add('a-r'); return { a: a, li: li, sec: document.querySelector(a.getAttribute('href')), x: parseFloat(li.style.getPropertyValue('--x')), y: parseFloat(li.style.getPropertyValue('--y')), cap: a.dataset.cap };
   });
   var rtProg = { i: 0, f: 0 }, lastX = 0, kFlip = false;
   function drawRoute() {

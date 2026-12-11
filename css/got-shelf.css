@@ -358,8 +358,9 @@ body.burning main { animation: got-burn .9s steps(3) 2; }
 .rt-stops { list-style: none; margin: 0; padding: 0; }
 .rt-stops li { position: absolute; left: var(--x); top: var(--y); }
 .rt-stops a { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; background: var(--clip-ink); border: 2px solid var(--got-page); box-shadow: 2px 2px 0 var(--clip-ink); }
-.rt-stops a span { position: absolute; left: 18px; top: -4px; white-space: nowrap; padding: 1px 5px; font-family: var(--font-title); font-size: 10px; text-transform: uppercase; background: var(--got-page); color: var(--clip-ink); border: 1px solid var(--clip-ink); visibility: hidden; }
-.rt-stops li:nth-child(n+9) a span { left: auto; right: 18px; }
+.rt-stops a span { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3; white-space: nowrap; padding: 1px 5px; font-family: var(--font-title); font-size: 10px; text-transform: uppercase; background: var(--got-page); color: var(--clip-ink); border: 1px solid var(--clip-ink); visibility: hidden; }
+.rt-stops li.a-l a span { left: -4px; transform: none; }
+.rt-stops li.a-r a span { left: auto; right: -4px; transform: none; }
 .rt-stops a:hover span, .rt-stops a:focus-visible span, .rt-stops .on a span { visibility: visible; }
 .rt-stops .done a { background: var(--got-route); }
 .rt-stops .on a { background: var(--got-blood); border-color: var(--got-route); }
