@@ -301,6 +301,7 @@
     ['Aceptado… ', '…para la temporada que viene. El jugador se ha retirado esta mañana.'],
     ['Rechazado.', 'En el grupo del Gallinero Fantasy ya se están riendo. 14 mensajes en 3 minutos.'],
     ['Rechazado.', 'Ofreces un base. Te piden tu anillo. No tienes anillo. Fin de la negociación.'],
+    ['Rechazado.', 'Babylon: «Yo no negocio con la intrascendencia». Y se ha puesto el anillo de foto de perfil.'],
     ['INFAME.', 'Este trade quedará en la historia del Gallinero. Como todos los míos.']
   ];
   var tradeN = 0;
@@ -314,7 +315,10 @@
   var CROMOS = {
     wemby: { col: ['#2b211c', '#8a5a3b', '#8f8a80', '#14121a'], tall: true, back: 'Altura: sí. Envergadura: también. Lo tengo repetido en sueños.' },
     luka: { col: ['#8a6a1f', '#e0b48a', '#5b3c8f', '#f2c14e'], back: 'Triples desde la mitad de la pista. Y desde Eslovenia.' },
-    sga: { col: ['#14121a', '#8a5a3b', '#3c5a8f', '#d9772b'], back: 'Tiros libres: todos. Y los que no, también.' }
+    sga: { col: ['#14121a', '#8a5a3b', '#3c5a8f', '#d9772b'], back: 'Dos MVP seguidos. Tiros libres: todos. Y los que no, también.' },
+    tatum: { col: ['#14121a', '#8a5a3b', '#3e6b50', '#fff8e6'], back: 'Celtic de los pies a la cabeza. Le tengo respeto, que no cariño.' },
+    jokic: { col: ['#5a4030', '#e0b48a', '#1d2a4a', '#f2c14e'], back: 'Triples-dobles hasta dormido. Y en verano, a ver caballos.' },
+    lebron: { col: ['#14121a', '#8a5a3b', '#5b3c8f', '#f2c14e'], back: 'El Rey. Desde 2003 saliendo en los sobres. Nunca me quejé de repetirlo.' }
   };
   all('.card').forEach(function (b) {
     var k = b.dataset.c, cdat = CROMOS[k], cnv = b.querySelector('.c-art'), front = b.querySelector('.c-front').innerHTML, flipped = false;
@@ -343,10 +347,10 @@
 
   // El final: bocina y resultado (Babylon gana por uno… salvo en sueños)
   var fin = $('final'), finDone = false;
-  function paintFinal() { $('fn-home').textContent = home; $('fn-away').textContent = away; }
+  function paintFinal() { $('fn-home').textContent = home; $('fn-away').textContent = dream ? away : Math.max(away, home + 1); }   // en el acta, Babylon ya ha respondido
   if (IO) new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting || finDone) return; finDone = true; sfx('buzzer'); paintFinal();
-    $('fn-say').textContent = dream ? 'Karlete gana. Por fin un anillo. (Es un sueño. No me despiertes.)' : 'Babylon gana por uno. Como cada año. Hasta el año que viene, Babylon.';
+    $('fn-say').textContent = dream ? 'Karlete gana. Por fin un anillo. (Es un sueño. No me despiertes.)' : 'Babylon gana por uno. Campeón vigente. «Hasta el año que viene, intrascendencia.»';
   }, { threshold: .6 }).observe(fin);
 
   // Konami: por una vez, el anillo (en sueños)
