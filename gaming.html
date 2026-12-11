@@ -87,10 +87,11 @@
       </div>
       <div class="tv-panel">
         <span class="tv-brand">Freakovisión</span>
+        <span class="ch-hint" aria-hidden="true">Canales ►</span>
         <div class="tv-ch" role="group" aria-label="Canales de la tele">
-          <button type="button" data-ch="1" title="Canal 1: Kinder Run">1</button>
-          <button type="button" data-ch="2" title="Canal 2: Teletexto, últimas de gaming">2</button>
-          <button type="button" data-ch="3" title="Canal 3: esta semana en la historia">3</button>
+          <button type="button" data-ch="1" title="Canal 1: Kinder Run"><b>1</b><small>Juego</small></button>
+          <button type="button" data-ch="2" title="Canal 2: Teletexto, últimas de gaming"><b>2</b><small>Noticias</small></button>
+          <button type="button" data-ch="3" title="Canal 3: esta semana en la historia"><b>3</b><small>Historia</small></button>
         </div>
         <span class="tv-led" aria-hidden="true"></span>
       </div>
@@ -144,6 +145,23 @@
     </ol>
   </div>
 </section>
+
+<!-- Mapa lateral: aparece en pantallas anchas cuando el mapa grande se queda arriba -->
+<nav class="sidemap" id="sidemap" aria-label="Atajo: mapa del mundo">
+  <p class="sm-t">Mundo <span id="sm-world">1-1</span></p>
+  <div class="sm-body">
+    <canvas id="side-c" width="36" height="168" aria-hidden="true"></canvas>
+    <ol>
+      <li><a href="#master-system"><span class="n">1-1</span> Master Sys.</a></li>
+      <li><a href="#game-boy"><span class="n">1-2</span> Game Boy</a></li>
+      <li><a href="#super-nintendo"><span class="n">1-3</span> Super NES</a></li>
+      <li><a href="#playstation-1"><span class="n">1-4</span> PlayStation</a></li>
+      <li><a href="#pc"><span class="n">1-5</span> PC</a></li>
+      <li><a href="#videoclub"><span class="n">★</span> Videoclub</a></li>
+    </ol>
+  </div>
+  <a class="sm-up" href="#map">▲ Mapa</a>
+</nav>
 
 <!-- ═══ 1-1 · MASTER SYSTEM II (8 bits) ═══════════════════════════════════ -->
 <section class="stage st-sms" id="master-system" data-world="1-1" aria-labelledby="t-sms">

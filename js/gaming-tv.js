@@ -133,7 +133,7 @@
       body.style.setProperty('--tvs', (w / 192).toFixed(3)); body.style.setProperty('--tf', (w / 256).toFixed(3) + 'px');
     }
   }
-  fitTv(); addEventListener('resize', function () { fitTv(); fitMap(); });
+  fitTv(); addEventListener('resize', function () { fitTv(); fitMap(); fitSide(); });
 
   // ════════════════════════════════════════════════════════════════════
   //  KINDER RUN (canal 1)
@@ -367,7 +367,12 @@
       else { if (game.state === 'play' || game.state === 'ready' || game.state === 'over') toTitle(); ttx.hidden = false; showPage(pg || (n === 2 ? 100 : 150)); }
     });
   }
-  chBtns.forEach(function (b) { b.addEventListener('click', function () { sfx('blip'); setCh(+b.dataset.ch); }); });
+  // Hasta que pruebas un canal, los botones se encienden por turnos y una flecha los señala
+  if (!save.chTried) body.classList.add('hint-ch');
+  chBtns.forEach(function (b) { b.addEventListener('click', function () {
+    sfx('blip'); setCh(+b.dataset.ch);
+    if (!save.chTried) { save.chTried = 1; persist(); body.classList.remove('hint-ch'); }
+  }); });
 
   var DAYS = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'], MON = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
   var typed = '';
@@ -478,17 +483,84 @@
     drawDog(Math.round(walker.x) - 8, 24, fr, P, walker.flip);
     g = gx;
   }
+  var mapSeen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { mapSeen = es[0].isIntersecting; }).observe(map);
   function mapLoop() {
     mapRaf = 0; walker.t++;
-    var d = walker.target - walker.x;
-    if (Math.abs(d) > .5) { walker.x += Math.sign(d) * Math.min(Math.abs(d), reduced ? 999 : 2); walker.flip = d < 0; if (walker.t % 8 === 0) sfx('move'); }
-    drawMap();
-    if (Math.abs(walker.target - walker.x) > .5 || (walker.t % 30)) mapRaf = requestAnimationFrame(mapLoop);
+    var d = walker.target - walker.x, ds = side.target - side.y, moving = false;
+    if (Math.abs(d) > .5) { walker.x += Math.sign(d) * Math.min(Math.abs(d), reduced ? 999 : 2); walker.flip = d < 0; moving = true; }
+    if (Math.abs(ds) > .5) { side.y += Math.sign(ds) * Math.min(Math.abs(ds), reduced ? 999 : 1); moving = true; }
+    if (moving && walker.t % 8 === 0 && (mapSeen || side.on)) sfx('move');   // los pasos solo suenan si ves a Kinder
+    drawMap(); if (side.on) drawSide();
+    if (moving) mapRaf = requestAnimationFrame(mapLoop);
   }
-  function walkTo(i) { walker.stage = i; walker.target = nodeX(i); nodes.forEach(function (n, j) { n.classList.toggle('here', j === i); }); if (!mapRaf) mapRaf = requestAnimationFrame(mapLoop); }
+  function walkTo(i) {
+    walker.stage = i; walker.target = nodeX(i); side.target = sideY(i) - 17;
+    nodes.forEach(function (n, j) { n.classList.toggle('here', j === i); });
+    sideLinks.forEach(function (n, j) { n.classList.toggle('here', j === i); if (j === i) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current'); });
+    $('sm-world').textContent = nodes[i].querySelector('.n').textContent;
+    if (!mapRaf) mapRaf = requestAnimationFrame(mapLoop);
+  }
   nodes.forEach(function (n, i) { n.addEventListener('click', function () { sfx('blip'); walkTo(i); }); });
-  fitMap(); walkTo(0);
-  if (window.FK) FK.onTime(function () { drawMap(); });
+
+  // ── Mapa lateral (pantallas anchas): el mapa te acompaña al bajar ──
+  var sm = $('sidemap'), sc = $('side-c'), sx2 = sc.getContext('2d'), SW = 36, SH = 168;
+  var sideLinks = Array.prototype.slice.call(sm.querySelectorAll('ol a'));
+  var side = { y: 0, target: 0, on: false, fits: false, k: 3 };
+  function sideY(i) { return 14 + i * 28; }
+  function fitSide() {
+    var main = document.querySelector('main'), gutter = (innerWidth - main.getBoundingClientRect().width) / 2;
+    var opts = [[3, 1], [2, 1], [3, 0], [2, 0]], pick = null;
+    for (var o = 0; o < opts.length && !pick; o++) {
+      var k = opts[o][0], full = opts[o][1], w = SW * k + (full ? 130 : 0) + 28, h = SH * k + 110;
+      if (w + 24 <= gutter && h <= innerHeight - 90) pick = { k: k, full: full, w: w };
+    }
+    side.fits = !!pick;
+    if (pick) {
+      side.k = pick.k; sc.style.width = SW * pick.k + 'px'; sc.style.height = SH * pick.k + 'px';
+      sm.style.setProperty('--smk', pick.k); sm.classList.toggle('slim', !pick.full);
+      sm.style.left = Math.max(8, Math.round((gutter - pick.w) / 2)) + 'px';
+    }
+    sideCheck();
+  }
+  function sideCheck() {
+    var mr = map.getBoundingClientRect(), end = $('videoclub').getBoundingClientRect();
+    var on = side.fits && mr.bottom < 0 && end.bottom > innerHeight * .35;
+    if (on === side.on) return;
+    side.on = on; sm.classList.toggle('on', on);
+    if (on) { side.y = side.target; drawSide(); }
+  }
+  var sideTick = false;
+  addEventListener('scroll', function () { if (!sideTick) { sideTick = true; requestAnimationFrame(function () { sideTick = false; sideCheck(); }); } }, { passive: true });
+  function drawSide() {
+    var P = PAL[window.FK ? FK.time() : 'day'] || PAL.day, ctx = sx2, cx = 18;
+    ctx.fillStyle = P.hill2; ctx.fillRect(0, 0, SW, SH);
+    ctx.fillStyle = P.hill; for (var y = 0; y < SH; y += 2) for (var x = (y / 2) % 2 * 2; x < SW; x += 4) ctx.fillRect(x, y, 1, 1);
+    for (var t = 6; t < SH; t += 19) { var tx = (t * 7) % 2 ? 1 : 29; ctx.fillStyle = P.dot; ctx.fillRect(tx + 2, t + 5, 1, 3); ctx.fillStyle = P.top; ctx.fillRect(tx, t, 5, 5); ctx.fillRect(tx + 1, t - 2, 3, 2); }
+    ctx.fillStyle = P.ground; ctx.fillRect(cx - 3, sideY(0), 6, sideY(5) - sideY(0));
+    ctx.fillStyle = P.cloud; for (var p = sideY(0); p < sideY(5); p += 6) ctx.fillRect(cx - 1, p, 2, 2);
+    sideLinks.forEach(function (a, i) {
+      var ny = sideY(i), done = nodes[i].classList.contains('seen');
+      ctx.fillStyle = P.ink; ctx.fillRect(cx - 6, ny - 6, 12, 12);
+      ctx.fillStyle = i === walker.stage ? P.coin : done ? P.top : P.d20; ctx.fillRect(cx - 5, ny - 5, 10, 10);
+      ctx.fillStyle = P.cloud; ctx.fillRect(cx - 1, ny - 2, 2, 4);
+    });
+    var gx = g; g = ctx;
+    var moving = Math.abs(side.target - side.y) > .5, fr = moving ? (Math.floor(walker.t / 4) % 2 ? 'a' : 'b') : 'b';
+    drawDog(cx - 8, Math.round(side.y), fr, P, side.target < side.y);
+    g = gx;
+  }
+  sideLinks.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); sfx('blip'); walkTo(i);
+      var t = document.querySelector(a.getAttribute('href')); t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+  sm.querySelector('.sm-up').addEventListener('click', function (e) { e.preventDefault(); sfx('blip'); map.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); });
+
+  fitMap(); walkTo(0); side.y = side.target; fitSide();
+  if (window.FK) FK.onTime(function () { drawMap(); if (side.on) drawSide(); });
 
   // Fases: al entrar en una, «READY!», puntos y Kinder camina hasta ella
   var stages = Array.prototype.slice.call(document.querySelectorAll('[data-world]')), seen = {};
