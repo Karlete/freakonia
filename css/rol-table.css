@@ -301,6 +301,23 @@ body.san-2 .tentacles { visibility: visible; }
   .tray-tab { display: none; }
 }
 
+/* El riel de capítulos (izquierda): dados numerados y «arriba» */
+.rail { position: fixed; left: 12px; top: 50%; z-index: 6; transform: translateY(-50%); display: grid; gap: 6px; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rail a { position: relative; display: grid; place-items: center; width: 44px; height: 44px; text-decoration: none; background: var(--die); color: var(--die-ink); border: 2px solid var(--tv-ink); box-shadow: inset -3px -3px 0 var(--rol-sheet-lo), 3px 3px 0 rgba(0, 0, 0, .4); }
+.rail b { font-family: var(--font-title); font-weight: 400; font-size: 13px; }
+.rail span { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); padding: 4px 8px; white-space: nowrap; font-family: var(--font-title); font-size: 11px; text-transform: uppercase; background: var(--screen); color: var(--ttx-y); border: 2px solid var(--tv-ink); visibility: hidden; }
+.rail a:hover span, .rail a:focus-visible span { visibility: visible; }
+.rail a:hover, .rail a:focus-visible { transform: translateX(3px); }
+.rail a.on { background: var(--die-crit); }
+.rail .rail-top { background: var(--note); color: var(--on-note); }
+@media (max-width: 1559px) {
+  .rail { top: auto; bottom: 16px; transform: none; }
+  .rail ol { display: none; }
+  .rail .rail-top { visibility: hidden; }
+  .rail.away .rail-top { visibility: visible; }
+}
+
 /* Capa de efectos (cartas que caen, confeti de crítico) */
 .fx { position: fixed; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
 .fx i { position: absolute; top: -20px; width: 10px; height: 10px; background: var(--c, var(--ttx-y)); animation: rol-drop var(--d, 1.4s) steps(14) forwards; }

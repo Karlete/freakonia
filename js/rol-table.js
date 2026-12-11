@@ -214,12 +214,16 @@
   $('gm-close').addEventListener('click', function () { gm.classList.remove('open'); $('gm-notes').hidden = true; $('peek').hidden = false; $('peek').focus(); sfx('blip'); });
 
   // ── Índice: pestaña activa y PX por descubrir cada capítulo ─────────
+  var railLinks = all('.rail ol a'), rail = $('rail');
+  function railAway() { rail.classList.toggle('away', scrollY > innerHeight * .8); }
+  addEventListener('scroll', railAway, { passive: true }); railAway();
   var tabs = all('.tabs a'), parts = tabs.map(function (a) { return $(a.getAttribute('href').slice(1)); });
   if (IO) {
     var sio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; var id = e.target.id;
         tabs.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+        railLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
         if (save.seen.indexOf(id) < 0) { save.seen.push(id); xp(10); if (save.seen.length === parts.length) achieve('all', 'Campaña completa', 'Has leído los seis capítulos del manual. Eso no lo hace ni el máster.'); }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
