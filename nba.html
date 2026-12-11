@@ -12,766 +12,16 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <meta name="description" content="NBA desde el año 2000: de Kobe a LeBron, el concurso de mates de 2016, las noches del All-Star, el NBA Live en la Play y 14 años de Fantasy sin anillo." />
+  <title>NBA — Freakonia | De Kobe a LeBron, 25 años de basket</title>
 
 
   <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-
-  <style>
-    /* ── NBA accent vars ── */
-    :root {
-      --nba-gold: var(--accent-warn);
-      --nba-pink: var(--accent-secondary);
-      --nba-blue: var(--accent-tertiary);
-    }
-
-    /* ── Page header ── */
-    .page-header-nba {
-      background: var(--bg-surface);
-      border-bottom: 4px solid var(--accent-warn);
-      padding: var(--sp-7) 0 var(--sp-6);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .page-header-nba::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(135deg, rgba(255, 204, 0, 0.09) 0%, transparent 50%),
-        linear-gradient(225deg, rgba(255, 0, 255, 0.06) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .page-header-nba::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg,
-          var(--accent-warn) 0%,
-          var(--accent-secondary) 35%,
-          var(--accent-warn) 65%,
-          var(--accent-secondary) 100%);
-    }
-
-    .page-header-nba .container {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--sp-6);
-    }
-
-    .nba-hero-text {
-      text-align: center;
-    }
-
-    .nba-hero-visual {
-      width: 100%;
-    }
-
-    .nba-hero-img {
-      display: block;
-      max-width: 600px;
-      width: 100%;
-      margin: 0 auto;
-      border: 4px solid var(--accent-primary);
-      image-rendering: pixelated;
-    }
-
-    @media (max-width: 768px) {
-      .nba-hero-img {
-        max-width: 100%;
-        height: auto;
-      }
-    }
-
-    .page-header-pre {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--accent-warn);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: var(--sp-3);
-    }
-
-    .page-header-title {
-      font-family: var(--font-primary);
-      font-size: clamp(1.8rem, 6vw, 3.5rem);
-      color: var(--text-bright);
-      text-shadow: var(--glow-gold);
-      margin-bottom: var(--sp-3);
-    }
-
-    .page-header-sub {
-      font-family: var(--font-secondary);
-      font-size: 22px;
-      color: var(--text-dim);
-      margin-bottom: 0;
-    }
-
-    /* ── Section label strip ── */
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp-3);
-      font-family: var(--font-primary);
-      font-size: 0.55rem;
-      color: #000;
-      background: var(--accent-warn);
-      padding: var(--sp-2) var(--sp-4);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: var(--sp-5);
-    }
-
-    .section-label.pink {
-      background: var(--accent-secondary);
-      color: #fff;
-    }
-
-    .section-label.green {
-      background: var(--accent-primary);
-      color: #000;
-    }
-
-    .section-label.blue {
-      background: var(--accent-tertiary);
-      color: #000;
-    }
-
-    .section-label.dim {
-      background: #333;
-      color: var(--text-dim);
-    }
-
-    /* ── Section quick nav ── */
-    .section-quicknav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--sp-3);
-      margin: var(--sp-5) 0 var(--sp-6);
-    }
-
-    .section-quicknav a {
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-      color: var(--text-dim);
-      border: 2px solid #333;
-      padding: var(--sp-2) var(--sp-3);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      text-decoration: none;
-      transition: color 0.1s, border-color 0.1s, box-shadow 0.1s;
-    }
-
-    .section-quicknav a:hover {
-      color: var(--accent-warn);
-      border-color: var(--accent-warn);
-      box-shadow: var(--glow-gold);
-    }
-
-    /* ── Lore / intro box ── */
-    .lore-box {
-      background: var(--bg-card);
-      border: 2px solid #2a2a2a;
-      padding: var(--sp-5);
-    }
-
-    .lore-box p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .lore-box p+p {
-      margin-top: var(--sp-3);
-    }
-
-    /* ── Quote card ── */
-    .quote-card {
-      background: var(--bg-card);
-      border: 4px solid var(--accent-warn);
-      box-shadow: var(--glow-gold);
-      padding: var(--sp-5) var(--sp-6);
-      position: relative;
-      margin-top: var(--sp-5);
-    }
-
-    .quote-card.pink {
-      border-color: var(--accent-secondary);
-      box-shadow: var(--glow-pink);
-    }
-
-    .quote-card.green {
-      border-color: var(--accent-primary);
-      box-shadow: var(--glow-green);
-    }
-
-    .quote-card::before {
-      content: '"';
-      position: absolute;
-      top: var(--sp-2);
-      left: var(--sp-4);
-      font-family: var(--font-secondary);
-      font-size: 5rem;
-      color: var(--accent-warn);
-      opacity: 0.12;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .quote-card.pink::before {
-      color: var(--accent-secondary);
-    }
-
-    .quote-card.green::before {
-      color: var(--accent-primary);
-    }
-
-    .quote-card p {
-      font-family: var(--font-secondary);
-      font-size: 20px;
-      line-height: 1.8;
-      position: relative;
-      z-index: 1;
-      color: var(--text);
-      font-style: italic;
-    }
-
-    .quote-attribution {
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      color: var(--text-dim);
-      margin-top: var(--sp-3);
-      display: block;
-    }
-
-    /* ── Player tribute (Kobe / LeBron) ── */
-    .player-tribute {
-      border: 4px solid var(--tribute-color, var(--accent-secondary));
-      background: var(--bg-card);
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 2rem;
-      position: relative;
-      transition: box-shadow 0.2s;
-    }
-
-    .player-tribute:hover {
-      box-shadow: 0 0 20px var(--tribute-color, var(--accent-secondary));
-    }
-
-    .player-tribute::before {
-      content: "LEYENDA";
-      position: absolute;
-      top: -14px;
-      left: 16px;
-      background: var(--tribute-color, var(--accent-secondary));
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-      padding: 2px 8px;
-    }
-
-    .player-stats {
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-3);
-    }
-
-    .player-stat-row {
-      background: #1a1a1a;
-      border-left: 3px solid var(--tribute-color, var(--accent-secondary));
-      padding: var(--sp-2) var(--sp-3);
-    }
-
-    .player-stat-value {
-      font-family: var(--font-primary);
-      font-size: 0.42rem;
-      color: var(--tribute-color, var(--accent-secondary));
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .player-stat-label {
-      font-family: var(--font-secondary);
-      font-size: 15px;
-      color: var(--text-dim);
-      display: block;
-    }
-
-    .player-tribute-text p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .player-tribute-text p+p {
-      margin-top: var(--sp-4);
-    }
-
-    .player-badge {
-      display: inline-block;
-      margin-top: var(--sp-5);
-      background: var(--tribute-color, var(--accent-secondary));
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      padding: var(--sp-2) var(--sp-4);
-      letter-spacing: 1px;
-    }
-
-    /* ── Slam Dunk Event ── */
-    .dunk-event {
-      border: 4px solid var(--accent-warn);
-      background: var(--bg-card);
-      padding: 2rem;
-      position: relative;
-    }
-
-    .dunk-event-badge {
-      position: absolute;
-      top: -14px;
-      left: 16px;
-      background: var(--accent-warn);
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-      padding: 2px 8px;
-    }
-
-    .dunk-event-title {
-      font-family: var(--font-primary);
-      font-size: clamp(0.5rem, 1.5vw, 0.65rem);
-      color: var(--accent-warn);
-      text-shadow: var(--glow-gold);
-      display: block;
-      margin-bottom: var(--sp-4);
-      padding-top: var(--sp-2);
-    }
-
-    .dunk-event p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .dunk-event p+p {
-      margin-top: var(--sp-3);
-    }
-
-    .dunk-contender {
-      margin-top: var(--sp-5);
-      padding: var(--sp-4) var(--sp-5);
-      background: #111;
-      border-left: 4px solid var(--contender-color, var(--accent-warn));
-    }
-
-    .dunk-contender-name {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--contender-color, var(--accent-warn));
-      display: block;
-      margin-bottom: var(--sp-3);
-    }
-
-    .dunk-contender p {
-      font-family: var(--font-secondary);
-      font-size: 17px;
-      line-height: 1.7;
-      color: var(--text);
-      margin-top: 0;
-    }
-
-    .dunk-verdict {
-      border: 4px solid var(--accent-warn);
-      background: var(--bg);
-      padding: 1.2rem 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .dunk-verdict-title {
-      font-family: var(--font-primary);
-      font-size: 0.45rem;
-      color: var(--accent-warn);
-      text-shadow: var(--glow-gold);
-      display: block;
-      margin-bottom: var(--sp-3);
-    }
-
-    .dunk-verdict ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .dunk-verdict ul li {
-      font-family: var(--font-secondary);
-      font-size: 17px;
-      color: var(--accent-warn);
-      padding: var(--sp-1) 0;
-      border-bottom: 1px solid #1a1a1a;
-    }
-
-    .dunk-verdict ul li:last-child {
-      border-bottom: none;
-    }
-
-    .section-img-nba {
-      display: block;
-      max-width: 360px;
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      object-position: center top;
-      margin: 1.5rem auto 2rem;
-      border: 4px solid var(--accent-primary);
-      image-rendering: auto;
-    }
-
-    @media (max-width: 600px) {
-      .section-img-nba {
-        max-width: 100%;
-        max-height: 220px;
-      }
-    }
-
-    .section-media-row {
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 1.5rem;
-      margin: 1.5rem 0 2rem;
-    }
-
-    .section-media-row .section-img-nba {
-      margin: 0;
-      flex-shrink: 0;
-      width: 320px;
-      max-height: 260px;
-      object-fit: cover;
-    }
-
-    @media (max-width: 700px) {
-      .section-media-row {
-        flex-direction: column;
-      }
-
-      .section-media-row .section-img-nba {
-        width: 100%;
-      }
-    }
-
-    .dunk-gif {
-      display: block;
-      max-width: 100%;
-      width: 480px;
-      margin: 1rem auto 2rem;
-      border: 4px solid var(--accent-primary);
-      image-rendering: pixelated;
-    }
-
-    /* ── Memory card (inline override) ── */
-    .memory-card {
-      background: var(--bg-card);
-      border: 4px solid var(--memory-color, var(--accent-primary));
-      padding: var(--sp-5);
-      position: relative;
-      transition: box-shadow 0.2s, border-color 0.2s;
-    }
-
-    .memory-card:hover {
-      box-shadow: 0 0 16px var(--memory-color, var(--accent-primary));
-    }
-
-    .memory-card-title {
-      font-family: var(--font-primary);
-      font-size: 0.45rem;
-      color: var(--memory-color, var(--accent-primary));
-      display: block;
-      margin-bottom: var(--sp-3);
-      line-height: 1.6;
-    }
-
-    .memory-card p {
-      font-family: var(--font-secondary);
-      font-size: 17px;
-      line-height: 1.7;
-      color: var(--text);
-    }
-
-    /* ── Channel card ── */
-    .channel-card {
-      border: 4px solid var(--accent-primary);
-      background: var(--bg-card);
-      padding: 2rem;
-      position: relative;
-      text-align: center;
-      transition: box-shadow 0.2s;
-      overflow: hidden;
-    }
-
-    .channel-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0, 255, 65, 0.04) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .channel-card:hover {
-      box-shadow: var(--glow-green);
-    }
-
-    .channel-badge {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent-primary);
-      color: var(--bg);
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      padding: 3px 10px;
-      white-space: nowrap;
-    }
-
-    .channel-name {
-      font-family: var(--font-primary);
-      font-size: clamp(0.45rem, 1.5vw, 0.65rem);
-      color: var(--accent-primary);
-      text-shadow: var(--glow-green);
-      display: block;
-      margin-bottom: var(--sp-4);
-      padding-top: var(--sp-2);
-      line-height: 1.6;
-    }
-
-    .channel-url {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      color: var(--text-dim);
-      display: block;
-      margin-bottom: var(--sp-4);
-    }
-
-    .channel-card p {
-      font-family: var(--font-secondary);
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text);
-      position: relative;
-      z-index: 1;
-      margin-bottom: var(--sp-4);
-    }
-
-    .channel-subtag {
-      font-family: var(--font-secondary);
-      font-size: 16px;
-      color: var(--text-dim);
-      display: block;
-      margin-top: var(--sp-3);
-    }
-
-    /* ── Fantasy card ── */
-    .fantasy-card {
-      border: 4px solid var(--accent-warn);
-      background: var(--bg-card);
-      padding: var(--sp-5) var(--sp-6);
-      position: relative;
-      font-family: var(--font-secondary);
-      margin-top: var(--sp-5);
-    }
-
-    .fantasy-card-badge {
-      position: absolute;
-      top: -14px;
-      right: 12px;
-      background: #660000;
-      color: #ff4444;
-      font-family: var(--font-primary);
-      font-size: 0.32rem;
-      padding: 3px 8px;
-      border: 1px solid #ff4444;
-    }
-
-    .fantasy-card-title {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--accent-warn);
-      text-shadow: var(--glow-gold);
-      display: block;
-      margin-bottom: var(--sp-4);
-    }
-
-    .fantasy-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .fantasy-table td {
-      font-family: var(--font-secondary);
-      font-size: 17px;
-      color: var(--text);
-      padding: var(--sp-2) var(--sp-3);
-      border-bottom: 1px solid #1e1e1e;
-    }
-
-    .fantasy-table td:first-child {
-      color: var(--text-dim);
-      width: 55%;
-    }
-
-    .fantasy-table td:last-child {
-      color: var(--text-bright);
-      text-align: right;
-    }
-
-    .fantasy-table tr.highlight td {
-      color: #ff4444;
-    }
-
-    .fantasy-table tr.highlight td:first-child {
-      color: #ff4444;
-    }
-
-    .fantasy-bar-label {
-      font-family: var(--font-primary);
-      font-size: 0.38rem;
-      color: var(--text-dim);
-      margin-top: var(--sp-5);
-      margin-bottom: var(--sp-2);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* ── Current era stat boxes ── */
-    .era-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--sp-4);
-      margin-top: var(--sp-5);
-    }
-
-    .era-stat-box {
-      background: var(--bg-card);
-      border: 4px solid var(--box-color, var(--accent-warn));
-      padding: var(--sp-5);
-      text-align: center;
-      transition: box-shadow 0.2s;
-    }
-
-    .era-stat-box:hover {
-      box-shadow: 0 0 16px var(--box-color, var(--accent-warn));
-    }
-
-    .era-stat-value {
-      font-family: var(--font-primary);
-      font-size: clamp(0.5rem, 1.5vw, 0.65rem);
-      color: var(--box-color, var(--accent-warn));
-      display: block;
-      margin-bottom: var(--sp-3);
-      line-height: 1.4;
-    }
-
-    .era-stat-label {
-      font-family: var(--font-secondary);
-      font-size: 16px;
-      color: var(--text-dim);
-      display: block;
-    }
-
-    /* ── Dunk contest grid ── */
-    .dunk-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: var(--sp-5);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .player-tribute {
-        grid-template-columns: 1fr;
-      }
-
-      .dunk-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .era-stats {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .dunk-event {
-        padding: var(--sp-4);
-      }
-
-      .channel-card {
-        padding: var(--sp-4);
-      }
-
-      .fantasy-card {
-        padding: var(--sp-4);
-      }
-
-      .player-tribute {
-        padding: var(--sp-4);
-      }
-
-      .quote-card {
-        padding: var(--sp-4);
-      }
-    }
-
-    /* ── Footer legal ── */
-    .footer-legal {
-      margin-top: 1.5rem;
-      text-align: center;
-    }
-
-    .footer-copyright {
-      font-family: var(--font-primary);
-      font-size: 0.4rem;
-      color: var(--accent-primary);
-      margin-bottom: 0.8rem;
-    }
-
-    .footer-trademark {
-      font-family: var(--font-secondary);
-      font-size: 14px;
-      color: #555;
-      line-height: 1.5;
-      margin-bottom: 0.5rem;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .footer-notice {
-      font-family: var(--font-secondary);
-      font-size: 14px;
-      color: #444;
-      line-height: 1.5;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/nba-court.css" />
   <link rel="canonical" href="https://freakonia.com/nba.html">
 
 
@@ -780,6 +30,7 @@
   <meta property="og:site_name" content="Freakonia">
   <meta property="og:url" content="https://freakonia.com/nba.html">
   <meta property="og:title" content="NBA — Freakonia">
+  <meta property="og:description" content="De Kobe a LeBron: 25 años de NBA, mates, All-Star y Fantasy.">
   <meta property="og:image" content="https://freakonia.com/assets/img/freakonia_banner.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -804,514 +55,279 @@
 }
 </script>
 </head>
+<!-- NBA = «LA PISTA»: el póster del balón del cuarto, por dentro.
+     · Marcador del pabellón: Karlete (local) contra Babylon, mi némesis del Fantasy (que siempre va uno por delante).
+     · Cada parte es un cuarto del partido: el año cero, el concurso de mates de 2016, el descanso con el NBA Live,
+       las noches del All-Star, el Fantasy y la prórroga (la NBA hoy, con mi álbum de cromos sin completar).
+     · Tiros libres: 24 segundos para encestar (sumas al marcador). -->
+<body data-time="day" data-spot="8" class="boot">
 
-<body>
+<header class="hud board" aria-label="Marcador del pabellón">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="sb-team home"><span class="lbl">Local</span> <span class="sb-name">Karlete</span> <span class="sb-pts" id="sc-home">00</span></p>
+  <p class="sb-mid"><span class="sb-q" id="sc-q">1º</span> <span class="sb-clock" id="sc-clock">12:00</span> <span class="sb-shot" id="sc-shot" title="Reloj de posesión">24</span></p>
+  <p class="sb-team away"><span class="sb-pts" id="sc-away">01</span> <span class="sb-name">Babylon</span> <span class="lbl">Visit.</span></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
+</header>
 
-  <!-- CRT overlay -->
-  <div class="crt-overlay" aria-hidden="true"></div>
+<main>
 
-  <!-- Scroll to top button -->
-  <button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio"
-    title="Volver al inicio (ESC)">▲</button>
+  <!-- ═══ SALTO INICIAL ═══════════════════════════════════════════════════ -->
+  <section class="tipoff" aria-labelledby="t-nba">
+    <div class="to-txt">
+      <p class="to-pre">🏀 Desde el año 2000</p>
+      <h1 id="t-nba">NBA</h1>
+      <p class="to-sub">«De Kobe a LeBron — 25 años viendo el mejor baloncesto del mundo»</p>
+      <table class="boxscore">
+        <caption>Estadísticas del jugador · Karlete</caption>
+        <tbody>
+          <tr><th scope="row">Mi primer año NBA</th><td>2000</td></tr>
+          <tr><th scope="row">Mi estrella de referencia</th><td>Kobe</td></tr>
+          <tr><th scope="row">Años de Fantasy con los colegas</th><td>14</td></tr>
+          <tr class="bad"><th scope="row">Anillos del Fantasy ganados 😭</th><td>0</td></tr>
+          <tr><th scope="row">Mejor Slam Dunk Contest ever</th><td>2016</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ft">
+      <p class="ft-h">Tiros libres · 24 segundos</p>
+      <div class="ft-screen">
+        <canvas id="hoop" width="192" height="144" aria-label="Minijuego de tiros libres: mantén pulsado para cargar el tiro y suelta para lanzar" role="img"></canvas>
+        <div class="ft-ui" id="ft-ui" aria-live="polite"></div>
+      </div>
+      <div class="ft-meter" aria-hidden="true"><i id="ft-pow"></i><b class="ft-sweet"></b></div>
+      <p class="ft-ctrl"><button type="button" class="fk-btn" id="ft-shoot">🏀 Mantén y suelta</button> <span>o la barra espaciadora · Récord: <b id="ft-best">0</b></span></p>
+    </div>
+  </section>
 
-  <!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-  <nav class="navbar" role="navigation" aria-label="Navegación principal">
-    <div class="container">
-      <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-        <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-        <li class="nav-dropdown">
-          <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-          <ul class="nav-submenu">
-            <li><a href="gaming.html">🕹 Gaming</a></li>
-            <li><a href="esports.html">🏆 Esports</a></li>
-            <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-          <ul class="nav-submenu">
-            <li><a href="got.html">🐉 GoT</a></li>
-            <li><a href="warhammer.html">⚙ Warhammer</a></li>
-            <li><a href="magic.html">✨ MtG</a></li>
-            <li><a href="rol.html">🎲 Rol</a></li>
-          </ul>
-        </li>
-        <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-        <li class="nav-dropdown">
-          <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-          <ul class="nav-submenu">
-            <li><a href="java.html">☕ Java</a></li>
-            <li><a href="social.html">📡 Social</a></li>
-          </ul>
-        </li>
-        <li><a href="news.html" class="nav-link">📰 News</a></li>
-        <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-        <li>
-          <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma"
-            title="Switch language / Cambiar idioma">
-            🌐 EN
-          </button>
-        </li>
+  <!-- ═══ 1º CUARTO · EL AÑO CERO ═════════════════════════════════════════ -->
+  <section class="qtr" id="origen" data-q="1º" aria-labelledby="t-origen">
+    <header class="q-head"><p class="q-n">1º cuarto</p><h2 id="t-origen">Cómo me enamoré de la NBA</h2><p class="q-k">El año cero</p></header>
+    <div class="q-grid">
+      <div class="paper">
+        <p>El año 2000 fue mi año cero. Siempre me gustó el baloncesto, y no solo verlo, también practicarlo. Socio del Cáceres que vivió el ascenso a la ACB, que vivió partidos en la CALDERA ASESINA, que era el pabellón del CÁCERES en ACB, donde se duplicaba cada partido la capacidad real de la cantidad de gente que íbamos a animar. Luego encima basket en vena desde el colegio, la universidad y luego ya de veterano jugando y yendo a jugar en pueblos de la extremadura profunda. Me picaron a tope con la NBA todos los compis del instituto porque eran todos unos fiebres, nuestra época fue la de Iverson, Kobe, chocolate blanco, Steeeeeevi (nash) y todo ese elenco maravilloso de la primera década del 2000.</p>
+        <p>Mi camiseta original con el 8 de Kobe, aún la conservo que ya es decir, alguna más ahí todavía aunque a veces las pillamos de los chinos claro está, jajajja. Algún que otro cromo cayó, pero nunca completé ninguna de las colecciones míticas que había entonces, pero conozco a alguno que aún los conserva bien! Luego ya tuve una época un poco de despegue y me volví a enganchar con la llegada de PAU GASOL a los Lakers, que fue un poco el empujón definitivo para que me volviera a enganchar a la NBA después de una época de bajón en la que no veía nada, y luego ya con la llegada de LeBron y la era moderna pues ya no he podido despegarme ni un segundo de esto. Y desde la era de los inventores del baloncesto, que es como yo llamo a la época de los guarriors, disfruté en 2016 del mejor anillo de la historia remontando un 3-1 a los mejores de la historia, y luego ya con la llegada de LeBron a lakers ... hasta nuestros días! Bendita NBA!</p>
+      </div>
+      <aside class="q-side">
+        <figure class="poster"><img class="px" data-pw="200" src="assets/img/nba_pixels.png" alt="NBA Pixel Art" width="400" height="400"><figcaption>El póster de mi cuarto</figcaption></figure>
+        <figure class="jersey">
+          <span class="j-num" aria-hidden="true">8</span>
+          <blockquote><p>💜 «La mentalidad Mamba no es solo baloncesto. Es negarse a aceptar que el límite existe.»</p></blockquote>
+          <figcaption>— Kobe Bryant</figcaption>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 2º CUARTO · SLAM DUNK 2016 ═══════════════════════════════════════ -->
+  <section class="qtr" id="dunk" data-q="2º" aria-labelledby="t-dunk">
+    <header class="q-head"><p class="q-n">2º cuarto</p><h2 id="t-dunk">El mejor Slam Dunk Contest de la historia</h2><p class="q-k">🔥 Robo histórico en directo · All-Star 2016 · Toronto</p></header>
+    <div class="jumbo">
+      <p class="jb-h">Lavine vs Gordon — Toronto 2016 <span class="jb-rec">● Repetición</span></p>
+      <div class="jb-screens">
+        <figure class="jb-scr"><img class="gif" data-pw="160" src="assets/img/lavine.gif" alt="Zach LaVine dunk" loading="lazy"><figcaption>LaVine</figcaption></figure>
+        <figure class="jb-scr"><img class="gif" data-pw="160" src="assets/img/gordon_dunk1.gif" alt="Aaron Gordon dunk 1" loading="lazy"><figcaption>Gordon · 1</figcaption></figure>
+        <figure class="jb-scr"><img class="gif" data-pw="160" src="assets/img/gordon_dunk2.gif" alt="Aaron Gordon dunk 2" loading="lazy"><figcaption>Gordon · 2</figcaption></figure>
+      </div>
+    </div>
+    <div class="paper lead-p">
+      <p>Hay eventos que se viven en directo y te das cuenta, mientras ocurren, de que estás viendo historia. El Concurso de Mates del All-Star 2016 en Toronto fue uno de esos momentos. Zach LaVine contra Aaron Gordon. Dos noches encadenadas de locura aérea que redefinieron lo que un cuerpo humano puede hacer con un balón de baloncesto y una canasta.</p>
+    </div>
+    <div class="duel">
+      <article class="dunker win">
+        <h3>⚡ Zach LaVine — El ganador</h3>
+        <p>LaVine llegó como favorito y entendió perfectamente su papel. Cada mate, un experimento de geometría imposible. Entre el vuelo y el aro parecía que el tiempo se pausaba. Entró todos sus mates en el primer intento —sin repeticiones, sin fallos, sin margen de error. Ganó el concurso con una frialdad que asustaba. Un punto de referencia absoluto para cualquier concurso futuro.</p>
+        <ol class="judges" aria-label="Notas de los jueces"><li>10</li><li>10</li><li>10</li><li>10</li><li>10</li></ol>
+      </article>
+      <article class="dunker">
+        <h3>💜 Aaron Gordon — La víctima más injusta</h3>
+        <p>Gordon fue la víctima más injusta de la historia del concurso. Hizo mates que, en cualquier otro año, habrían sido el mejor de la historia. Y el que definió la noche —quizás el mate más absurdo jamás filmado— fue sobre Stuff, la mascota de los Orlando Magic. Gordon cogió el balón en el aire desde la cabeza de Stuff mientras este lo sostenía erguido, se lo pasó por debajo del cuerpo, entre las piernas, y lo metió. Primer intento. Puntuación perfecta. Y aun así, perdió.</p>
+        <ol class="judges" aria-label="Notas de los jueces"><li>10</li><li>10</li><li>10</li><li>10</li><li>10</li></ol>
+      </article>
+    </div>
+    <div class="verdict">
+      <blockquote class="v-quote"><p>🏆 «Gordon metió el mate del siglo. LaVine ganó el concurso. La historia les da el empate — y razón a los dos.»</p></blockquote>
+      <div class="v-box">
+        <h3>▶ Veredicto: mejor concurso de la historia</h3>
+        <ul>
+          <li>Dos finalistas de nivel histórico simultáneo</li>
+          <li>Todos los mates entrados al primer intento</li>
+          <li>Ningún mate por debajo de 47 puntos</li>
+          <li>Gordon: el mate de la mascota — imposible convertido en perfecto</li>
+          <li>LaVine: ganador oficial, leyenda igualmente</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DESCANSO · NBA LIVE EN LA PLAY ═══════════════════════════════════ -->
+  <section class="qtr half" id="nbalive" data-q="DES" aria-labelledby="t-live">
+    <header class="q-head"><p class="q-n">Descanso</p><h2 id="t-live">NBA Live en la Play</h2><p class="q-k">🎮 Píxeles y madrugadas</p></header>
+    <div class="ps2">
+      <div class="ps2-scr">
+        <p class="ps2-t">Selección de jugadores</p>
+        <ol class="taps" aria-label="Multitap: cinco mandos">
+          <li class="on">P1</li><li class="on">P2</li><li class="on">P3</li><li class="on">P4</li><li class="on">P5</li>
+        </ol>
+        <p>Antes de seguir la NBA en serio, la jugábamos. NBA Live 2005, después el 2006 en PlayStation2 —allá por 2005, con los colegas, quemando tardes enteras y alguna madrugada que otra. Y no era lo único que se quemaba como buenos hijos del humo que éramos! El juego tenía muchísima calidad para la época que era, y si pillábamos multitap, con 4 y 5 jugadores incluso a la vez, aquello era vicio máximo. Sí, incluso llegábamos a hacernos Drafts y cada uno tenía su equipo hecho a gusto y antojo! qué buena época! baloncesto!</p>
+        <p class="boom">BOOOOOM en tu cara, vaya mate!</p>
+        <p class="ps2-start">Pulsa Start</p>
+      </div>
+      <div class="ps2-side">
+        <figure class="ps2-img"><img class="px" data-pw="220" src="assets/img/nbalive.jpg" alt="NBA Live en la Play" loading="lazy" width="440" height="248"></figure>
+        <div class="memo">
+          <p class="memo-t">🎮 NBA Live en PS · ~2005</p>
+          <p>«Hasta quemarlo con los colegas. Playoffs caseros, apuestas de orgullo y la puerta de entrada al basket real.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3º CUARTO · ALL-STAR NIGHTS ══════════════════════════════════════ -->
+  <section class="qtr" id="allstar" data-q="3º" aria-labelledby="t-allstar">
+    <header class="q-head"><p class="q-n">3º cuarto</p><h2 id="t-allstar">All-Star Nights: birras, trocolos y madrugadas</h2><p class="q-k">🌙 Tradición sagrada, historia viva</p></header>
+    <div class="night">
+      <div class="night-clock" aria-hidden="true">
+        <p class="nc-k">Hora española</p>
+        <p class="nc-t" id="night-t">00:30</p>
+        <p class="nc-b">Birras del protocolo: <b id="beers">0</b></p>
+      </div>
+      <div class="paper">
+        <p>Durante años, el All-Star fue una tradición sagrada. No veías el partido solo y en tu casa —te reunías. Siempre los mismos: los colegas de toda la vida, el salón de alguien, el campo de alguien, comida para gordos y las birras del protocolo. El partido empezaba pasada la medianoche, hora española, y ahí estábamos, luchando contra el sueño hasta las 3 o las 4 de la madrugada viendo el mejor espectáculo de baloncesto del año.</p>
+        <p>El All-Star de la NBA es otra cosa. No es un partido normal ni pretende serlo. Es teatro, talento puro sin defensas, mates imposibles, triples desde el logo y jugadores que se divierten de verdad en la pista. Combinado con buena compañía y hora de madrugada, se convierte en una experiencia que tiene mucho de ritual.</p>
+        <p>Esas noches son de las que uno recuerda. El basket como excusa perfecta para juntarse, reírse y perder el sueño sin arrepentirse. Más de 5 años seguidos quedando para ver el All-Star, qué locura de noche Daimiel! por qué todos los jugones sonríen igual!</p>
+      </div>
+      <div class="night-side">
+        <figure class="night-img"><img class="px" data-pw="220" src="assets/img/allstars2006.jpg" alt="All-Star 2006" loading="lazy" width="440" height="248"></figure>
+        <div class="memo blue">
+          <p class="memo-t">🌙 All-Star Nights · Tradición anual</p>
+          <p>«Madrugadas, colegas, birras y basket puro. El ritual que nunca falla desde hace 20 años.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4º CUARTO · EL FANTASY ═══════════════════════════════════════════ -->
+  <section class="qtr" id="fantasy" data-q="4º" aria-labelledby="t-fantasy">
+    <header class="q-head"><p class="q-n">4º cuarto</p><h2 id="t-fantasy">El Fantasy: 14 años sin ganar el anillo</h2><p class="q-k">🏆 14 años de sufrimiento, la intrascendencia</p></header>
+    <div class="versus" aria-hidden="true">
+      <p class="vs-a">Karlete <b>0</b></p><p class="vs-x">VS</p><p class="vs-b"><b>∞</b> Babylon</p>
+    </div>
+    <div class="q-grid">
+      <div class="paper">
+        <p>Catorce años. El mismo grupo de amigos, siempre los mismos, cada temporada poniendo dinero sobre la mesa para que el ganador se lleve el premio gordo —el Anillo del Fantasy, trofeo moral y económico de incalculable valor emocional.</p>
+        <p>Catorce años de draft estratégico, de estudiar lesiones, de hacer trades que parecen geniales y acaban siendo un desastre, algunos INFAMES, de rezar porque tu base favorito no se tuerza un tobillo en el último cuarto de un partido sin importancia.</p>
+        <p>No es que no lo intente. Es que hay una fuerza cósmica, un karma específico del fantasy basket, y mi nemesis total, BABYLON, que conspira activamente contra mí. Cada año tengo mi teoría de por qué este va a ser el año. Cada año, el universo me responde con una lesión en el primer mes, un trade que se cae y un rival que puntúa 200 en una semana. Pero ahí sigo. Porque el fantasy no es solo ganar —es el <b>GRUPO, GALLINERO FANTASY</b>, los mensajes a deshoras, los insultos cariñosos cuando alguien ficha a tu jugador antes que tú, y la esperanza renovada cada octubre de que este año, por fin, sea diferente.</p>
+      </div>
+      <aside class="q-side">
+        <figure class="fan-img"><img class="px" data-pw="220" src="assets/img/fantasyhoops.jpg" alt="Fantasy Hoops" loading="lazy" width="440" height="248"></figure>
+        <div class="trade">
+          <p class="trade-h">Máquina de trades</p>
+          <p class="trade-q" id="trade-q">Ofrezco: mi mejor jugador. Pido: un anillo.</p>
+          <button type="button" class="fk-btn" id="trade-btn">Proponer trade</button>
+          <p class="trade-r" id="trade-r" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+    <div class="fan-card">
+      <p class="fan-badge">💀 Sin anillo desde 2011</p>
+      <h3>🏆 Fantasy NBA — Liga privada · Estadísticas vitales</h3>
+      <table class="fan-table">
+        <tbody>
+          <tr><th scope="row">Temporadas jugadas</th><td>14</td></tr>
+          <tr class="hl"><th scope="row">Anillos del Fantasy conseguidos</th><td>0 ← YO</td></tr>
+          <tr><th scope="row">Probabilidad de ganar este año</th><td>estadísticamente posible</td></tr>
+          <tr><th scope="row">Lesiones clave sufridas</th><td>demasiadas para contarlas</td></tr>
+          <tr><th scope="row">Mejor trade del año</th><td>siempre el que hace otro</td></tr>
+          <tr><th scope="row">Peor draft recordado</th><td>todos los míos</td></tr>
+          <tr class="hl"><th scope="row">Estado actual</th><td>OPTIMISMO RENOVADO (mentira)</td></tr>
+        </tbody>
+      </table>
+      <p class="fan-bar"><span>Progreso hacia el Anillo del Fantasy</span><b>3 % — Eterno candidato</b><i style="--v:3%"></i></p>
+    </div>
+  </section>
+
+  <!-- ═══ PRÓRROGA · LA NBA HOY ════════════════════════════════════════════ -->
+  <section class="qtr" id="hoy" data-q="PR" aria-labelledby="t-hoy">
+    <header class="q-head"><p class="q-n">Prórroga</p><h2 id="t-hoy">La NBA hoy</h2><p class="q-k">📅 Temporada 2025-26</p></header>
+    <div class="paper">
+      <p>La NBA de 2025 es la liga más global, más mediática y más competitiva de su historia. LeBron sigue desafiando el tiempo, las nuevas generaciones de Luka Dončić, Shai Gilgeous-Alexander, Victor Wembanyama y Jayson Tatum pelean por el trono, y el deporte del baloncesto profesional nunca ha tenido más ojos del mundo puestos encima.</p>
+      <p>Yo sigo aquí. Con mi canal, con el fantasy, con el All-Star como tradición sagrada y con la certeza de que, tarde o temprano, el anillo llegará.</p>
+    </div>
+    <div class="album">
+      <p class="album-h">Mi álbum de cromos <span>· nunca completé ninguno</span></p>
+      <ul class="cards">
+        <li><button type="button" class="card" data-c="wemby"><span class="c-front"><canvas class="c-art" width="12" height="14" aria-hidden="true"></canvas><b>WEMBY</b><small>La nueva era — Victor Wembanyama</small></span></button></li>
+        <li><button type="button" class="card" data-c="luka"><span class="c-front"><canvas class="c-art" width="12" height="14" aria-hidden="true"></canvas><b>LUKA</b><small>El heredero europeo — Dončić</small></span></button></li>
+        <li><button type="button" class="card" data-c="sga"><span class="c-front"><canvas class="c-art" width="12" height="14" aria-hidden="true"></canvas><b>SGA</b><small>El más completo — Gilgeous-Alexander</small></span></button></li>
+        <li><button type="button" class="card empty" data-c="none1"><span class="c-front"><b>¿?</b><small>Me falta</small></span></button></li>
+        <li><button type="button" class="card empty" data-c="none2"><span class="c-front"><b>¿?</b><small>Me falta</small></span></button></li>
+        <li><button type="button" class="card empty" data-c="none3"><span class="c-front"><b>¿?</b><small>Repe</small></span></button></li>
       </ul>
     </div>
-  </nav>
-
-  <!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-  <header class="page-header-nba">
-    <div class="container">
-      <div class="nba-hero-text">
-        <p class="page-header-pre">🏀 DESDE EL AÑO 2000</p>
-        <h1 class="page-header-title">🏀 NBA</h1>
-        <p class="page-header-sub">"De Kobe a LeBron — 25 años viendo el mejor baloncesto del mundo"</p>
-      </div>
-      <div class="nba-hero-visual">
-        <img src="assets/img/nba_pixels.png" alt="NBA Pixel Art" class="nba-hero-img">
-      </div>
+    <div class="final" id="final">
+      <p class="fn-k">Final del partido</p>
+      <p class="fn-score"><span>Karlete <b id="fn-home">0</b></span> <span>–</span> <span><b id="fn-away">1</b> Babylon</span></p>
+      <p class="fn-say" id="fn-say">Babylon gana por uno. Como cada año.</p>
+      <p class="fn-btns"><a class="fk-btn" href="gaming.html">🕹 Ver gaming</a> <a class="fk-btn" href="esports.html">🏆 Ver esports</a> <a class="fk-btn fk-btn--ghost" href="./" data-back>🏠 Volver al cuarto</a></p>
     </div>
-  </header>
+  </section>
 
-  <main>
+</main>
 
-    <!-- ─── Stats overview ──────────────────────────────────────────────── -->
-    <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-      <div class="container">
-        <div class="stats-row">
-          <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">2000</span>
-            <span class="stat-label">Mi primer año NBA</span>
-          </div>
-          <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">KOBE</span>
-            <span class="stat-label">Mi estrella de referencia</span>
-          </div>
-          <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-primary);text-shadow:var(--glow-green);">14</span>
-            <span class="stat-label">Años de Fantasy con los colegas</span>
-          </div>
-          <div class="stat-box reveal">
-            <span class="stat-value" style="color:#ff4444;">0</span>
-            <span class="stat-label">Anillos del Fantasy ganados 😭</span>
-          </div>
-          <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">2016</span>
-            <span class="stat-label">Mejor Slam Dunk Contest ever</span>
-          </div>
-        </div>
-      </div>
-    </section>
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>El manual de rol</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Quiz retro</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+    <li><a class="fk-inv" href="universo.html" data-spot="12"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Universo</span>La ventana</span></a></li>
+  </ul>
+</nav>
 
-    <hr class="pixel-divider" style="margin: var(--sp-7) var(--sp-5) 0;" />
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
+      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+    </p>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
+  </div>
+</footer>
 
-    <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 2 — CÓMO ME ENAMORÉ DE LA NBA
-  ════════════════════════════════════════════════════════════════════════ -->
-    <section class="section" id="origen" style="padding-top: var(--sp-7);">
-      <div class="container">
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
 
-        <div class="section-label">🏀 EL AÑO CERO</div>
-        <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">CÓMO ME ENAMORÉ DE LA
-          NBA</h2>
-
-        <div class="lore-box reveal">
-          <p>
-            El año 2000 fue mi año cero. Siempre me gustó el baloncesto, y no solo verlo, también
-            practicarlo. Socio del Cáceres que vivió el ascenso a la ACB, que vivió partidos en
-            la CALDERA ASESINA, que era el pabellón del CÁCERES en ACB, donde se duplicaba cada
-            partido la capacidad real de la cantidad de gente que ibamos a animar.
-            Luego encima basket en vena desde el colegio, la universidad y luego ya de veterano
-            jugando y yendo a jugar en pueblos de la extremadura profunda.
-
-            Me picaron a tope con la NBA todos los compis del instituto porque eran todos unos fiebres,
-            nuestra época fue la de Iverson, Kobe, chocolate blanco, Steeeeeevi (nash) y todo ese elenco
-            maravilloso de la primera década del 2000.
-          </p>
-          <p>
-            Mi camiseta original con el 8 de Kobe, aún la conservo que ya es decir, alguna más ahí todavía
-            aunque a veces las pillamos de los chinos claro está, jajajja
-
-            Algún que otro cromo cayó, pero nunca completé ninguna de las colecciones míticas que había entonces,
-            pero conozco a alguno que aún los conserva bien!
-
-            Luego ya tuve una época un poco de despegue y me volví a enganchar con la llegada de PAU GASOL a los Lakers,
-            que fue un poco el empujon definitivo para que me volviera a enganchar
-            a la NBA después de una época de bajón en la que no veía nada, y luego ya con la llegada de LeBron y la era
-            moderna pues ya no he podido despegarme ni un segundo de esto.
-
-            Y desde la era de los inventores del baloncesto, que es como yo llamo a la época de los guarriors, disfruté
-            en 2016 del mejor anillo de la historia remontando un 3-1 a los mejores de la historia,
-            y luego ya con la llegada de LeBron a lakers ... hasta nuestros dias!
-
-            Bendita NBA!
-          </p>
-        </div>
-
-        <div class="quote-card pink reveal">
-          <p>💜 "La mentalidad Mamba no es solo baloncesto. Es negarse a aceptar que el límite existe."</p>
-          <span class="quote-attribution">— Kobe Bryant</span>
-        </div>
-
-      </div>
-    </section>
-
-    <hr class="pixel-divider" style="margin: var(--sp-7) var(--sp-5) 0;" />
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 2 — EL MEJOR SLAM DUNK CONTEST: 2016
-  ════════════════════════════════════════════════════════════════════════ -->
-    <section class="section" id="dunk" style="padding-top: var(--sp-7);">
-      <div class="container">
-
-        <div class="section-label">🔥 ROBO HISTORICO EN DIRECTO</div>
-        <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">EL MEJOR SLAM DUNK
-          CONTEST DE LA HISTORIA</h2>
-
-        <div class="dunk-event reveal">
-          <div class="dunk-event-badge">ALL-STAR 2016 · TORONTO</div>
-          <span class="dunk-event-title">LAVINE VS GORDON — TORONTO 2016</span>
-          <p>
-            Hay eventos que se viven en directo y te das cuenta, mientras ocurren, de que
-            estás viendo historia. El Concurso de Mates del All-Star 2016 en Toronto fue uno
-            de esos momentos. Zach LaVine contra Aaron Gordon. Dos noches encadenadas de
-            locura aérea que redefinieron lo que un cuerpo humano puede hacer con un balón
-            de baloncesto y una canasta.
-          </p>
-
-          <div class="dunk-grid">
-
-            <div class="dunk-contender" style="--contender-color: var(--accent-tertiary);">
-              <span class="dunk-contender-name">⚡ ZACH LAVINE — EL GANADOR</span>
-              <p>
-                LaVine llegó como favorito y entendió perfectamente su papel. Cada mate,
-                un experimento de geometría imposible. Entre el vuelo y el aro parecía
-                que el tiempo se pausaba. Entró todos sus mates en el primer intento —sin
-                repeticiones, sin fallos, sin margen de error. Ganó el concurso con una
-                frialdad que asustaba. Un punto de referencia absoluto para cualquier
-                concurso futuro.
-              </p>
-            </div>
-            <img loading="lazy" src="assets/img/lavine.gif" alt="Zach LaVine dunk" class="dunk-gif">
-
-            <div class="dunk-contender" style="--contender-color: var(--accent-secondary);">
-              <span class="dunk-contender-name">💜 AARON GORDON — LA VÍCTIMA MÁS INJUSTA</span>
-              <p>
-                Gordon fue la víctima más injusta de la historia del concurso. Hizo mates
-                que, en cualquier otro año, habrían sido el mejor de la historia. Y el que
-                definió la noche —quizás el mate más absurdo jamás filmado— fue sobre Stuff,
-                la mascota de los Orlando Magic. Gordon cogió el balón en el aire desde la
-                cabeza de Stuff mientras este lo sostenía erguido, se lo pasó por debajo
-                del cuerpo, entre las piernas, y lo metió. Primer intento. Puntuación
-                perfecta. Y aun así, perdió.
-              </p>
-            </div>
-            <img loading="lazy" src="assets/img/gordon_dunk1.gif" alt="Aaron Gordon dunk 1" class="dunk-gif">
-
-          </div>
-
-          <div class="quote-card reveal" style="margin-top: var(--sp-5);">
-            <p>🏆 "Gordon metió el mate del siglo. LaVine ganó el concurso. La historia les da el empate — y razón a los
-              dos."</p>
-          </div>
-
-          <div class="dunk-verdict">
-            <span class="dunk-verdict-title">▶ VEREDICTO: MEJOR CONCURSO DE LA HISTORIA</span>
-            <ul>
-              <li>↳ Dos finalistas de nivel histórico simultáneo</li>
-              <li>↳ Todos los mates entrados al primer intento</li>
-              <li>↳ Ningún mate por debajo de 47 puntos</li>
-              <li>↳ Gordon: el mate de la mascota — imposible convertido en perfecto</li>
-              <li>↳ LaVine: ganador oficial, leyenda igualmente</li>
-            </ul>
-          </div>
-          <img loading="lazy" src="assets/img/gordon_dunk2.gif" alt="Aaron Gordon dunk 2" class="dunk-gif">
-
-        </div>
-
-      </div>
-    </section>
-
-    <hr class="pixel-divider" style="margin: var(--sp-7) var(--sp-5) 0;" />
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 3 — NBA LIVE Y 2K EN LA PLAY
-  ════════════════════════════════════════════════════════════════════════ -->
-    <section class="section" id="nbalive" style="padding-top: var(--sp-7);">
-      <div class="container">
-
-        <div class="section-label blue">🎮 PIXELES Y MADRUGADAS</div>
-        <h2 class="section-title" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">NBA LIVE EN LA PLAY
-        </h2>
-
-        <div class="lore-box reveal">
-          <p>
-            Antes de seguir la NBA en serio, la jugábamos. NBA Live 2005, después el 2006 en PlayStation2 —allá por
-            2005, con los colegas, quemando tardes enteras y alguna madrugada que otra. Y no era lo único que se quemaba
-            como buenos hijos del humo que éramos!
-
-            El juego tenía muchísima calidad para la época que era, y si pillábamos multitap, con 4 y 5 jugadores
-            incluso a la
-            vez, aquello era vicio máximo. Sí, incluso llegábamos a hacernos Drafts y cada uno tenia su equipo hecho a
-            gusto y
-            antojo! qué buena época! baloncesto!
-
-            BOOOOOM en tu cara, vaya mate!
-          </p>
-        </div>
-        <div class="section-media-row">
-          <img loading="lazy" src="assets/img/nbalive.jpg" alt="NBA Live en la Play" class="section-img-nba">
-
-          <div style="max-width: 360px; margin-top: var(--sp-5);">
-            <div class="memory-card reveal" style="--memory-color: var(--accent-warn);">
-              <span class="memory-card-title">🎮 NBA LIVE EN PS · ~2005</span>
-              <p>"Hasta quemarlo con los colegas. Playoffs caseros, apuestas de orgullo y la puerta de entrada al basket
-                real."</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <hr class="pixel-divider" style="margin: var(--sp-7) var(--sp-5) 0;" />
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 6 — ALL-STAR NIGHTS
-  ════════════════════════════════════════════════════════════════════════ -->
-    <section class="section" id="allstar" style="padding-top: var(--sp-7);">
-      <div class="container">
-
-        <div class="section-label">🌙 TRADICIÓN SAGRADA, HISTORIA VIVA</div>
-        <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">ALL-STAR NIGHTS:
-          BIRRAS, TROCOLOS Y MADRUGADAS</h2>
-
-        <div class="lore-box reveal">
-          <p>
-            Durante años, el All-Star fue una tradición sagrada. No veías el partido solo y
-            en tu casa —te reunías. Siempre los mismos: los colegas de toda la vida, el salón
-            de alguien, el campo de alguien, comida para gordos y las birras del protocolo. El partido empezaba pasada
-            la medianoche, hora española, y ahí estábamos, luchando contra el sueño hasta
-            las 3 o las 4 de la madrugada viendo el mejor espectáculo de baloncesto del año.
-          </p>
-          <p>
-            El All-Star de la NBA es otra cosa. No es un partido normal ni pretende serlo.
-            Es teatro, talento puro sin defensas, mates imposibles, triples desde el logo
-            y jugadores que se divierten de verdad en la pista. Combinado con buena compañía
-            y hora de madrugada, se convierte en una experiencia que tiene mucho de ritual.
-          </p>
-          <p>
-            Esas noches son de las que uno recuerda. El basket como excusa perfecta para
-            juntarse, reírse y perder el sueño sin arrepentirse. Más de 5 años seguidos quedando para ver el All-Star,
-            qué locura de noche Daimiel! por qué todos los jugones sonríen igual!
-          </p>
-        </div>
-        <div class="section-media-row">
-          <img loading="lazy" src="assets/img/allstars2006.jpg" alt="All-Star 2006" class="section-img-nba">
-
-          <div style="max-width: 400px; margin-top: var(--sp-5);">
-            <div class="memory-card reveal" style="--memory-color: var(--accent-tertiary);">
-              <span class="memory-card-title">🌙 ALL-STAR NIGHTS · TRADICIÓN ANUAL</span>
-              <p>"Madrugadas, colegas, birras y basket puro. El ritual que nunca falla desde hace 20 años."</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <hr class="pixel-divider" style="margin: var(--sp-7) var(--sp-5) 0;" />
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 8 — EL FANTASY
-  ════════════════════════════════════════════════════════════════════════ -->
-    <section class="section" id="fantasy" style="padding-top: var(--sp-7);">
-      <div class="container">
-
-        <div class="section-label">🏆 14 AÑOS DE SUFRIMIENTO, LA INTRASCENDENCIA</div>
-        <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">EL FANTASY: 14 AÑOS SIN
-          GANAR EL ANILLO</h2>
-
-        <div class="lore-box reveal">
-          <p>
-            Catorce años. El mismo grupo de amigos, siempre los mismos, cada temporada
-            poniendo dinero sobre la mesa para que el ganador se lleve el premio gordo —el
-            Anillo del Fantasy, trofeo moral y económico de incalculable valor emocional.
-          </p>
-          <p>
-            Catorce años de draft estratégico, de estudiar lesiones,
-            de hacer trades que parecen geniales y acaban siendo un desastre, algunos INFAMES,
-            de rezar porque tu base favorito no se tuerza un tobillo en el último cuarto de un partido
-            sin importancia.
-          </p>
-          <p>
-            No es que no lo intente. Es que hay una fuerza cósmica, un karma específico del
-            fantasy basket, y mi nemesis total, BABYLON, que conspira activamente contra mí.
-            Cada año tengo mi teoría de por qué este va a ser el año. Cada año, el universo me responde con una lesión
-            en el primer mes, un trade que se cae y un rival que puntúa 200 en una semana.
-            Pero ahí sigo. Porque el fantasy no es solo ganar —es el <b>GRUPO, GALLINERO FANTASY</b>, los mensajes
-            a deshoras, los insultos cariñosos cuando alguien ficha a tu jugador antes que
-            tú, y la esperanza renovada cada octubre de que este año, por fin, sea diferente.
-          </p>
-        </div>
-        <img loading="lazy" src="assets/img/fantasyhoops.jpg" alt="Fantasy Hoops" class="section-img-nba"
-          style="width: 800px; max-width: 100%; height: auto; display: block;">
-
-
-        <div class="fantasy-card reveal">
-          <div class="fantasy-card-badge">💀 SIN ANILLO DESDE 2011</div>
-          <span class="fantasy-card-title">🏆 FANTASY NBA — LIGA PRIVADA · ESTADÍSTICAS VITALES</span>
-          <table class="fantasy-table">
-            <tr>
-              <td>Temporadas jugadas</td>
-              <td>14</td>
-            </tr>
-            <tr class="highlight">
-              <td>Anillos del Fantasy conseguidos</td>
-              <td>0 &nbsp;← YO</td>
-            </tr>
-            <tr>
-              <td>Probabilidad de ganar este año</td>
-              <td>estadísticamente posible</td>
-            </tr>
-            <tr>
-              <td>Lesiones clave sufridas</td>
-              <td>demasiadas para contarlas</td>
-            </tr>
-            <tr>
-              <td>Mejor trade del año</td>
-              <td>siempre el que hace otro</td>
-            </tr>
-            <tr>
-              <td>Peor draft recordado</td>
-              <td>todos los míos</td>
-            </tr>
-            <tr class="highlight">
-              <td>Estado actual</td>
-              <td>OPTIMISMO RENOVADO (mentira)</td>
-            </tr>
-          </table>
-
-          <div class="fantasy-bar-label">
-            <span>Progreso hacia el Anillo del Fantasy</span>
-            <span style="color:var(--accent-secondary);">3% — Eterno candidato</span>
-          </div>
-          <div class="bar-container">
-            <div class="bar-track">
-              <div class="bar-fill pink" data-fill="3" style="width:0%"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <hr class="pixel-divider" style="margin: var(--sp-7) var(--sp-5) 0;" />
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 9 — LA NBA HOY: 2025-26
-  ════════════════════════════════════════════════════════════════════════ -->
-    <section class="section" id="hoy" style="padding-top: var(--sp-7); padding-bottom: var(--sp-7);">
-      <div class="container">
-
-        <div class="section-label blue">📅 TEMPORADA 2025-26</div>
-        <h2 class="section-title" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">LA NBA HOY</h2>
-
-        <div class="lore-box reveal">
-          <p>
-            La NBA de 2025 es la liga más global, más mediática y más competitiva de su historia.
-            LeBron sigue desafiando el tiempo, las nuevas generaciones de Luka Dončić,
-            Shai Gilgeous-Alexander, Victor Wembanyama y Jayson Tatum pelean por el trono,
-            y el deporte del baloncesto profesional nunca ha tenido más ojos del mundo
-            puestos encima.
-          </p>
-          <p>
-            Yo sigo aquí. Con mi canal, con el fantasy, con el All-Star como tradición sagrada
-            y con la certeza de que, tarde o temprano, el anillo llegará.
-          </p>
-        </div>
-
-        <div class="era-stats stagger" style="margin-top: var(--sp-6);">
-          <div class="era-stat-box reveal" style="--box-color: var(--accent-primary);">
-            <span class="era-stat-value">WEMBY</span>
-            <span class="era-stat-label">La nueva era — Victor Wembanyama</span>
-          </div>
-          <div class="era-stat-box reveal" style="--box-color: var(--accent-tertiary);">
-            <span class="era-stat-value">LUKA</span>
-            <span class="era-stat-label">El heredero europeo — Dončić</span>
-          </div>
-          <div class="era-stat-box reveal" style="--box-color: var(--accent-warn);">
-            <span class="era-stat-value">SGA</span>
-            <span class="era-stat-label">El más completo — Gilgeous-Alexander</span>
-          </div>
-        </div>
-
-        <div style="margin-top: var(--sp-6); display:flex; flex-wrap:wrap; gap:var(--sp-3);">
-          <a href="gaming.html" class="btn btn-gold btn-small">🕹 VER GAMING</a>
-          <a href="esports.html" class="btn btn-blue btn-small">🏆 VER ESPORTS</a>
-          <a href="./" class="btn btn-small">🏠 INICIO</a>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-  <footer class="site-footer">
-    <div class="container">
-      <ul class="footer-links">
-        <li><a href="./">Inicio</a></li>
-        <li><a href="gamedev.html">GameDev</a></li>
-        <li><a href="gaming.html">Gaming</a></li>
-        <li><a href="esports.html">Esports</a></li>
-        <li><a href="got.html">GoT</a></li>
-        <li><a href="warhammer.html">Warhammer</a></li>
-        <li><a href="magic.html">MtG</a></li>
-        <li><a href="rol.html">Rol</a></li>
-        <li><a href="social.html">Social</a></li>
-        <li><a href="nba.html">NBA</a></li>
-        <li><a href="java.html">Java</a></li>
-      </ul>
-      <p>⚔ FREAKONIA — KARLETE</p>
-      <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-      <p style="color:#333;">◄ INSERT COIN ►</p>
-
-      <p class="footer-contact">
-        FREAKONIA · VALENCIA (46110) ·
-        <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-      </p>
-      <p class="footer-contact">
-        <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
-        <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
-        <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-        <a href="privacidad.html">Privacidad y cookies</a>
-      </p>
-
-      <div class="footer-legal">
-        <div class="pixel-divider"></div>
-        <p class="footer-copyright">
-          © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-        </p>
-        <p class="footer-trademark">
-          FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-          ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-          ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-          UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-          CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-        </p>
-        <p class="footer-notice">
-          ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-          FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-          NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
+<script src="js/fk2/page.js"></script>
+<script src="js/nba-court.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
-
 </html>

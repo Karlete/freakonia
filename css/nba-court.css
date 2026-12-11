@@ -1,0 +1,256 @@
+/* ════════════════════════════════════════════════════════════════════
+   Freakonia 2.0 · NBA = «LA PISTA»
+   El póster del balón del cuarto, por dentro: el fondo es el parqué,
+   arriba el marcador del pabellón (Karlete contra Babylon), y cada parte
+   es un cuarto del partido. El texto nunca va sobre el parqué: va en papel
+   (--panel) o en pantallas (--screen + --ttx-*).
+   Requiere css/fk2/tokens.css + components.css (ahí está el .hud). Solo var(--…).
+   ════════════════════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body);
+  background-color: var(--court-wood);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 46px, var(--court-wood-lo) 46px 48px),
+    repeating-linear-gradient(0deg, transparent 0 190px, var(--court-wood-lo) 190px 192px),
+    repeating-linear-gradient(90deg, var(--court-wood-hi) 0 4px, transparent 4px 96px);
+}
+body[data-time="night"] { background-color: var(--court-wood-lo); }
+body[data-time="night"]::before {   /* de noche el pabellón tiene la luz baja */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--screen); opacity: .45;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--link); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+main { width: 1400px; max-width: 100%; margin: 0 auto; padding: 0 24px; }
+canvas.pxc { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+img.px { display: block; width: 100%; height: auto; }
+img.px[hidden] { display: none; }
+h2, h3 { font-weight: 400; }
+section { padding: var(--sp-6) 0; }
+.site-foot, .pocket { position: relative; }
+.pocket { width: 1400px; }
+.pocket .tape + .pocket-sub { background: var(--panel); padding: 4px 8px; display: inline-block; }
+
+/* Papel y pantallas */
+.paper { background: var(--panel); color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); padding: var(--sp-5); }
+.paper p { margin: 0 0 var(--sp-3); }
+.paper p:last-child { margin-bottom: 0; }
+.ft, .boxscore, .jumbo, .v-box, .ps2-scr, .night-clock, .trade, .final, .q-head, .versus {
+  background: var(--screen); color: var(--ttx-fg); border: 4px solid var(--tv-ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3);
+}
+
+/* ── El marcador del pabellón ── */
+.board { gap: var(--sp-3); }
+.sb-team, .sb-mid { display: flex; align-items: center; gap: 8px; }
+.sb-name { color: var(--ttx-fg); }
+.sb-pts { font-size: 26px; line-height: 1; padding: 2px 6px; background: var(--tv-ink); color: var(--ttx-r); min-width: 52px; text-align: center; letter-spacing: 2px; }
+.home .sb-pts { color: var(--ttx-y); }
+.sb-mid { padding: 0 var(--sp-3); border-left: 2px solid var(--ttx-b); border-right: 2px solid var(--ttx-b); }
+.sb-q { color: var(--ttx-c); }
+.sb-clock { font-size: 20px; color: var(--ttx-y); }
+.sb-shot { font-size: 16px; padding: 0 6px; background: var(--ttx-r); color: var(--screen); }
+.sb-pts.bump { animation: bump .4s steps(2); }
+@keyframes bump { 50% { background: var(--ttx-y); color: var(--screen); } }
+.board .hud-logo { margin-right: auto; }
+.sb-team.away { margin-right: var(--sp-3); }
+
+/* ── Salto inicial ── */
+.tipoff { display: grid; grid-template-columns: 1fr 440px; gap: var(--sp-6); align-items: start; padding-top: var(--sp-6); }
+.to-txt { background: var(--panel); border: 4px solid var(--ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); padding: var(--sp-5); }
+.to-pre { margin: 0; font-family: var(--font-title); font-size: 13px; text-transform: uppercase; color: var(--accent-ink); }
+.tipoff h1 { margin: var(--sp-2) 0 0; font-family: var(--font-title); font-weight: 400; font-size: 120px; line-height: .9; letter-spacing: 8px; color: var(--jersey); text-shadow: 6px 6px 0 var(--jersey-num), 10px 10px 0 var(--ink); }
+.to-sub { margin: var(--sp-4) 0; font-size: var(--fs-lead); }
+.boxscore { width: 100%; border-collapse: collapse; font-family: var(--font-title); text-transform: uppercase; font-size: 13px; }
+.boxscore caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 12px; color: var(--accent-ink); }
+.boxscore th, .boxscore td { padding: 8px 12px; border-bottom: 2px dotted var(--ttx-b); text-align: left; font-weight: 400; }
+.boxscore th { color: var(--ttx-c); }
+.boxscore td { color: var(--ttx-y); font-size: 18px; text-align: right; }
+.boxscore .bad td { color: var(--ttx-r); }
+
+/* Tiros libres */
+.ft { padding: var(--sp-4); }
+.ft-h { margin: 0 0 var(--sp-3); font-family: var(--font-title); font-size: 13px; text-transform: uppercase; color: var(--ttx-y); }
+.ft-screen { position: relative; border: 4px solid var(--tv-ink); }
+#hoop { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; image-rendering: pixelated; cursor: pointer; touch-action: none; }
+.ft-ui { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-title); text-transform: uppercase; color: var(--ttx-fg); text-shadow: 2px 2px 0 var(--screen); font-size: 13px; }
+.ft-ui .tl { position: absolute; left: 8px; top: 6px; }
+.ft-ui .tr { position: absolute; right: 8px; top: 6px; color: var(--ttx-y); }
+.ft-ui .mid { position: absolute; left: 0; right: 0; top: 26%; text-align: center; }
+.ft-ui .big { display: block; font-size: 26px; color: var(--ttx-y); text-shadow: 2px 2px 0 var(--ttx-r), 4px 4px 0 var(--screen); }
+.ft-ui .sm { display: block; margin-top: 6px; }
+.ft-ui .blink { display: block; margin-top: 10px; animation: fk-blink 1s steps(2) infinite; }
+.ft-ui .fire { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: var(--ttx-r); font-size: 18px; animation: fk-blink .4s steps(2) infinite; }
+.ft-meter { position: relative; height: 16px; margin-top: var(--sp-3); border: 2px solid var(--ttx-fg); background: var(--tv-ink); }
+.ft-meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(90deg, var(--ttx-g) 0 6px, transparent 6px 8px); }
+.ft-sweet { position: absolute; top: -4px; bottom: -4px; left: 75%; width: 17%; border: 2px solid var(--ttx-y); box-shadow: inset 6px 0 0 -4px var(--ttx-y); }
+.ft-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin: var(--sp-3) 0 0; font-size: var(--fs-small); color: var(--ttx-c); }
+.ft-ctrl b { color: var(--ttx-y); font-family: var(--font-title); font-weight: 400; }
+#ft-shoot { user-select: none; -webkit-user-select: none; touch-action: none; }
+
+/* ── Cabecera de cada cuarto (como el marcador) ── */
+.q-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-5); }
+.q-head p { margin: 0; }
+.q-n { font-family: var(--font-title); font-size: 13px; text-transform: uppercase; padding: 4px 10px; background: var(--note); color: var(--on-note); }
+.q-head h2 { margin: 0; font-family: var(--font-title); font-size: 28px; line-height: 1.15; text-transform: uppercase; color: var(--ttx-y); }
+.q-k { width: 100%; font-size: var(--fs-small); color: var(--ttx-c); }
+.q-grid { display: grid; grid-template-columns: 1fr 340px; gap: var(--sp-5); align-items: start; }
+.q-side { display: grid; gap: var(--sp-5); }
+
+/* El póster del cuarto y la camiseta del 8 */
+.poster { position: relative; margin: 0; padding: 10px 10px 4px; background: var(--panel); border: 2px solid var(--ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); }
+.poster::before, .poster::after { content: ""; position: absolute; top: -10px; width: 56px; height: 18px; background: var(--note); opacity: .9; }
+.poster::before { left: 16px; } .poster::after { right: 16px; }
+.poster figcaption { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; text-align: center; padding: 6px 0 2px; color: var(--ink-soft); }
+.jersey {
+  position: relative; margin: 0; padding: 64px 28px 28px; background: var(--jersey); color: var(--court-line); text-align: center;
+  clip-path: polygon(22% 0, 36% 0, 40% 8%, 60% 8%, 64% 0, 78% 0, 82% 18%, 100% 26%, 100% 100%, 0 100%, 0 26%, 18% 18%);
+  box-shadow: inset 0 -8px 0 var(--jersey-num);
+}
+.j-num { position: absolute; left: 0; right: 0; top: 18px; font-family: var(--font-title); font-size: 64px; line-height: 1; color: var(--jersey-num); text-shadow: 4px 4px 0 var(--ink); opacity: .35; }
+.jersey blockquote { position: relative; margin: 0; font-size: var(--fs-body); }
+.jersey blockquote p { margin: 0; }
+.jersey figcaption { margin-top: var(--sp-3); font-family: var(--font-title); font-size: 13px; text-transform: uppercase; color: var(--jersey-num); }
+
+/* ── 2º cuarto: el videomarcador y los jueces ── */
+.jumbo { padding: var(--sp-4); margin-bottom: var(--sp-5); }
+.jb-h { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-3); font-family: var(--font-title); font-size: 16px; text-transform: uppercase; color: var(--ttx-y); }
+.jb-rec { color: var(--ttx-r); font-size: 13px; animation: fk-blink 1.2s steps(2) infinite; }
+.jb-screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.jb-scr { margin: 0; position: relative; border: 4px solid var(--tv-ink); background: var(--tv-ink); }
+.jb-scr img.gif { display: block; width: 100%; height: auto; }
+.jb-scr.live img.gif { position: absolute; left: 0; top: 0; width: 100%; opacity: .01; pointer-events: none; }
+.jb-scr canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.jb-scr figcaption { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; background: var(--screen); color: var(--ttx-y); }
+.lead-p { margin-bottom: var(--sp-5); font-size: var(--fs-lead); }
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); margin-bottom: var(--sp-5); }
+.dunker { background: var(--panel); border: 4px solid var(--ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); padding: var(--sp-5); }
+.dunker.win { box-shadow: 6px 6px 0 var(--accent); }
+.dunker h3 { margin: 0 0 var(--sp-3); font-family: var(--font-title); font-size: 16px; line-height: 1.3; text-transform: uppercase; color: var(--accent-ink); }
+.dunker p { margin: 0 0 var(--sp-4); }
+.judges { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.judges li { width: 44px; height: 52px; display: grid; place-items: center; background: var(--court-line); color: var(--clip-ink); border: 2px solid var(--ink); font-family: var(--font-title); font-size: 20px; box-shadow: 0 4px 0 var(--ink); }
+.js .judges li { visibility: hidden; }
+.js .judges li.up { visibility: visible; animation: card-up .3s steps(3); }
+@keyframes card-up { from { transform: translateY(20px); } }
+.judges::after { content: attr(data-sum); align-self: center; margin-left: 8px; font-family: var(--font-title); font-size: 22px; color: var(--accent-ink); }
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-items: start; }
+.v-quote { margin: 0; padding: var(--sp-5); background: var(--note); color: var(--on-note); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); font-size: var(--fs-lead); }
+.v-quote p { margin: 0; }
+.v-box { padding: var(--sp-5); }
+.v-box h3 { margin: 0 0 var(--sp-3); font-family: var(--font-title); font-size: 14px; text-transform: uppercase; color: var(--ttx-y); }
+.v-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.v-box li::before { content: "↳ "; color: var(--ttx-g); }
+
+/* ── Descanso: la PS2 con multitap ── */
+.ps2 { display: grid; grid-template-columns: 1fr 340px; gap: var(--sp-5); align-items: start; }
+.ps2-scr { padding: var(--sp-5); background: var(--ps-bg); color: var(--ps-fg); }
+.ps2-scr p { margin: 0 0 var(--sp-3); }
+.ps2-t { font-family: var(--font-title); font-size: 14px; text-transform: uppercase; color: var(--ps-hi); }
+.taps { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: flex; gap: 8px; }
+.taps li { padding: 6px 10px; font-family: var(--font-title); font-size: 13px; background: var(--ps-panel); border: 2px solid var(--ps-line); color: var(--ps-soft); }
+.taps li.lit { background: var(--ps-hi); color: var(--ps-bg); border-color: var(--ps-hi); }
+.boom { font-family: var(--font-title); font-size: 24px; text-transform: uppercase; color: var(--ttx-r); text-shadow: 3px 3px 0 var(--screen); }
+.ps2-start { margin: 0 !important; font-family: var(--font-title); font-size: 14px; text-transform: uppercase; color: var(--ps-fg); animation: fk-blink 1s steps(2) infinite; }
+.ps2-side { display: grid; gap: var(--sp-5); }
+.ps2-img, .night-img, .fan-img { margin: 0; border: 4px solid var(--ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); }
+.memo { padding: var(--sp-4); background: var(--note); color: var(--on-note); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); }
+.memo.blue { background: var(--c-sky, var(--link)); }
+.memo p { margin: 0; }
+.memo-t { font-family: var(--font-title); font-size: 12px; text-transform: uppercase; margin-bottom: 6px !important; }
+
+/* ── 3º cuarto: la madrugada ── */
+.night { display: grid; grid-template-columns: 220px 1fr 300px; gap: var(--sp-5); align-items: start; }
+.night-clock { position: sticky; top: 100px; padding: var(--sp-4); text-align: center; }
+.night-clock p { margin: 0; }
+.nc-k { font-family: var(--font-title); font-size: 12px; text-transform: uppercase; color: var(--ttx-c); }
+.nc-t { font-family: var(--font-title); font-size: 44px; line-height: 1.1; color: var(--ttx-r); margin: 6px 0 !important; }
+.nc-b { font-size: var(--fs-small); color: var(--ttx-fg); }
+.nc-b b { font-family: var(--font-title); font-weight: 400; color: var(--ttx-y); }
+.night-side { display: grid; gap: var(--sp-5); }
+
+/* ── 4º cuarto: el Fantasy ── */
+.versus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); margin-bottom: var(--sp-5); font-family: var(--font-title); text-transform: uppercase; font-size: 22px; }
+.versus p { margin: 0; }
+.vs-a b { color: var(--ttx-r); font-weight: 400; font-size: 40px; }
+.vs-b { text-align: right; }
+.vs-b b { color: var(--ttx-g); font-weight: 400; font-size: 40px; }
+.vs-x { color: var(--ttx-y); font-size: 32px; }
+.trade { padding: var(--sp-4); }
+.trade p { margin: 0 0 var(--sp-3); }
+.trade-h { font-family: var(--font-title); font-size: 13px; text-transform: uppercase; color: var(--ttx-y); }
+.trade-q { font-size: var(--fs-small); color: var(--ttx-c); }
+.trade-r { min-height: 3em; margin: var(--sp-3) 0 0 !important; font-size: var(--fs-small); }
+.trade-r .no { font-family: var(--font-title); font-size: 14px; color: var(--ttx-r); display: block; }
+.fan-card { margin-top: var(--sp-5); background: var(--panel); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); padding: var(--sp-5); }
+.fan-badge { display: inline-block; margin: 0 0 var(--sp-3); padding: 4px 10px; background: var(--ink); color: var(--bg); font-family: var(--font-title); font-size: 12px; text-transform: uppercase; }
+.fan-card h3 { margin: 0 0 var(--sp-3); font-family: var(--font-title); font-size: 16px; text-transform: uppercase; }
+.fan-table { width: 100%; border-collapse: collapse; }
+.fan-table th, .fan-table td { padding: 6px 8px; border-bottom: 2px dotted var(--ink-soft); text-align: left; font-weight: 400; }
+.fan-table td { text-align: right; font-family: var(--font-title); font-size: 13px; text-transform: uppercase; }
+.fan-table .hl { background: var(--note); color: var(--on-note); }
+.fan-bar { display: grid; grid-template-columns: 1fr auto; gap: 4px; margin: var(--sp-4) 0 0; font-family: var(--font-title); font-size: 12px; text-transform: uppercase; }
+.fan-bar b { font-weight: 400; color: var(--accent-ink); }
+.fan-bar i { grid-column: 1 / -1; height: 16px; border: 2px solid var(--ink); background: linear-gradient(90deg, var(--accent) var(--v), transparent var(--v)); }
+
+/* ── Prórroga: el álbum de cromos y el final ── */
+.album { margin-top: var(--sp-5); padding: var(--sp-5); background: var(--panel); border: 4px solid var(--ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); }
+.album-h { margin: 0 0 var(--sp-4); font-family: var(--font-title); font-size: 16px; text-transform: uppercase; }
+.album-h span { color: var(--ink-soft); font-size: 12px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--sp-4); }
+.card { width: 100%; aspect-ratio: 3 / 4; padding: 8px; background: var(--court-line); color: var(--clip-ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-align: center; }
+.card:hover, .card:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent); outline: none; }
+.card .c-front { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; }
+.c-art { width: 100%; flex: 1; min-height: 0; image-rendering: pixelated; background: var(--court-paint); border: 2px solid var(--ink); object-fit: contain; }
+.card b { font-family: var(--font-title); font-weight: 400; font-size: 16px; }
+.card small { font-size: 13px; line-height: 1.15; }
+.card.empty { background: transparent; border-style: dashed; box-shadow: none; color: var(--ink-soft); justify-content: center; }
+.card.empty .c-front { justify-content: center; }
+.card.empty b { font-size: 32px; }
+.card.flip { animation: flip .3s steps(3); }
+@keyframes flip { 50% { transform: scaleX(.1); } }
+.card .c-back { font-size: 14px; }
+.final { margin-top: var(--sp-6); padding: var(--sp-5); text-align: center; }
+.final p { margin: 0; }
+.fn-k { font-family: var(--font-title); font-size: 14px; text-transform: uppercase; color: var(--ttx-c); }
+.fn-score { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--sp-4); margin: var(--sp-3) 0 !important; font-family: var(--font-title); font-size: 32px; text-transform: uppercase; color: var(--ttx-fg); }
+.fn-score b { font-weight: 400; color: var(--ttx-y); }
+.fn-say { color: var(--ttx-c); }
+.fn-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4) !important; }
+.final .fk-btn--ghost { color: var(--ttx-fg); box-shadow: inset 0 0 0 2px var(--ttx-fg); }
+.final.won .fn-score { animation: bump .5s steps(2) 3; }
+
+/* ── Anchos ── */
+@media (max-width: 1100px) {
+  .tipoff, .q-grid, .ps2, .verdict { grid-template-columns: 1fr; }
+  .ft { max-width: 560px; }
+  .night { grid-template-columns: 1fr; }
+  .night-clock { position: static; display: flex; gap: var(--sp-4); align-items: center; justify-content: center; }
+  .nc-t { font-size: 32px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .board .hud-logo { display: none; }
+}
+@media (max-width: 720px) {
+  main { padding: 0 10px; }
+  .board { padding: 6px 10px; gap: 6px; font-size: 11px; }
+  .board .lbl, .board .sb-name { display: none; }
+  .board .hud-btn { font-size: 11px; padding: 3px 6px; }
+  .sb-pts { font-size: 18px; min-width: 36px; }
+  .sb-clock { font-size: 14px; }
+  .sb-mid { padding: 0 6px; }
+  .tipoff h1 { font-size: 72px; letter-spacing: 4px; }
+  .paper, .to-txt, .dunker, .fan-card, .album { padding: var(--sp-4) var(--sp-3); }
+  .q-head h2 { font-size: 20px; }
+  .duel, .jb-screens { grid-template-columns: 1fr; }
+  .versus { font-size: 14px; gap: var(--sp-2); padding: var(--sp-3); }
+  .vs-a b, .vs-b b { font-size: 26px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .fn-score { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .judges li { visibility: visible; }
+}
