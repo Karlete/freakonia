@@ -16,9 +16,10 @@
 
 
   <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
   <link rel="stylesheet" href="css/gamedev.css" />
   <link rel="canonical" href="https://freakonia.com/gamedev.html">
 
@@ -68,92 +69,34 @@
 ]
 </script>
 </head>
-<body>
+<body data-time="day" data-spot="20" class="boot os">
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
+<!-- El navegador es el monitor del PC del cuarto: marco, piloto y líneas de barrido -->
+<div class="crt" aria-hidden="true"><span class="crt-brand">FREAKTRON 14"</span><span class="crt-led"></span></div>
 
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
+<!-- Arranque (una vez por sesión; ?boot=1 para verlo otra vez). Se salta con cualquier tecla o clic -->
+<div class="boot-screen" id="boot" aria-hidden="true" hidden><pre id="boot-text"></pre><p class="boot-skip">Pulsa cualquier tecla para saltar_</p></div>
 
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
+<div class="screen">
+<h1 class="sr-only">GameDev de Karlete: Fallen Valkyrie, su devlog y mis demos</h1>
 
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header-gamedev has-bg">
-  <div class="gd-header-bg" aria-hidden="true">
-    <img src="assets/img/gamedev/fondo_pixel_art.webp" alt="">
-    <img src="assets/img/gamedev/fondo_pixel_art2.webp" alt="">
-    <img src="assets/img/gamedev/fondo_pixel_art3.webp" alt="">
-    <img src="assets/img/gamedev/fondo_pixel_art4.webp" alt="">
-  </div>
-  <div class="container">
-    <p class="page-header-pre">// SAVE FILE · KARLETE — MODO CREADOR</p>
-    <h1 class="page-header-title">🎮 GAME DEV</h1>
-    <p class="page-header-sub">Programador Java de día, aprendiz de Unity de noche. Aquí va todo: mi juego, su diario de desarrollo y lo que he publicado.</p>
-    <ul class="gd-jump" aria-label="Secciones de la página">
-      <li><a href="#fallen-valkyrie">⚔ FALLEN VALKYRIE</a></li>
-      <li><a href="#devlog">💾 DEVLOG</a></li>
-      <li><a href="#published">🕹 DEMOS PUBLICADAS</a></li>
-      <li><a href="#origin">📖 MI HISTORIA</a></li>
-    </ul>
-  </div>
-</header>
+<div class="desktop">
+  <nav class="icons" aria-label="Escritorio del PC">
+    <a class="icon" href="#fallen-valkyrie" data-open="fallen-valkyrie"><canvas class="ico" data-icon="exe" width="12" height="12" aria-hidden="true"></canvas><span>FALLEN_<wbr>VALKYRIE.EXE</span></a>
+    <a class="icon" href="#devlog" data-open="devlog"><canvas class="ico" data-icon="save" width="12" height="12" aria-hidden="true"></canvas><span>DEVLOG</span></a>
+    <a class="icon" href="#published" data-open="published"><canvas class="ico" data-icon="cart" width="12" height="12" aria-hidden="true"></canvas><span>JUEGOS</span></a>
+    <a class="icon" href="#origin" data-open="origin"><canvas class="ico" data-icon="txt" width="12" height="12" aria-hidden="true"></canvas><span>MI_HISTORIA<wbr>.TXT</span></a>
+    <a class="icon" href="#redes" data-open="origin"><canvas class="ico" data-icon="globe" width="12" height="12" aria-hidden="true"></canvas><span>REDES.LNK</span></a>
+    <button class="icon" type="button" data-say="folder"><canvas class="ico" data-icon="folder" width="12" height="12" aria-hidden="true"></canvas><span>Nueva carpeta (400)</span></button>
+    <button class="icon" type="button" data-say="bin"><canvas class="ico" data-icon="bin" width="12" height="12" aria-hidden="true"></canvas><span>Papelera</span></button>
+    <a class="icon" href="./" data-back><canvas class="ico" data-icon="home" width="12" height="12" aria-hidden="true"></canvas><span>Volver al cuarto</span></a>
+  </nav>
 
-<main>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 1 — PARTIDA EN CURSO: FALLEN VALKYRIE
-       Al publicar un devlog nuevo, actualizar aquí la fecha de .fv-save-time
-       y, si cambia el estado, el registro de hitos (.quest-track).
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="fallen-valkyrie">
-    <div class="container">
-
-      <p class="gd-kicker">▶ PARTIDA EN CURSO</p>
-      <h2 class="gd-title pink">FALLEN VALKYRIE</h2>
-
+  <main class="windows">
+  <section class="win" id="fallen-valkyrie" aria-labelledby="t-fallen-valkyrie">
+    <header class="win-bar"><canvas class="ico" data-icon="exe" width="12" height="12" aria-hidden="true"></canvas><h2 class="win-title" id="t-fallen-valkyrie">FALLEN_VALKYRIE.EXE <span class="sr-only">— Fallen Valkyrie, mi partida en curso</span></h2><span class="win-btns"><button type="button" data-act="min" aria-label="Minimizar">_</button><button type="button" data-act="max" aria-label="Maximizar">□</button><button type="button" data-act="close" aria-label="Cerrar">✕</button></span></header>
+    <div class="win-menu" aria-hidden="true"><button type="button" tabindex="-1" data-menu="archivo"><u>A</u>rchivo</button><button type="button" tabindex="-1" data-menu="editar"><u>E</u>ditar</button><button type="button" tabindex="-1" data-menu="ver"><u>V</u>er</button><button type="button" tabindex="-1" data-menu="ayuda">Ay<u>u</u>da</button></div>
+    <div class="win-body">
       <div class="fv-save reveal">
         <div class="fv-save-shot">
           <img src="assets/img/gamedev/fv-devlog-hasta-hoy.jpg"
@@ -188,8 +131,8 @@
           </ul>
 
           <div class="fv-save-actions">
-            <a href="#devlog" class="btn btn-pink">💾 VER EL DEVLOG</a>
-            <a href="#save-19" class="btn">▶ ÚLTIMA SESIÓN</a>
+            <a href="#devlog" class="fk-btn" data-open="devlog">💾 VER EL DEVLOG</a>
+            <a href="#save-19" class="fk-btn fk-btn--ghost" data-open="devlog">▶ ÚLTIMA SESIÓN</a>
           </div>
 
           <p class="fv-credit">
@@ -203,7 +146,7 @@
       <!-- Registro de hitos — sustituye a las antiguas barras de progreso.
            Clases: .done (conseguido) · .current (en curso) · sin clase (bloqueado) -->
       <div class="quest-log reveal">
-        <span class="quest-log-label">🗺 REGISTRO DE HITOS</span>
+        <span class="quest-log-label">🗺 REGISTRO DE HITOS · INSTALAR FALLEN VALKYRIE</span>
         <ol class="quest-track">
           <li class="quest done">
             <span class="quest-node" aria-hidden="true">✔</span>
@@ -242,25 +185,15 @@
           </li>
         </ol>
       </div>
-
     </div>
+    <footer class="win-status"><span>Kirsa · metroidvania 2D</span><span>Listo</span></footer>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 2 — DEVLOG: SAVE POINTS
-       Entradas nuevas ARRIBA del todo (la más reciente primero).
-       Al añadir una: quitar la clase «latest» de la anterior y ponérsela a la nueva.
-       Se muestran las 4 primeras; el resto se despliega con el botón (js al final).
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="devlog">
-    <div class="container">
-
-      <p class="gd-kicker">▶ DIARIO DE DESARROLLO</p>
-      <h2 class="gd-title green">💾 SAVE POINTS</h2>
+  <section class="win" id="devlog" aria-labelledby="t-devlog">
+    <header class="win-bar"><canvas class="ico" data-icon="save" width="12" height="12" aria-hidden="true"></canvas><h2 class="win-title" id="t-devlog">C:\FREAKONIA\DEVLOG <span class="sr-only">— diario de desarrollo (save points)</span></h2><span class="win-btns"><button type="button" data-act="min" aria-label="Minimizar">_</button><button type="button" data-act="max" aria-label="Maximizar">□</button><button type="button" data-act="close" aria-label="Cerrar">✕</button></span></header>
+    <div class="win-menu" aria-hidden="true"><button type="button" tabindex="-1" data-menu="archivo"><u>A</u>rchivo</button><button type="button" tabindex="-1" data-menu="editar"><u>E</u>ditar</button><button type="button" tabindex="-1" data-menu="ver"><u>V</u>er</button><button type="button" tabindex="-1" data-menu="ayuda">Ay<u>u</u>da</button></div>
+    <div class="win-body">
       <p class="gd-intro">Cada sesión que merece la pena contar queda guardada aquí. Las pequeñas victorias también cuentan.</p>
-
       <div class="savelog" id="savelog">
         <article class="save reveal latest" id="save-19">
           <span class="save-marker" aria-hidden="true">19</span>
@@ -773,31 +706,17 @@
       </div>
 
       <div class="savelog-more-wrap">
-        <button type="button" class="btn btn-pink" id="savelog-more" hidden>▼ CARGAR PARTIDAS ANTERIORES</button>
+        <button type="button" class="fk-btn" id="savelog-more" hidden>▼ CARGAR PARTIDAS ANTERIORES</button>
       </div>
-
     </div>
+    <footer class="win-status"><span id="devlog-count">Partidas guardadas</span><span>Ordenadas por fecha ▼</span></footer>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 3 — DEMOS PUBLICADAS
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="published">
-    <div class="container">
-
-      <p class="gd-kicker">▶ EN ITCH.IO</p>
-      <h2 class="gd-title blue">🕹 DEMOS PUBLICADAS</h2>
+  <section class="win" id="published" aria-labelledby="t-published">
+    <header class="win-bar"><canvas class="ico" data-icon="cart" width="12" height="12" aria-hidden="true"></canvas><h2 class="win-title" id="t-published">C:\JUEGOS <span class="sr-only">— demos publicadas en itch.io</span></h2><span class="win-btns"><button type="button" data-act="min" aria-label="Minimizar">_</button><button type="button" data-act="max" aria-label="Maximizar">□</button><button type="button" data-act="close" aria-label="Cerrar">✕</button></span></header>
+    <div class="win-menu" aria-hidden="true"><button type="button" tabindex="-1" data-menu="archivo"><u>A</u>rchivo</button><button type="button" tabindex="-1" data-menu="editar"><u>E</u>ditar</button><button type="button" tabindex="-1" data-menu="ver"><u>V</u>er</button><button type="button" tabindex="-1" data-menu="ayuda">Ay<u>u</u>da</button></div>
+    <div class="win-body">
       <p class="gd-intro">Dos juegos cortitos con los que aprendí a terminar cosas. Se pueden jugar aquí mismo, en el navegador.</p>
-
-      <!--
-        ┌─────────────────────────────────────────────────────────────┐
-        │  Para añadir un nuevo juego publicado, copia el bloque      │
-        │  <div class="game-card-full reveal"> ... </div>             │
-        │  dentro del <div class="grid-2 stagger"> de abajo.          │
-        └─────────────────────────────────────────────────────────────┘
-      -->
       <div class="grid-2 stagger">
 
         <!-- ── JUEGO 1: SAMURAI KITCHEN ─────────────────────────────── -->
@@ -831,21 +750,21 @@
                 href="https://sanprieto.itch.io/samurai-kitchen"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-pink"
+                class="fk-btn"
               >🎮 JUGAR EN ITCH.IO</a>
               <button
-                class="btn btn-green play-embed-btn"
+                class="fk-btn fk-btn--ghost play-embed-btn" data-label="▶ JUGAR AQUÍ"
                 data-game-id="15920008"
                 data-game-name="Samurai Kitchen"
                 onclick="toggleGameEmbed(this)"
               >
-                ▶ JUGAR EN EXPLORADOR
+                ▶ JUGAR AQUÍ
               </button>
             </div>
           </div>
           <div class="game-embed-container" id="embed-15920008" style="display:none;">
             <div class="game-embed-header">
-              <span class="game-embed-title">▶ SAMURAI KITCHEN — JUGANDO EN EXPLORADOR</span>
+              <span class="game-embed-title">▶ SAMURAI KITCHEN — JUGANDO</span>
               <button
                 class="game-embed-close"
                 onclick="toggleGameEmbed(document.querySelector('[data-game-id=\'15920008\']'))"
@@ -897,21 +816,21 @@
                 href="https://sanprieto.itch.io/starslander"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-pink"
+                class="fk-btn"
               >🎮 JUGAR EN ITCH.IO</a>
               <button
-                class="btn btn-green play-embed-btn"
+                class="fk-btn fk-btn--ghost play-embed-btn" data-label="▶ JUGAR AQUÍ"
                 data-game-id="15830656"
                 data-game-name="Stars Lander"
                 onclick="toggleGameEmbed(this)"
               >
-                ▶ JUGAR EN EXPLORADOR
+                ▶ JUGAR AQUÍ
               </button>
             </div>
           </div>
           <div class="game-embed-container" id="embed-15830656" style="display:none;">
             <div class="game-embed-header">
-              <span class="game-embed-title">▶ STARS LANDER — JUGANDO EN EXPLORADOR</span>
+              <span class="game-embed-title">▶ STARS LANDER — JUGANDO</span>
               <button
                 class="game-embed-close"
                 onclick="toggleGameEmbed(document.querySelector('[data-game-id=\'15830656\']'))"
@@ -934,24 +853,18 @@
 
       </div><!-- /grid-2 -->
     </div>
+    <footer class="win-status"><span>2 elementos</span><span>itch.io</span></footer>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 4 — MI HISTORIA
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="origin">
-    <div class="container">
-
-      <p class="gd-kicker">▶ CÓMO EMPEZÓ TODO</p>
-      <h2 class="gd-title blue">📖 MI HISTORIA</h2>
-
+  <section class="win" id="origin" aria-labelledby="t-origin">
+    <header class="win-bar"><canvas class="ico" data-icon="txt" width="12" height="12" aria-hidden="true"></canvas><h2 class="win-title" id="t-origin">MI_HISTORIA.TXT — Bloc de notas <span class="sr-only">— cómo empezó todo</span></h2><span class="win-btns"><button type="button" data-act="min" aria-label="Minimizar">_</button><button type="button" data-act="max" aria-label="Maximizar">□</button><button type="button" data-act="close" aria-label="Cerrar">✕</button></span></header>
+    <div class="win-menu" aria-hidden="true"><button type="button" tabindex="-1" data-menu="archivo"><u>A</u>rchivo</button><button type="button" tabindex="-1" data-menu="editar"><u>E</u>ditar</button><button type="button" tabindex="-1" data-menu="ver"><u>V</u>er</button><button type="button" tabindex="-1" data-menu="ayuda">Ay<u>u</u>da</button></div>
+    <div class="win-body">
       <div class="gd-story">
         <div class="gd-story-text reveal">
           <p>
             No me considero game dev de profesión: de día trabajo a tiempo completo como
-            <a href="java.html">programador Java</a>. Pero <strong style="color:var(--accent-tertiary);">Unity</strong>
+            <a href="java.html">programador Java</a>. Pero <strong>Unity</strong>
             me acompaña desde 2018, cuando empecé la carrera de Multimedia, y desde entonces le he ido
             robando horas siempre que he podido.
           </p>
@@ -982,7 +895,7 @@
 
         <div class="gd-story-stats stagger">
           <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">2018</span>
+            <span class="stat-value">2018</span>
             <span class="stat-label">Con Unity desde</span>
           </div>
           <div class="stat-box reveal">
@@ -990,40 +903,38 @@
             <span class="stat-label">Tutoriales hechos</span>
           </div>
           <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">2</span>
+            <span class="stat-value">2</span>
             <span class="stat-label">Demos en itch.io</span>
           </div>
           <div class="stat-box reveal">
-            <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">1</span>
+            <span class="stat-value">1</span>
             <span class="stat-label">Juego en camino</span>
           </div>
         </div>
       </div>
-
-      <!-- ── ¿CONTINUAR? — redes y demos ─────────────────────────────────── -->
-      <div class="gd-continue reveal">
+      <div class="gd-continue reveal" id="redes">
         <p class="gd-continue-title">¿CONTINUAR? <span class="gd-continue-blink">▶ PULSA UN BOTÓN</span></p>
 
         <div class="gd-continue-grid">
           <div>
             <p class="gd-continue-sub">📡 SIGUE LA PARTIDA EN MIS REDES</p>
             <div class="pad-grid">
-              <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#ff3131">
+              <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:var(--stamp)">
                 <span class="pad-key" aria-hidden="true">▶</span>
                 <span class="pad-name">YOUTUBE</span>
                 <span class="pad-handle">@sanprieto</span>
               </a>
-              <a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#e0e0e0">
+              <a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:var(--clip-ink)">
                 <span class="pad-key" aria-hidden="true">✖</span>
                 <span class="pad-name">X / TWITTER</span>
                 <span class="pad-handle">@SanprietoG</span>
               </a>
-              <a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#9147ff">
+              <a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:var(--t-magic)">
                 <span class="pad-key" aria-hidden="true">◆</span>
                 <span class="pad-name">TWITCH</span>
                 <span class="pad-handle">twitch.tv/sanprieto</span>
               </a>
-              <a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:#fa5c5c">
+              <a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer" class="pad-btn" style="--c:var(--t-warhammer)">
                 <span class="pad-key" aria-hidden="true">●</span>
                 <span class="pad-name">ITCH.IO</span>
                 <span class="pad-handle">sanprieto.itch.io</span>
@@ -1034,7 +945,7 @@
           <div>
             <p class="gd-continue-sub">🕹 INSERTA UN CARTUCHO</p>
             <div class="cart-row">
-              <a href="https://sanprieto.itch.io/samurai-kitchen" target="_blank" rel="noopener noreferrer" class="cart" style="--c:var(--accent-secondary)">
+              <a href="https://sanprieto.itch.io/samurai-kitchen" target="_blank" rel="noopener noreferrer" class="cart" style="--c:var(--t-warhammer)">
                 <span class="cart-label">
                   <img src="assets/img/Samurai Kitchen Screenshot.jpg" alt="" loading="lazy">
                 </span>
@@ -1042,7 +953,7 @@
                 <span class="cart-meta">Cocina 3D · sushi</span>
                 <span class="cart-cta">▶ JUGAR EN ITCH.IO</span>
               </a>
-              <a href="https://sanprieto.itch.io/starslander" target="_blank" rel="noopener noreferrer" class="cart" style="--c:var(--accent-tertiary)">
+              <a href="https://sanprieto.itch.io/starslander" target="_blank" rel="noopener noreferrer" class="cart" style="--c:var(--t-gaming)">
                 <span class="cart-label">
                   <img src="assets/img/Starslander screenshot.jpg" alt="" loading="lazy">
                 </span>
@@ -1054,86 +965,73 @@
           </div>
         </div>
       </div>
-
     </div>
+    <footer class="win-status"><span>Lín 1, Col 1</span><span>UTF-8</span></footer>
   </section>
 
-</main>
+    <footer class="site-foot">
+      <div class="foot-in">
+        <ul>
+          <li><a href="./" data-back>Volver al cuarto</a></li>
+          <li><a href="news.html">Noticias</a></li>
+          <li><a href="universo.html">Universo</a></li>
+          <li><a href="clasico.html">La web de antes</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+        </ul>
+        <p>
+          <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+          <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+          <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+          <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+        </p>
+        <p>© 2026 Freakonia — Karlete</p>
+      </div>
+    </footer>
+  </main>
+</div>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
-      <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="java.html">Java</a></li>
+<!-- Barra de tareas -->
+<div class="taskbar" role="toolbar" aria-label="Barra de tareas">
+  <button type="button" class="start" id="start" aria-expanded="false" aria-controls="start-menu"><canvas class="ico" data-icon="exe" width="12" height="12" aria-hidden="true"></canvas> INICIO</button>
+  <div class="start-menu" id="start-menu" hidden>
+    <p class="start-side" aria-hidden="true">FREAKONIA OS</p>
+    <ul>
+      <li><a href="./" data-back><canvas class="ico" data-icon="home" width="12" height="12" aria-hidden="true"></canvas> Volver al cuarto</a></li>
+      <li><a href="news.html"><canvas class="ico" data-icon="txt" width="12" height="12" aria-hidden="true"></canvas> Noticias</a></li>
+      <li><a href="gaming.html"><canvas class="ico" data-icon="cart" width="12" height="12" aria-hidden="true"></canvas> Gaming</a></li>
+      <li><a href="https://sanprieto.itch.io" target="_blank" rel="noopener"><canvas class="ico" data-icon="globe" width="12" height="12" aria-hidden="true"></canvas> itch.io</a></li>
+      <li class="sep" role="separator"></li>
+      <li><button type="button" id="shutdown"><canvas class="ico" data-icon="home" width="12" height="12" aria-hidden="true"></canvas> Apagar el equipo…</button></li>
     </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
-
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
-      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
-      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
-      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html">Privacidad y cookies</a>
-    </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
   </div>
-</footer>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray">
+    <button type="button" id="os-time" class="tray-btn" title="Día / noche (como el flexo del cuarto)">☀</button>
+    <span id="os-clock">--:--</span>
+  </div>
+</div>
+</div>
 
-<!-- JS -->
-<script src="js/main.js"></script>
-<script>
-  // Devlog: muestra las 4 sesiones más recientes y despliega el resto con el botón.
-  // Si se entra con un ancla a una sesión oculta (#save-03), se despliega todo.
-  (function () {
-    var VISIBLE = 4;
-    var saves = document.querySelectorAll('#savelog .save');
-    var btn = document.getElementById('savelog-more');
-    if (!btn || saves.length <= VISIBLE) return;
-    var hidden = Array.prototype.slice.call(saves, VISIBLE);
-    function showAll() {
-      hidden.forEach(function (s) { s.hidden = false; });
-      btn.hidden = true;
-    }
-    var target = location.hash && document.getElementById(location.hash.slice(1));
-    if (target && hidden.indexOf(target) !== -1) return;
-    hidden.forEach(function (s) { s.hidden = true; });
-    btn.textContent = '▼ CARGAR PARTIDAS ANTERIORES (' + hidden.length + ')';
-    btn.hidden = false;
-    btn.addEventListener('click', showAll);
-    window.addEventListener('hashchange', function () {
-      var t = document.getElementById(location.hash.slice(1));
-      if (t && t.hidden) { showAll(); t.scrollIntoView(); }
-    });
-  })();
-</script>
-  <script src="js/analytics.js" defer></script>
+<!-- KARLETE.EXE: los mensajes del sistema (rompen la cuarta pared) -->
+<div class="msgbox" id="msgbox" role="dialog" aria-live="polite" aria-labelledby="msg-title" hidden>
+  <div class="win-bar"><canvas class="ico" data-icon="txt" width="12" height="12" aria-hidden="true"></canvas><span class="win-title" id="msg-title">KARLETE.EXE</span><span class="win-btns"><button type="button" id="msg-x" aria-label="Cerrar">✕</button></span></div>
+  <div class="msg-body"><span class="msg-ico" aria-hidden="true">!</span><p id="msg-text"></p></div>
+  <div class="msg-actions"><button type="button" class="fk-btn" id="msg-ok">Vale</button></div>
+</div>
+
+<div class="bsod" id="bsod" hidden role="alertdialog" aria-labelledby="bsod-t">
+  <div class="bsod-in">
+    <p class="bsod-head" id="bsod-t">FREAKONIA OS</p>
+    <p>Se ha producido una excepción fatal <b>VISITANTE_QUIERE_IRSE</b> en 0x0000:CUARTO.</p>
+    <p>* Pulsa cualquier tecla para volver al cuarto.<br>* Pulsa ESC si era broma y quieres seguir dentro del PC.</p>
+    <p class="bsod-blink">Pulsa cualquier tecla para continuar _</p>
+  </div>
+</div>
+
+<div class="saver" id="saver" aria-hidden="true" hidden><span id="saver-logo">FREAKONIA</span></div>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/gamedev-os.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>

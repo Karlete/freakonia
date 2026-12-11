@@ -349,6 +349,15 @@
       if (ki.complete && ki.naturalWidth) applyKarl(); else ki.addEventListener('load', applyKarl);
     }
     window.FKMAP = { bbox: bbox, region: regionCanvas, karlHome: karlHome, raw: raw };
+    // Vuelves de una página interior: el cuarto se aleja desde el objeto del que sales
+    var from = null; try { from = sessionStorage.getItem('fk_from'); sessionStorage.removeItem('fk_from'); } catch (e) {}
+    var fb = from && bbox[+from];
+    if (fb && !reduced) {
+      stage.style.transformOrigin = ((fb.x0 + fb.x1) / 2 / W * 100) + '% ' + ((fb.y0 + fb.y1) / 2 / H * 100) + '%';
+      stage.style.transform = 'scale(4)'; void stage.offsetWidth;
+      stage.classList.add('zoom');
+      requestAnimationFrame(function () { stage.style.transform = ''; setTimeout(function () { stage.classList.remove('zoom'); }, 500); });
+    }
     buildIcons();
     if (window.Anim) Anim.start(); else document.addEventListener('DOMContentLoaded', function () { Anim.start(); });   // la máscara puede venir de caché antes que room-anim.js
   };

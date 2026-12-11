@@ -42,15 +42,6 @@ a { color: var(--link); }
 .inventory { order: 2; }
 .cork-col { order: 3; }
 
-/* Cinta adhesiva para los títulos */
-.tape {
-  display: inline-block; margin: 0 0 var(--sp-3); padding: 4px 12px 3px;
-  font-family: var(--font-title); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;
-  background: var(--note); color: var(--on-note);
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, .25);
-  clip-path: polygon(0 2px, 4px 0, 100% 0, calc(100% - 3px) 3px, 100% 6px, 100% calc(100% - 2px), calc(100% - 4px) 100%, 0 100%, 3px calc(100% - 4px), 0 calc(100% - 7px));
-}
-
 /* ── Escenario ───────────────────────── */
 .stage-wrap { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
 .pan-hint { display: none; margin: 0 0 6px; font-size: 16px; opacity: .7; text-align: center; }
@@ -271,20 +262,8 @@ body.wide .below { width: min(1100px, 100%); }
 .note p { margin: 0 0 var(--sp-3); }
 .note .sign { text-align: right; font-family: var(--font-title); font-size: 13px; text-transform: uppercase; color: var(--accent-ink); margin: 0; }
 
-/* ── Pie: el rodapié del cuarto ── */
-.site-foot {
-  width: 100%; background: var(--wood); color: var(--clip-paper);
-  border-top: 6px solid var(--ink); box-shadow: inset 0 4px 0 rgba(255, 255, 255, .12);
-  font-size: var(--fs-small); margin-top: auto;
-}
-[data-time="night"] .site-foot { color: var(--ink); }
-.site-foot .foot-in { width: calc(448px * var(--s)); max-width: 100%; margin: 0 auto; padding: var(--sp-4) 12px var(--sp-5); }
 body.wide .site-foot .foot-in { width: min(1100px, 100%); }
-.site-foot a { color: inherit; }
-.site-foot a:hover, .site-foot a:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
-.site-foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); padding: 0; margin: 0 0 var(--sp-3);
-  font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; }
-.site-foot p { margin: 0 0 var(--sp-1); }
+.site-foot .foot-in { width: calc(448px * var(--s)); }
 .noscript { max-width: 640px; padding: 0 12px; text-align: center; }
 
 /* ── Logros ── */

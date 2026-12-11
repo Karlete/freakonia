@@ -7,10 +7,11 @@
    ════════════════════════════════════════════════════════════════════ */
 
 /* ── Fuentes (autoalojadas, woff2 recortadas al latín; licencia OFL en assets/fonts/fk2/) ── */
-@font-face { font-family: 'Silkscreen'; src: url('../../assets/fonts/fk2/silkscreen.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Pixelify'; src: url('../../assets/fonts/fk2/pixelify-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Silkscreen'; src: url('../../assets/fonts/fk2/silkscreen.woff2?v=2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Pixelify'; src: url('../../assets/fonts/fk2/pixelify-sans.woff2?v=2') format('woff2'); font-weight: 400 700; font-display: swap; }
 
 :root {
+  font-variant-ligatures: none;   /* las ligaduras fi/fl de las fuentes pixel se ven como otra letra */
   /* Tipografía
      Títulos / UI / etiquetas → Silkscreen, SIEMPRE en mayúsculas, a 12–16 px en UI
      (nítida de verdad a múltiplos de 8: 16 · 24 · 32 para titulares).
@@ -64,6 +65,21 @@
   /* Papel de los recortes y fotos (sobre el corcho, también de noche) */
   --clip-paper: #fff8e6; --clip-ink: #2b211c; --clip-soft: #5a5550;
   --stamp: #c8412f; --stamp-on: #fff8e6;
+}
+
+/* ── «Freakonia OS»: el PC del cuarto por dentro (gamedev.html) ──
+   Contrastes: barra activa 6,5:1 · inactiva 8,6:1 · etiquetas del escritorio 5,2:1 (noche 6,2 / 12,6). */
+[data-time="day"] {
+  --os-desk: #46706e; --os-desk-dot: #3f6563; --os-label: #fff8e6;
+  --os-bar: #3c5a8f; --os-bar-on: #fff8e6; --os-bar-off: #c9bfab; --os-bar-off-on: #2b211c;
+  --os-face: #e3d8c0; --os-face-hi: #fff8e6; --os-face-lo: #8f8572; --os-win: #fff8e6;
+  --bezel: #d9cfb8; --bezel-hi: #f1e9d6; --bezel-lo: #a89d86; --led: #3fbf4f;
+}
+[data-time="night"] {
+  --os-desk: #1c1d2a; --os-desk-dot: #23243a; --os-label: #eadfc8;
+  --os-bar: #34507a; --os-bar-on: #eadfc8; --os-bar-off: #3a3542; --os-bar-off-on: #c4baa6;
+  --os-face: #2a2430; --os-face-hi: #3d3546; --os-face-lo: #120f16; --os-win: #221d28;
+  --bezel: #4a453c; --bezel-hi: #5e584d; --bezel-lo: #2b2822; --led: #3fbf4f;
 }
 
 [data-time="day"] {
