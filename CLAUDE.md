@@ -165,7 +165,7 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
 | `gamedev.html` | Hub único: Fallen Valkyrie (partida en curso + registro de hitos) + **devlog** «save points» + demos itch.io + mi historia |
 | `gaming.html` · `esports.html` · `got.html` · `warhammer.html` · `magic.html` · `rol.html` · `nba.html` · `java.html` · `social.html` | Secciones temáticas |
-| `news.html` | Lista de noticias: lee `ARTICLES_INDEX`, filtros por topic, búsqueda y paginación |
+| `news.html` | **El corcho en grande** (2.0, `css/news-board.css` + `js/news-board.js`): lee `ARTICLES_INDEX`; caja de chinchetas = filtro por topic (`#gaming`), lupa = búsqueda, capas = paginación, «hilo rojo» une recortes con tags en común |
 | `articles/[id].html` | Un HTML estático por noticia. Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap) |
 | `quiz.html` + `quiz-*.html` | Quiz retro (5 arquetipos, chico/chica); los `quiz-*` son redirecciones con OG propio para compartir |
 | `universo.html` | Mapa canvas interactivo (`js/universo.js`) |
@@ -174,7 +174,7 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `article.html` | ⚠ Obsoleto, no se enlaza desde ningún sitio. Pendiente de borrar |
 
 JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js`. Arte: `assets/room/` (se genera en Blender; al regenerarlo, subir `ART_V` en `room.js`).
-JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `article-page.js` · `news.js` · `freakcoin.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
+JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `article-page.js` · `freakcoin.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
 Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_sitemap.js`, `_gen_favicons.js`, `_seo_patch.js`, `_update_imgs2.js`.
 
 ---
@@ -227,7 +227,7 @@ Vaciar `task.md`, entrada en `commit.md`, commit y push.
 
 ### Prohibido
 - Leer artículos de `articles/` como plantilla, o leer `js/articles-index.js` entero.
-- Tocar `news.html`, `index.html`, `js/news.js` o cualquier `.css` durante un flujo de noticias.
+- Tocar `news.html`, `index.html`, `js/news-board.js` o cualquier `.css` durante un flujo de noticias.
 - Usar PowerShell para escribir ficheros (rompe la codificación): Node.js o escritura directa.
 
 ### Topics

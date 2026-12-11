@@ -14,17 +14,13 @@
   <meta name="description" content="Últimas noticias de Freakonia: gaming retro y actual, esports, Game of Thrones, NBA, Warhammer y Magic. Actualizado regularmente por Karlete." />
   <title>Noticias — Freakonia | Gaming, Esports, GoT y Más</title>
 
-
   <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/news.css" />
-
-  <!-- News data — must load before render script -->
-  <script src="js/articles-index.js"></script>
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/news-board.css" />
   <link rel="canonical" href="https://freakonia.com/news.html">
-
 
   <!-- Open Graph / WhatsApp / Telegram -->
   <meta property="og:type"         content="website">
@@ -44,7 +40,6 @@
   <meta name="twitter:description" content="Actualidad friki sin filtros. GoT, videojuegos, esports y más.">
   <meta name="twitter:image"       content="https://freakonia.com/assets/img/freakonia_banner.jpg">
 
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,343 +52,101 @@
 }
 </script>
 </head>
-<body>
+<!-- El corcho del cuarto, en grande: cada noticia es un recorte clavado con la chincheta de su sección.
+     Las más viejas quedan debajo, en «capas». El hilo rojo une recortes con algo en común. -->
+<body data-time="day" data-spot="22" class="boot">
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="back" href="./" data-back>◄ Volver al cuarto</a>
+  <p class="logo">Freakonia</p>
+  <span class="where" id="where">Estás mirando: el corcho</span>
+  <button type="button" class="lamp" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
+  <span class="clock" id="clock">--:--</span>
+</header>
 
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
+<main class="wall">
+  <div class="frame">
+    <div class="cork board" id="board">
 
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
+      <div class="board-head">
+        <div class="title-card">
+          <h1>Noticias</h1>
+          <p class="sub">El corcho de Karlete · <span id="count">0</span> recortes clavados</p>
+          <p class="sub soft" id="updated"></p>
+        </div>
 
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<div class="page-header">
-  <div class="container">
-    <p class="page-header-pre">📰 FREAKONIA</p>
-    <h1 class="page-header-title">NOTICIAS</h1>
-    <p class="page-header-sub">Actualidad friki · Sin filtros · Con opinión</p>
-    <div class="stats-row">
-      <div class="stat-box">
-        <span class="stat-value" id="newsCount">1</span>
-        <span class="stat-label">NOTICIAS</span>
+        <div class="fk-postit karl-note" id="karl-note" role="note">
+          <span class="who">Karlete:</span>
+          <span id="karl-text">Bienvenido a mi corcho. Lo de arriba es lo nuevo; lo de abajo, lo que ya ni yo recuerdo.</span>
+        </div>
+
+        <div class="wishes" id="wishes" aria-label="Lo que has pedido"></div>
+
+        <div class="tools">
+          <label class="search">
+            <span class="lens" aria-hidden="true"></span>
+            <span class="sr-only">Buscar en el corcho</span>
+            <input type="search" id="q" placeholder="Buscar en el corcho…" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <button type="button" class="yarn-btn" id="yarn-btn" aria-pressed="false" title="Une con hilo rojo los recortes que tienen algo en común">
+            <span class="spool" aria-hidden="true"></span> Hilo rojo
+          </button>
+        </div>
+
+        <fieldset class="pinbox">
+          <legend>Caja de chinchetas <span class="soft">· elige un color</span></legend>
+          <div class="pins" id="pins"></div>
+        </fieldset>
       </div>
-      <div class="stat-box">
-        <span class="stat-value">2026</span>
-        <span class="stat-label">TEMPORADA</span>
+
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="clips-wrap" id="clips-wrap">
+        <ol class="board-clips" id="clips"></ol>
+        <canvas class="yarn" id="yarn" aria-hidden="true"></canvas>
+        <div class="yarn-notes" id="yarn-notes" aria-hidden="true"></div>
       </div>
-      <div class="stat-box">
-        <span class="stat-value">5</span>
-        <span class="stat-label">CATEGORÍAS</span>
+
+      <div class="empty fk-note" id="empty" hidden>
+        <p id="empty-text"></p>
+        <button type="button" class="fk-btn" id="wish-btn">📌 Pedírselo a Karlete</button>
       </div>
+
+      <nav class="layers" id="layers" aria-label="Capas del corcho (las noticias más viejas están debajo)"></nav>
+      <noscript><p class="status">El corcho necesita JavaScript para clavar los recortes. Mientras tanto, <a href="clasico.html">la web de antes</a> tiene las noticias.</p></noscript>
     </div>
   </div>
-</div>
-
-<main>
-  <div class="container">
-
-    <!-- SEARCH + FILTER BAR -->
-    <div class="news-controls">
-
-      <!-- Search -->
-      <div class="news-search-wrap">
-        <span class="news-search-icon">🔍</span>
-        <input
-          type="text"
-          id="newsSearch"
-          class="news-search-input"
-          placeholder="BUSCAR NOTICIA..."
-          autocomplete="off"
-        >
-      </div>
-
-      <!-- Category filters -->
-      <div class="news-filters" id="newsFilters">
-        <button class="news-filter-btn active" data-filter="all">
-          ALL
-        </button>
-        <button class="news-filter-btn" data-filter="got">
-          🐉 GOT
-        </button>
-        <button class="news-filter-btn" data-filter="gaming">
-          🎮 GAMING
-        </button>
-        <button class="news-filter-btn" data-filter="esports">
-          🏆 ESPORTS
-        </button>
-        <button class="news-filter-btn" data-filter="gamedev">
-          ⚙ GAMEDEV
-        </button>
-        <button class="news-filter-btn" data-filter="misc">
-          ⭐ MISC
-        </button>
-      </div>
-
-    </div>
-
-    <!-- NO RESULTS MESSAGE -->
-    <div class="news-no-results" id="newsNoResults" style="display:none">
-      <p>// NO SE ENCONTRARON NOTICIAS</p>
-    </div>
-
-    <!-- NEWS GRID — populated from js/articles-index.js via renderNews() below -->
-    <div class="news-grid" id="newsGrid"></div><!-- end news-grid -->
-
-    <div class="news-pagination" id="news-pagination"></div>
-
-  </div><!-- end container -->
-
 </main>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
       <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="esports.html">Esports</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="warhammer.html">Warhammer</a></li>
-      <li><a href="magic.html">MtG</a></li>
-      <li><a href="rol.html">Rol</a></li>
-      <li><a href="nba.html">NBA</a></li>
-      <li><a href="java.html">Java</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="news.html">News</a></li>
+      <li><a href="universo.html">Universo</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
     </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
-
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete</p>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
-<script>
-/* ── RENDER NEWS FROM ARTICLES_INDEX ───────────────────────────── */
-function renderNews() {
-  var grid = document.getElementById('newsGrid');
-  if (!grid) return;
+<!-- Lo que dice Karlete (rompe la cuarta pared) -->
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
 
-  /* double-render guard */
-  if (grid.children.length > 0) return;
-
-  if (typeof ARTICLES_INDEX === 'undefined' || ARTICLES_INDEX.length === 0) {
-    grid.innerHTML = '<p class="no-news">// Sin noticias todav\u00eda. Vuelve pronto. //</p>';
-    document.getElementById('newsCount').textContent = '0';
-    return;
-  }
-
-  /* sort newest first (DD/MM/YYYY) */
-  var sorted = ARTICLES_INDEX.slice().sort(function (a, b) {
-    var pa = a.date.split('/'), pb = b.date.split('/');
-    return new Date(+pb[2], +pb[1]-1, +pb[0]) - new Date(+pa[2], +pa[1]-1, +pa[0]);
-  });
-
-  var MONTHS = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-
-  function fmtDate(d) {
-    var p = d.split('/');
-    return p[0] + ' \u00b7 ' + MONTHS[+p[1] - 1] + ' \u00b7 ' + p[2];
-  }
-
-  function renderCard(n) {
-    var cat   = n.category || n.topic;
-    var badge = n.badgeLabel || n.topic.toUpperCase();
-    var searchText = (n.title + ' ' + (n.tags || []).join(' ') + ' ' + n.topic).toLowerCase();
-
-    var imgHtml = n.img
-      ? '<div class="news-card-img-wrap"><img src="' + n.img + '" alt="' + n.title + '" class="news-card-img" loading="eager" onerror="this.parentElement.style.display=\'none\'"></div>'
-      : '';
-
-    var fullHtml = '';
-
-    var tagsHtml = (n.tags || []).map(function (t) {
-      return '<span class="tag">' + t + '</span>';
-    }).join('');
-
-    var linksHtml = '<div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">'
-      + '<a href="articles/' + n.id + '.html" class="btn">&gt;&gt; LEER ART\u00cdCULO</a>'
-      + (n.url  ? '<a href="' + n.url  + '" target="_blank" rel="noopener" class="btn btn-small">&gt;&gt; FUENTE</a>' : '')
-      + (n.page ? '<a href="' + n.page + '" class="btn btn-small btn-pink">&gt;&gt; IR A ' + (n.pageLabel||badge) + '</a>' : '')
-      + '</div>';
-
-    return '<article class="news-card" style="--news-accent:' + (n.accent || 'var(--accent-primary)') + '" data-category="' + cat + '" data-title="' + searchText + '">'
-      + '<div class="news-card-header">'
-      +   '<span class="news-card-cat news-cat--' + cat + '">' + n.emoji + ' ' + badge + '</span>'
-      +   '<span class="news-card-date">' + fmtDate(n.date) + '</span>'
-      + '</div>'
-      + imgHtml
-      + '<div class="news-card-body">'
-      +   '<h2 class="news-card-title">' + n.title + '</h2>'
-      +   '<p class="news-card-excerpt">' + n.summary + '</p>'
-      +   fullHtml
-      + '</div>'
-      + '<div class="news-card-footer">'
-      +   '<div class="news-card-tags">' + tagsHtml + '</div>'
-      +   linksHtml
-      + '</div>'
-      + '</article>';
-  }
-
-  sorted.forEach(function (n) {
-    grid.insertAdjacentHTML('beforeend', renderCard(n));
-  });
-
-  var countEl = document.getElementById('newsCount');
-  if (countEl) countEl.textContent = sorted.length;
-}
-
-/* run synchronously so news.js finds .news-card elements */
-renderNews();
-
-/* safety net if DOM wasn't ready (edge case) */
-document.addEventListener('DOMContentLoaded', renderNews);
-</script>
-<script src="js/news.js"></script>
-<script>
-/* ── PAGINATION ────────────────────────────────────────────────── */
-(function () {
-  var ITEMS_PER_PAGE = 9;
-  var grid    = document.getElementById('newsGrid');
-  var pagWrap = document.getElementById('news-pagination');
-  var section = document.querySelector('main') || document.body;
-  var currentPage = 1;
-  var rafId;
-
-  function getFilteredCards() {
-    if (!grid) return [];
-    return Array.from(grid.querySelectorAll('.news-card:not(.news-hidden)'));
-  }
-
-  function renderButtons(total, cur) {
-    if (!pagWrap) return;
-    var pages = Math.ceil(total / ITEMS_PER_PAGE);
-    pagWrap.innerHTML = '';
-    if (pages <= 1) return;
-    for (var i = 1; i <= pages; i++) {
-      var btn = document.createElement('button');
-      btn.className = 'page-btn' + (i === cur ? ' active' : '');
-      btn.dataset.page = i;
-      btn.textContent = i;
-      btn.addEventListener('click', (function (p) {
-        return function () { goToPage(p); };
-      })(i));
-      pagWrap.appendChild(btn);
-    }
-  }
-
-  function applyPagination() {
-    var cards = getFilteredCards();
-    var start = (currentPage - 1) * ITEMS_PER_PAGE;
-    var end   = start + ITEMS_PER_PAGE;
-    /* reset inline display for all filtered cards */
-    cards.forEach(function (c) { c.style.display = ''; });
-    /* hide cards outside current page window */
-    cards.forEach(function (c, i) {
-      if (i < start || i >= end) c.style.display = 'none';
-    });
-    renderButtons(cards.length, currentPage);
-  }
-
-  function goToPage(p) {
-    currentPage = p;
-    applyPagination();
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  /* Watch news.js filter changes via class mutations */
-  if (grid && window.MutationObserver) {
-    var observer = new MutationObserver(function () {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(function () {
-        currentPage = 1;
-        applyPagination();
-      });
-    });
-    grid.querySelectorAll('.news-card').forEach(function (card) {
-      observer.observe(card, { attributes: true, attributeFilter: ['class'] });
-    });
-  }
-
-  applyPagination();
-})();
-</script>
+<script src="js/articles-index.js"></script>
+<script src="js/fk2/page.js"></script>
+<script src="js/news-board.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>
-
-<!-- NEWS_TRACKER moved to js/articles-index.js -->

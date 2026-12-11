@@ -1,0 +1,243 @@
+/* ════════════════════════════════════════════════════════════════════
+   Freakonia 2.0 · NOTICIAS = «EL CORCHO EN GRANDE»
+   Te acercas al corcho del cuarto: cada noticia es un recorte con la
+   chincheta de su sección. Lo viejo queda debajo, en capas.
+   · Caja de chinchetas = filtros por sección · Lupa = búsqueda
+   · Hilo rojo = une recortes con algo en común (modo conspiración)
+   Requiere css/fk2/tokens.css + components.css (.cork, .clip). Solo var(--…).
+   ════════════════════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg) var(--wallpaper) repeat; color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body);
+  transition: background-color .6s steps(4);
+}
+body.boot, body.boot * { transition: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--link); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.soft { opacity: .8; }
+
+/* ── Barra de arriba (la misma idea que el HUD del cuarto) ── */
+.topbar {
+  width: 1840px; max-width: 100%; margin: 0 auto; display: flex; align-items: center; gap: var(--sp-4);
+  padding: 12px 24px 8px; font-family: var(--font-title); font-size: 14px; text-transform: uppercase;
+}
+.topbar .logo { margin: 0; font-size: 22px; letter-spacing: 1px; color: var(--accent-ink); text-shadow: 2px 2px 0 var(--note); }
+.topbar .where { margin-right: auto; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .clock { min-width: 64px; text-align: right; white-space: nowrap; }
+.topbar .back, .topbar .lamp {
+  flex: none; background: var(--panel); color: var(--ink); border: 2px solid var(--ink); padding: 4px 8px;
+  box-shadow: 3px 3px 0 var(--ink); text-decoration: none; white-space: nowrap;
+}
+.topbar .back:hover, .topbar .back:focus-visible, .topbar .lamp:hover, .topbar .lamp:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+.topbar .back:active, .topbar .lamp:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ── La pared y el corcho ── */
+.wall { flex: 1; display: flex; justify-content: center; padding: var(--sp-2) 24px var(--sp-7); }
+/* de noche, el flexo ilumina la pared en bandas duras (nada de degradados suaves) */
+[data-time="night"] .wall {
+  background: radial-gradient(ellipse 70% 60% at 50% 0,
+    color-mix(in srgb, var(--accent) 10%, transparent) 0 40%,
+    color-mix(in srgb, var(--accent) 5%, transparent) 40% 70%, transparent 70%);
+}
+.frame { width: 1840px; max-width: 100%; }
+.board.cork { position: relative; border-width: 12px; padding: var(--sp-5) var(--sp-5) var(--sp-6); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25), inset 0 4px 0 2px rgba(0, 0, 0, .15), 6px 6px 0 rgba(0, 0, 0, .3); }
+
+/* ── Cabecera clavada: ficha del título · post-it de Karlete · lupa · caja de chinchetas ── */
+.board-head {
+  display: grid; gap: var(--sp-5) var(--sp-6); align-items: start;
+  grid-template-columns: minmax(260px, auto) minmax(220px, 300px) minmax(280px, 1fr);
+  grid-template-areas: "title note tools" "title wish tools" "pins pins pins";
+}
+.title-card {
+  grid-area: title; position: relative; margin: 0; padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  background-color: var(--clip-paper); color: var(--clip-ink);
+  /* ficha rayada: línea roja arriba y renglones */
+  background-image: linear-gradient(var(--stamp) 0 2px, transparent 2px),
+    repeating-linear-gradient(transparent 0 23px, color-mix(in srgb, var(--link) 25%, transparent) 23px 25px);
+  background-position: 0 36px, 0 0;
+  background-size: 100% 2px, 100% 25px;
+  background-repeat: no-repeat, repeat;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+}
+.title-card::before, .karl-note::before, .wish::before {   /* chincheta */
+  content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; z-index: 2;
+  background: var(--stamp); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .35), inset 2px 2px 0 rgba(255, 255, 255, .35), 2px 2px 0 rgba(0, 0, 0, .3);
+}
+.title-card h1 {
+  margin: 0 0 var(--sp-3); font-family: var(--font-title); font-weight: 400; font-size: 48px; line-height: 1;
+  text-transform: uppercase; letter-spacing: 2px; color: var(--clip-ink); text-shadow: 3px 3px 0 var(--note);
+}
+.title-card .sub { margin: 0; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; line-height: 25px; }
+.title-card .soft { color: var(--clip-soft); opacity: 1; }
+
+.karl-note { grid-area: note; max-width: 300px; margin-top: 6px; translate: 0 4px; }
+.karl-note .who { display: block; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; margin-bottom: 4px; }
+
+.wishes { grid-area: wish; display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.wishes:empty { display: none; }
+.wish {
+  position: relative; display: flex; gap: 6px; align-items: start; max-width: 200px; padding: 12px 8px 8px 10px;
+  background: var(--c-sky, var(--note)); color: var(--clip-ink); font-size: 16px; line-height: 1.15; box-shadow: 3px 3px 0 rgba(0, 0, 0, .3);
+}
+[data-time="night"] .wish { background: var(--clip-paper); }
+.wish b { display: block; font-family: var(--font-title); font-weight: 400; font-size: var(--fs-label); text-transform: uppercase; }
+.wish button { flex: none; background: none; border: 0; padding: 0 2px; color: var(--clip-ink); font-family: var(--font-title); font-size: 12px; }
+.wish button:hover, .wish button:focus-visible { background: var(--clip-ink); color: var(--clip-paper); outline: none; }
+
+.tools { grid-area: tools; display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-4); padding-top: 6px; }
+/* la lupa: tira de papel con lente pixel */
+.search {
+  position: relative; display: flex; align-items: center; gap: var(--sp-2); padding: 6px 10px;
+  background: var(--clip-paper); color: var(--clip-ink); border: 2px solid var(--clip-ink); box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+}
+.search:focus-within { box-shadow: 4px 4px 0 var(--stamp); }
+.lens { position: relative; flex: none; width: 18px; height: 18px; border: 4px solid var(--clip-ink); margin: 0 6px 6px 0; }
+.lens::after { content: ""; position: absolute; right: -10px; bottom: -10px; width: 8px; height: 4px; background: var(--clip-ink); box-shadow: 2px 2px 0 var(--clip-ink); }
+.search input {
+  flex: 1; min-width: 0; border: 0; background: transparent; color: var(--clip-ink);
+  font-family: var(--font-body); font-size: 20px; padding: 4px 0; outline: none;
+}
+.search input::placeholder { color: var(--clip-soft); opacity: 1; }
+.search input::-webkit-search-cancel-button { filter: grayscale(1); }
+.search kbd { font-family: var(--font-title); font-size: var(--fs-label); border: 2px solid var(--clip-soft); color: var(--clip-soft); padding: 1px 5px; }
+.yarn-btn {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-title); font-size: var(--fs-ui); text-transform: uppercase;
+  background: var(--clip-paper); color: var(--clip-ink); border: 2px solid var(--clip-ink); padding: 6px 10px;
+  box-shadow: 3px 3px 0 var(--clip-ink);
+}
+.yarn-btn:hover, .yarn-btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--stamp); outline: none; }
+.yarn-btn[aria-pressed="true"] { background: var(--stamp); color: var(--stamp-on); box-shadow: 3px 3px 0 var(--clip-ink); }
+.spool { width: 14px; height: 14px; background: repeating-linear-gradient(var(--stamp) 0 2px, color-mix(in srgb, var(--stamp) 60%, var(--clip-ink)) 2px 4px); box-shadow: inset 0 2px 0 var(--clip-ink), inset 0 -2px 0 var(--clip-ink); }
+.yarn-btn[aria-pressed="true"] .spool { box-shadow: inset 0 2px 0 var(--stamp-on), inset 0 -2px 0 var(--stamp-on); }
+
+/* la caja de chinchetas: una bandeja de madera con un hueco por sección */
+.pinbox { grid-area: pins; margin: 0; padding: var(--sp-3) var(--sp-3) var(--sp-3); border: 0; background: var(--cork-frame); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .3), 4px 4px 0 rgba(0, 0, 0, .3); min-width: 0; }
+.pinbox legend {
+  float: left; width: 100%; margin: 0 0 var(--sp-3); padding: 0; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; color: var(--clip-paper);
+}
+.pins { clear: both; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.pin-slot {
+  position: relative; display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--font-title); font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+  background: var(--clip-paper); color: var(--clip-ink); border: 0; padding: 8px 10px;
+  box-shadow: inset 0 0 0 2px var(--clip-ink), inset 3px 3px 0 2px rgba(0, 0, 0, .12);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.pin-slot .pin { width: 10px; height: 10px; background: var(--tc); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .35), inset 2px 2px 0 rgba(255, 255, 255, .35); }
+.pin-slot .n { color: var(--clip-soft); }
+.pin-slot:hover, .pin-slot:focus-visible { transform: translate(-2px, -2px); box-shadow: inset 0 0 0 2px var(--clip-ink), 4px 4px 0 var(--tc); outline: none; }
+.pin-slot[aria-pressed="true"] { background: var(--tc); color: var(--ton); transform: translate(-2px, -2px); box-shadow: inset 0 0 0 2px var(--clip-ink), 4px 4px 0 var(--clip-ink); }
+.pin-slot[aria-pressed="true"] .n { color: inherit; opacity: .85; }
+.pin-slot[aria-pressed="true"] .pin { box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .35), inset 2px 2px 0 rgba(255, 255, 255, .35), 0 0 0 2px var(--ton); }
+.pin-slot .fk-bang { position: absolute; top: -12px; right: -6px; width: 14px; height: 16px; font-size: 12px; }
+
+/* tira de papel con el recuento */
+.status {
+  display: inline-block; margin: var(--sp-6) 0 var(--sp-5); padding: 6px 10px 5px;
+  font-family: var(--font-title); font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+  background: var(--clip-paper); color: var(--clip-ink); box-shadow: 3px 3px 0 rgba(0, 0, 0, .3);
+}
+
+/* ── Los recortes ── */
+.clips-wrap { position: relative; }
+.board-clips {
+  list-style: none; margin: 0; padding: 4px 4px 0; display: grid; grid-auto-flow: row dense;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--sp-6) var(--sp-5);
+}
+.board-clips li { translate: var(--dx, 0) var(--dy, 0); animation: pin-in .4s steps(3) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes pin-in { from { transform: translateY(-14px); opacity: 0; } }
+.board-clips .clip { height: 100%; }
+.board-clips .clip .hl { font-size: 20px; }
+.clip .via { margin-top: auto; padding-top: 4px; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--clip-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ya leído: marca a lápiz */
+.clip .readmark { position: absolute; right: 8px; bottom: 8px; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--clip-soft); border: 2px solid var(--clip-soft); padding: 1px 4px; background: var(--clip-paper); }
+.clip.is-read .via { padding-right: 76px; }
+/* destacado: el recorte gordo de la portada del corcho */
+.board-clips li.feat { grid-column: span 2; grid-row: span 2; }
+.board-clips li.feat .hl { font-size: 28px; -webkit-line-clamp: 4; }
+.board-clips li.feat .sum { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 18px; }
+.board-clips li.feat .thumb .emoji { font-size: 64px; }
+/* recorte de columna (sin foto propia): titular + texto con letra capital */
+.board-clips li.col .clip { border-top: 6px double var(--clip-ink); }
+.board-clips li.col .sum { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.board-clips li.col .sum::first-letter { float: left; font-family: var(--font-title); font-size: 34px; line-height: 1; padding: 2px 4px 0 0; color: var(--tc); }
+.board-clips li.col .hl { -webkit-line-clamp: 3; }
+.board-clips li.col .emoji-sm { margin-right: 4px; }
+
+/* ── Hilo rojo ── */
+.yarn { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; image-rendering: pixelated; display: none; }
+.yarn-notes { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+body.yarn-on .yarn { display: block; }
+body.yarn-on .board-clips .clip { opacity: .55; }
+body.yarn-on .board-clips li.linked .clip { opacity: 1; }
+body.yarn-on .board-clips .clip:hover, body.yarn-on .board-clips .clip:focus-visible { opacity: 1; }
+.yarn-note {
+  position: absolute; transform: translate(-50%, -50%); max-width: 180px; padding: 6px 8px 5px; text-align: center;
+  font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; line-height: 1.3;
+  background: var(--note); color: var(--on-note); box-shadow: 3px 3px 0 rgba(0, 0, 0, .35);
+  animation: note-pop .3s steps(2) both; animation-delay: .5s;
+}
+@keyframes note-pop { from { transform: translate(-50%, -50%) scale(.5); opacity: 0; } }
+
+/* chinchetas sueltas (de tanto pinchar el corcho) */
+.stray-pin { position: absolute; z-index: 3; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--tc, var(--stamp)); pointer-events: none;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .35), inset 2px 2px 0 rgba(255, 255, 255, .35), 2px 2px 0 rgba(0, 0, 0, .3); animation: pin-in .3s steps(3) both; }
+
+/* ── Sin resultados ── */
+.empty { max-width: 560px; margin: var(--sp-4) auto; text-align: center; }
+.empty[hidden], .empty [hidden] { display: none; }
+.empty p { margin: 0 0 var(--sp-4); font-size: var(--fs-lead); }
+
+/* ── Capas (paginación): lo viejo está debajo ── */
+.layers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-7); }
+.layers:empty { display: none; }
+.layers .lbl { font-family: var(--font-title); font-size: 12px; text-transform: uppercase; background: var(--clip-paper); color: var(--clip-ink); padding: 6px 8px; box-shadow: 3px 3px 0 rgba(0, 0, 0, .3); margin-right: var(--sp-2); }
+.layers button {
+  min-width: 36px; font-family: var(--font-title); font-size: 13px; text-transform: uppercase;
+  background: var(--clip-paper); color: var(--clip-ink); border: 2px solid var(--clip-ink); padding: 6px 8px; box-shadow: 3px 3px 0 var(--clip-ink);
+}
+.layers button:hover, .layers button:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--stamp); outline: none; }
+.layers button[aria-current="page"] { background: var(--clip-ink); color: var(--clip-paper); box-shadow: 3px 3px 0 var(--stamp); }
+.layers button:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+.layers .gap { font-family: var(--font-title); color: var(--clip-paper); text-shadow: 2px 2px 0 var(--clip-ink); }
+
+/* ── Karlete habla ── */
+.say { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: 560px; max-width: calc(100% - 32px); z-index: var(--z-toast); cursor: pointer; }
+.say[hidden] { display: none; }
+.say .fk-say { min-height: 0; margin: 0; }
+
+/* ── Anchos medios y móvil ── */
+@media (max-width: 1100px) {
+  .board-head { grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); grid-template-areas: "title note" "wish wish" "tools tools" "pins pins"; }
+  .tools { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .tools .search { flex: 1 1 280px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .topbar { padding: 8px 12px; gap: var(--sp-2); font-size: 12px; flex-wrap: wrap; }
+  .topbar .where, .topbar .clock { display: none; }
+  .topbar .logo { font-size: 18px; margin-right: auto; }
+  .wall { padding: var(--sp-1) 8px var(--sp-6); }
+  .board.cork { border-width: 6px; padding: var(--sp-4) var(--sp-3) var(--sp-5); }
+  .board-head { grid-template-columns: 1fr; grid-template-areas: "title" "note" "wish" "tools" "pins"; gap: var(--sp-4); }
+  .title-card h1 { font-size: 32px; }
+  .karl-note { max-width: none; translate: none; }
+  .pins { flex-wrap: nowrap; overflow-x: auto; padding: 14px 4px 6px; margin-top: -10px; scrollbar-width: thin; }
+  .pin-slot { flex: none; }
+  .board-clips { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .board-clips li { translate: none; }
+  .board-clips li.feat { grid-column: auto; grid-row: auto; }
+  .board-clips li.feat .hl { font-size: 23px; }
+  .say { bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
