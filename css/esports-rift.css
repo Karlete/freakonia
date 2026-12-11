@@ -238,7 +238,7 @@ section { padding: var(--sp-6) 0; }
 .minimap.on { display: flex; animation: mm-in .3s steps(3); }
 @keyframes mm-in { from { transform: translateY(40px); opacity: 0; } }
 #mm-c { display: block; width: 192px; height: 192px; image-rendering: pixelated; cursor: pointer; border: 2px solid var(--tv-ink); }
-.mm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; width: 192px; }
+.mm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; width: 192px; }
 .mm-list a { display: block; text-align: center; padding: 2px 0; font-family: var(--font-title); font-size: 10px; color: var(--ttx-fg); text-decoration: none; background: var(--ps-panel); }
 .mm-list a:hover, .mm-list a:focus-visible, .mm-list a.here { background: var(--ttx-y); color: var(--screen); outline: none; }
 .mm-list a.down { color: var(--ttx-g); }

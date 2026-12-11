@@ -3,7 +3,7 @@
    · El Tribunal de reportes, jugable (los Teemos no se perdonan).
    · El chat: mis mensajes van llegando al bajar; mesa de casters animada.
    · La Grieta: cada temporada es una torre; al llegar a ella cae (anunciador, oro, minimapa).
-     La 14 es el nexo: ¡VICTORIA!
+     La 16 es el nexo: ¡VICTORIA!
    Cada visita es una partida nueva; los logros se guardan en localStorage 'fk_esports'. Sonido: FK.sound. */
 (function () {
   'use strict';
@@ -166,14 +166,14 @@
   //  EL TRIBUNAL
   // ════════════════════════════════════════════════════════════════════
   var CASES = [
-    { name: 'Teemo', why: 'Motivo: existir', teemo: 1, log: [['all', 'Teemo', 'jajaja seta'], ['', 'Karlete', 'otra vez en el arbusto del río…'], ['sys', '', 'Karlete ha muerto (seta).']] },
-    { name: 'Yasuo 0/10', why: 'Alimentar intencionadamente', log: [['', 'Yasuo', 'tranquilos, escalo'], ['', 'Yasuo', 'en 3 items me lo paso'], ['sys', '', 'Yasuo ha muerto. Otra vez.']] },
-    { name: 'El jungla', why: 'No gankear en 20 minutos', log: [['', 'Top', 'JUNGLA???'], ['', 'Mid', 'jungla ven mid'], ['', 'Jungla', 'estaba farmeando, vale?']] },
-    { name: 'Teemo', why: 'Setas en el arbusto del río', teemo: 1, log: [['', 'ADC', '¿quién ha puesto esto aquí?'], ['all', 'Teemo', 'yo :)'], ['sys', '', 'Tu equipo ha sido asesinado.']] },
-    { name: 'Uno de LATAM', why: 'Ping de 300 ms', log: [['', 'ADC', 'perdón lag'], ['', 'ADC', 'perdón lag'], ['', 'ADC', 'perdón l']] },
-    { name: 'Karlete', why: 'Lenguaje ofensivo', me: 1, log: [['all', 'Karlete', '[censurado por el Tribunal]'], ['all', 'Karlete', '[censurado]'], ['all', 'Karlete', 'gg wp (esto sí lo dije)']] },
-    { name: 'Support', why: 'No pone wards', log: [['', 'Mid', 'ward en río porfa'], ['', 'Support', 'qué es un ward'], ['sys', '', 'El enemigo ha matado al dragón.']] },
-    { name: 'Teemo', why: 'Ser Teemo', teemo: 1, log: [['all', 'Teemo', 'capitán Teemo de servicio'], ['', 'Karlete', 'no.'], ['sys', '', 'El Tribunal ya sabe lo que va a votar.']] }
+    { name: 'Teemo', why: 'Motivo: existir', teemo: 1, log: [['all', 'Teemo', 'jajaja seta'], ['', 'Karlete', 'uninstall please'], ['sys', '', 'Karlete ha muerto (seta).']] },
+    { name: 'Yasuo 0/10', why: 'Alimentar intencionadamente', log: [['', 'Yasuo', 'jungler diff'], ['', 'Jungla', 'you are 0/10'], ['', 'Yasuo', 'end fast this nightmare please']] },
+    { name: 'El jungla', why: 'No gankear en 20 minutos', log: [['', 'Top', 'can you gank someday?'], ['', 'Mid', 'jungler diff'], ['', 'Jungla', 'top diff']] },
+    { name: 'Teemo', why: 'Setas en el arbusto del río', teemo: 1, log: [['', 'ADC', 'who put this here?'], ['all', 'Teemo', 'me :)'], ['', 'ADC', 'uninstall please']] },
+    { name: 'Uno de LATAM', why: 'Ping de 300 ms', log: [['', 'ADC', 'sorry lag'], ['', 'ADC', 'sorry lag'], ['', 'ADC', 'sorry l']] },
+    { name: 'Karlete', why: 'Lenguaje ofensivo', me: 1, log: [['all', 'Karlete', 'stop top autism'], ['all', 'Karlete', '[censurado por el Tribunal]'], ['all', 'Karlete', 'gg wp (esto sí lo dije)']] },
+    { name: 'Support', why: 'No pone wards', log: [['', 'Mid', 'ward river pls'], ['', 'Support', 'what is a ward'], ['sys', '', 'El enemigo ha matado al dragón.']] },
+    { name: 'Teemo', why: 'Ser Teemo', teemo: 1, log: [['all', 'Teemo', 'captain Teemo on duty'], ['', 'Karlete', 'end fast this nightmare please'], ['sys', '', 'El Tribunal ya sabe lo que va a votar.']] }
   ];
   var caseI = 0, punished = 0, pardoned = 0, teemoTried = 0, caseBox = $('case'), bP = $('pardon'), bX = $('punish'), voting = false;
   function renderCase() {
@@ -264,11 +264,11 @@
     else drawSpr(x, RUBBLE, 0, 0);
   }
   seasons.forEach(function (s) { drawTower(s, 'up'); });
-  var ANN = { 1: '¡Primera sangre!', 3: '¡Torre exterior caída!', 5: '¡Doble asesinato!', 7: '¡Torre interior caída!', 9: '¡Racha asesina!', 11: '¡Inhibidor destruido!', 12: '¡Dragón conseguido!', 13: '¡Imparable!', 14: '¡Nexo destruido!' };
+  var ANN = { 1: '¡Primera sangre!', 3: '¡Torre exterior caída!', 5: '¡Doble asesinato!', 7: '¡Torre interior caída!', 9: '¡Racha asesina!', 11: '¡Dragón conseguido!', 13: '¡Inhibidor destruido!', 15: '¡Imparable!', 16: '¡Nexo destruido!' };
   var eraLinks = all('.era-nav a'), mmLinks = all('.mm-list a');
   function destroy(s) {
     var n = +s.dataset.s; if (down[n]) return; down[n] = 1; downN++;
-    towersEl.textContent = downN + '/14';
+    towersEl.textContent = downN + '/' + seasons.length;
     var f = 0;
     if (reduced) { drawTower(s, 'down'); }
     else { var id = setInterval(function () { if (f < 6) drawTower(s, 'shake', f++); else { clearInterval(id); drawTower(s, 'down'); } }, 80); }
@@ -278,14 +278,14 @@
     sfx(n === 1 ? 'blood' : 'boom'); if (n === 1) setTimeout(function () { sfx('boom'); }, 350);
     var r = s.querySelector('.tower').getBoundingClientRect(); addGold(300, r.left - 10, r.top);
     if (n === 1) achieve('blood', 'Primera sangre', 'Has derribado la primera torre: Fnatic, 2011.');
-    if (n === 14) setTimeout(victory, reduced ? 0 : 1300);
+    if (n === seasons.length) setTimeout(victory, reduced ? 0 : 1300);
     mmDraw();
   }
   function victory() {
     var v = $('legado'); v.classList.add('won'); sfx('victory');
     announce('¡Victoria!', 'En ' + $('clock').textContent + ' de partida', 'blue');
-    achieve('nexus', '¡Victoria!', 'Has empujado la línea central de S1 a S14. Ahora sí: GG WP.');
-    setTimeout(function () { say('GG WP. Catorce temporadas y ni un ward puesto. Sigo siendo Aliento de vagabundo III, pero con estilo.'); }, 1600);
+    achieve('nexus', '¡Victoria!', 'Has empujado la línea central de S1 a S16. Ahora sí: GG WP.');
+    setTimeout(function () { say('GG WP. Dieciséis temporadas y ni un ward puesto. Sigo siendo Aliento de vagabundo III, pero con estilo.'); }, 1600);
   }
   // Al bajar, cae toda torre que ya ha pasado la mitad de la pantalla, en orden y de una en una
   // (si saltas a la S9 desde el minimapa, las de antes caen en cadena: has empujado la línea).
@@ -304,7 +304,7 @@
     pump();
   }
   $('again').addEventListener('click', function (e) {
-    e.preventDefault(); down = {}; downN = 0; towersEl.textContent = '0/14'; gold = 500; goldEl.textContent = gold;
+    e.preventDefault(); down = {}; downN = 0; towersEl.textContent = '0/' + seasons.length; gold = 500; goldEl.textContent = gold;
     tq = []; paused = true; seasons.forEach(function (s) { s.classList.remove('down'); delete s.dataset.q; drawTower(s, 'up'); });
     eraLinks.concat(mmLinks).forEach(function (a) { a.classList.remove('down'); });
     $('legado').classList.remove('won'); sfx('welcome');
@@ -312,9 +312,9 @@
     say('Otra partida. «Solo una más.» Eso dije en 2011.'); mmDraw();
   });
 
-  // Minimapa: bases en las esquinas, río en diagonal y las 14 torres en la línea central
+  // Minimapa: bases en las esquinas, río en diagonal y una torre por temporada en la línea central
   var mm = $('minimap'), mc = $('mm-c'), mx = mc.getContext('2d'), mk = { x: 0, y: 0 }, mmRaf = 0;
-  function towerPos(n) { var t = .16 + (n - 1) / 13 * .68; return { x: Math.round(8 + t * 48), y: Math.round(56 - t * 48) }; }
+  function towerPos(n) { var t = .14 + (n - 1) / (seasons.length - 1) * .72; return { x: Math.round(8 + t * 48), y: Math.round(56 - t * 48) }; }
   function mmDraw() {
     if (!mm.classList.contains('on')) return;
     var G = css('--rift-grass'), GL = css('--rift-grass-lo'), L = css('--rift-lane'), R = css('--rift-river'), B = css('--team-blue'), RD = css('--team-red'), ST = css('--rift-stone-lo');
@@ -326,7 +326,7 @@
     mx.fillRect(6, 55, 53, 4); mx.fillRect(55, 6, 4, 53);          // línea de abajo
     for (var t = 0; t < 46; t++) mx.fillRect(9 + t, 53 - t, 3, 3);   // línea central
     mx.fillStyle = B; mx.fillRect(1, 51, 12, 12); mx.fillStyle = RD; mx.fillRect(51, 1, 12, 12);
-    for (var n = 1; n <= 14; n++) { var p = towerPos(n); mx.fillStyle = '#14121a'; mx.fillRect(p.x - 2, p.y - 2, 4, 4); mx.fillStyle = down[n] ? ST : RD; mx.fillRect(p.x - 1, p.y - 1, 2, 2); }
+    for (var n = 1; n <= seasons.length; n++) { var p = towerPos(n); mx.fillStyle = '#14121a'; mx.fillRect(p.x - 2, p.y - 2, 4, 4); mx.fillStyle = down[n] ? ST : RD; mx.fillRect(p.x - 1, p.y - 1, 2, 2); }
     mx.fillStyle = '#14121a'; mx.fillRect(Math.round(mk.x) - 3, Math.round(mk.y) - 3, 6, 6); mx.fillStyle = B; mx.fillRect(Math.round(mk.x) - 2, Math.round(mk.y) - 2, 4, 4);
   }
   function mmLoop() {
@@ -343,7 +343,7 @@
   }
   mc.addEventListener('click', function (e) {
     var r = mc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 64, y = (e.clientY - r.top) / r.height * 64, best = 1, bd = 1e9;
-    for (var n = 1; n <= 14; n++) { var p = towerPos(n), d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (d < bd) { bd = d; best = n; } }
+    for (var n = 1; n <= seasons.length; n++) { var p = towerPos(n), d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (d < bd) { bd = d; best = n; } }
     sfx('blip'); $('s' + best).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   });
   mmLinks.concat(eraLinks).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); sfx('blip'); $(a.getAttribute('href').slice(1)).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }); });
