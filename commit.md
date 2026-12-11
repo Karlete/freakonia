@@ -2,6 +2,18 @@
 
 ---
 
+## Sesión 88 — 2026-12-11
+
+### feat: GoT (libro de armas y cuervos), «la mesa de rol» y «la minicadena» (F4, rama feat/el-cuarto)
+
+- **GoT** (`got.html`): escudo con espadas junto al título (se pinta con tu casa), cuervos posados con cartas y bandadas, tema musical propio, **libro de armas** (nueve blasones pixel, folio por casa) y test «¿De qué casa eres?». Arreglado el minimapa negro al cargar.
+- **Rol** (`rol.html`, `css/rol-table.css`, `js/rol-table.js`): «la mesa de rol» (bandeja de dados, pantalla del máster, JOC, el cofre, cuatro mundos con minijuego, crea tu personaje, la mesa de Colins) + riel de capítulos. Fotos a webp en `assets/img/rol/`; `css/rol.css` borrado.
+- **Social** (`social.html`, `css/social-hifi.css`, `js/social-hifi.js`): «la minicadena» (dial FM con 5 emisoras y 8 piratas enlazadas al resto del cuarto, doble pletina Twitch→YouTube, cargador de 3 CD con el CD rayado de las secciones, dedicatorias por mailto, contestador, mando a distancia). Fuera «Valencia (46110)» del pie viejo.
+- `CLAUDE.md`: filas de GoT, Rol y Social actualizadas. Tokens nuevos en `css/fk2/tokens.css`.
+- Sin push: la rama sube a main entera cuando estén migradas todas las páginas.
+
+---
+
 ## Sesión 87 — 2026-12-11
 
 ### feat: nueva portada «El Cuarto» (Freakonia 2.0, F1–F3)
