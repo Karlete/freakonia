@@ -16,10 +16,11 @@
 
 
   <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/magic.css" />
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/magic-binder.css" />
   <link rel="canonical" href="https://freakonia.com/magic.html">
 
 
@@ -49,818 +50,297 @@
   "@type": "WebPage",
   "name": "Magic: The Gathering — Freakonia",
   "url": "https://freakonia.com/magic.html",
-  "description": "Rincón de Magic: The Gathering. Barajas favoritas, cartas icónicas, sets y la pasión de sanprieto por el juego de cartas coleccionables más icónico.",
+  "description": "Rincón de Magic: The Gathering. Barajas favoritas, cartas icónicas, sets y la pasión de Karlete por el juego de cartas coleccionables más icónico.",
   "author": { "@type": "Person", "name": "sanprieto", "url": "https://freakonia.com" },
   "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
 }
 </script>
 </head>
-<body>
+<!-- MAGIC = «LA CARPETA»: el archivador de cartas del cuarto, por dentro.
+     · Marcador: tu reserva de maná (los cinco colores), sobres abiertos y cartas en el archivador.
+     · Abre sobres de verdad (8 cartas, una rara; la Black Lotus sale muy de vez en cuando) y guárdalas en el archivador del final.
+     · Las cartas se GIRAN (tap) para sacar maná. Cada sobre después del primero cuesta 3 de maná.
+     · Las ediciones son páginas del archivador: fundas de 9, con mi entrada (Ice Age) y mi última era (Tempest). -->
+<body data-time="day" data-spot="21" class="boot">
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
-
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header-magic">
-  <div class="container">
-    <p class="page-header-pre">✨ COLECCIONABLE</p>
-    <h1 class="page-header-title">✨ MAGIC: THE GATHERING</h1>
-    <p class="page-header-sub">"De las mesas de Cánovas al polvo de la colección"</p>
-  </div>
+<header class="hud mtg-hud" aria-label="Marcador">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell pool" aria-label="Reserva de maná">
+    <span class="lbl">Maná</span>
+    <span class="pip w" title="Blanco"><i></i><b id="m-w">0</b></span>
+    <span class="pip u" title="Azul"><i></i><b id="m-u">0</b></span>
+    <span class="pip b" title="Negro"><i></i><b id="m-b">0</b></span>
+    <span class="pip r" title="Rojo"><i></i><b id="m-r">0</b></span>
+    <span class="pip g" title="Verde"><i></i><b id="m-g">0</b></span>
+  </p>
+  <p class="hud-cell"><span class="lbl">Sobres</span> <b id="packs-n">0</b></p>
+  <p class="hud-cell"><span class="lbl">Cartas</span> <b id="cards-n">0</b></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 
 <main>
 
-  <!-- ─── Stats overview ──────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-7); padding-bottom: var(--sp-5);">
-    <div class="container">
-      <div class="stats-row">
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">1993</span>
-          <span class="stat-label">Año de Nacimiento MTG</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">1996</span>
-          <span class="stat-label">Mi Primer Mazo</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-primary);text-shadow:var(--glow-green);">ICE AGE</span>
-          <span class="stat-label">Set de Inicio</span>
-        </div>
-        <div class="stat-box reveal">
-          <span class="stat-value" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">TEMPEST</span>
-          <span class="stat-label">Mi Era Activa</span>
-        </div>
+  <!-- ═══ LA TAPA DEL ARCHIVADOR + EL SOBRE ═════════════════════════════════ -->
+  <section class="cover" aria-labelledby="t-mtg">
+    <article class="me-card" aria-labelledby="t-mtg">
+      <p class="mc-name"><span>Karlete, mago de Cánovas</span><span class="mc-cost" aria-label="Coste: uno azul, uno negro"><i class="u"></i><i class="b"></i></span></p>
+      <div class="mc-art"><img class="px" data-pw="180" src="assets/img/magic_azul.jpg" alt="Magic: The Gathering — ¿Qué es Magic?" width="640" height="360" fetchpriority="high"></div>
+      <p class="mc-type"><span>Criatura legendaria — Friki de los 90</span><span class="mc-set" aria-hidden="true">◆</span></p>
+      <div class="mc-text">
+        <p class="mc-pre">✨ Coleccionable</p>
+        <h1 id="t-mtg">Magic: The Gathering</h1>
+        <p class="mc-flavor">«De las mesas de Cánovas al polvo de la colección»</p>
+        <dl class="mc-stats">
+          <div><dt>Año de nacimiento MTG</dt><dd>1993</dd></div>
+          <div><dt>Mi primer mazo</dt><dd>1996</dd></div>
+          <div><dt>Set de inicio</dt><dd>Ice Age</dd></div>
+          <div><dt>Mi era activa</dt><dd>Tempest</dd></div>
+        </dl>
       </div>
+      <p class="mc-pt" aria-label="Fuerza y resistencia">96/97</p>
+    </article>
+
+    <div class="booster" id="booster">
+      <p class="bs-h">Abre un sobre</p>
+      <div class="bs-stage" id="bs-stage">
+        <button type="button" class="pack" id="pack" aria-label="Abrir un sobre de 8 cartas">
+          <canvas id="pack-c" width="48" height="72" aria-hidden="true"></canvas>
+        </button>
+        <ol class="pull" id="pull" aria-live="polite" aria-label="Cartas del sobre"></ol>
+      </div>
+      <p class="bs-ctrl"><span id="bs-msg">El primero es gratis. Los demás, 3 de maná (gira cartas para conseguirlo).</span></p>
+      <p class="bs-btns"><button type="button" class="fk-btn" id="flip-all" hidden>Voltear todas</button> <button type="button" class="fk-btn" id="to-binder" hidden>📁 Al archivador</button></p>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+  <nav class="tabs" aria-label="Pestañas del archivador">
+    <a href="#que-es"><i class="u"></i>Qué es Magic</a>
+    <a href="#pilares"><i class="w"></i>Los pilares</a>
+    <a href="#historia"><i class="r"></i>Mi historia</a>
+    <a href="#ediciones"><i class="g"></i>Las ediciones</a>
+    <a href="#coleccion"><i class="b"></i>La colección</a>
+  </nav>
 
-  <!-- ─── Quick nav ────────────────────────────────────────────────────── -->
-  <section class="section" style="padding-top: var(--sp-5); padding-bottom: var(--sp-4);">
-    <div class="container">
-      <nav class="section-quicknav" aria-label="Saltar a sección">
-        <span style="font-family:var(--font-primary);font-size:0.4rem;color:var(--text-dim);align-self:center;">▶ IR A:</span>
-        <a href="#que-es">✨ Qué es Magic</a>
-        <a href="#pilares">🃏 Los Pilares</a>
-        <a href="#historia">🏟 Mi Historia</a>
-        <a href="#ediciones">📖 Las Ediciones</a>
-        <a href="#coleccion">💎 La Colección</a>
-      </nav>
+  <!-- ═══ ¿QUÉ ES MAGIC? (el reglamento del sobre) ════════════════════════════ -->
+  <section class="sheet" id="que-es" data-land="u" aria-labelledby="t-que">
+    <header class="s-head"><p class="s-k">✨ El juego de cartas definitivo</p><h2 id="t-que">¿Qué es Magic: The Gathering?</h2></header>
+    <div class="rules">
+      <p class="rules-k">// Origen: 1993 · Richard Garfield · Wizards of the Coast</p>
+      <p>Magic: The Gathering nació en 1993 de la mente del matemático Richard Garfield, publicado por Wizards of the Coast. Fue el primer juego de cartas coleccionable de la historia y lo cambió todo: de repente, las cartas no eran solo cromos, eran herramientas de estrategia que formaban parte de un universo fantástico enorme.</p>
+      <p>Dos magos se enfrentan en un duelo usando mazos de cartas que representan hechizos, criaturas, artefactos y tierras de cinco colores mágicos. El objetivo es reducir los 20 puntos de vida del rival a cero. Sencillo en concepto, infinito en profundidad.</p>
+      <p>Con más de 20.000 cartas únicas publicadas a lo largo de su historia y millones de jugadores en todo el mundo, Magic es el juego de cartas coleccionable más influyente jamás creado. Y en 1996, llegó a las mesas del cibercafé Cánovas de Cáceres.</p>
+      <p class="life"><span>Vida</span><b id="life">20</b><button type="button" class="life-b" id="life-b" aria-label="Perder una vida">−1</button></p>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
+  <!-- ═══ LOS CUATRO PILARES (cartas que se giran) ════════════════════════════ -->
+  <section class="sheet" id="pilares" data-land="w" aria-labelledby="t-pil">
+    <header class="s-head"><p class="s-k">⚡ Cómo funciona el juego</p><h2 id="t-pil">Los cuatro pilares</h2><p class="s-hint">Pulsa una carta para girarla (tap) y sacar maná</p></header>
+    <figure class="wide-art"><img class="px" data-pw="320" src="assets/img/magic_artefactos.jpg" alt="Magic: The Gathering — Los Cuatro Pilares" loading="lazy" width="640" height="360"></figure>
+    <div class="pillars">
+      <article class="pcard" data-m="w" tabindex="0" role="button" aria-label="El mazo: girar para sacar maná blanco">
+        <h3 class="pc-name">El mazo <i class="w"></i></h3>
+        <p class="pc-ico" aria-hidden="true">🃏</p>
+        <p>Cada jugador construye su mazo de al menos 60 cartas elegidas estratégicamente de su colección. Las cartas se dividen en tierras (que generan maná), criaturas, hechizos instantáneos, conjuros, encantamientos y artefactos. Con más de 20.000 cartas únicas en la historia del juego, las combinaciones son prácticamente infinitas. Construir el mazo perfecto es ya en sí mismo un arte.</p>
+      </article>
+      <article class="pcard" data-m="u" tabindex="0" role="button" aria-label="El maná: girar para sacar maná azul">
+        <h3 class="pc-name">El maná: los 5 colores <i class="u"></i></h3>
+        <p class="pc-ico" aria-hidden="true">⚡</p>
+        <p>El maná es el recurso fundamental del juego. Las tierras lo generan y los hechizos lo consumen. Pero no todo el maná es igual: existen cinco colores con filosofías propias. Blanco (orden, protección, ejércitos), Azul (control, magia, truco), Negro (poder a cualquier precio, muerte, ambición), Rojo (caos, fuego, velocidad) y Verde (naturaleza, criaturas grandes, crecimiento). Tu color define tu estilo de juego y tu personalidad como mago.</p>
+      </article>
+      <article class="pcard" data-m="r" tabindex="0" role="button" aria-label="El combate: girar para sacar maná rojo">
+        <h3 class="pc-name">El combate <i class="r"></i></h3>
+        <p class="pc-ico" aria-hidden="true">⚔️</p>
+        <p>Cada turno sigue una secuencia de fases: descanso, robas cartas, juegas tierras, lanzas hechizos, declaras atacantes y el rival declara bloqueadores. Las criaturas combaten con su fuerza y resistencia. Lo que parece simple se convierte en un ajedrez de decisiones al microsegundo: ¿ataco ahora o espero? ¿bloqueo y pierdo mi criatura? ¿guardo el instantáneo para responder? Cada partida es una historia diferente.</p>
+      </article>
+      <article class="pcard" data-m="g" tabindex="0" role="button" aria-label="El multiverso: girar para sacar maná verde">
+        <h3 class="pc-name">El multiverso <i class="g"></i></h3>
+        <p class="pc-ico" aria-hidden="true">🌍</p>
+        <p>Magic no es solo mecánicas — es un universo rico con miles de años de historia. Los planos son mundos distintos (Dominaria el clásico, Ravnica la ciudad gremial, Zendikar el mundo de las ruinas), y los Planeswalkers son hechiceros capaces de viajar entre ellos. El lore se cuenta a través de las propias cartas: cada ilustración, cada texto de ambientación en cursiva, es un fragmento de una historia enorme. En los 90, todo empezaba en Dominaria.</p>
+      </article>
+    </div>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 1 — ¿QUÉ ES MAGIC?
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="que-es" style="padding-top: var(--sp-7);">
-    <div class="container">
+    <h3 class="mana-h">// Los 5 colores de maná <span>· ¿De qué color eres?</span></h3>
+    <ul class="mana">
+      <li><button type="button" class="orb" data-m="w"><canvas width="16" height="16" aria-hidden="true"></canvas><b>Blanco</b><small>Orden · Luz · Ejércitos</small></button></li>
+      <li><button type="button" class="orb" data-m="u"><canvas width="16" height="16" aria-hidden="true"></canvas><b>Azul</b><small>Control · Magia · Engaño</small></button></li>
+      <li><button type="button" class="orb" data-m="b"><canvas width="16" height="16" aria-hidden="true"></canvas><b>Negro</b><small>Poder · Muerte · Ambición</small></button></li>
+      <li><button type="button" class="orb" data-m="r"><canvas width="16" height="16" aria-hidden="true"></canvas><b>Rojo</b><small>Caos · Fuego · Velocidad</small></button></li>
+      <li><button type="button" class="orb" data-m="g"><canvas width="16" height="16" aria-hidden="true"></canvas><b>Verde</b><small>Naturaleza · Bestias · Fuerza</small></button></li>
+    </ul>
+  </section>
 
-      <div class="section-label">✨ EL JUEGO DE CARTAS DEFINITIVO</div>
-      <h2 class="section-title" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">¿QUÉ ES MAGIC: THE GATHERING?</h2>
-
-      <div class="magic-section-img-wrap">
-        <img fetchpriority="high"
-          src="assets/img/magic_azul.jpg"
-          alt="Magic: The Gathering — ¿Qué es Magic?"
-          class="magic-section-img"
-        >
+  <!-- ═══ MI HISTORIA: CÁNOVAS 1996 ═══════════════════════════════════════════ -->
+  <section class="sheet" id="historia" data-land="r" aria-labelledby="t-hist">
+    <header class="s-head"><p class="s-k">🏟 Mi historia con Magic</p><h2 id="t-hist">Cánovas 1996 — Las mesas del friki</h2></header>
+    <div class="ciber">
+      <div class="ciber-scr">
+        <canvas id="ciber" width="240" height="120" role="img" aria-label="El ciber: Magic en las mesas del fondo y Counter-Strike en LAN"></canvas>
+        <p class="hs" id="hs" aria-hidden="true">Headshot</p>
       </div>
-
-      <!-- Intro lore box -->
-      <div class="lore-box reveal" style="border-color: var(--accent-secondary); margin-bottom: var(--sp-5);">
-        <span class="lore-box-title">// ORIGEN: 1993 · RICHARD GARFIELD · WIZARDS OF THE COAST</span>
-        <p>
-          Magic: The Gathering nació en 1993 de la mente del matemático Richard Garfield,
-          publicado por Wizards of the Coast. Fue el primer juego de cartas coleccionable de la
-          historia y lo cambió todo: de repente, las cartas no eran solo cromos, eran herramientas
-          de estrategia que formaban parte de un universo fantástico enorme.
-        </p>
-        <p>
-          Dos magos se enfrentan en un duelo usando mazos de cartas que representan hechizos,
-          criaturas, artefactos y tierras de cinco colores mágicos. El objetivo es reducir los
-          20 puntos de vida del rival a cero. Sencillo en concepto, infinito en profundidad.
-        </p>
-        <p>
-          Con más de 20.000 cartas únicas publicadas a lo largo de su historia y millones de
-          jugadores en todo el mundo, Magic es el juego de cartas coleccionable más influyente
-          jamás creado. Y en 1996, llegó a las mesas del cibercafé Cánovas de Cáceres.
-        </p>
+      <p class="ciber-cap">Viernes noche · las mesas del fondo · LAN de fondo</p>
+    </div>
+    <div class="story">
+      <div class="paper">
+        <p class="st-who"><b>Karlete — Jugador de los 90</b> <span>Cánovas · Deathmatch · Cáceres · 1996–1997</span></p>
+        <p>Fue en el grupo de frikis del instituto. Siempre había algo nuevo que descubrir: videojuegos, rol, y entonces llegó Magic. Los fines de semana se convirtieron en mesas largas llenas de cartas, reglas discutidas a gritos, intercambios de sobres y esa tensión única de ver qué carta salía de un sobre recién abierto. Era 1996 y Magic estaba en su era más pura.</p>
+        <p>Organizábamos torneos caseros donde todos poníamos lo mejor que teníamos. No había grandes premios, solo el orgullo de ganar y los derechos de fardar durante una semana. El intercambio de cartas era una economía entera: una rara potente podía valer varias cartas infrecuentes, y la negociación era parte del juego. Aprendí a valorar lo que tenía y a construir mazos con los recursos disponibles.</p>
+        <p>El ambiente del Deathmatch —el ciber de Cáceres donde también jugábamos a Counter-Strike con el clan MDK los viernes— tenía algo especial. Entrábamos, nos sentábamos en las mesas del fondo y durante horas mezclábamos partidas de Magic con los headshots en LAN. Era la escena gamer local de Cáceres en estado puro: pequeña, intensa y con una energía imposible de reproducir.</p>
       </div>
-
+      <aside class="story-side">
+        <figure class="photo"><img class="px" data-pw="200" src="assets/img/magic_doradas.jpg" alt="Magic: The Gathering — Mi Historia con Magic" loading="lazy" width="640" height="360"></figure>
+        <blockquote class="fk-note"><p>«Adrenalina de Magic seguida de headshots en LAN. ¡Puro vicio gamer de los 90!»</p><footer>— Karlete, sobre los viernes en Deathmatch</footer></blockquote>
+        <p class="badge">🃏 Colección conservada hasta Tempest</p>
+      </aside>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 2 — LOS CUATRO PILARES
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="pilares" style="padding-top: var(--sp-6); padding-bottom: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label gold">⚡ CÓMO FUNCIONA EL JUEGO</div>
-      <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">LOS CUATRO PILARES</h2>
-
-      <div class="magic-section-img-wrap">
-        <img loading="lazy"
-          src="assets/img/magic_artefactos.jpg"
-          alt="Magic: The Gathering — Los Cuatro Pilares"
-          class="magic-section-img"
-        >
+  <!-- ═══ LAS EDICIONES: EL ARCHIVADOR ════════════════════════════════════════ -->
+  <section class="sheet" id="ediciones" data-land="g" aria-labelledby="t-ed">
+    <header class="s-head"><p class="s-k">📖 La historia del juego en cartas</p><h2 id="t-ed">Las ediciones: de Alpha a Tempest</h2></header>
+    <div class="ed-intro">
+      <figure class="photo"><img class="px" data-pw="200" src="assets/img/magic_verde.jpg" alt="Magic: The Gathering — Las Ediciones" loading="lazy" width="640" height="360"></figure>
+      <div class="rules">
+        <p class="rules-k">// 1993–1997: la era clásica de Magic</p>
+        <p>Este repaso cubre los sets publicados desde los orígenes del juego hasta Tempest en 1997, la última expansión que jugué activamente. Son los años en que Magic construyó sus cimientos, estableció las reglas del género y creó algunas de las cartas más legendarias e icónicas de toda la historia del juego.</p>
+        <p>Las cartas de esta era tienen una estética y una filosofía únicas: ilustraciones oscuras y detalladas, textos de ambientación crípticos y poderes muchas veces rotos por los estándares actuales. Las Black Lotus, los Moxes, las Dual Lands... estos sets son la prehistoria dorada de Magic.</p>
       </div>
+    </div>
 
-      <div class="mtg-pillars-grid stagger">
+    <ol class="years" aria-label="Línea del tiempo"><li>1993</li><li>1994</li><li>1995</li><li>1996</li><li>1997</li></ol>
 
-        <div class="mtg-pillar reveal">
-          <span class="mtg-pillar-icon">🃏</span>
-          <span class="mtg-pillar-title">EL MAZO</span>
-          <p>
-            Cada jugador construye su mazo de al menos 60 cartas elegidas estratégicamente de
-            su colección. Las cartas se dividen en tierras (que generan maná), criaturas,
-            hechizos instantáneos, conjuros, encantamientos y artefactos. Con más de 20.000
-            cartas únicas en la historia del juego, las combinaciones son prácticamente infinitas.
-            Construir el mazo perfecto es ya en sí mismo un arte.
-          </p>
+    <div class="binder">
+      <section class="page" aria-labelledby="era1">
+        <h3 class="pg-h" id="era1"><span>■ Sets base — El comienzo</span><b>1993–1994</b></h3>
+        <div class="pockets">
+          <article class="sleeve" data-y="1993"><h4>Limited Edition Alpha</h4><p class="sl-d">Agosto 1993 · 295 cartas</p><p>El origen absoluto. Solo 2,6 millones de cartas impresas, una miseria para lo que vino después. Contiene los errores originales de diseño, esquinas más redondeadas que ninguna otra edición y algunas cartas que nunca se volverían a ver igual. Prácticamente imposible de conseguir hoy.</p><p class="sl-h">⭐ Black Lotus · Ancestral Recall · Mox Sapphire</p></article>
+          <article class="sleeve" data-y="1993"><h4>Limited Edition Beta</h4><p class="sl-d">Octubre 1993 · 302 cartas</p><p>Corrige algunos errores de Alpha y añade cartas faltantes. Sigue siendo extremadamente raro. Las impresiones de Beta son reconocibles por las esquinas más cuadradas que Alpha pero distintas a las ediciones posteriores.</p><p class="sl-h">⭐ Los mismos Power 9 · Copy Artifact · Timetwister</p></article>
+          <article class="sleeve" data-y="1993"><h4>Unlimited Edition</h4><p class="sl-d">Diciembre 1993 · 302 cartas</p><p>Primera tirada masiva. Mismo contenido que Beta pero con bordes blancos en lugar de los bordes negros de Alpha y Beta. La primera edición que muchos jugadores pudieron conseguir de verdad.</p><p class="sl-h">⭐ Bordes blancos icónicos · Primer Magic accesible</p></article>
+          <article class="sleeve" data-y="1994"><h4>Revised Edition (3ª ed.)</h4><p class="sl-d">Abril 1994 · 306 cartas</p><p>El primer set realmente masivo. Eliminó algunas cartas rotas, añadió otras de expansiones anteriores. Los bordes blancos seguían presentes. Es el set base que la mayoría de europeos conocieron primero.</p><p class="sl-h">⭐ Dual Lands · Wrath of God · Counterspell clásico</p></article>
         </div>
+      </section>
 
-        <div class="mtg-pillar reveal">
-          <span class="mtg-pillar-icon">⚡</span>
-          <span class="mtg-pillar-title">EL MANÁ: LOS 5 COLORES</span>
-          <p>
-            El maná es el recurso fundamental del juego. Las tierras lo generan y los hechizos
-            lo consumen. Pero no todo el maná es igual: existen cinco colores con filosofías
-            propias. Blanco (orden, protección, ejércitos), Azul (control, magia, truco),
-            Negro (poder a cualquier precio, muerte, ambición), Rojo (caos, fuego, velocidad)
-            y Verde (naturaleza, criaturas grandes, crecimiento). Tu color define tu estilo
-            de juego y tu personalidad como mago.
-          </p>
+      <section class="page" aria-labelledby="era2">
+        <h3 class="pg-h" id="era2"><span>■ Expansiones tempranas</span><b>1993–1994</b></h3>
+        <div class="pockets">
+          <article class="sleeve" data-y="1993"><h4>Arabian Nights</h4><p class="sl-d">Diciembre 1993 · 92 cartas</p><p>Primera expansión de la historia, ambientada en Las Mil y Una Noches. Introdujo mecánicas nuevas y una estética completamente diferente. Pequeña pero históricamente crucial.</p><p class="sl-h">⭐ Library of Alexandria · Bazaar of Baghdad · Shahrazad</p></article>
+          <article class="sleeve" data-y="1994"><h4>Antiquities</h4><p class="sl-d">Marzo 1994 · 100 cartas</p><p>Ambientada en la guerra entre los hermanos Urza y Mishra. Primera expansión de lore continuo en Magic. Introdujo los artefactos como tema central y sentó las bases del Multiverso.</p><p class="sl-h">⭐ Mishra's Workshop · Candelabra of Tawnos · Urza's lore</p></article>
+          <article class="sleeve" data-y="1994"><h4>Legends</h4><p class="sl-d">Junio 1994 · 310 cartas</p><p>Introdujo las criaturas legendarias —un subtipo único que marcó el lore para siempre. Primera aparición de los Multicolores. Set enorme y caótico con algunas de las cartas más complicadas del juego.</p><p class="sl-h">⭐ Karakas · The Tabernacle · Primeras legendarias</p></article>
+          <article class="sleeve" data-y="1994"><h4>The Dark</h4><p class="sl-d">Agosto 1994 · 119 cartas</p><p>Ambientación oscura y medieval. Mucho más pequeño que sus predecesores pero con una estética sombría única. Introdujo la mecánica de sacrificio como recurso estratégico.</p><p class="sl-h">⭐ Ball Lightning · Blood Moon · Maze of Ith</p></article>
+          <article class="sleeve" data-y="1994"><h4>Fallen Empires</h4><p class="sl-d">Noviembre 1994 · 187 cartas</p><p>Set de las razas olvidadas: Homaridas, Thallids, Orggs... Muy sobreproducido, lo que lo convirtió en el set más fácil de encontrar de su época. Las cartas se vendían en bolsas de basura literalmente.</p><p class="sl-h">⭐ Hymn to Tourach · Order of the Ebon Hand · Thrulls</p></article>
         </div>
+      </section>
 
-        <div class="mtg-pillar reveal">
-          <span class="mtg-pillar-icon">⚔️</span>
-          <span class="mtg-pillar-title">EL COMBATE</span>
-          <p>
-            Cada turno sigue una secuencia de fases: descanso, robas cartas, juegas tierras,
-            lanzas hechizos, declaras atacantes y el rival declara bloqueadores. Las criaturas
-            combaten con su fuerza y resistencia. Lo que parece simple se convierte en un
-            ajedrez de decisiones al microsegundo: ¿ataco ahora o espero? ¿bloqueo y pierdo
-            mi criatura? ¿guardo el instantáneo para responder? Cada partida es una historia
-            diferente.
-          </p>
+      <section class="page" aria-labelledby="era3">
+        <h3 class="pg-h" id="era3"><span>■ Era clásica media</span><b>1995–1996</b></h3>
+        <div class="pockets">
+          <article class="sleeve" data-y="1995"><h4>Fourth Edition</h4><p class="sl-d">Abril 1995 · 378 cartas</p><p>Enorme selección de cartas de ediciones anteriores re-impresas. El set estándar de entrada para muchos jugadores europeos durante años.</p><p class="sl-h">⭐ El set base de mi época · Serra Angel</p></article>
+          <article class="sleeve mine" data-y="1995"><p class="sl-badge">⭐ Mi entrada</p><h4>Ice Age</h4><p class="sl-d">Junio 1995 · 383 cartas</p><p>La Era de Hielo: un mundo post-apocalíptico cubierto de nieve tras la explosión de maná de la guerra de los hermanos. Introdujo la mecánica de Cumulative Upkeep y los terrenos de nieve. El set donde empezó todo para Karlete: estética oscura, criaturas épicas y un ambiente único inigualable.</p><p class="sl-h">⭐ Necropotence · Brainstorm · Dark Ritual · Polar Kraken</p></article>
+          <article class="sleeve" data-y="1995"><h4>Chronicles</h4><p class="sl-d">Julio 1995 · 125 cartas</p><p>Re-impresión de cartas difíciles de encontrar de Arabian Nights, Antiquities, Legends y The Dark. Muy polémica en su momento: los coleccionistas lo odiaron porque devaluó cartas raras. Pero hizo el juego más accesible.</p><p class="sl-h">⭐ Polémica de las re-impresiones · Mayor accesibilidad</p></article>
+          <article class="sleeve" data-y="1995"><h4>Homelands</h4><p class="sl-d">Octubre 1995 · 140 cartas</p><p>Ambientado en el misterioso plano de Ulgrotha. Considerado uno de los sets más débiles de la era clásica. Las cartas eran poco potentes, pero el lore de Serra, Feroz y el Barón Sengir era interesante.</p><p class="sl-h">⭐ Lore de Ulgrotha · Sengir Vampire · An-Havva Township</p></article>
+          <article class="sleeve" data-y="1996"><h4>Alliances</h4><p class="sl-d">Junio 1996 · 199 cartas</p><p>Continuación del bloque Ice Age. Las grandes alianzas se forman para combatir la amenaza del invierno eterno. Uno de los sets más potentes de la era con cartas que siguen siendo legales en formatos competitivos hoy.</p><p class="sl-h">⭐ Force of Will · Gorilla Shaman · Elvish Spirit Guide</p></article>
         </div>
+      </section>
 
-        <div class="mtg-pillar reveal">
-          <span class="mtg-pillar-icon">🌍</span>
-          <span class="mtg-pillar-title">EL MULTIVERSO</span>
-          <p>
-            Magic no es solo mecánicas — es un universo rico con miles de años de historia.
-            Los planos son mundos distintos (Dominaria el clásico, Ravnica la ciudad gremial,
-            Zendikar el mundo de las ruinas), y los Planeswalkers son hechiceros capaces de
-            viajar entre ellos. El lore se cuenta a través de las propias cartas: cada ilustración,
-            cada texto de ambientación en cursiva, es un fragmento de una historia enorme.
-            En los 90, todo empezaba en Dominaria.
-          </p>
+      <section class="page" aria-labelledby="era4">
+        <h3 class="pg-h" id="era4"><span>■ Bloque Mirage — El nuevo mundo</span><b>1996–1997</b></h3>
+        <div class="pockets">
+          <article class="sleeve" data-y="1996"><h4>Mirage</h4><p class="sl-d">Octubre 1996 · 350 cartas</p><p>Transporta el juego al continente de Jamuraa, inspirado en el África subsahariana. Primer set diseñado desde cero con continuidad de lore. Introdujo los Phasing (cartas que aparecen y desaparecen) y el Flanking.</p><p class="sl-h">⭐ Mystical Tutor · Lion's Eye Diamond · Mangara of Corondor</p></article>
+          <article class="sleeve" data-y="1997"><h4>Visions</h4><p class="sl-d">Febrero 1997 · 167 cartas</p><p>Segunda parte del bloque Mirage. Continuó la historia de Jamuraa con las profecías de Urza. Set pequeño pero con cartas muy potentes que se usarían en torneos durante años.</p><p class="sl-h">⭐ Vampiric Tutor · Natural Order · Man-o'-War</p></article>
+          <article class="sleeve" data-y="1997"><h4>Fifth Edition</h4><p class="sl-d">Marzo 1997 · 449 cartas</p><p>El set base más grande hasta la fecha. Nueva maquetación de los textos de las cartas, marco más limpio. Prácticamente un manual completo del juego en forma de cartas coleccionables.</p><p class="sl-h">⭐ Set base más completo · Nueva diagramación de cartas</p></article>
+          <article class="sleeve" data-y="1997"><h4>Weatherlight</h4><p class="sl-d">Junio 1997 · 167 cartas</p><p>Introdujo la nave Weatherlight y su tripulación: Gerrard, Mirri, Hanna, Squee... Fue el inicio del lore continuo moderno de Magic. A partir de aquí, cada set contaría una historia conectada.</p><p class="sl-h">⭐ La nave Weatherlight · Gerrard · Inicio del lore moderno</p></article>
+          <article class="sleeve last" data-y="1997"><p class="sl-badge">🏁 Última era</p><h4>Tempest</h4><p class="sl-d">Octubre 1997 · 350 cartas</p><p>El bloque Tempest transporta al Weatherlight al plano de Rath, gobernado por el maligno Volrath. Introdujo la mecánica de Shadow —criaturas que solo pueden bloquear a otras con Shadow— y los Slivers en su primera aparición. El último set de la era activa de Karlete.</p><p class="sl-h">⭐ Grindstone · Scroll Rack · Whispers of the Muse · Slivers</p></article>
         </div>
-
-      </div>
-
-      <!-- Los 5 colores de maná visual -->
-      <h3 style="font-family:var(--font-primary);font-size:0.55rem;color:var(--text-dim);margin-top:var(--sp-7);margin-bottom:var(--sp-2);text-transform:uppercase;">// LOS 5 COLORES DE MANÁ</h3>
-      <div class="mana-colors stagger">
-        <div class="mana-color-box reveal" style="--mana-color: #f5f5dc;">
-          <span class="mana-icon">☀️</span>
-          <span class="mana-name">BLANCO</span>
-          <span class="mana-theme">Orden · Luz · Ejércitos</span>
-        </div>
-        <div class="mana-color-box reveal" style="--mana-color: #00bfff;">
-          <span class="mana-icon">💧</span>
-          <span class="mana-name">AZUL</span>
-          <span class="mana-theme">Control · Magia · Engaño</span>
-        </div>
-        <div class="mana-color-box reveal" style="--mana-color: #888;">
-          <span class="mana-icon">💀</span>
-          <span class="mana-name">NEGRO</span>
-          <span class="mana-theme">Poder · Muerte · Ambición</span>
-        </div>
-        <div class="mana-color-box reveal" style="--mana-color: #ff4400;">
-          <span class="mana-icon">🔥</span>
-          <span class="mana-name">ROJO</span>
-          <span class="mana-theme">Caos · Fuego · Velocidad</span>
-        </div>
-        <div class="mana-color-box reveal" style="--mana-color: #00ff41;">
-          <span class="mana-icon">🌿</span>
-          <span class="mana-name">VERDE</span>
-          <span class="mana-theme">Naturaleza · Bestias · Fuerza</span>
-        </div>
-      </div>
-
+      </section>
     </div>
   </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 3 — MI HISTORIA CON MAGIC
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="historia" style="padding-top: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label">🏟 MI HISTORIA CON MAGIC</div>
-      <h2 class="section-title" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">CÁNOVAS 1996 — LAS MESAS DEL FRIKI</h2>
-
-      <div class="magic-section-img-wrap">
-        <img loading="lazy"
-          src="assets/img/magic_doradas.jpg"
-          alt="Magic: The Gathering — Mi Historia con Magic"
-          class="magic-section-img"
-        >
-      </div>
-
-      <!-- Big personal story card -->
-      <div class="personal-story reveal">
-        <div class="personal-story-header">
-          <div class="personal-story-icon">🃏</div>
-          <div class="personal-story-meta">
-            <span class="personal-story-title">KARLETE — JUGADOR DE LOS 90</span>
-            <span class="personal-story-subtitle">Cánovas · Deathmatch · Cáceres · 1996–1997</span>
-          </div>
+  <!-- ═══ LA COLECCIÓN (el archivador de verdad) ══════════════════════════════ -->
+  <section class="sheet" id="coleccion" data-land="b" aria-labelledby="t-col">
+    <header class="s-head"><p class="s-k">💎 El tesoro de los 90</p><h2 id="t-col">La colección</h2></header>
+    <div class="story">
+      <div class="paper">
+        <p>Cuando dejé de jugar activamente a Magic, vendí gran parte de las cartas pero mantengo aún una pequeña colección de cartas por cada color abarcando las ediciones que jugué, hasta Tempest. Esas cartas de Ice Age, Alliances, Mirage y Tempest siguen existiendo en un archivador, intactas, con sus ilustraciones oscuras y sus textos en castellano o en inglés según de qué sobre venían.</p>
+        <p>Conservar esa colección es conservar una parte de los años 90 que ya no existe. El Centro de Cánovas cerró, después del Death Match, y ya se fue toda la magia. El grupo de frikis se dispersó. Counter-Strike evolucionó y dejó atrás aquellas LAN con monitores CRT. Pero las cartas siguen ahí, con el olor a papel y plástico de sobre recién abierto grabado en la memoria.</p>
+        <div class="col-bar">
+          <p><span>🃏 Cartas en colección</span><b>400s — Alpha → Tempest</b></p>
+          <i style="--v:20%"></i>
+          <p class="col-sub">Colección de la era clásica · Sets desde V + expansiones hasta Tempest</p>
         </div>
-
-        <p>
-          Fue en el grupo de frikis del instituto. Siempre había algo nuevo que descubrir:
-          videojuegos, rol, y entonces llegó Magic. Los fines de semana se convirtieron en
-          mesas largas llenas de cartas, reglas discutidas a gritos, intercambios de sobres
-          y esa tensión única de ver qué carta salía de un sobre recién abierto.
-          Era 1996 y Magic estaba en su era más pura.
-        </p>
-        <p>
-          Organizábamos torneos caseros donde todos poníamos lo mejor que teníamos. No había
-          grandes premios, solo el orgullo de ganar y los derechos de fardar durante una semana.
-          El intercambio de cartas era una economía entera: una rara potente podía valer
-          varias cartas infrecuentes, y la negociación era parte del juego.
-          Aprendí a valorar lo que tenía y a construir mazos con los recursos disponibles.
-        </p>
-        <p>
-          El ambiente del Deathmatch —el ciber de Cáceres donde también jugábamos a
-          Counter-Strike con el clan MDK los viernes— tenía algo especial. Entrábamos,
-          nos sentábamos en las mesas del fondo y durante horas mezclábamos partidas de
-          Magic con los headshots en LAN. Era la escena gamer local de Cáceres en estado puro:
-          pequeña, intensa y con una energía imposible de reproducir.
-        </p>
-
-        <div class="quote-card">
-          <p>"Adrenalina de Magic seguida de headshots en LAN. ¡Puro vicio gamer de los 90!"</p>
-          <span class="quote-attribution">— Karlete, sobre los viernes en Deathmatch</span>
-        </div>
-
-        <div class="personal-story-badge">🃏 COLECCIÓN CONSERVADA HASTA TEMPEST</div>
       </div>
-
+      <aside class="story-side">
+        <figure class="photo"><img class="px" data-pw="200" src="assets/img/magic_negro.jpg" alt="Magic: The Gathering — La Colección" loading="lazy" width="640" height="360"></figure>
+        <blockquote class="fk-note"><p>«Esta página es un homenaje a esa era dorada, antes de que el juego se masificara del todo.»</p></blockquote>
+      </aside>
     </div>
-  </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 4 — LAS EDICIONES (Alpha → Tempest)
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="ediciones" style="padding-top: var(--sp-7); padding-bottom: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label blue">📖 LA HISTORIA DEL JUEGO EN CARTAS</div>
-      <h2 class="section-title" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">LAS EDICIONES: DE ALPHA A TEMPEST</h2>
-
-      <div class="magic-section-img-wrap">
-        <img loading="lazy"
-          src="assets/img/magic_verde.jpg"
-          alt="Magic: The Gathering — Las Ediciones"
-          class="magic-section-img"
-        >
-      </div>
-
-      <div class="lore-box reveal" style="margin-bottom: var(--sp-6);">
-        <span class="lore-box-title">// 1993–1997: LA ERA CLÁSICA DE MAGIC</span>
-        <p>
-          Este repaso cubre los sets publicados desde los orígenes del juego hasta Tempest
-          en 1997, la última expansión que jugué activamente. Son los años en que Magic
-          construyó sus cimientos, estableció las reglas del género y creó algunas de las
-          cartas más legendarias e icónicas de toda la historia del juego.
-        </p>
-        <p>
-          Las cartas de esta era tienen una estética y una filosofía únicos: ilustraciones oscuras
-          y detalladas, textos de ambientación crípticos y poderes muchas veces rotos por los
-          estándares actuales. Las Black Lotus, los Moxes, las Dual Lands... estos sets
-          son la prehistoria dorada de Magic.
-        </p>
-      </div>
-
-      <!-- ERA 1: SETS BASE — Alpha, Beta, Unlimited, Revised -->
-      <div class="era-header">
-        <span class="era-title" style="color:var(--accent-primary);text-shadow:var(--glow-green);">■ SETS BASE — EL COMIENZO</span>
-        <span class="era-badge">1993–1994</span>
-      </div>
-
-      <div class="editions-grid">
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-primary);">
-          <div class="edition-card-head">
-            <span class="set-name">LIMITED EDITION ALPHA</span>
-            <span class="set-date">Agosto 1993 · 295 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              El origen absoluto. Solo 2.600 ejemplares impresos. Contiene los errores
-              originales de diseño, esquinas redondeadas distintas y algunas cartas que
-              nunca se volverían a ver igual. Prácticamente imposible de conseguir hoy.
-            </p>
-            <span class="set-highlight">⭐ Black Lotus · Ancestral Recall · Mox Sapphire</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-primary);">
-          <div class="edition-card-head">
-            <span class="set-name">LIMITED EDITION BETA</span>
-            <span class="set-date">Octubre 1993 · 302 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Corrige algunos errores de Alpha y añade cartas faltantes. Sigue siendo
-              extremadamente raro. Las impresiones de Beta son reconocibles por las esquinas
-              más cuadradas que Alpha pero distintas a las ediciones posteriores.
-            </p>
-            <span class="set-highlight">⭐ Los mismos Power 9 · Copy Artifact · Timetwister</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-primary);">
-          <div class="edition-card-head">
-            <span class="set-name">UNLIMITED EDITION</span>
-            <span class="set-date">Diciembre 1993 · 302 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Primera tirada masiva. Mismo contenido que Beta pero con bordes blancos
-              en las cartas en lugar de los bordes negros posteriores. La primera
-              edición que muchos jugadores pudieron conseguir de verdad.
-            </p>
-            <span class="set-highlight">⭐ Bordes blancos icónicos · Primer Magic accesible</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-primary);">
-          <div class="edition-card-head">
-            <span class="set-name">REVISED EDITION (3ª ED.)</span>
-            <span class="set-date">Abril 1994 · 306 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              El primer set realmente masivo. Eliminó algunas cartas rotas, añadió otras
-              de expansiones anteriores. Los bordes blancos seguían presentes.
-              Es el set base que la mayoría de europeos conocieron primero.
-            </p>
-            <span class="set-highlight">⭐ Dual Lands · Wrath of God · Counterspell clásico</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ERA 2: EXPANSIONES TEMPRANAS -->
-      <div class="era-header">
-        <span class="era-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">■ EXPANSIONES TEMPRANAS</span>
-        <span class="era-badge">1993–1994</span>
-      </div>
-
-      <div class="editions-grid">
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-warn);">
-          <div class="edition-card-head">
-            <span class="set-name">ARABIAN NIGHTS</span>
-            <span class="set-date">Diciembre 1993 · 92 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Primera expansión de la historia, ambientada en Las Mil y Una Noches.
-              Introdujo mecánicas nuevas y una estética completamente diferente.
-              Pequeña pero históricamente crucial.
-            </p>
-            <span class="set-highlight">⭐ Library of Alexandria · Bazaar of Baghdad · Shahrazad</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-warn);">
-          <div class="edition-card-head">
-            <span class="set-name">ANTIQUITIES</span>
-            <span class="set-date">Marzo 1994 · 100 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Ambientada en la guerra entre los hermanos Urza y Mishra. Primera expansión
-              de lore continuo en Magic. Introdujo los artefactos como tema central
-              y sentó las bases del Multiverso.
-            </p>
-            <span class="set-highlight">⭐ Mishra's Workshop · Candelabra of Tawnos · Urza's lore</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-warn);">
-          <div class="edition-card-head">
-            <span class="set-name">LEGENDS</span>
-            <span class="set-date">Junio 1994 · 310 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Introdujo las criaturas legendarias —un subtipo únicos que marcó el lore
-              para siempre. Primera aparición de los Multicolores. Set enorme y caótico
-              con algunas de las cartas más complicadas del juego.
-            </p>
-            <span class="set-highlight">⭐ Karakas · The Tabernacle · Primeras legendarias</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-warn);">
-          <div class="edition-card-head">
-            <span class="set-name">THE DARK</span>
-            <span class="set-date">Agosto 1994 · 119 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Ambientación oscura y medieval. Mucho más pequeño que sus predecesores
-              pero con una estética sombría única. Introdujo la mecánica de sacrificio
-              como recurso estratégico.
-            </p>
-            <span class="set-highlight">⭐ Ball Lightning · Blood Moon · Maze of Ith</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-warn);">
-          <div class="edition-card-head">
-            <span class="set-name">FALLEN EMPIRES</span>
-            <span class="set-date">Noviembre 1994 · 187 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Set de las razas olvidadas: Homaridas, Thallids, Orggs... Muy sobreproducido,
-              lo que lo convirtió en el set más fácil de encontrar de su época.
-              Las cartas se vendían en bolsas de basura literalmente.
-            </p>
-            <span class="set-highlight">⭐ Hymn to Tourach · Order of the Ebon Hand · Thrulls</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ERA 3: ERA CLÁSICA MEDIA -->
-      <div class="era-header">
-        <span class="era-title" style="color:var(--accent-secondary);text-shadow:var(--glow-pink);">■ ERA CLÁSICA MEDIA</span>
-        <span class="era-badge">1995–1996</span>
-      </div>
-
-      <div class="editions-grid">
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-secondary);">
-          <div class="edition-card-head">
-            <span class="set-name">FOURTH EDITION</span>
-            <span class="set-date">Abril 1995 · 378 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              El primer set base con bordes negros. Enorme selección de cartas de ediciones
-              anteriores re-impresas. El set estándar de entrada para muchos jugadores
-              europeos durante años.
-            </p>
-            <span class="set-highlight">⭐ Primer set base con bordes negros · Serra Angel</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-secondary); position: relative;">
-          <div class="set-badge">⭐ MI ENTRADA</div>
-          <div class="edition-card-head" style="border-color: var(--accent-secondary);">
-            <span class="set-name">ICE AGE</span>
-            <span class="set-date">Junio 1995 · 383 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              La Era de Hielo: un mundo post-apocalíptico cubierto de nieve tras la
-              explosión de maná de la guerra de los hermanos. Introdujo la mecánica de
-              Cumulative Upkeep y los terrenos de nieve. El set donde empezó todo para
-              Karlete: estética oscura, criaturas épicas y un ambiente único inigualable.
-            </p>
-            <span class="set-highlight">⭐ Necropotence · Brainstorm · Dark Ritual · Polar Kraken</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-secondary);">
-          <div class="edition-card-head">
-            <span class="set-name">CHRONICLES</span>
-            <span class="set-date">Julio 1995 · 116 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Re-impresión de cartas difíciles de encontrar de Arabian Nights, Antiquities,
-              Legends y The Dark. Muy polémica en su momento: los coleccionistas lo odiaron
-              porque devaluó cartas raras. Pero hizo el juego más accesible.
-            </p>
-            <span class="set-highlight">⭐ Polémica de las re-impresiones · Mayor accesibilidad</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-secondary);">
-          <div class="edition-card-head">
-            <span class="set-name">HOMELANDS</span>
-            <span class="set-date">Octubre 1995 · 140 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Ambientado en el plano de Ulgrotha con el misterioso Serra Angel's Homelands.
-              Considerado uno de los sets más débiles de la era clásica. Las cartas eran
-              poco potentes pero el lore de Feroz y la Baronia era interesante.
-            </p>
-            <span class="set-highlight">⭐ Lore de Ulgrotha · Sengir Vampire · An-Havva Township</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-secondary);">
-          <div class="edition-card-head">
-            <span class="set-name">ALLIANCES</span>
-            <span class="set-date">Junio 1996 · 199 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Continuación del bloque Ice Age. Las grandes alianzas se forman para combatir
-              la amenaza del invierno eterno. Uno de los sets más potentes de la era con
-              cartas que siguen siendo legales en formatos competitivos hoy.
-            </p>
-            <span class="set-highlight">⭐ Force of Will · Gorilla Shaman · Elvish Spirit Guide</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ERA 4: BLOQUE MIRAGE EN ADELANTE -->
-      <div class="era-header">
-        <span class="era-title" style="color:var(--accent-tertiary);text-shadow:var(--glow-blue);">■ BLOQUE MIRAGE — EL NUEVO MUNDO</span>
-        <span class="era-badge">1996–1997</span>
-      </div>
-
-      <div class="editions-grid">
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-tertiary);">
-          <div class="edition-card-head">
-            <span class="set-name">MIRAGE</span>
-            <span class="set-date">Octubre 1996 · 350 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Transporta el juego al continente de Jamuraa, inspirado en el África subsahariana.
-              Primer set diseñado desde cero con continuidad de lore. Introdujo los Phasing
-              (cartas que aparecen y desaparecen) y el Flanking.
-            </p>
-            <span class="set-highlight">⭐ Vampiric Tutor · City of Brass · Lion's Eye Diamond</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-tertiary);">
-          <div class="edition-card-head">
-            <span class="set-name">VISIONS</span>
-            <span class="set-date">Febrero 1997 · 167 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Segunda parte del bloque Mirage. Continuó la historia de Jamuraa con las
-              profecías de Urza. Set pequeño pero con cartas muy potentes que se usarían
-              en torneos durante años.
-            </p>
-            <span class="set-highlight">⭐ Null Rod · Frenetic Efreet · Mangara of Corondor</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-tertiary);">
-          <div class="edition-card-head">
-            <span class="set-name">FIFTH EDITION</span>
-            <span class="set-date">Marzo 1997 · 449 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              El set base más grande hasta la fecha. Nueva maquetación de los textos de
-              las cartas, marco más limpio. Prácticamente un manual completo del juego
-              en forma de cartas coleccionables.
-            </p>
-            <span class="set-highlight">⭐ Set base más completo · Nueva diagramación de cartas</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-tertiary);">
-          <div class="edition-card-head">
-            <span class="set-name">WEATHERLIGHT</span>
-            <span class="set-date">Junio 1997 · 167 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              Introdujo la nave Weatherlight y su tripulación: Gerrard, Mirri, Hanna, Squee...
-              Fue el inicio del lore continuo moderno de Magic. A partir de aquí, cada set
-              contaría una historia conectada.
-            </p>
-            <span class="set-highlight">⭐ La nave Weatherlight · Gerrard · Inicio del lore moderno</span>
-          </div>
-        </div>
-
-        <div class="edition-card reveal" style="--set-color: var(--accent-tertiary); position: relative;">
-          <div class="set-badge gold">🏁 ÚLTIMA ERA</div>
-          <div class="edition-card-head" style="border-color: var(--accent-warn);">
-            <span class="set-name" style="color:var(--accent-warn);">TEMPEST</span>
-            <span class="set-date">Octubre 1997 · 350 cartas</span>
-          </div>
-          <div class="edition-card-body">
-            <p class="set-desc">
-              El bloque Tempest transporta al Weatherlight al plano de Rath, gobernado
-              por el maligno Volrath. Introdujo la mecánica de Shadow —criaturas que solo
-              pueden bloquear a otras con Shadow— y los Slivers en su primera aparición.
-              El último set de la era activa de Karlete.
-            </p>
-            <span class="set-highlight">⭐ Grindstone · Scroll Rack · Whispers of the Muse · Slivers</span>
-          </div>
-        </div>
-
-      </div>
-
+    <div class="album" id="album">
+      <p class="al-h">Tu archivador <span id="al-n">· 0 de 0 cartas distintas</span></p>
+      <p class="al-empty" id="al-empty">Vacío. Como mi cartera en 1996 después de comprar sobres. Abre uno arriba.</p>
+      <ol class="al-grid" id="al-grid"></ol>
     </div>
-  </section>
 
-  <hr class="pixel-divider" style="margin: 0 var(--sp-5);" />
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECCIÓN 5 — LA COLECCIÓN
-  ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="coleccion" style="padding-top: var(--sp-7); padding-bottom: var(--sp-7);">
-    <div class="container">
-
-      <div class="section-label gold">💎 EL TESORO DE LOS 90</div>
-      <h2 class="section-title" style="color:var(--accent-warn);text-shadow:var(--glow-gold);">LA COLECCIÓN</h2>
-
-      <div class="magic-section-img-wrap">
-        <img loading="lazy"
-          src="assets/img/magic_negro.jpg"
-          alt="Magic: The Gathering — La Colección"
-          class="magic-section-img"
-        >
-      </div>
-
-      <div class="collection-box reveal">
-        <p>
-          Cuando dejé de jugar activamente a Magic, vendí gran parte de las cartas pero mantengo aun una pequeña colección 
-          de cartas por cada color abarcando las ediciones que jugué, hasta tempest.Esas cartas de Ice Age, Alliances, Mirage y Tempest
-          siguen existiendo en un archivador, intactas, con sus ilustraciones oscuras y sus
-          textos en castellano o en inglés según de qué sobre venían.
-        </p>
-        <p>
-          Conservar esa colección es conservar una parte de los años 90 que ya no existe.
-          El Centro de Cánovas cerró, despues del Death Match y ya se fue toda la magia. El grupo de frikis se dispersó. 
-          Counter-Strike evolucionó y dejó atrás aquellas LAN con monitores CRT. Pero las cartas siguen ahí,
-          con el olor a papel y plástico de sobre recién abierto grabado en la memoria.
-        </p>
-
-        <!-- Barra de colección -->
-        <div class="collection-stat">
-          <div class="collection-stat-label">
-            <span>🃏 CARTAS EN COLECCIÓN</span>
-            <span style="color:var(--accent-secondary);">400s — ALPHA → TEMPEST</span>
-          </div>
-          <div class="bar-container">
-            <div class="bar-track">
-              <div class="bar-fill pink" data-fill="20" style="width:0%"></div>
-            </div>
-          </div>
-          <div style="font-family:var(--font-secondary);font-size:15px;color:var(--text-dim);margin-top:var(--sp-2);">
-            Colección de la era clásica · Sets desde V + expansiones hasta Tempest
-          </div>
-        </div>
-
-        <span class="collection-note">
-          "Esta página es un homenaje a esa era dorada, antes de que el juego se masificara del todo."
-        </span>
-
-        <p>
-          Magic: The Gathering de los 90 era otro mundo. Sin internet, sin guías online,
-          sin TCGPlayer para calcular precios. Solo el instinto, los amigos, los sobres
-          abiertos con emoción genuina y las partidas que se alargaban hasta que el cibercafé
-          cerraba. Eso es lo que estas cartas representan: un tiempo irrepetible.
-        </p>
-
-        <!-- Cierre: botones a otros fandoms -->
-        <div style="margin-top: var(--sp-6); display:flex; flex-wrap:wrap; gap:var(--sp-3);">
-          <a href="warhammer.html" class="btn btn-gold">⚔ VER WARHAMMER</a>
-          <a href="got.html"       class="btn btn-small" style="border-color:var(--accent-tertiary);color:var(--accent-tertiary);">🐉 VER GOT</a>
-          <a href="rol.html"       class="btn btn-pink btn-small">🎲 VER ROL</a>
-          <a href="./"     class="btn btn-small">🏠 VOLVER AL INICIO</a>
-        </div>
-      </div>
-
+    <div class="paper outro">
+      <p>Magic: The Gathering de los 90 era otro mundo. Sin internet, sin guías online, sin TCGPlayer para calcular precios. Solo el instinto, los amigos, los sobres abiertos con emoción genuina y las partidas que se alargaban hasta que el cibercafé cerraba. Eso es lo que estas cartas representan: un tiempo irrepetible.</p>
+      <p class="btns"><a class="fk-btn" href="warhammer.html">⚔ Ver Warhammer</a> <a class="fk-btn" href="got.html">🐉 Ver GoT</a> <a class="fk-btn" href="rol.html">🎲 Ver Rol</a> <a class="fk-btn fk-btn--ghost" href="./" data-back>🏠 Volver al cuarto</a></p>
     </div>
   </section>
 
 </main>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
-      <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="esports.html">Esports</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="warhammer.html">Warhammer</a></li>
-      <li><a href="magic.html">MtG</a></li>
-      <li><a href="rol.html">Rol</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="java.html">Java</a></li>
-    </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>El manual de rol</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Quiz retro</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+    <li><a class="fk-inv" href="universo.html" data-spot="12"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Universo</span>La ventana</span></a></li>
+  </ul>
+</nav>
 
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/magic-binder.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
 </body>
 </html>

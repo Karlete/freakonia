@@ -79,6 +79,10 @@
 /* ── «La pista»: el pabellón de nba.html (parqué y marcador; igual de día y de noche) ──
    Texto nunca sobre el parqué: va en --panel o en el marcador (--screen + --ttx-*). */
 :root {
+  /* Magic (magic.html, «la carpeta»): el archivador, las fundas, las cartas y los cinco colores. Texto solo sobre --mtg-card (con --clip-ink) o sobre --screen. */
+  --mtg-leather: #2e2440; --mtg-leather-hi: #43365c; --mtg-leather-lo: #1d1729; --mtg-page: #1a1720; --mtg-pocket: #262230; --mtg-pocket-hi: #3a3446;
+  --mtg-frame: #2b211c; --mtg-card: #efe4cc; --mtg-gold: #c9a13c; --mtg-foil: #9ec7d8;
+  --mana-w: #f2e6c0; --mana-u: #5f93c8; --mana-b: #5a4a5e; --mana-r: #d9542b; --mana-g: #5a8f5e;
   --court-wood: #c98b4f; --court-wood-hi: #d9a066; --court-wood-lo: #a86f3c;
   --court-line: #fff8e6; --court-paint: #3c5a8f; --court-paint-hi: #4a6c9a;
   --jersey: #5b3c8f; --jersey-num: #f2c14e; --ball: #d9772b; --ball-lo: #8a4a1f;
