@@ -3,6 +3,7 @@
    · Los lomos se sacan (y te llevan a su libro). El hueco de TWoW suelta polvo cada vez que miras si ha salido.
    · Cuervos a GRRM con excusas. Estandartes que se juran. Tres huevos de dragón. R + L = ?
    · La lista de bajas se tacha sola por temporada (Jon se tacha y se destacha). Nieva más cuanto más bajas… hasta la T8.
+   · El mapa de Poniente (pixel, zoom, viajes) y la ruta del caballero en el borde izquierdo.
    · La escalera del caos de Meñique. Dracarys (y Konami) = dragones.
    Guardado en localStorage 'fk_got'. Sonido: FK.sound (apagado por defecto). */
 (function () {
@@ -353,6 +354,208 @@
     achieve('dracarys', 'Dracarys', 'Fuego de dragón sobre Freakonia. Las cortinas del cuarto ya no tienen arreglo.');
   }
   $('dracarys').addEventListener('click', function () { dracarys(3); say('Dracarys. Tres dragones. Y yo sin extintor.'); });
+
+  // ════════════════════════════════════════════════════════════════════
+  //  EL MAPA DE PONIENTE (terreno 320×398 pintado con nuestra paleta)
+  // ════════════════════════════════════════════════════════════════════
+  var MW = 1012, MH = 1261, TW = 320, TH = 398;
+  // clases del PNG: 0 mar · 1 llanura · 2 bosque · 3 colinas · 4 montaña · 5 nieve · 6 arena · 7 lago
+  var SRC = [[47, 95, 138], [168, 178, 106], [79, 122, 58], [201, 167, 122], [168, 138, 98], [232, 238, 242], [227, 201, 138], [111, 168, 200]];
+  var LOOK = [['#2f5f8a', '#336592'], ['#a8b26a', '#9da862'], ['#4f7a3a', '#3e6330'], ['#c9a77a', '#bb9a6e'], ['#a88a62', '#d8c7a0'], ['#e8eef2', '#d5dde3'], ['#e3c98a', '#d6b878'], ['#6fa8c8', '#7fb6d4']];
+  var terrain = document.createElement('canvas'); terrain.width = TW; terrain.height = TH;
+  var terrainReady = [];
+  function hash(x, y) { var h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967296; }
+  function shade(hex, f) { var n = parseInt(hex.slice(1), 16); return 'rgb(' + Math.min(255, Math.round((n >> 16) * f)) + ',' + Math.min(255, Math.round(((n >> 8) & 255) * f)) + ',' + Math.min(255, Math.round((n & 255) * f)) + ')'; }
+  (function loadTerrain() {
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = TW; c.height = TH; var x = c.getContext('2d'); x.drawImage(img, 0, 0);
+      var d = x.getImageData(0, 0, TW, TH).data, cl = new Int8Array(TW * TH);
+      for (var i = 0; i < TW * TH; i++) { var best = 0, bd = 1e9; for (var k = 0; k < 8; k++) { var dr = d[i * 4] - SRC[k][0], dg = d[i * 4 + 1] - SRC[k][1], db = d[i * 4 + 2] - SRC[k][2], dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; best = k; } } cl[i] = best; }
+      var t = terrain.getContext('2d');
+      for (var y = 0; y < TH; y++) for (var xx = 0; xx < TW; xx++) {
+        var j = y * TW + xx, k2 = cl[j], L = LOOK[k2], col = (k2 === 2 || k2 === 5) ? L[(xx + y) % 2 && hash(xx, y) < .5 ? 1 : 0] : L[hash(xx, y) < (k2 === 0 ? .04 : .18) ? 1 : 0];
+        var sea = function (q) { return q < 0 || q >= TW * TH ? true : cl[q] === 0; };
+        if (k2 === 0) { if (!sea(j - 1) || !sea(j + 1) || !sea(j - TW) || !sea(j + TW)) col = '#4a86b4'; }
+        else if (sea(j + TW) || sea(j + 1)) col = shade(L[0], .72);
+        else if (k2 === 4 && cl[j - TW] !== 4) col = L[1];
+        t.fillStyle = col; t.fillRect(xx, y, 1, 1);
+      }
+      // El Muro
+      t.fillStyle = '#2b211c'; for (var w = 0; w <= 36; w++) { var wy = Math.round(87.3 - w * 4.8 / 36); t.fillRect(156 + w, wy - 1, 1, 3); }
+      t.fillStyle = '#f4f8fb'; for (w = 0; w <= 36; w++) { wy = Math.round(87.3 - w * 4.8 / 36); t.fillRect(156 + w, wy, 1, 1); }
+      terrainReady.forEach(function (f) { f(); }); terrainReady = 'done';
+    };
+    img.src = 'assets/img/got/poniente.png';
+  })();
+  function onTerrain(f) { if (terrainReady === 'done') f(); else terrainReady.push(f); }
+
+  var places = {};
+  all('.at-index [data-p]').forEach(function (d) { places[d.dataset.p] = { name: d.querySelector('dt').firstChild.textContent.trim(), r: d.dataset.r, h: d.dataset.h, d: d.querySelector('dd').textContent }; });
+  all('.pin').forEach(function (p) { var pl = places[p.dataset.p]; if (pl) { pl.x = parseFloat(p.style.getPropertyValue('--x')) / 100 * MW; pl.y = parseFloat(p.style.getPropertyValue('--y')) / 100 * MH; pl.el = p; } });
+
+  // ── El caballero (9×9) ──
+  var KN = ['....k....', '...kbk...', '...kgk..l', '..kbrbk.l', '..kbbbk.l', '.hhhhhhhl', 'hhhhhhhh.', '.h.h..h.h', '.h.h..h.h'];
+  var KPAL = { k: '#2b211c', b: '#3c5a8f', r: '#c8412f', g: '#b8bcc4', h: '#6b4528', l: '#f2c14e' };
+  function drawKnight(ctx, ox, oy, s, flip) { KN.forEach(function (r, y) { for (var x = 0; x < 9; x++) { var c = r[flip ? 8 - x : x]; if (c !== '.') { ctx.fillStyle = KPAL[c]; ctx.fillRect(ox + x * s, oy + y * s, s, s); } } }); }
+
+  // ── El atlas: zoom, arrastre, fichas ──
+  var vp = $('at-vp'), world = $('at-world'), atC = $('at-c'), pathC = $('at-path'), px = pathC.getContext('2d');
+  onTerrain(function () { atC.getContext('2d').drawImage(terrain, 0, 0); });
+  var V = { z: 1, x: 0, y: 0 };
+  function baseH() { return vp.clientHeight; }
+  function clampV() {
+    var W = baseH() * TW / TH * V.z, H = baseH() * V.z, vw = vp.clientWidth, vh = vp.clientHeight;
+    V.x = W <= vw ? (vw - W) / 2 : Math.min(0, Math.max(vw - W, V.x));
+    V.y = H <= vh ? (vh - H) / 2 : Math.min(0, Math.max(vh - H, V.y));
+  }
+  function applyV(anim) {
+    clampV(); world.classList.toggle('anim', !!anim && !reduced);
+    var H = baseH() * V.z; world.style.width = (H * TW / TH) + 'px'; world.style.height = H + 'px'; world.style.left = V.x + 'px'; world.style.top = V.y + 'px';
+    world.classList.toggle('z2', V.z >= 2.2); world.classList.toggle('z3', V.z >= 4);
+  }
+  function zoomAt(f, cx, cy, anim) {
+    var nz = Math.min(10, Math.max(1, V.z * f)); if (nz === V.z) return;
+    if (cx == null) { cx = vp.clientWidth / 2; cy = vp.clientHeight / 2; }
+    V.x = cx - (cx - V.x) * nz / V.z; V.y = cy - (cy - V.y) * nz / V.z; V.z = nz; applyV(anim);
+  }
+  function centerOn(mx, my, z, anim) {
+    V.z = z; var H = baseH() * z, W = H * TW / TH;
+    V.x = vp.clientWidth / 2 - mx / MW * W; V.y = vp.clientHeight / 2 - my / MH * H; applyV(anim);
+  }
+  function fitBox(x0, y0, x1, y1) {
+    var z = Math.min(10, Math.max(1, Math.min(vp.clientWidth / ((x1 - x0 + 160) / MW * baseH() * TW / TH), vp.clientHeight / ((y1 - y0 + 160) / MH * baseH()))));
+    centerOn((x0 + x1) / 2, (y0 + y1) / 2, z, true);
+  }
+  applyV(); addEventListener('resize', function () { applyV(); });
+  vp.addEventListener('wheel', function (e) { e.preventDefault(); var b = vp.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  var ptrs = {}, drag = null, moved = 0, pinch = 0;
+  vp.addEventListener('pointerdown', function (e) {
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; moved = 0;
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]]; pinch = Math.hypot(a.x - b.x, a.y - b.y); drag = null; }
+    else drag = { x: e.clientX, y: e.clientY, vx: V.x, vy: V.y };
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!ptrs[e.pointerId]) return; ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptrs);
+    if (ids.length === 2 && pinch) { var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y), r = vp.getBoundingClientRect(); zoomAt(d / pinch, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch = d; moved = 99; return; }
+    if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    if (moved > 4) { if (!vp.classList.contains('drag')) { vp.classList.add('drag'); try { vp.setPointerCapture(e.pointerId); } catch (er) {} } V.x = drag.vx + dx; V.y = drag.vy + dy; applyV(); }
+  });
+  function endPtr(e) { delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = 0; if (!Object.keys(ptrs).length) { drag = null; vp.classList.remove('drag'); } }
+  vp.addEventListener('pointerup', endPtr); vp.addEventListener('pointercancel', endPtr);
+  vp.addEventListener('keydown', function (e) {
+    var k = e.key, step = 60;
+    if (k === '+' || k === '=') zoomAt(1.25); else if (k === '-') zoomAt(.8);
+    else if (k === 'ArrowLeft') { V.x += step; applyV(); } else if (k === 'ArrowRight') { V.x -= step; applyV(); }
+    else if (k === 'ArrowUp') { V.y += step; applyV(); } else if (k === 'ArrowDown') { V.y -= step; applyV(); } else return;
+    e.preventDefault();
+  });
+  $('at-in').addEventListener('click', function () { zoomAt(1.5, null, null, true); sfx('tap'); });
+  $('at-out').addEventListener('click', function () { zoomAt(1 / 1.5, null, null, true); sfx('tap'); });
+  $('at-fit').addEventListener('click', function () { V.z = 1; applyV(true); sfx('tap'); });
+
+  save.seen = save.seen || [];
+  var seenEl = $('at-seen'), nPlaces = Object.keys(places).length; seenEl.textContent = save.seen.length;
+  function select(id, quiet) {
+    var p = places[id]; if (!p) return;
+    all('.pin.on').forEach(function (q) { q.classList.remove('on'); }); if (p.el) p.el.classList.add('on');
+    $('ac-k').textContent = '📍 ' + p.r; $('ac-n').textContent = p.name; $('ac-h').textContent = p.h || 'Sin casa propia'; $('ac-d').textContent = p.d;
+    if (!quiet) sfx('flag');
+    if (save.seen.indexOf(id) < 0) {
+      save.seen.push(id); persist(); seenEl.textContent = save.seen.length;
+      if (save.seen.length === 10) achieve('map10', 'Explorador de Poniente', 'Diez lugares visitados. Más que Ned en toda su vida.');
+      if (save.seen.length === nPlaces) achieve('mapall', 'Maestre cartógrafo', 'Todos los lugares del mapa. La Ciudadela te espera (con los orinales).');
+    }
+  }
+  function focusPlace(id) { var p = places[id]; if (!p) return; centerOn(p.x, p.y, Math.max(V.z, 4), true); select(id); }
+  all('.pin').forEach(function (p) { p.addEventListener('click', function () { if (moved > 4) return; select(p.dataset.p); }); });
+  var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var q = $('at-q');
+  function search() {
+    var v = norm(q.value.trim()); if (!v) return;
+    var id = Object.keys(places).filter(function (k) { return norm(places[k].name).indexOf(v) >= 0; })[0];
+    if (id) { focusPlace(id); q.value = places[id].name; } else { $('ac-k').textContent = '🔍 Sin resultados'; $('ac-n').textContent = '¿' + q.value + '?'; $('ac-h').textContent = ''; $('ac-d').textContent = 'Eso no sale en mi mapa. Igual está en Essos. O en The Winds of Winter, que tampoco ha salido.'; sfx('tap'); }
+  }
+  q.addEventListener('change', search); q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search(); } });
+  // los «📍 Dónde» de las temporadas llevan al mapa
+  all('.goto').forEach(function (b) { b.addEventListener('click', function () { $('mapa').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); setTimeout(function () { focusPlace(b.dataset.p); }, reduced ? 0 : 600); }); });
+
+  // ── Los grandes viajes ──
+  var TRIPS = {
+    ned: [['invernalia', 'foso-cailin', 'los-gemelos', 'posada', 'desembarco'], 'T1: Ned baja por el Camino Real para ser Mano del Rey. Billete de ida.'],
+    arya: [['desembarco', 'harrenhal', 'los-gemelos', 'posada', 'nido-aguilas'], 'T2–T4: de Desembarco a Harrenhal, la Boda Roja vista desde fuera, Aguja en la posada y el Nido de Águilas… con Lysa ya muerta.'],
+    jon: [['invernalia', 'castillo-negro', 'craster', 'puno', 'castillo-negro', 'casa-austera', 'castillo-negro'], 'T1–T5: del Muro a Casa Austera, ida y vuelta. A la vuelta le esperan con cuchillos.'],
+    jaime: [['aguasdulces', 'harrenhal', 'desembarco'], 'T2–T3: Brienne devuelve a Jaime a la capital. Llega con una mano menos.']
+  };
+  var tripRaf = 0;
+  function playTrip(key, btn) {
+    var T = TRIPS[key], pts = T[0].map(function (id) { return places[id]; });
+    all('.trip').forEach(function (b) { b.classList.toggle('on', b === btn); });
+    all('.pin.trip-on').forEach(function (p) { p.classList.remove('trip-on'); });
+    pts.forEach(function (p) { if (p.el) p.el.classList.add('trip-on'); });
+    var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
+    fitBox(Math.min.apply(0, xs), Math.min.apply(0, ys), Math.max.apply(0, xs), Math.max.apply(0, ys));
+    $('ac-k').textContent = '🧭 Gran viaje'; $('ac-n').textContent = btn.textContent; $('ac-h').textContent = T[0].map(function (id) { return places[id].name; }).join(' → '); $('ac-d').textContent = T[1];
+    var segs = [], total = 0; for (var i = 1; i < pts.length; i++) { var L = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); segs.push(L); total += L; }
+    var t0 = performance.now(), dur = reduced ? 1 : 2600 + total * 2; cancelAnimationFrame(tripRaf); sfx('caw');
+    (function frame(now) {
+      var f = Math.min(1, (now - t0) / dur), walk = f * total, hx = pts[0].x, hy = pts[0].y, flip = false;
+      px.clearRect(0, 0, MW, MH); px.lineCap = 'square';
+      px.beginPath(); px.moveTo(pts[0].x, pts[0].y);
+      var left = walk;
+      for (var s = 0; s < segs.length; s++) {
+        var a = pts[s], b = pts[s + 1], g = Math.min(1, left / segs[s]); if (g <= 0) break;
+        hx = a.x + (b.x - a.x) * g; hy = a.y + (b.y - a.y) * g; flip = b.x < a.x; px.lineTo(hx, hy); left -= segs[s];
+      }
+      px.setLineDash([10, 8]); px.lineWidth = 7; px.strokeStyle = '#2b211c'; px.stroke(); px.lineWidth = 4; px.strokeStyle = '#f2c14e'; px.stroke(); px.setLineDash([]);
+      drawKnight(px, Math.round(hx - 13), Math.round(hy - 26), 3, flip);
+      if (f < 1) tripRaf = requestAnimationFrame(frame);
+      else achieve('trip', 'Camino Real', 'Primer gran viaje completado. Sin caerte del caballo. Ned no puede decir lo mismo.');
+    })(t0);
+  }
+  all('.trip').forEach(function (b) { b.addEventListener('click', function () { playTrip(b.dataset.t, b); }); });
+
+  // ════════════════════════════════════════════════════════════════════
+  //  LA RUTA DEL CABALLERO (borde izquierdo): baja por Poniente al bajar por la página
+  // ════════════════════════════════════════════════════════════════════
+  var route = $('route'), rtTab = $('rt-tab'), rtC = $('rt-c'), rtx = rtC.getContext('2d'), rtK = $('rt-knight'), rtKx = rtK.getContext('2d');
+  var CROP = [290, 160, 480, 1040];   // x, y, ancho, alto en el sistema del mapa
+  var stops = all('.rt-stops a').map(function (a) {
+    var li = a.parentNode; return { a: a, li: li, sec: document.querySelector(a.getAttribute('href')), x: parseFloat(li.style.getPropertyValue('--x')), y: parseFloat(li.style.getPropertyValue('--y')), cap: a.dataset.cap };
+  });
+  var rtProg = { i: 0, f: 0 }, lastX = 0, kFlip = false;
+  function drawRoute() {
+    if (terrainReady !== 'done') return;
+    var W = rtC.width, H = rtC.height;
+    rtx.drawImage(terrain, CROP[0] / MW * TW, CROP[1] / MH * TH, CROP[2] / MW * TW, CROP[3] / MH * TH, 0, 0, W, H);
+    var P = stops.map(function (s) { return [s.x / 100 * W, s.y / 100 * H]; });
+    rtx.fillStyle = '#2b211c'; for (var i = 1; i < P.length; i++) dots(P[i - 1], P[i], '#2b211c', 1);
+    for (i = 1; i <= rtProg.i && i < P.length; i++) dots(P[i - 1], P[i], '#f2c14e', 1);
+    if (rtProg.i + 1 < P.length) dots(P[rtProg.i], lerp(P[rtProg.i], P[rtProg.i + 1], rtProg.f), '#f2c14e', 1);
+  }
+  function lerp(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+  function dots(a, b, col, s) { var n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3); rtx.fillStyle = col; for (var k = 0; k <= n; k++) { var p = lerp(a, b, n ? k / n : 0); rtx.fillRect(Math.round(p[0]), Math.round(p[1]), s, s); } }
+  function routeTick() {
+    var mid = innerHeight * .4, i = 0;
+    stops.forEach(function (s, k) { if (s.sec && s.sec.getBoundingClientRect().top <= mid) i = k; });
+    var f = 0, nx = stops[i + 1];
+    if (nx && nx.sec) { var t0 = stops[i].sec.getBoundingClientRect().top, t1 = nx.sec.getBoundingClientRect().top; f = Math.min(1, Math.max(0, (mid - t0) / Math.max(1, t1 - t0))); }
+    rtProg = { i: i, f: f };
+    var a = stops[i], b = nx || a, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+    if (Math.abs(x - lastX) > .05) kFlip = x < lastX; lastX = x;
+    rtK.style.left = x + '%'; rtK.style.top = y + '%';
+    rtKx.clearRect(0, 0, 9, 9); drawKnight(rtKx, 0, 0, 1, kFlip);
+    stops.forEach(function (s, k) { s.li.classList.toggle('on', k === i); s.li.classList.toggle('done', k < i); });
+    $('rt-now').textContent = '📍 ' + a.cap;
+    drawRoute();
+  }
+  onTerrain(routeTick);
+  var rtk = false; addEventListener('scroll', function () { if (!rtk) { rtk = true; requestAnimationFrame(function () { rtk = false; routeTick(); }); } }, { passive: true });
+  rtTab.addEventListener('click', function () { var o = route.classList.toggle('open'); rtTab.setAttribute('aria-expanded', o ? 'true' : 'false'); sfx('tap'); });
+  stops.forEach(function (s) { s.a.addEventListener('click', function () { sfx('book'); if (innerWidth < 1900) { route.classList.remove('open'); rtTab.setAttribute('aria-expanded', 'false'); } }); });
+  routeTick();
 
   // ── Pestañas ─────────────────────────────────────────────────────────
   var tabs = all('.tabs a'), secs = tabs.map(function (a) { return document.querySelector(a.getAttribute('href')); }), tk = false;

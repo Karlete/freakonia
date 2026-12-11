@@ -76,11 +76,33 @@
   <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<aside class="route" id="route" aria-label="El camino del caballero: un mapa para moverte por la página">
+  <button type="button" class="rt-tab" id="rt-tab" aria-expanded="false" aria-controls="rt-in">🗺 Mapa</button>
+  <div class="rt-in" id="rt-in">
+    <p class="rt-k">🐴 El camino del caballero</p>
+    <div class="rt-map"><canvas id="rt-c" width="152" height="330" aria-hidden="true"></canvas><canvas class="rt-knight" id="rt-knight" width="9" height="9" aria-hidden="true"></canvas>
+      <ol class="rt-stops">
+        <li style="--x:56.25%;--y:9.81%"><a href="#estanteria" data-cap="El Muro: la Guardia de la Noche custodia mi estantería"><span>La estantería</span></a></li>
+        <li style="--x:38.96%;--y:26.06%"><a href="#libros" data-cap="Invernalia: aquí empieza todo"><span>Los libros</span></a></li>
+        <li style="--x:43.13%;--y:39.71%"><a href="#autor" data-cap="Foso Cailin: un cuello de botella. Como TWoW"><span>GRRM</span></a></li>
+        <li style="--x:37.71%;--y:51.35%"><a href="#saga" data-cap="Los Gemelos: lo del libro III"><span>Los cinco libros</span></a></li>
+        <li style="--x:67.29%;--y:55.19%"><a href="#westeros" data-cap="Nido de Águilas: tan alto como el honor"><span>Las casas</span></a></li>
+        <li style="--x:35.83%;--y:60.19%"><a href="#mapa" data-cap="Aguasdulces: en mitad de los ríos (y del mapa)"><span>El mapa</span></a></li>
+        <li style="--x:53.54%;--y:62.98%"><a href="#serie" data-cap="Harrenhal: Arya y Tywin, lo mejor de la T2"><span>La serie</span></a></li>
+        <li style="--x:61.46%;--y:71.83%"><a href="#caida" data-cap="Desembarco del Rey: aquí lo quemaron todo"><span>La caída</span></a></li>
+        <li style="--x:83.33%;--y:65.96%"><a href="#spinoffs" data-cap="Rocadragón: la casa de los dragones"><span>Spinoffs</span></a></li>
+        <li style="--x:22.08%;--y:84.23%"><a href="#menique" data-cap="Altojardín: los Tyrell, socios de Meñique en lo de Joffrey"><span>Meñique</span></a></li>
+        <li style="--x:9.58%;--y:91.54%"><a href="#valar" data-cap="Antigua: la Ciudadela, donde se acaban los libros (algún día)"><span>Valar morghulis</span></a></li>
+      </ol>
+    </div>
+    <p class="rt-now" id="rt-now" aria-live="polite">📍 El Muro: la Guardia de la Noche custodia mi estantería</p>
+  </div>
+</aside>
 
 <main id="main">
 
   <!-- ═══ LA ESTANTERÍA ═══════════════════════════════════════════════════ -->
-  <section class="wall" aria-labelledby="t-got">
+  <section class="wall" id="estanteria" aria-labelledby="t-got">
     <div class="plaque">
       <p class="pl-pre">// Valar morghulis — Valar dohaeris</p>
       <h1 id="t-got"><span class="ice">Game of</span> <span class="fire">Thrones</span></h1>
@@ -118,6 +140,7 @@
     <a href="#autor"><i style="--pc:var(--got-gold)"></i>GRRM</a>
     <a href="#saga"><i style="--pc:var(--bk-3)"></i>Los cinco</a>
     <a href="#westeros"><i style="--pc:var(--h-stark)"></i>Westeros</a>
+    <a href="#mapa"><i style="--pc:var(--h-tyrell)"></i>El mapa</a>
     <a href="#serie"><i style="--pc:var(--got-fire)"></i>La serie</a>
     <a href="#caida"><i style="--pc:var(--h-greyjoy)"></i>La caída</a>
     <a href="#spinoffs"><i style="--pc:var(--h-targaryen)"></i>Spinoffs</a>
@@ -128,7 +151,8 @@
   <section class="part" id="libros" aria-labelledby="t-lib">
     <header class="p-head"><p class="p-k">📚 Libros — A Song of Ice and Fire</p><h2 id="t-lib">La saga que reinventó la fantasía</h2></header>
     <div class="lib-intro">
-      <div class="page-sheet"><p>A Song of Ice and Fire no es solo fantasía. Es un relato de poder, traición y consecuencias donde los héroes mueren, los villanos tienen razones comprensibles, y los grises morales están en cada página. George R.R. Martin construyó un mundo con <strong>miles de años de historia inventada</strong>, familias nobiliarias con genealogías completas, religiones múltiples y continentes enteros con sus propias culturas. Westeros, Essos, los Dothraki, los Faceless Men, los Caminantes Blancos — todo tiene lore que no cabe en las novelas. <strong>Es la obra maestra de la fantasía épica moderna y la fuente de la que bebe la serie de HBO.</strong></p></div>
+      <div class="li-col"><div class="page-sheet"><p>A Song of Ice and Fire no es solo fantasía. Es un relato de poder, traición y consecuencias donde los héroes mueren, los villanos tienen razones comprensibles, y los grises morales están en cada página. George R.R. Martin construyó un mundo con <strong>miles de años de historia inventada</strong>, familias nobiliarias con genealogías completas, religiones múltiples y continentes enteros con sus propias culturas. Westeros, Essos, los Dothraki, los Faceless Men, los Caminantes Blancos — todo tiene lore que no cabe en las novelas. <strong>Es la obra maestra de la fantasía épica moderna y la fuente de la que bebe la serie de HBO.</strong></p></div>
+        <aside class="fk-note life"><h3>📺 → 📚 La serie de mi vida</h3><p>Juego de Tronos es la serie de mi vida. Y la culpable de que me enganchara a leer: empecé por la tele y acabé con los cinco tochos en esta estantería… mirando el hueco del sexto.</p></aside></div>
       <figure class="pola"><img class="px" data-pw="240" src="assets/img/juego_de_tronos.jpg" alt="Game of Thrones — A Song of Ice and Fire" width="1200" height="675" fetchpriority="high"><figcaption>El Trono de Hierro. Incómodo, según todos.</figcaption></figure>
     </div>
   </section>
@@ -279,6 +303,121 @@
     </div>
   </section>
 
+  <!-- ═══ EL MAPA DE PONIENTE ═══════════════════════════════════════════ -->
+  <section class="part" id="mapa" aria-labelledby="t-map">
+    <header class="p-head ice"><p class="p-k">🗺 Los Siete Reinos · dibujado píxel a píxel</p><h2 id="t-map">El mapa de Poniente</h2><p class="p-hint">Arrastra, haz zoom y pulsa un castillo</p></header>
+    <div class="atlas">
+      <div class="at-main">
+        <div class="at-tools">
+          <button type="button" class="at-b" id="at-in" aria-label="Acercar">＋</button><button type="button" class="at-b" id="at-out" aria-label="Alejar">－</button><button type="button" class="at-b" id="at-fit" aria-label="Ver todo el mapa">⟲</button>
+          <label class="at-search"><span>🔍</span><input id="at-q" list="at-names" placeholder="Busca un lugar…" autocomplete="off" aria-label="Busca un lugar del mapa"></label>
+          <datalist id="at-names"><option value="Castillo Negro"><option value="Guardiaoriente del Mar"><option value="Torre Sombría"><option value="Casa Austera"><option value="Puño de los Primeros Hombres"><option value="Torreón de Craster"><option value="Invernalia"><option value="Fuerte Terror"><option value="Bastión Kar"><option value="Último Hogar"><option value="Isla del Oso"><option value="Bosquespeso"><option value="Puerto Blanco"><option value="Foso Cailin"><option value="Atalaya de Aguasgrises"><option value="Los Gemelos"><option value="Aguasdulces"><option value="Harrenhal"><option value="Posada del Cruce"><option value="Nido de Águilas"><option value="Puerto Gaviota"><option value="Torreón Baelish"><option value="Pyke"><option value="Roca Casterly"><option value="Castamere"><option value="Torreón Clegane"><option value="Desembarco del Rey"><option value="Rocadragón"><option value="Bosque Real"><option value="Bastión de Tormentas"><option value="Tarth"><option value="Refugio Estival"><option value="Altojardín"><option value="Antigua"><option value="Torre de la Alegría"><option value="Campoestrella"><option value="Jardines del Agua"><option value="Lanza del Sol"></datalist>
+          <p class="at-count">🏰 <b id="at-seen">0</b>/38 visitados</p>
+        </div>
+        <div class="at-vp" id="at-vp" tabindex="0" role="application" aria-label="Mapa de Poniente. Flechas para moverte, + y − para el zoom">
+          <div class="at-world" id="at-world">
+            <canvas id="at-c" width="320" height="398" aria-hidden="true"></canvas>
+            <canvas class="at-path" id="at-path" width="1012" height="1261" aria-hidden="true"></canvas>
+            <span class="rg" style="--x:49.41%;--y:8.72%" aria-hidden="true">Más allá del Muro</span><span class="rg" style="--x:52.37%;--y:38.07%" aria-hidden="true">El Norte</span><span class="rg" style="--x:29.64%;--y:55.51%" aria-hidden="true">Islas del Hierro</span><span class="rg" style="--x:41.50%;--y:58.29%" aria-hidden="true">Tierras de los Ríos</span><span class="rg" style="--x:68.18%;--y:54.72%" aria-hidden="true">El Valle</span><span class="rg" style="--x:36.56%;--y:72.96%" aria-hidden="true">Tierras del Oeste</span><span class="rg" style="--x:63.24%;--y:69.79%" aria-hidden="true">Tierras de la Corona</span><span class="rg" style="--x:46.44%;--y:76.13%" aria-hidden="true">El Dominio</span><span class="rg" style="--x:63.24%;--y:83.66%" aria-hidden="true">Tierras de la Tormenta</span><span class="rg" style="--x:56.32%;--y:94.37%" aria-hidden="true">Dorne</span>
+            <span class="rg sea" style="--x:14.82%;--y:47.58%" aria-hidden="true">Mar del Ocaso</span><span class="rg sea" style="--x:82.02%;--y:41.24%" aria-hidden="true">Mar Angosto</span><span class="rg sea" style="--x:76.09%;--y:11.90%" aria-hidden="true">Mar de los Escalofríos</span><span class="rg sea" style="--x:63.24%;--y:87.63%" aria-hidden="true">Mar de Dorne</span><span class="rg sea" style="--x:51.38%;--y:98.33%" aria-hidden="true">Mar del Verano</span>
+            <span class="wall-l" aria-hidden="true">El Muro</span>
+            <button type="button" class="pin seat t1" data-p="castillo-negro" style="--x:55.34%;--y:20.78%"><i aria-hidden="true"></i><span>Castillo Negro</span></button>
+            <button type="button" class="pin castle t3" data-p="guardiaoriente" style="--x:59.49%;--y:20.70%"><i aria-hidden="true"></i><span>Guardiaoriente del Mar</span></button>
+            <button type="button" class="pin castle t3" data-p="torre-sombria" style="--x:49.21%;--y:21.81%"><i aria-hidden="true"></i><span>Torre Sombría</span></button>
+            <button type="button" class="pin wild t2" data-p="casa-austera" style="--x:61.17%;--y:16.02%"><i aria-hidden="true"></i><span>Casa Austera</span></button>
+            <button type="button" class="pin ruin t2" data-p="puno" style="--x:48.42%;--y:16.42%"><i aria-hidden="true"></i><span>Puño de los Primeros Hombres</span></button>
+            <button type="button" class="pin wild t3" data-p="craster" style="--x:52.96%;--y:18.72%"><i aria-hidden="true"></i><span>Torreón de Craster</span></button>
+            <button type="button" class="pin seat t1" data-p="invernalia" style="--x:47.13%;--y:34.18%"><i aria-hidden="true"></i><span>Invernalia</span></button>
+            <button type="button" class="pin seat t2" data-p="fuerte-terror" style="--x:58.99%;--y:33.07%"><i aria-hidden="true"></i><span>Fuerte Terror</span></button>
+            <button type="button" class="pin seat t3" data-p="bastion-kar" style="--x:66.40%;--y:29.74%"><i aria-hidden="true"></i><span>Bastión Kar</span></button>
+            <button type="button" class="pin seat t3" data-p="ultimo-hogar" style="--x:56.62%;--y:26.25%"><i aria-hidden="true"></i><span>Último Hogar</span></button>
+            <button type="button" class="pin seat t2" data-p="isla-oso" style="--x:38.14%;--y:25.77%"><i aria-hidden="true"></i><span>Isla del Oso</span></button>
+            <button type="button" class="pin seat t3" data-p="bosquespeso" style="--x:39.43%;--y:31.01%"><i aria-hidden="true"></i><span>Bosquespeso</span></button>
+            <button type="button" class="pin city t2" data-p="puerto-blanco" style="--x:54.15%;--y:43.62%"><i aria-hidden="true"></i><span>Puerto Blanco</span></button>
+            <button type="button" class="pin ruin t2" data-p="foso-cailin" style="--x:49.11%;--y:45.44%"><i aria-hidden="true"></i><span>Foso Cailin</span></button>
+            <button type="button" class="pin seat t3" data-p="aguasgrises" style="--x:46.74%;--y:51.07%"><i aria-hidden="true"></i><span>Atalaya de Aguasgrises</span></button>
+            <button type="button" class="pin seat t1" data-p="los-gemelos" style="--x:46.54%;--y:55.04%"><i aria-hidden="true"></i><span>Los Gemelos</span></button>
+            <button type="button" class="pin seat t2" data-p="aguasdulces" style="--x:45.65%;--y:62.33%"><i aria-hidden="true"></i><span>Aguasdulces</span></button>
+            <button type="button" class="pin seat t2" data-p="harrenhal" style="--x:54.05%;--y:64.63%"><i aria-hidden="true"></i><span>Harrenhal</span></button>
+            <button type="button" class="pin inn t3" data-p="posada" style="--x:54.74%;--y:62.81%"><i aria-hidden="true"></i><span>Posada del Cruce</span></button>
+            <button type="button" class="pin seat t1" data-p="nido-aguilas" style="--x:60.57%;--y:58.21%"><i aria-hidden="true"></i><span>Nido de Águilas</span></button>
+            <button type="button" class="pin city t3" data-p="puerto-gaviota" style="--x:69.07%;--y:60.51%"><i aria-hidden="true"></i><span>Puerto Gaviota</span></button>
+            <button type="button" class="pin castle t3" data-p="torreon-baelish" style="--x:62.45%;--y:50.04%"><i aria-hidden="true"></i><span>Torreón Baelish</span></button>
+            <button type="button" class="pin seat t1" data-p="pyke" style="--x:32.81%;--y:59.48%"><i aria-hidden="true"></i><span>Pyke</span></button>
+            <button type="button" class="pin seat t1" data-p="roca-casterly" style="--x:32.21%;--y:68.68%"><i aria-hidden="true"></i><span>Roca Casterly</span></button>
+            <button type="button" class="pin ruin t3" data-p="castamere" style="--x:33.99%;--y:64.47%"><i aria-hidden="true"></i><span>Castamere</span></button>
+            <button type="button" class="pin castle t3" data-p="torreon-clegane" style="--x:33.60%;--y:70.18%"><i aria-hidden="true"></i><span>Torreón Clegane</span></button>
+            <button type="button" class="pin city t1" data-p="desembarco" style="--x:57.81%;--y:71.93%"><i aria-hidden="true"></i><span>Desembarco del Rey</span></button>
+            <button type="button" class="pin seat t1" data-p="rocadragon" style="--x:68.18%;--y:67.09%"><i aria-hidden="true"></i><span>Rocadragón</span></button>
+            <button type="button" class="pin forest t3" data-p="bosque-real" style="--x:60.87%;--y:73.35%"><i aria-hidden="true"></i><span>Bosque Real</span></button>
+            <button type="button" class="pin seat t1" data-p="bastion-tormentas" style="--x:65.22%;--y:79.30%"><i aria-hidden="true"></i><span>Bastión de Tormentas</span></button>
+            <button type="button" class="pin seat t3" data-p="tarth" style="--x:71.15%;--y:77.64%"><i aria-hidden="true"></i><span>Tarth</span></button>
+            <button type="button" class="pin ruin t3" data-p="refugio-estival" style="--x:56.23%;--y:80.10%"><i aria-hidden="true"></i><span>Refugio Estival</span></button>
+            <button type="button" class="pin seat t1" data-p="altojardin" style="--x:39.13%;--y:82.16%"><i aria-hidden="true"></i><span>Altojardín</span></button>
+            <button type="button" class="pin city t1" data-p="antigua" style="--x:33.20%;--y:88.18%"><i aria-hidden="true"></i><span>Antigua</span></button>
+            <button type="button" class="pin ruin t2" data-p="torre-alegria" style="--x:45.95%;--y:86.68%"><i aria-hidden="true"></i><span>Torre de la Alegría</span></button>
+            <button type="button" class="pin seat t3" data-p="campoestrella" style="--x:40.12%;--y:90.80%"><i aria-hidden="true"></i><span>Campoestrella</span></button>
+            <button type="button" class="pin castle t3" data-p="jardines-agua" style="--x:68.18%;--y:91.99%"><i aria-hidden="true"></i><span>Jardines del Agua</span></button>
+            <button type="button" class="pin seat t1" data-p="lanza-sol" style="--x:69.96%;--y:93.18%"><i aria-hidden="true"></i><span>Lanza del Sol</span></button>
+          </div>
+        </div>
+        <ul class="at-trips" aria-label="Los grandes viajes">
+          <li class="at-tk">🧭 Los grandes viajes:</li>
+          <li><button type="button" class="trip" data-t="ned">🐺 Ned, a la capital (T1)</button></li><li><button type="button" class="trip" data-t="arya">🗡️ La huida de Arya (T2–T4)</button></li><li><button type="button" class="trip" data-t="jon">🐺 Jon y el Muro (T1–T5)</button></li><li><button type="button" class="trip" data-t="jaime">✋ Jaime y Brienne (T2–T3)</button></li>
+        </ul>
+      </div>
+      <aside class="at-card" id="at-card" aria-live="polite">
+        <p class="ac-k" id="ac-k">🗺 Poniente</p>
+        <h3 id="ac-n">Los Siete Reinos</h3>
+        <p class="ac-h" id="ac-h">Del Muro a Dorne</p>
+        <p class="ac-d" id="ac-d">Pulsa un castillo, una ciudad o unas ruinas para ver qué pasó allí. Con la rueda (o con + y −) te acercas; con el ratón arrastras. Y en «Los grandes viajes», el caballero hace la ruta por ti.</p>
+        <ul class="at-legend">
+          <li><i class="lg seat"></i> Sede de una gran casa</li><li><i class="lg castle"></i> Castillo</li><li><i class="lg city"></i> Ciudad</li><li><i class="lg ruin"></i> Ruinas</li><li><i class="lg wild"></i> Más allá del Muro</li>
+        </ul>
+      </aside>
+    </div>
+    <details class="at-index"><summary>📜 Índice de lugares (38)</summary>
+      <dl><div id="lugar-castillo-negro" data-p="castillo-negro" data-r="El Muro" data-h="🖤 La Guardia de la Noche"><dt>Castillo Negro <small>· El Muro · 🖤 La Guardia de la Noche</small></dt><dd>Sede de la Guardia de la Noche. Jon Snow llega en la T1, acaba de Lord Comandante… y apuñalado por sus hermanos en la T5.</dd></div>
+      <div id="lugar-guardiaoriente" data-p="guardiaoriente" data-r="El Muro" data-h="🖤 La Guardia de la Noche"><dt>Guardiaoriente del Mar <small>· El Muro · 🖤 La Guardia de la Noche</small></dt><dd>El castillo del Muro junto al mar. De aquí sale la expedición de la T7, y aquí se viene abajo el Muro en el último episodio de esa temporada.</dd></div>
+      <div id="lugar-torre-sombria" data-p="torre-sombria" data-r="El Muro" data-h="🖤 La Guardia de la Noche"><dt>Torre Sombría <small>· El Muro · 🖤 La Guardia de la Noche</small></dt><dd>El castillo del extremo oeste del Muro, al pie de las montañas.</dd></div>
+      <div id="lugar-casa-austera" data-p="casa-austera" data-r="Más allá del Muro" data-h=""><dt>Casa Austera <small>· Más allá del Muro</small></dt><dd>Hardhome. T5, ep. 8: los muertos arrasan a los salvajes y el Rey de la Noche levanta los brazos. Pesadillas aseguradas.</dd></div>
+      <div id="lugar-puno" data-p="puno" data-r="Más allá del Muro" data-h=""><dt>Puño de los Primeros Hombres <small>· Más allá del Muro</small></dt><dd>Un fuerte antiquísimo en lo alto de una colina. Los Caminantes Blancos caen sobre la Guardia de la Noche al final de la T2.</dd></div>
+      <div id="lugar-craster" data-p="craster" data-r="Más allá del Muro" data-h=""><dt>Torreón de Craster <small>· Más allá del Muro</small></dt><dd>Craster, sus hijas-esposas y sus «regalos» a los Caminantes. La Guardia de la Noche se amotina aquí en la T3.</dd></div>
+      <div id="lugar-invernalia" data-p="invernalia" data-r="El Norte" data-h="🐺 Casa Stark"><dt>Invernalia <small>· El Norte · 🐺 Casa Stark</small></dt><dd>Hogar de los Stark. Aquí empieza todo (T1, ep. 1), a sus puertas se libra la Batalla de los Bastardos (T6) y aquí llega la Larga Noche (T8, ep. 3).</dd></div>
+      <div id="lugar-fuerte-terror" data-p="fuerte-terror" data-r="El Norte" data-h="🩸 Casa Bolton"><dt>Fuerte Terror <small>· El Norte · 🩸 Casa Bolton</small></dt><dd>La sede de los Bolton, los del hombre desollado. Theon pasa aquí su peor temporada (T3).</dd></div>
+      <div id="lugar-bastion-kar" data-p="bastion-kar" data-r="El Norte" data-h="☀️ Casa Karstark"><dt>Bastión Kar <small>· El Norte · ☀️ Casa Karstark</small></dt><dd>Los Karstark. Robb ejecuta a lord Rickard en la T3 y pierde medio ejército de golpe.</dd></div>
+      <div id="lugar-ultimo-hogar" data-p="ultimo-hogar" data-r="El Norte" data-h="⛓️ Casa Umber"><dt>Último Hogar <small>· El Norte · ⛓️ Casa Umber</small></dt><dd>Los Umber. En la T6 le entregan Rickon a Ramsay. Mal negocio.</dd></div>
+      <div id="lugar-isla-oso" data-p="isla-oso" data-r="El Norte" data-h="🐻 Casa Mormont"><dt>Isla del Oso <small>· El Norte · 🐻 Casa Mormont</small></dt><dd>Hogar de los Mormont. De aquí salen Jorah, desterrado, y Lyanna, diez años y más carácter que todo el Norte junto.</dd></div>
+      <div id="lugar-bosquespeso" data-p="bosquespeso" data-r="El Norte" data-h="🌲 Casa Glover"><dt>Bosquespeso <small>· El Norte · 🌲 Casa Glover</small></dt><dd>La sede de los Glover, en el Bosque de los Lobos.</dd></div>
+      <div id="lugar-puerto-blanco" data-p="puerto-blanco" data-r="El Norte" data-h="🧜 Casa Manderly"><dt>Puerto Blanco <small>· El Norte · 🧜 Casa Manderly</small></dt><dd>La única ciudad de verdad del Norte, gobernada por los Manderly.</dd></div>
+      <div id="lugar-foso-cailin" data-p="foso-cailin" data-r="El Norte" data-h=""><dt>Foso Cailin <small>· El Norte</small></dt><dd>La llave del Norte, en mitad del Cuello pantanoso. Ramsay se lo quita a los hijos del hierro usando a Theon como «Hediondo» (T4).</dd></div>
+      <div id="lugar-aguasgrises" data-p="aguasgrises" data-r="El Norte" data-h="🦎 Casa Reed"><dt>Atalaya de Aguasgrises <small>· El Norte · 🦎 Casa Reed</small></dt><dd>El castillo de los Reed, que dicen que se mueve por el pantano. Hogar de Meera y Jojen.</dd></div>
+      <div id="lugar-los-gemelos" data-p="los-gemelos" data-r="Tierras de los Ríos" data-h="🌉 Casa Frey"><dt>Los Gemelos <small>· Tierras de los Ríos · 🌉 Casa Frey</small></dt><dd>El puente de peaje de Walder Frey. La Boda Roja (T3, ep. 9). Arya le devuelve el favor en la T6… y a toda la casa en la T7.</dd></div>
+      <div id="lugar-aguasdulces" data-p="aguasdulces" data-r="Tierras de los Ríos" data-h="🐟 Casa Tully"><dt>Aguasdulces <small>· Tierras de los Ríos · 🐟 Casa Tully</small></dt><dd>Hogar de los Tully y de Catelyn. El Pez Negro lo defiende hasta que Jaime lo recupera para los Lannister (T6).</dd></div>
+      <div id="lugar-harrenhal" data-p="harrenhal" data-r="Tierras de los Ríos" data-h=""><dt>Harrenhal <small>· Tierras de los Ríos</small></dt><dd>El castillo más grande de Poniente, fundido por el fuego de dragón de Aegon. Arya hace de copera de Tywin en la T2.</dd></div>
+      <div id="lugar-posada" data-p="posada" data-r="Tierras de los Ríos" data-h=""><dt>Posada del Cruce <small>· Tierras de los Ríos</small></dt><dd>Catelyn arresta a Tyrion aquí (T1). En la T4, Arya entra a por Aguja… y el Perro, a por el pollo.</dd></div>
+      <div id="lugar-nido-aguilas" data-p="nido-aguilas" data-r="El Valle" data-h="🦅 Casa Arryn"><dt>Nido de Águilas <small>· El Valle · 🦅 Casa Arryn</small></dt><dd>El castillo colgado de la montaña, con su Puerta de la Luna. Por ella sale Lysa en la T4, con un empujón de Meñique.</dd></div>
+      <div id="lugar-puerto-gaviota" data-p="puerto-gaviota" data-r="El Valle" data-h=""><dt>Puerto Gaviota <small>· El Valle</small></dt><dd>El gran puerto del Valle, en la costa del Mar Angosto.</dd></div>
+      <div id="lugar-torreon-baelish" data-p="torreon-baelish" data-r="El Valle" data-h="🐦 Casa Baelish"><dt>Torreón Baelish <small>· El Valle · 🐦 Casa Baelish</small></dt><dd>Un torreón diminuto en Los Dedos: la cuna de Meñique. El caos empezó aquí.</dd></div>
+      <div id="lugar-pyke" data-p="pyke" data-r="Islas del Hierro" data-h="🐙 Casa Greyjoy"><dt>Pyke <small>· Islas del Hierro · 🐙 Casa Greyjoy</small></dt><dd>La sede de los Greyjoy, colgada sobre el mar. Theon vuelve a casa en la T2 y nadie le recibe como esperaba.</dd></div>
+      <div id="lugar-roca-casterly" data-p="roca-casterly" data-r="Tierras del Oeste" data-h="🦁 Casa Lannister"><dt>Roca Casterly <small>· Tierras del Oeste · 🦁 Casa Lannister</small></dt><dd>La sede de los Lannister, sobre una montaña con minas de oro. Los Inmaculados la toman en la T7… y está casi vacía.</dd></div>
+      <div id="lugar-castamere" data-p="castamere" data-r="Tierras del Oeste" data-h=""><dt>Castamere <small>· Tierras del Oeste</small></dt><dd>Ruinas de los Reyne. Se rebelaron contra Tywin, Tywin los borró del mapa y les compusieron una canción.</dd></div>
+      <div id="lugar-torreon-clegane" data-p="torreon-clegane" data-r="Tierras del Oeste" data-h="🐕 Casa Clegane"><dt>Torreón Clegane <small>· Tierras del Oeste · 🐕 Casa Clegane</small></dt><dd>La casa de los perros: el Perro y la Montaña. Reunión familiar en la T8.</dd></div>
+      <div id="lugar-desembarco" data-p="desembarco" data-r="Tierras de la Corona" data-h="👑 El Trono de Hierro"><dt>Desembarco del Rey <small>· Tierras de la Corona · 👑 El Trono de Hierro</small></dt><dd>La capital. Ned pierde la cabeza (T1), el Aguasnegras arde (T2), el Septo de Baelor salta por los aires (T6) y Drogon lo quema todo (T8).</dd></div>
+      <div id="lugar-rocadragon" data-p="rocadragon" data-r="Tierras de la Corona" data-h="🐉 Casa Targaryen"><dt>Rocadragón <small>· Tierras de la Corona · 🐉 Casa Targaryen</small></dt><dd>Isla volcánica y antigua sede Targaryen. Stannis la ocupa (T2–T4) y Daenerys vuelve a casa aquí (T7). Debajo, vidriagón a montones.</dd></div>
+      <div id="lugar-bosque-real" data-p="bosque-real" data-r="Tierras de la Corona" data-h=""><dt>Bosque Real <small>· Tierras de la Corona</small></dt><dd>Robert se va de caza y un jabalí le abre en canal (T1). Con mucho vino de por medio.</dd></div>
+      <div id="lugar-bastion-tormentas" data-p="bastion-tormentas" data-r="Tierras de la Tormenta" data-h="🦌 Casa Baratheon"><dt>Bastión de Tormentas <small>· Tierras de la Tormenta · 🦌 Casa Baratheon</small></dt><dd>La sede de los Baratheon. Ante sus murallas, la sombra de Melisandre mata a Renly (T2).</dd></div>
+      <div id="lugar-tarth" data-p="tarth" data-r="Tierras de la Tormenta" data-h="🌙 Casa Tarth"><dt>Tarth <small>· Tierras de la Tormenta · 🌙 Casa Tarth</small></dt><dd>La Isla Zafiro, hogar de Brienne.</dd></div>
+      <div id="lugar-refugio-estival" data-p="refugio-estival" data-r="Tierras de la Tormenta" data-h="🐉 Casa Targaryen"><dt>Refugio Estival <small>· Tierras de la Tormenta · 🐉 Casa Targaryen</small></dt><dd>Ruinas del palacio de verano de los Targaryen. Ardió el mismo día en que nació Rhaegar.</dd></div>
+      <div id="lugar-altojardin" data-p="altojardin" data-r="El Dominio" data-h="🌹 Casa Tyrell"><dt>Altojardín <small>· El Dominio · 🌹 Casa Tyrell</small></dt><dd>La sede de los Tyrell. Jaime la toma en la T7 y Olenna, antes de beberse el veneno, le confiesa lo de Joffrey.</dd></div>
+      <div id="lugar-antigua" data-p="antigua" data-r="El Dominio" data-h="🗼 Casa Hightower"><dt>Antigua <small>· El Dominio · 🗼 Casa Hightower</small></dt><dd>La ciudad más antigua de Poniente y la Ciudadela de los maestres. Sam estudia allí (y limpia orinales) en la T7.</dd></div>
+      <div id="lugar-torre-alegria" data-p="torre-alegria" data-r="Dorne" data-h=""><dt>Torre de la Alegría <small>· Dorne</small></dt><dd>En las Montañas Rojas. Ned encuentra a Lyanna moribunda y le promete algo. La T6 confirma qué: R+L=J.</dd></div>
+      <div id="lugar-campoestrella" data-p="campoestrella" data-r="Dorne" data-h="⭐ Casa Dayne"><dt>Campoestrella <small>· Dorne · ⭐ Casa Dayne</small></dt><dd>Hogar de los Dayne y de ser Arthur, la Espada del Amanecer, que se enfrentó a Ned en la Torre de la Alegría.</dd></div>
+      <div id="lugar-jardines-agua" data-p="jardines-agua" data-r="Dorne" data-h="☀️ Casa Martell"><dt>Jardines del Agua <small>· Dorne · ☀️ Casa Martell</small></dt><dd>El palacio de recreo de Doran Martell. Jaime y Bronn se cuelan en Dorne a por Myrcella en la T5.</dd></div>
+      <div id="lugar-lanza-sol" data-p="lanza-sol" data-r="Dorne" data-h="☀️ Casa Martell"><dt>Lanza del Sol <small>· Dorne · ☀️ Casa Martell</small></dt><dd>La sede de los Martell. Nunca doblegados, nunca rotos.</dd></div></dl>
+    </details>
+  </section>
+
   <!-- ═══ LA SERIE ════════════════════════════════════════════════════════ -->
   <section class="part" id="serie" aria-labelledby="t-ser">
     <header class="p-head red"><p class="p-k">📺 La serie de HBO</p><h2 id="t-ser">Game of Thrones — 8 temporadas</h2></header>
@@ -295,55 +434,85 @@
         <article class="season" id="t1" data-s="t1">
           <div class="dvd-sp" aria-hidden="true"><b>T1</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 1</h4><p>2011 · 10 episodios</p><span class="ss-tag">FUNDACIONAL</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">🐺</p><div><h4>Temporada 1</h4><p>2011 · 10 episodios</p></div><span class="ss-tag">FUNDACIONAL</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🐺 Stark</li><li>🦁 Lannister</li><li>🦌 Baratheon</li><li>🐉 Targaryen</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">🐺</b><span>Ned Stark acepta ser Mano del Rey y baja a Desembarco.</span></li><li><b aria-hidden="true">🐗</b><span>Robert muere tras la cacería y Joffrey sube al trono.</span></li><li><b aria-hidden="true">⚔️</b><span>«Baelor» (ep. 9): ejecutan a Ned. Nadie está a salvo.</span></li><li><b aria-hidden="true">🐉</b><span>Daenerys sale de la pira con tres dragones.</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="invernalia">Invernalia</button> <button type="button" class="goto" data-p="desembarco">Desembarco del Rey</button> <button type="button" class="goto" data-p="castillo-negro">Castillo Negro</button> <button type="button" class="goto" data-p="posada">Posada del Cruce</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>SINOPSIS</h5><p>Adaptación casi página por página del primer libro. Sean Bean como Eddard Stark establece el tono moral de toda la serie: hay personajes honestos en Westeros, y eso los pone en peligro de muerte inmediata. La temporada culmina con la ejecución de Ned y el nacimiento de los dragones de Daenerys — dos imágenes que definen el universo entero.</p></div>
             <div class="sub"><h5>EL CASTING</h5><ul class="chips"><li>Sean Bean — Ned</li><li>Peter Dinklage — Tyrion</li><li>Lena Headey — Cersei</li><li>Jack Gleeson — Joffrey</li></ul><p>Jack Gleeson como Joffrey Baratheon fue un descubrimiento único: un villano construido para ser odiado con precisión quirúrgica. El público literalmente odiaba al actor en la vida real — el mayor cumplido posible para una actuación de personaje desagradable.</p></div>
             <div class="sub"><h5>"BAELOR" — EL EPISODIO 9</h5><p>Ned Stark en el estrado. Medio mundo gritándole a la tele "no lo van a hacer". Lo hacen. La televisión de fantasía no volvería a ser lo mismo. El episodio 9 se convirtió desde ese momento en un sello de calidad garantizado de la serie — el penúltimo episodio siempre era donde ocurría lo impensable.</p></div>
+            </details>
           </div>
         </article>
         <article class="season" id="t2" data-s="t2">
           <div class="dvd-sp" aria-hidden="true"><b>T2</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 2</h4><p>2012 · 10 episodios</p><span class="ss-tag">BLACKWATER</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">🔥</p><div><h4>Temporada 2</h4><p>2012 · 10 episodios</p></div><span class="ss-tag">BLACKWATER</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🦁 Lannister</li><li>🦌 Baratheon</li><li>🐺 Stark</li><li>🐙 Greyjoy</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">👑</b><span>La Guerra de los Cinco Reyes: Joffrey, Stannis, Renly, Robb y Balon.</span></li><li><b aria-hidden="true">🕯️</b><span>La sombra de Melisandre mata a Renly.</span></li><li><b aria-hidden="true">🐙</b><span>Theon traiciona a Robb y se queda Invernalia.</span></li><li><b aria-hidden="true">🔥</b><span>«Blackwater» (ep. 9): fuego valyrio y Tyrion defendiendo la ciudad.</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="desembarco">Desembarco del Rey</button> <button type="button" class="goto" data-p="harrenhal">Harrenhal</button> <button type="button" class="goto" data-p="invernalia">Invernalia</button> <button type="button" class="goto" data-p="bastion-tormentas">Bastión de Tormentas</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>SINOPSIS</h5><p>La Guerra de los Cinco Reyes en pantalla. Stannis Baratheon asedia Desembarco del Rey mientras Tyrion como Mano del Rey demuestra ser el personaje más inteligente de toda la serie. Daenerys en Qarth. Y las memorables escenas de Arya en Harrenhal bajo la tutela de Tywin — material nuevo de la serie que funciona perfectamente.</p></div>
             <div class="sub"><h5>"BLACKWATER" — EPISODIO 9</h5><p>La Batalla del Aguasnegras filmada como un episodio cinematográfico completo. El fuego valyrio en pantalla — verde brillante destruyendo la flota de Stannis. Tyrion liderando la defensa con su famoso discurso. La llegada de Tywin en el último momento. El episodio más caro de televisión hasta ese momento y el que justificó el presupuesto entero de la serie.</p></div>
             <div class="sub"><h5>ADICIONES DE LA SERIE</h5><p>Las conversaciones entre Tywin (Charles Dance en su cénit interpretativo) y Arya en Harrenhal son material original de la serie, sin base en los libros — y sin embargo son algunas de las escenas más memorables de toda la producción. La química entre ambos actores es irrepetible.</p></div>
+            </details>
           </div>
         </article>
         <article class="season" id="t3" data-s="t3">
           <div class="dvd-sp" aria-hidden="true"><b>T3</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 3</h4><p>2013 · 10 episodios</p><span class="ss-tag">BODA ROJA</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">🩸</p><div><h4>Temporada 3</h4><p>2013 · 10 episodios</p></div><span class="ss-tag">BODA ROJA</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🐺 Stark</li><li>🌉 Frey</li><li>🦁 Lannister</li><li>🐉 Targaryen</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">✋</b><span>Jaime pierde la mano camino de Harrenhal.</span></li><li><b aria-hidden="true">🔥</b><span>Daenerys se hace con los Inmaculados en Astapor: «Dracarys».</span></li><li><b aria-hidden="true">❄️</b><span>Jon cruza al otro lado con los salvajes (e Ygritte).</span></li><li><b aria-hidden="true">🩸</b><span>«The Rains of Castamere» (ep. 9): la Boda Roja en Los Gemelos.</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="los-gemelos">Los Gemelos</button> <button type="button" class="goto" data-p="harrenhal">Harrenhal</button> <button type="button" class="goto" data-p="craster">Torreón de Craster</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>SINOPSIS</h5><p>La temporada que el mundo entero habla. Primera mitad de A Storm of Swords. Daenerys libera esclavos y consigue un ejército. Jon Snow infiltra a los salvajes. Jaime Lannister pierde la mano y empieza su redemption arc. Y en el episodio 9, el mundo arde con algo que los lectores de los libros llevaban años esperando con terror.</p></div>
             <div class="sub"><h5>EL FENÓMENO CULTURAL</h5><p>Los videos de reacción a la Boda Roja se convirtieron en un fenómeno de internet. Las personas que habían leído los libros grabaron a familiares y amigos viendo el episodio — sus caras de horror se volvieron virales globalmente. "The Rains of Castamere" se coló en la cultura popular como símbolo definitivo de traición narrativa.</p></div>
             <div class="sub"><h5>"THE RAINS OF CASTAMERE"</h5><p>Episodio 9. Robb Stark, Catelyn, Talisa embarazada y 3.500 soldados masacrados en una boda. La música empieza a sonar. Catelyn vio lo que venía. El espectador tardó unos segundos más en comprender. Fue televisión transformadora — el momento en que una generación entera de espectadores aprendió que en esta serie nadie estaba a salvo.</p></div>
+            </details>
           </div>
         </article>
         <article class="season" id="t4" data-s="t4">
           <div class="dvd-sp" aria-hidden="true"><b>T4</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 4</h4><p>2014 · 10 episodios</p><span class="ss-tag">BODA PÚRPURA</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">🍷</p><div><h4>Temporada 4</h4><p>2014 · 10 episodios</p></div><span class="ss-tag">BODA PÚRPURA</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🦁 Lannister</li><li>☀️ Martell</li><li>🌹 Tyrell</li><li>🖤 Guardia</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">🍷</b><span>La Boda Púrpura: Joffrey muere envenenado (ep. 2).</span></li><li><b aria-hidden="true">⚖️</b><span>Juicio de Tyrion y juicio por combate: Oberyn contra la Montaña (ep. 8).</span></li><li><b aria-hidden="true">🛡️</b><span>La Guardia defiende el Muro de los salvajes (ep. 9).</span></li><li><b aria-hidden="true">🏹</b><span>Tyrion mata a Tywin en la letrina (ep. 10).</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="desembarco">Desembarco del Rey</button> <button type="button" class="goto" data-p="castillo-negro">Castillo Negro</button> <button type="button" class="goto" data-p="nido-aguilas">Nido de Águilas</button> <button type="button" class="goto" data-p="posada">Posada del Cruce</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>SINOPSIS</h5><p>Si T3 tuvo la Boda Roja, T4 tiene la Boda Púrpura, el duelo del siglo y la caída definitiva de Joffrey. Tyrion juzgado por el asesinato de Joffrey. Peter Dinklage en el discurso del juicio — una de las mejores actuaciones de la historia de la televisión. Jon Snow defiende el Muro. Arya empieza su camino hacia el oeste con el Perro.</p></div>
             <div class="sub"><h5>"THE MOUNTAIN AND THE VIPER"</h5><p>El duelo entre Oberyn Martell (Pedro Pascal) y La Montaña (Hafþór Björnsson). Oberyn era el nuevo favorito del público — carismático, vengativo, brillante. La resolución del duelo es uno de los momentos más brutales e impactantes de toda la serie. El público lo vio venir y aun así no pudo creerlo.</p></div>
             <div class="sub"><h5>EL DISCURSO DE TYRION</h5><p>"I wish I was the monster you think I am." Peter Dinklage ganó cuatro Emmys como Tyrion… y ninguno por el juicio (los votantes de los Emmy, otro misterio de Poniente). Un personaje roto enfrentando un sistema completamente injusto y decidiendo dejar de fingir que puede ganarlo — elegir la dignidad sobre la supervivencia. Televisión de altísimo nivel.</p></div>
+            </details>
           </div>
         </article>
         <article class="season" id="t5" data-s="t5">
           <div class="dvd-sp" aria-hidden="true"><b>T5</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 5</h4><p>2015 · 10 episodios</p><span class="ss-tag">HARDHOME</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">❄️</p><div><h4>Temporada 5</h4><p>2015 · 10 episodios</p></div><span class="ss-tag">HARDHOME</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🦁 Lannister</li><li>☀️ Martell</li><li>🩸 Bolton</li><li>🖤 Guardia</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">💍</b><span>Sansa, casada con Ramsay Bolton en Invernalia.</span></li><li><b aria-hidden="true">🐍</b><span>Jaime y Bronn se cuelan en Dorne a por Myrcella.</span></li><li><b aria-hidden="true">💀</b><span>«Hardhome» (ep. 8): el Rey de la Noche levanta a los muertos.</span></li><li><b aria-hidden="true">🔔</b><span>El paseo de Cersei (ep. 10)… y Jon, apuñalado por la Guardia.</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="casa-austera">Casa Austera</button> <button type="button" class="goto" data-p="jardines-agua">Jardines del Agua</button> <button type="button" class="goto" data-p="desembarco">Desembarco del Rey</button> <button type="button" class="goto" data-p="castillo-negro">Castillo Negro</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>SINOPSIS</h5><p>La serie empieza a separarse de los libros — Martin no había publicado los capítulos correspondientes. La temporada genera controversia con ciertas adaptaciones, pero produce el episodio más impactante en términos de acción pura hasta entonces: Hardhome, la primera aparición seria de los Caminantes Blancos como amenaza real y aterradora.</p></div>
             <div class="sub"><h5>"HARDHOME" — EL EPISODIO</h5><p>Jon Snow y Tormund negocian con los salvajes cuando el ejército de muertos ataca sin previo aviso. Lo que sigue es una secuencia de acción de 20 minutos filmada como cine de terror. El Rey de la Noche levantando a los muertos al final — en silencio, mirando a Jon. Jon descubriendo que el acero valyrio puede matar Caminantes. El momento en que la amenaza del Norte dejó de ser abstracta.</p></div>
             <div class="sub"><h5>EL PASEO DE CERSEI</h5><p>Lena Headey filmó uno de los momentos más difíciles de la serie — el paseo de vergüenza de Cersei a través de las calles de Desembarco del Rey. Una actuación puramente física y emocional que muestra el colapso y la determinación simultáneos del personaje. Con doble de cuerpo para el desnudo, pero Headey en primer plano en todo momento.</p></div>
+            </details>
           </div>
         </article>
         <article class="season" id="t6" data-s="t6">
           <div class="dvd-sp" aria-hidden="true"><b>T6</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 6</h4><p>2016 · 10 episodios</p><span class="ss-tag">HOLD THE DOOR</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">⚔️</p><div><h4>Temporada 6</h4><p>2016 · 10 episodios</p></div><span class="ss-tag">HOLD THE DOOR</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🐺 Stark</li><li>🩸 Bolton</li><li>🦁 Lannister</li><li>🌹 Tyrell</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">❤️‍🔥</b><span>Jon resucita (ep. 2).</span></li><li><b aria-hidden="true">🚪</b><span>«Hold the door»: la historia de Hodor (ep. 5).</span></li><li><b aria-hidden="true">⚔️</b><span>La Batalla de los Bastardos (ep. 9): los Stark recuperan Invernalia.</span></li><li><b aria-hidden="true">💥</b><span>Cersei vuela el Septo de Baelor y se corona; R+L=J en la Torre de la Alegría (ep. 10).</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="invernalia">Invernalia</button> <button type="button" class="goto" data-p="desembarco">Desembarco del Rey</button> <button type="button" class="goto" data-p="torre-alegria">Torre de la Alegría</button> <button type="button" class="goto" data-p="los-gemelos">Los Gemelos</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>SINOPSIS</h5><p>La temporada más espectacular. Completamente por delante de los libros. Jon Snow resucita. Daenerys consolida su poder en Essos. Cersei destruye el Sept de Baelor con fuego valyrio. La Batalla de los Bastardos. La revelación definitiva de R+L=J. Hodor. Una temporada que empezó como adaptación y se convirtió en su propio monstruo cinematográfico.</p></div>
             <div class="sub"><h5>"BATTLE OF THE BASTARDS"</h5><p>Jon Snow vs Ramsay Bolton por Winterfell. Filmada durante 25 días con 500 extras, 70 caballos y 600 personas de producción. La carga de caballería, el cerco de los Bolton, Kit Harington casi muriendo aplastado entre extras. Los caballeros del Valle, traídos por Sansa y Meñique, apareciendo en el momento exacto. El episodio bélico más épico de la televisión hasta ese momento — y posiblemente de siempre.</p></div>
             <div class="sub"><h5>HODOR — HOLD THE DOOR</h5><p>"Hodor" tenía una sola palabra. Lleva toda la serie siendo el personaje más querido, más simpático, más inocente de todos. La T6 revela que "Hodor" es la contracción de "Hold the Door" — la orden que Bran le da en una visión del pasado y que destruye la mente del joven Wylis en el presente. Un loop temporal que convierte su muerte en la tragedia más pura y devastadora de toda la serie.</p></div>
+            </details>
           </div>
         </article>
         </div>
@@ -353,19 +522,29 @@
         <article class="season fall" id="t7" data-s="t7">
           <div class="dvd-sp" aria-hidden="true"><b>T7</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 7</h4><p>2017 · 7 episodios</p><span class="ss-tag">VELOCIDAD MÁXIMA</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">🐉</p><div><h4>Temporada 7</h4><p>2017 · 7 episodios</p></div><span class="ss-tag">VELOCIDAD MÁXIMA</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🐉 Targaryen</li><li>🦁 Lannister</li><li>🐺 Stark</li><li>🌹 Tyrell</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">🐉</b><span>Daenerys desembarca por fin en Rocadragón.</span></li><li><b aria-hidden="true">🔥</b><span>Drogon contra el convoy del botín Lannister (ep. 4).</span></li><li><b aria-hidden="true">🧊</b><span>Más allá del Muro: el Rey de la Noche mata a Viserion y lo resucita (ep. 6).</span></li><li><b aria-hidden="true">🗡️</b><span>Sansa y Arya ejecutan a Meñique; el Muro cae (ep. 7).</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="rocadragon">Rocadragón</button> <button type="button" class="goto" data-p="altojardin">Altojardín</button> <button type="button" class="goto" data-p="roca-casterly">Roca Casterly</button> <button type="button" class="goto" data-p="guardiaoriente">Guardiaoriente del Mar</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>LO QUE PASÓ</h5><p>Reducida a 7 episodios por decisión de los showrunners, la temporada comprimió arcos que necesitaban más espacio. El encuentro entre Jon y Daenerys. La captura de un Caminante al norte del Muro — la famosa expedición que requiere un salto de lógica de transporte descomunal. La traición y muerte de Meñique. Cersei fingiendo aliarse con el ejército combinado.</p></div>
             <div class="sub"><h5>LO BUENO</h5><p>El convoy del botín Lannister atacado por Daenerys y Drogon. La escena del fuego de dragón contra una línea de escudos medievales es cinematográficamente impactante y espectacular. La confirmación completa de R+L=J a través de la visión de Sam y Bran. La muerte de Meñique a manos de Sansa y Arya — una resolución satisfactoria para años de manipulación.</p></div>
             <div class="sub"><h5>EL PROBLEMA</h5><p>Los personajes empezaron a moverse a velocidad de guión en lugar de velocidad de mundo. Gendry corriendo como Flash para enviar un cuervo. Cuervos llegando en segundos entre continentes. Jon capturado y rescatado en horas con dragones que viajan de Dragonstone al Muro en tiempo récord. El drama político que definió la serie se simplificó hasta la caricatura en demasiados momentos.</p></div>
+            </details>
           </div>
         </article>
         <article class="season fall" id="t8" data-s="t8">
           <div class="dvd-sp" aria-hidden="true"><b>T8</b><span>GAME OF THRONES</span></div>
           <div class="dvd">
-            <header class="ss-h"><h4>Temporada 8</h4><p>2019 · 6 episodios</p><span class="ss-tag">EL FINAL DIVISIVO</span></header>
+            <header class="ss-h"><p class="ss-emo" aria-hidden="true">🔔</p><div><h4>Temporada 8</h4><p>2019 · 6 episodios</p></div><span class="ss-tag">EL FINAL DIVISIVO</span></header>
+            <ul class="sigils" aria-label="Casas en juego"><li>🐺 Stark</li><li>🐉 Targaryen</li><li>🦁 Lannister</li></ul>
+            <ul class="tldr"><li><b aria-hidden="true">🌑</b><span>«The Long Night» (ep. 3): Arya mata al Rey de la Noche en Invernalia.</span></li><li><b aria-hidden="true">🔔</b><span>Daenerys quema Desembarco del Rey con las campanas ya sonando (ep. 5).</span></li><li><b aria-hidden="true">🗡️</b><span>Jon mata a Daenerys y Drogon funde el Trono de Hierro (ep. 6).</span></li><li><b aria-hidden="true">👑</b><span>Bran el Roto, rey de los Seis Reinos; Sansa, reina en el Norte.</span></li></ul>
+            <p class="ss-where"><span>📍 Dónde:</span> <button type="button" class="goto" data-p="invernalia">Invernalia</button> <button type="button" class="goto" data-p="desembarco">Desembarco del Rey</button></p>
+            <details class="long"><summary>📖 La versión larga</summary>
             <div class="sub"><h5>LA CONTROVERSIA</h5><p>Seis episodios para cerrar una saga de ocho años. El arco de Daenerys hacia la "locura" era temáticamente defensible, pero el ritmo de dos temporadas no permitió creer en la evolución. La resolución del Rey de la Noche fue considerada por muchos una resolución anticlimática para el antagonista principal de toda la saga. Bran como rey — una elección que la mayoría no entendió ni compartió.</p></div>
             <div class="sub"><h5>"THE LONG NIGHT" — EP. 3</h5><p>La batalla de Winterfell contra el ejército de los muertos. 55 noches de rodaje, la secuencia más cara de la historia televisiva hasta entonces. La oscuridad del episodio generó controversia técnica. Arya matando al Rey de la Noche fue cinematográficamente potente — aunque dividió al fandom sobre si era el desenlace correcto para la amenaza más antigua de la saga.</p></div>
             <div class="sub"><h5>EL LEGADO</h5><p>La petición de fans para reescribir la T8 superó el millón de firmas — sin precedente en la historia del entretenimiento. Benioff y Weiss acabaron dejando la trilogía de Star Wars que tenían firmada. Sin embargo, la serie sigue siendo la más premiada de la historia televisiva con 59 Emmy, incluyendo los de la polémica última temporada. Un legado contradictorio que el tiempo está juzgando con más matices de los que hubo en 2019.</p></div>
+            </details>
           </div>
         </article>
         </div>
@@ -430,7 +609,7 @@
   </section>
 
   <!-- ═══ VALAR MORGHULIS ═════════════════════════════════════════════════ -->
-  <section class="part">
+  <section class="part" id="valar">
     <article class="valar">
       <h2>🐉 Valar morghulis</h2>
       <p>Todos los hombres deben morir. Y todos los personajes que amamos en ASOIAF corren ese riesgo en cualquier página. Eso es lo que hace que el miedo sea real, el drama sea urgente y las victorias sean significativas. Una saga imperfecta en su parte televisiva final, pero cuya primera mitad — tanto en libro como en pantalla — está entre lo mejor que el género de la fantasía épica ha producido jamás.</p>
