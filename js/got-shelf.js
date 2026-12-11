@@ -269,15 +269,109 @@
   var houseB = $('house-b');
   function setHouse(h, quiet) {
     var bn = document.querySelector('.bn[data-h="' + h + '"]'); if (!bn) return;
-    all('.bn').forEach(function (b) { var on = b === bn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    all('.bn').forEach(function (b) { var on = b === bn; b.classList.toggle('on', on); b.classList.toggle('sworn', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    all('.swear').forEach(function (s) { var on = s.dataset.h === h; s.setAttribute('aria-pressed', on ? 'true' : 'false'); s.textContent = on ? '🤝 Ya juraste lealtad a esta casa' : s.dataset.t; });
     houseB.textContent = bn.querySelector('.bn-ico').textContent + ' ' + bn.querySelector('.bn-name').textContent;
     paintCrest(h);
     if (quiet) return;
     save.house = h; persist(); sfx('flag'); say(HOUSE_SAY[h]);
     achieve('oath', 'Juramento', 'Has jurado lealtad a una casa. Ya puedes traicionarla en la temporada siguiente.');
   }
-  all('.bn').forEach(function (b) { b.addEventListener('click', function () { setHouse(b.dataset.h); }); });
+  all('.swear').forEach(function (s) { s.dataset.t = s.textContent; s.addEventListener('click', function () { setHouse(s.dataset.h); }); });
+  all('.bn').forEach(function (b) { b.addEventListener('click', function () { setHouse(b.dataset.h); showHouse(b.dataset.h, true); }); });
   if (save.house) setHouse(save.house, true); else paintCrest();
+
+  // ── El libro de armas: blasones en pixel art (32×40), folios y el test del maestre ──
+  var CHARGE = {
+    stark: ['................', '...x.......x....', '...xx.....xx....', '...xxx...xxx....', '...xxxxxxxxx....', '..xxxxxxxxxxx...', '..xxoxxxxxoxx...', '..xxyxxxxxyxx...', '...xxxxxxxxx....', '....xxyyyxx.....', '....xxyoyxx.....', '.....xxyxx......', '......xxx.......', '.......x........'],
+    lannister: ['.....x.x.x......', '...xxxxxxxxx....', '..xxxxxxxxxxx...', '.xxxyyyyyyyxxx..', '.xxyyyyyyyyyxx..', '.xxyoyyyyyoyxx..', '.xxyyyyyyyyyxx..', '.xxyyyyoyyyyxx..', '.xxxyyoooyyxxx..', '..xxxyyyyyxxx...', '...xxxxxxxxx....', '.....x.x.x......'],
+    targaryen: ['.x.....x.....x..', 'xxo...xxo...xxo.', '.xx....x....xx..', '..xx...x...xx...', '...xx.xxx.xx....', 'x...xxxxxxx...x.', 'xx..xxxxxxx..xx.', 'xxx.xxxxxxx.xxx.', 'xxxxxxxxxxxxxxx.', '.xxxxxxxxxxxxx..', '...xxxxxxxxx....', '....xxx.xxx.....', '....x.....x.....', '.......xx.......', '........xxx.....'],
+    baratheon: ['x..x.......x..x.', 'x..x.......x..x.', 'xx.xx.....xx.xx.', '.xxx.......xxx..', '..xxx.....xxx...', '....xx...xx.....', '...xxxxxxxxx....', '..xx.xxxxx.xx...', '.....xoxox......', '.....xxxxx......', '.....xxxxx......', '......xxx.......', '......xox.......', '.......x........'],
+    tyrell: ['.....xxxxx......', '...xxyyyyyxx....', '..xyyxxxxxyyx...', '..xyxyyyyyxyx...', '.xyxyyxxxyyxyx..', '.xyxyxyyyxyxyx..', '.xyxyxyyxyyxyx..', '.xyxyyxxyyxyxx..', '..xyxyyyyxyyx...', '..xxyxxxxyyxx...', '...xxyyyyyxx....', '.....xxxxx......', '...oo..o..oo....', '..oooo.o.oooo...', '...oo..o..oo....', '.......o........'],
+    martell: ['.......y........', '...x...y...x....', '....x..y..x.....', '.x...xxyxx...x..', '..x.xxxyxxx.x...', '...xxxxyxxxx....', 'xxxxxxxyxxxxxxx.', '...xxxxyxxxx....', '..x.xxxyxxx.x...', '.x...xxyxx...x..', '....x..y..x.....', '...x...y...x....', '.......y........', '......yyy.......', '.......y........'],
+    tully: ['................', '..........x.....', '.........xx.....', '....xxxxxxx.....', '..xxxyyyyyxx....', '.xoxyyyyyyyxx..x', 'xxxxyyyyyyyyxxxx', '.xxxyyyyyyyyxxx.', '..xxxyyyyyyxx..x', '....xxxxxxxx....', '......x..x......'],
+    arryn: ['.yy.............', 'y...............', 'y.......xx......', '.yy....xoxx.....', '.......xxxy.....', 'x.....xxxxx....x', 'xx...xxxxxxx..xx', 'xxx.xxxxxxxx.xxx', '.xxxxxxxxxxxxxx.', '..xxxxxxxxxxxx..', '....xxxxxxxx....', '......xxxx......', '.....x.xx.x.....', '....x..xx..x....', '.......xx.......'],
+    greyjoy: ['.....xxxxx......', '....xxxxxxx.....', '...xxxxxxxxx....', '...xxoxxxoxx....', '...xxxxxxxxx....', '....xxxxxxx.....', '..x.x.x.x.x.x...', '.x..x.x.x.x..x..', '.x.x..x.x..x.x..', 'x..x.x..x.x..x..', '.x.x.x...x.x.x..', '..x...x.x...x...', '.x...x...x...x..']
+  };
+  // campo, campo 2 (o null), x, y, o — colores heráldicos de cada casa
+  var TINCT = {
+    stark: ['#d8d6cc', null, '#5a5a62', '#8a8a90', '#1c1a20'], lannister: ['#8f1d17', null, '#c9a13c', '#f2c14e', '#5a1210'],
+    targaryen: ['#1c1a20', null, '#b8261c', '#e0604c', '#f2c14e'], baratheon: ['#e0b23c', null, '#1c1a20', '#3a3640', '#e0b23c'],
+    tyrell: ['#3e6b50', null, '#c9a13c', '#f2c14e', '#1f3a2a'], martell: ['#d9822b', null, '#b8261c', '#f2c14e', '#5a1210'],
+    tully: ['#3c5a8f', '#8f1d17', '#b8bcc4', '#f4f8fb', '#1c1a20'], arryn: ['#6fa0d0', null, '#f4f8fb', '#f4f8fb', '#1c1a20'],
+    greyjoy: ['#1c1a20', null, '#c9a13c', '#f2c14e', '#1c1a20']
+  };
+  function blazon(cv, h) {
+    var x = cv.getContext('2d'), T = TINCT[h], C = CHARGE[h]; x.clearRect(0, 0, 32, 40);
+    function half(y) { return y <= 26 ? 15 : Math.max(0, 15 - Math.round((y - 26) * 1.15)); }
+    for (var y = 0; y < 40; y++) {
+      var w = half(y); if (w <= 0) continue;
+      for (var xx = 16 - w; xx < 16 + w; xx++) {
+        var edge = y < 2 || xx < 18 - w || xx >= 14 + w || half(y + 2) <= 0, c;
+        if (edge) c = (y < 1 || xx === 16 - w || xx === 15 + w || half(y + 1) <= 0) ? '#2b211c' : '#c9a13c';
+        else if (T[1]) c = y > 20 + Math.round(Math.sin(xx / 2.2) * 1.5) ? T[1] : T[0];
+        else c = T[0];
+        x.fillStyle = c; x.fillRect(xx, y, 1, 1);
+      }
+    }
+    x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(4, 3, 1, 20);
+    var oy = Math.round(20 - C.length / 2) - 1;
+    C.forEach(function (r, ry) { for (var i = 0; i < r.length; i++) { var k = r[i]; if (k === '.') continue; x.fillStyle = k === 'x' ? T[2] : k === 'y' ? T[3] : T[4]; x.fillRect(8 + i, oy + ry, 1, 1); } });
+  }
+  var houses = all('.house'), armC = $('arm-c'), armI = 0, armWords = $('arm-words'), armN = $('arm-n');
+  save.folios = save.folios || [];
+  function showHouse(h, scroll) {
+    var k = houses.findIndex ? houses.findIndex(function (a) { return a.dataset.h === h; }) : -1; if (k < 0) return;
+    armI = k; houses.forEach(function (a, i) { a.classList.toggle('on', i === k); });
+    all('.bn').forEach(function (b) { b.classList.toggle('view', b.dataset.h === h); });
+    blazon(armC, h); armC.setAttribute('aria-label', 'Blasón de la ' + houses[k].querySelector('h3').textContent.replace(/^\S+\s/, ''));
+    if (!reduced) { armC.classList.remove('flip'); void armC.offsetWidth; armC.classList.add('flip'); }
+    armWords.textContent = houses[k].querySelector('.hs-facts div:nth-child(3) dd').textContent; armN.textContent = (k + 1) + '/' + houses.length;
+    if (save.folios.indexOf(h) < 0) { save.folios.push(h); persist(); if (save.folios.length === houses.length) achieve('armas', 'Heraldo de Poniente', 'Has leído los nueve folios del libro de armas. Ya puedes presentar justas.'); }
+    if (scroll) $('armas').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  function stepHouse(d) { sfx('tap'); showHouse(houses[(armI + d + houses.length) % houses.length].dataset.h); }
+  $('arm-prev').addEventListener('click', function () { stepHouse(-1); });
+  $('arm-next').addEventListener('click', function () { stepHouse(1); });
+  $('armory').addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') { stepHouse(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { stepHouse(-1); e.preventDefault(); } });
+  armC.addEventListener('click', function () { stepHouse(1); });
+  showHouse(save.house || 'stark');
+
+  // El test del maestre: cuatro preguntas, cada respuesta suma a dos o tres casas
+  var QZ = [
+    ['Te invitan a una boda en Los Gemelos. ¿Qué haces?', [['Voy, pero con cota de malla debajo', 'stark tully'], ['Mando a un primo y apuesto contra él', 'lannister tyrell'], ['Voy solo por el vino y el jabalí', 'baratheon martell'], ['No voy. Prefiero quemar el castillo', 'targaryen greyjoy']]],
+    ['Elige arma.', [['La espada de mi padre', 'stark arryn'], ['Oro. Mucho oro', 'lannister tyrell'], ['Un dragón (o tres)', 'targaryen'], ['Lanza, martillo o hacha: lo que pille', 'martell baratheon greyjoy']]],
+    ['¿Dónde te construyes el castillo?', [['Donde haga frío y nadie moleste', 'stark greyjoy'], ['Muy alto. Que suban ellos', 'arryn lannister'], ['Con río y jardín', 'tully tyrell'], ['Al sol, con playa', 'martell targaryen baratheon']]],
+    ['Tu peor defecto:', [['Soy demasiado honrado', 'stark tully arryn'], ['Me cobro todas las deudas', 'lannister martell'], ['La furia. Y el vino', 'baratheon greyjoy'], ['Conspiro hasta dormido', 'tyrell targaryen']]]
+  ];
+  var qQ = $('qz-q'), qO = $('qz-o'), qP = $('qz-p'), score = {};
+  function quizStep(n) {
+    if (n === QZ.length) return quizEnd();
+    qQ.textContent = (n + 1) + '. ' + QZ[n][0]; qO.textContent = ''; qP.textContent = 'Pregunta ' + (n + 1) + ' de ' + QZ.length;
+    QZ[n][1].forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o[0];
+      b.addEventListener('click', function () { o[1].split(' ').forEach(function (h) { score[h] = (score[h] || 0) + 1; }); sfx('tap'); quizStep(n + 1); });
+      qO.appendChild(b);
+    });
+    qO.firstChild.focus({ preventScroll: true });
+  }
+  function quizEnd() {
+    var best = houses.map(function (a) { return a.dataset.h; }).reduce(function (m, h) { return (score[h] || 0) > (score[m] || 0) ? h : m; }, 'stark');
+    var art = document.querySelector('.house[data-h="' + best + '"]'), name = art.querySelector('h3').textContent;
+    qQ.textContent = 'El maestre ha deliberado.'; qP.textContent = ''; qO.textContent = '';
+    var res = document.createElement('div'); res.className = 'qz-res';
+    var cv = document.createElement('canvas'); cv.width = 32; cv.height = 40; cv.setAttribute('aria-hidden', 'true'); blazon(cv, best);
+    var tx = document.createElement('div');
+    tx.innerHTML = '<p>Eres de la <b></b>.</p><p class="qz-v"></p><p class="qz-btns"></p>';
+    tx.querySelector('b').textContent = name.replace(/^\S+\s/, ''); tx.querySelector('.qz-v').textContent = art.querySelector('.hs-v p').textContent;
+    var bs = tx.querySelector('.qz-btns');
+    [['🤝 Jurar lealtad', function () { setHouse(best); }], ['📜 Ver su folio', function () { showHouse(best, true); }], ['🎲 Repetir', function () { score = {}; quizStep(0); }]].forEach(function (d) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fk-btn fk-btn--ghost'; b.textContent = d[0]; b.addEventListener('click', d[1]); bs.appendChild(b); bs.appendChild(document.createTextNode(' '));
+    });
+    res.appendChild(cv); res.appendChild(tx); qO.appendChild(res); sfx('flag');
+    achieve('quiz', 'Sangre de ' + name.replace(/^\S+\s(Casa\s)?/, ''), 'El maestre ha hablado. Discutírselo no cambia nada (lo ha escrito con tinta).');
+  }
+  $('qz-start').addEventListener('click', function () { score = {}; quizStep(0); });
 
   // ── Cuervos posados por la página: se espantan al pulsarlos y traen carta ──
   var PERCHED = [
