@@ -485,9 +485,13 @@ body.burning main { animation: got-burn .9s steps(3) 2; }
 }
 
 /* Cuervos posados */
-.plaque, .shelf, .p-head, .valar { position: relative; }
-.perch { position: absolute; top: -42px; z-index: 4; width: 48px; height: 48px; padding: 0; background: none; border: 0; }
-.perch canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.plaque, .shelf, .p-head, .valar, .quiz { position: relative; }
+.perch { position: absolute; top: -50px; z-index: 4; width: 56px; height: 56px; padding: 0; background: none; border: 0; }
+.perch.arrive { animation: got-land .7s steps(5) both; }
+@keyframes got-land { from { transform: translate(60px, -120px); opacity: 0; } 40% { opacity: 1; } }
+.perch-note { position: absolute; right: -10px; top: 18px; padding: 0 3px; font-size: 13px; line-height: 16px; background: var(--got-page); color: var(--clip-ink); border: 2px solid var(--clip-ink); transform: rotate(8deg); }
+.perch:hover .perch-note, .perch:focus-visible .perch-note { transform: rotate(-6deg) translateY(-2px); }
+.perch canvas { display: block; flex: none; width: 56px; height: 56px; image-rendering: pixelated; }
 .perch:hover canvas, .perch:focus-visible canvas { transform: translateY(-3px); }
 .perch:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
 
@@ -559,3 +563,6 @@ html:not(.js) .house { display: block; margin-bottom: var(--sp-5); }
 .quiz .fk-btn--ghost { background: transparent; color: var(--ttx-fg); border-color: var(--ttx-b); box-shadow: 3px 3px 0 var(--got-gold); }
 .quiz .fk-btn--ghost:hover, .quiz .fk-btn--ghost:focus-visible { color: var(--ttx-y); border-color: var(--got-route); }
 .qz-btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+/* aire para que el cuervo del título no quede debajo del marcador */
+#estanteria { padding-top: 64px; }

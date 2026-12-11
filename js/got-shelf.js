@@ -387,34 +387,46 @@
     'Carta de Rocadragón: «Dracarys». Solo pone eso. Mejor no contestar.',
     'Carta de Nido de Águilas: Robin quiere ver volar a alguien. No te acerques a la puerta.'
   ];
-  var perches = all('.plaque, .shelf, .p-head, .valar'), raven = null, ravenAt = -1, ravenT = 0;
+  var perches = all('.plaque, .shelf, .p-head, .valar, .quiz'), busy = [], MAXR = 3;
   function paintRaven(cv, f, three) {
     var x = cv.getContext('2d'), P = { k: '#14121a', h: '#34507a', y: three ? '#e0604c' : '#f2c14e', b: '#5a5550', g: '#5a5550' };
     x.clearRect(0, 0, 12, 12);
     PERCHED.forEach(function (r, y) { for (var i = 0; i < 12; i++) { var c = r[i]; if (c === '.') continue; if (f === 2 && c === 'y') c = 'k'; var yy = (f === 1 && y < 4) ? y + 1 : y; x.fillStyle = P[c]; x.fillRect(i, yy, 1, 1); } });
     if (three && f !== 2) { x.fillStyle = P.y; x.fillRect(8, 0 + (f === 1 ? 1 : 0), 1, 1); }
   }
-  function landRaven() {
-    if (!perches.length) return;
-    var k; do { k = (Math.random() * perches.length) | 0; } while (k === ravenAt && perches.length > 1);
-    ravenAt = k; var host = perches[k], three = Math.random() < .2;
-    raven = document.createElement('button'); raven.type = 'button'; raven.className = 'perch' + (three ? ' three' : '');
-    raven.setAttribute('aria-label', three ? 'El cuervo de tres ojos (púlsalo)' : 'Un cuervo posado (púlsalo)');
+  function landRaven(at) {
+    if (!perches.length || document.querySelectorAll('.perch').length >= MAXR) return;
+    var k = at, tries = 0;
+    if (k === undefined) do { k = (Math.random() * perches.length) | 0; } while (busy.indexOf(k) >= 0 && ++tries < 20);
+    busy.push(k); var host = perches[k], three = Math.random() < .2, rT = 0;
+    var raven = document.createElement('button'); raven.type = 'button'; raven.className = 'perch' + (three ? ' three' : '');
+    raven.setAttribute('aria-label', three ? 'El cuervo de tres ojos (púlsalo)' : 'Un cuervo posado con una carta (púlsalo)');
     var cv = document.createElement('canvas'); cv.width = 12; cv.height = 12; cv.setAttribute('aria-hidden', 'true'); raven.appendChild(cv);
-    raven.style.left = (55 + Math.random() * 35) + '%'; host.appendChild(raven);
+    var note = document.createElement('span'); note.className = 'perch-note'; note.setAttribute('aria-hidden', 'true'); note.textContent = '✉'; raven.appendChild(note);
+    raven.style.left = (45 + Math.random() * 45) + '%'; host.appendChild(raven);
     var fr = 0; paintRaven(cv, 0, three);
-    clearInterval(ravenT); if (!reduced) ravenT = setInterval(function () { if (document.hidden) return; fr = Math.random() < .25 ? 1 : Math.random() < .15 ? 2 : 0; paintRaven(cv, fr, three); }, 700);
+    if (!reduced) {
+      // llega volando: baja desde arriba a pasos
+      raven.classList.add('arrive');
+      rT = setInterval(function () { if (document.hidden) return; fr = Math.random() < .25 ? 1 : Math.random() < .15 ? 2 : 0; paintRaven(cv, fr, three); if (Math.random() < .01) sfx('caw'); }, 700);
+    }
     raven.addEventListener('click', function () {
-      clearInterval(ravenT); var r = raven.getBoundingClientRect(); raven.remove(); raven = null; sfx('caw');
+      clearInterval(rT); var r = raven.getBoundingClientRect(); raven.remove(); busy.splice(busy.indexOf(k), 1); sfx('caw');
       if (!reduced) fly(RAVEN, { k: '#14121a', y: three ? '#e0604c' : '#f2c14e' }, { top: Math.max(0, r.top - 90), w: 60, dur: 1800 });
       save.caught = (save.caught || 0) + 1; persist();
       say(three ? 'El cuervo de tres ojos. Ya sabía que lo ibas a pulsar. Y sabe cómo acaba la T8, el pobre.' : LETTERS[(save.caught - 1) % LETTERS.length]);
       if (three) achieve('3eyes', 'El cuervo de tres ojos', 'Lo has visto. Él te vio a ti primero. Hace mil años.');
       if (save.caught === 5) achieve('ravens5', 'Maestre de los cuervos', 'Cinco cuervos espantados y cinco cartas leídas. La Ciudadela te quiere en plantilla.');
-      setTimeout(landRaven, reduced ? 4000 : 6000 + Math.random() * 6000);
+      setTimeout(function () { landRaven(); }, reduced ? 4000 : 5000 + Math.random() * 5000);
     });
   }
-  landRaven();
+  // uno siempre en el título (para que se vea nada más entrar) y dos más repartidos
+  landRaven(0); landRaven(); landRaven();
+  // de vez en cuando cruza la pantalla una bandada (solo decorativa)
+  if (!reduced) setInterval(function () {
+    if (document.hidden) return; var n = 1 + ((Math.random() * 3) | 0), top = Math.random() * innerHeight * .3;
+    for (var i = 0; i < n; i++) fly(RAVEN, { k: '#14121a', y: '#f2c14e' }, { top: top + i * 22, w: 40 + i * 6, dur: 5200 + i * 400, delay: i * 260 });
+  }, 22000 + Math.random() * 8000);
 
   // ── Los huevos de dragón ─────────────────────────────────────────────
   var eggMsg = $('egg-msg'), born = 0, EGG_SAY = ['Se ha movido. Juraría que se ha movido.', '¡Crac! Algo arde por dentro.', ''];
