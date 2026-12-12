@@ -67,12 +67,12 @@ freakonia/
 ├── news.html               # Noticias (lee js/articles-index.js)
 ├── articles/               # Un HTML estático por noticia
 ├── quiz.html               # Quiz retro (+ quiz-*.html para compartir)
-├── universo.html           # Mapa interactivo
+├── universo.html           # Redirección al cuarto (ya no existe)
 ├── privacidad.html · 404.html
 ├── article-template.html   # Plantilla de noticias
 ├── sitemap.xml · robots.txt
 ├── css/                    # main · components · animations · [página].css
-├── js/                     # main · articles-index · news · universo · …
+├── js/                     # main · articles-index · news · …
 └── assets/                 # img · icons · fonts
 ```
 

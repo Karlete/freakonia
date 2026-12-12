@@ -50,7 +50,11 @@ window.ROOM_I18N = {
       'Sale un {n}. Suficiente para sentarte a la mesa de rol.': 'You roll a {n}. Good enough to take a seat at the RPG table.',
       'A la mesa de rol ▸': 'To the RPG table ▸',
       'El d20': 'The d20',
-      'Ir allí ▸': 'Go there ▸',
+      'Un dragón dorado cruza por delante de la luna. Seguro que va a Poniente. O a por pizza.': 'A golden dragon flies across the moon. Probably heading to Westeros. Or out for pizza.',
+      '¿Eso era un dragón? Rojo, y con prisa. En esta calle pasa más a menudo de lo que debería.': 'Was that a dragon? Red, and in a hurry. It happens on this street more often than it should.',
+      'Una nave con lucecitas. Tranquilo: vienen a por el Wi-Fi, no a por ti.': 'A ship with little lights. Relax: they want the Wi-Fi, not you.',
+      'Un platillo volante a plena luz del día. Ni se esconden ya.': 'A flying saucer in broad daylight. They don’t even hide anymore.',
+      'Una estrella fugaz. Pide un deseo. El mío: que salga Vientos de Invierno.': 'A shooting star. Make a wish. Mine: that The Winds of Winter comes out.',
       'Prueba': 'Test',
       '(Aquí entrarías en «{k}». En modo prueba te quedas en el cuarto: sigue explorando.)': '(You would enter “{k}” here. In test mode you stay in the room: keep exploring.)',
       // Logros
@@ -88,7 +92,7 @@ window.ROOM_I18N = {
       9: { name: 'the stereo', key: 'Social', use: 'Press play', looks: ['My three-deck stereo. Double tape deck, equalizer and a scratched CD that only plays track 3.', 'Turn it on and everything I share out there comes out. At full volume.'] },
       10: { name: 'the calendar', key: 'On this day', use: 'Tear off the page', looks: ['The calendar. Today is circled in red, like release days.', 'Every day has its own geeky story. Literally: I wrote them down.'] },
       11: { name: 'the post-its', key: 'Devlog', use: 'Read the post-its', looks: ['Post-its with ideas for Fallen Valkyrie. One says “fix the jump”. It has been there for six months.', 'The pink one says “DO NOT TOUCH THE CODE AT 3 AM”. It was written at 3 a.m.'] },
-      12: { name: 'the window', key: 'Universe', use: 'Look outside', looks: ['Through the window you can see the world. Someday there will be a map out there to walk around.', 'At night you can see the city lights. Either that, or there is a dragon.'] },
+      12: { name: 'the window', key: 'Look outside', use: 'Look outside', looks: ['Through the window you can see the world. Amazing graphics; the gameplay, not so much.', 'At night you can see the city lights. Either that, or there is a dragon.'] },
       13: { name: 'the bin', key: 'Bin', use: 'Rummage', looks: ['The bin. Two paper balls on the floor: my three-point percentage, more or less.', 'This is where old designs of this website end up. Pixel rain included.', 'Still digging through the trash? Respect.'] },
       14: { name: 'Kinder', key: 'Pet', use: 'Pet him', looks: ['This is Kinder, my dog. He sleeps 20 hours a day and spends the other 4 making sure nobody touches the miniatures.', 'He is as black as a 90s desktop background. At night you can only find him by the snoring.', 'Say “walk” and he wakes up. Say “Warhammer” and he does not.'] },
       15: { name: 'the chair', key: 'About me', use: 'Sit down', looks: ['My chair. This is where I spend hours between Unity, the brush and the NBA.', 'Sit down and I will tell you who I am. It is short, I promise.'] },
@@ -117,7 +121,7 @@ window.ROOM_I18N = {
       'polaroid': 'Kinder, head of room security',
       'aboutText': 'I am <strong>Karlete</strong>: Java developer by day, indie dev by night and a hardcore geek 24/7. This is <strong>Freakonia</strong>, my corner of the internet, where 90s and 2000s gaming nostalgia, fandom (GoT, Warhammer, Magic, tabletop RPGs), basketball and code all meet. No filters, no sponsors.',
       'aboutGame': 'Right now I am making <a href="gamedev.html">Fallen Valkyrie</a>, a 2D metroidvania inspired by Ghouls ’n Ghosts.',
-      'footerPrivacy': 'Privacy', 'footerOld': 'The old website', 'footerNews': 'News', 'footerUniverse': 'Universe',
+      'footerPrivacy': 'Privacy', 'footerOld': 'The old website', 'footerNews': 'News',
       'noscript': 'The room needs JavaScript to come alive, but everything is in the inventory and the links below.'
     }
   }

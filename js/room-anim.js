@@ -21,7 +21,7 @@ var Anim = (function () {
   var game = document.createElement('canvas'); game.width = GW; game.height = GH;
   var gx = game.getContext('2d');
 
-  var f = 0, last = 0, started = false, feedUntil = -1, waterUntil = -1;
+  var f = 0, last = 0, started = false, feedUntil = -1, waterUntil = -1, flyFrom = -1, flyKind = 'dragon';
   function P(c, x, y, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), 1, 1); }
   function sprite(c, rows, x, y, col, flip) {
     c.fillStyle = col;
@@ -226,6 +226,14 @@ var Anim = (function () {
       if (bt < 40) { var bx = b.x0 + bt * (w / 40), by = b.y0 + 12 + Math.sin(bt * 0.7) * 3;
         sprite(lx, (f % 2) ? ['X.X.X', '.XXX.'] : ['.XXX.', 'X.X.X'], bx, by, '#14121a'); }
       var sp = f % 140; if (sp < 7) for (var t = 0; t < 4; t++) P(lx, b.x0 + 6 + sp * 4 - t, b.y0 + 2 + sp * 2 - t * 0.5, t ? '#c9a13c' : '#eadfc8');
+    }
+    // 🐉 lo que pasa cuando te asomas (Anim.flyby): un dragón, una nave o una estrella fugaz gorda
+    var ft = f - flyFrom;
+    if (flyFrom >= 0 && ft < 50) {
+      var fx = b.x0 - 16 + ft * (w + 32) / 50, fy = b.y0 + h * 0.35 + Math.sin(ft * 0.5) * 3;
+      if (flyKind === 'dragon') sprite(lx, (ft % 4 < 2) ? ['X.......X', 'XX.....XX', '.XXXXXXX.', '...XXXXXX', '....X..XX'] : ['.........', '.XXXXXXX.', 'XXXXXXXXX', '...XXXXXX', '....X..XX'], fx, fy, night() ? '#c9a13c' : '#902f22');
+      else if (flyKind === 'ufo') { sprite(lx, ['..XXX..', '.XXXXX.', 'XXXXXXX'], fx, fy, '#6fc3c9'); if (ft % 2) P(lx, fx + 3, fy + 4, '#f2c14e'); }
+      else for (var s2 = 0; s2 < 6; s2++) P(lx, fx - s2, fy - s2 * 0.5 + ft * 0.4, s2 ? '#f2c14e' : '#fff8e6');
     }
     commit(26);
   }
@@ -443,6 +451,7 @@ var Anim = (function () {
     feed: function () { feedUntil = f + 70; if (reduced) render(); },
     water: function () { waterUntil = f + 25; },
     wag: function () { wagUntil = f + 30; },
+    flyby: function (kind) { flyFrom = f; flyKind = kind || 'dragon'; if (reduced) render(); },
     hoverDog: function (v) { hoverDog = v; }
   };
 })();

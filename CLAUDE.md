@@ -178,13 +178,13 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `news.html` | **El corcho en grande** (2.0, `css/news-board.css` + `js/news-board.js`): lee `ARTICLES_INDEX`; caja de chinchetas = filtro por topic (`#gaming`), lupa = búsqueda, capas = paginación, «hilo rojo» une recortes con tags en común |
 | `articles/[id].html` | **El recorte en grande** (2.0, `css/article-clip.css` + `js/article-clip.js`): un HTML estático por noticia, sacado de `article-template.html`. El recorte despinchado del corcho: chincheta y banda del color de la sección, foto pixelada (o el emoji si es genérica), entradilla, columnas de periódico, fuente como sello; al lado, el recorte anterior/siguiente y lo último. Freakochapa = página de revista con post-it de opinión (y su Freakcoin si el índice lo trae). Lo marca como leído en el corcho (`fk_news`). Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap). `_migrate_articles.js` pasó las 230 al 2.0 (12/2026) |
 | `quiz.html` + `quiz-*.html` | Quiz retro (5 arquetipos, chico/chica); los `quiz-*` son redirecciones con OG propio para compartir |
-| `universo.html` | Mapa canvas interactivo (`js/universo.js`) |
+| `universo.html` | Ya no existe: redirige al cuarto (noindex). La ventana del cuarto (objeto 12) es ahora una acción: al asomarte pasa un dragón, un ovni o una estrella fugaz |
 | `privacidad.html` · `404.html` | Legal / error |
 | `fallen-valkyrie.html` | Solo redirección → `gamedev.html#devlog` |
 
 JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js`. Arte: `assets/room/` (se genera en Blender; al regenerarlo, subir `ART_V` en `room.js` **y** en `js/fk2/inventory.js`).
 Común a las páginas interiores 2.0: `js/fk2/page.js` (día/noche compartido, volver al cuarto, `FK.sound`: sonido apagado por defecto y compartido con el cuarto en la sesión) · `js/fk2/inventory.js`.
-JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
+JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `analytics.js`.
 Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_favicons.js`, `_seo_patch.js`, `_update_imgs2.js`.
 
 ---

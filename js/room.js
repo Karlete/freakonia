@@ -78,8 +78,8 @@
            return tr('💾 Último guardado de Fallen Valkyrie: {when}{fresh}.', { when: n <= 0 ? tr('hoy') : n === 1 ? tr('ayer') : tr('hace {n} días', { n: n }), fresh: n <= 10 ? tr(' (post-it azul recién pegado)') : '' }); },
          looks: ['Post-its con ideas para Fallen Valkyrie. Uno dice «arreglar el salto». Lleva ahí seis meses.',
                  'El rosa dice «NO TOCAR EL CÓDIGO A LAS 3 AM». Es de las 3 AM.'] },
-    12: { name: 'la ventana', key: 'Universo', use: 'Asomarse', href: 'universo.html',
-         looks: ['Por la ventana se ve el mundo. Algún día habrá un mapa ahí fuera por el que puedas pasear.',
+    12: { name: 'la ventana', key: 'Asomarse', use: 'Asomarse', action: 'window',
+         looks: ['Por la ventana se ve el mundo. Gráficos increíbles; la jugabilidad, regular.',
                  'De noche se ven las luces de la ciudad. O eso, o hay un dragón.'] },
     13: { name: 'la papelera', key: 'Papelera', use: 'Rebuscar', action: 'bin',
          looks: ['La papelera. Dos bolas de papel fuera: mi porcentaje de acierto en triples, más o menos.',
@@ -589,6 +589,17 @@
   function use(id) {
     var s = SPOTS[id];
     if (s.action === 'lamp') { var t = body.dataset.time === 'day' ? 'night' : 'day'; sessionStorage.setItem('fk_time', t); setTime(t); tickClock(); blip(180, .06); closeDialog(); return; }
+    if (s.action === 'window') {
+      var nightW = body.dataset.time === 'night', kinds = nightW ? ['dragon', 'ufo', 'star'] : ['dragon', 'ufo', 'dragon'], k = kinds[Math.floor(Math.random() * kinds.length)];
+      Anim.flyby(k); sfx('paper'); save.win = (save.win || 0) + 1; persist();
+      var W_TXT = {
+        dragon: nightW ? 'Un dragón dorado cruza por delante de la luna. Seguro que va a Poniente. O a por pizza.' : '¿Eso era un dragón? Rojo, y con prisa. En esta calle pasa más a menudo de lo que debería.',
+        ufo: nightW ? 'Una nave con lucecitas. Tranquilo: vienen a por el Wi-Fi, no a por ti.' : 'Un platillo volante a plena luz del día. Ni se esconden ya.',
+        star: 'Una estrella fugaz. Pide un deseo. El mío: que salga Vientos de Invierno.'
+      };
+      if (save.win >= 3) achieve('ventana', 'Mirón', 'Te has asomado a la ventana tres veces. Fuera hay de todo: dragones, ovnis y algún vecino.');
+      say('Karlete', tr(W_TXT[k]), '', null); return;
+    }
     if (s.action === 'pet') {
       save.pets = (save.pets || 0) + 1; persist();
       Anim.wag(); sfx('bark'); achieve('amigo', 'Mejor amigo', 'Has acariciado a Kinder. Ya eres de la familia.');
