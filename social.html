@@ -68,11 +68,22 @@
   <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 
-<nav class="remote" id="rail" aria-label="El mando a distancia: capítulos">
-  <p class="rm-ir" aria-hidden="true"></p>
+<nav class="sdial" id="rail" aria-label="El dial lateral: bajar es sintonizar">
   <a class="rail-top" href="#cadena" title="Volver al principio"><b>⏏</b><span>Al principio</span></a>
-  <ol><li><a href="#emisoras"><b>1</b><span>La guía de emisoras</span></a></li><li><a href="#pletina"><b>2</b><span>La doble pletina</span></a></li><li><a href="#cds"><b>3</b><span>El cargador de CD</span></a></li><li><a href="#dedicatorias"><b>4</b><span>Dedicatorias</span></a></li><li><a href="#trasera"><b>5</b><span>La parte de atrás</span></a></li></ol>
-  <p class="rm-brand" aria-hidden="true">FK</p>
+  <p class="sd-k" aria-hidden="true">FM <span id="sd-f">88.0</span></p>
+  <div class="sd-scale">
+    <i class="sd-needle" id="sd-needle" aria-hidden="true"></i>
+    <ol>
+      <li><a href="#cadena" data-f="88.0"><canvas class="ico" data-ico="radio" width="12" height="12" aria-hidden="true"></canvas><em>88.0</em><span>La minicadena</span></a></li>
+      <li><a href="#emisoras" data-f="91.3"><canvas class="ico" data-ico="guide" width="12" height="12" aria-hidden="true"></canvas><em>91.3</em><span>La guía de emisoras</span></a></li>
+      <li><a href="#pletina" data-f="95.0"><canvas class="ico" data-ico="tape" width="12" height="12" aria-hidden="true"></canvas><em>95.0</em><span>La doble pletina</span></a></li>
+      <li><a href="#cds" data-f="98.4"><canvas class="ico" data-ico="cd" width="12" height="12" aria-hidden="true"></canvas><em>98.4</em><span>El cargador de CD</span></a></li>
+      <li><a href="#dedicatorias" data-f="101.1"><canvas class="ico" data-ico="mail" width="12" height="12" aria-hidden="true"></canvas><em>101.1</em><span>Dedicatorias y contestador</span></a></li>
+      <li><a href="#trasera" data-f="104.6"><canvas class="ico" data-ico="plug" width="12" height="12" aria-hidden="true"></canvas><em>104.6</em><span>Las salidas de atrás</span></a></li>
+      <li><a href="#oro" data-f="108.0"><canvas class="ico" data-ico="gold" width="12" height="12" aria-hidden="true"></canvas><em>108.0</em><span>El disco de oro</span></a></li>
+    </ol>
+  </div>
+  <p class="sd-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
 </nav>
 
 <main id="main">
@@ -84,6 +95,7 @@
       <h1 id="t-cad">La minicadena</h1>
       <p class="pl-lead">Mi minicadena de tres pisos: doble pletina, ecualizador y un CD rayado que solo suena en la pista 3. Si la enciendes, sale todo lo que comparto por ahí. A todo volumen.</p>
       <p class="pl-tip">Dale a <b>▶ Darle al play</b> y gira el dial. Entre emisora y emisora hay ruido… y alguna emisora pirata que no sale en la guía.</p>
+      <p class="pl-hot"><button type="button" class="k40-b" id="k40-b">🎤 <b>97.7 · Los 40 Frikis</b> <span>Karlete canta en directo. Fatal. Con sonido 🔊</span></button></p>
     </div>
 
     <div class="hifi" id="hifi">
@@ -130,77 +142,62 @@
   <section class="part" id="emisoras" aria-labelledby="t-emi">
     <header class="p-head"><p class="p-k">📻 1 · La parrilla</p><h2 id="t-emi">La guía de emisoras</h2></header>
     <div class="guide">
-      <p class="g-intro">Llevo años creando cosas en silencio: juegos, opiniones, recuerdos de frikismo sin filtro. Esta web es el centro de todo, pero el contenido vive repartido por el dial. Aquí tienes mis cinco emisoras: sintonízame donde quieras. O en todas. No me quejo.</p>
+      <p class="g-intro">Cinco emisoras, un solo locutor. Sintonízame donde quieras. O en todas. No me quejo.</p>
       <div class="stations">
       <article class="station st-x" id="st-x" data-f="91.3" data-id="x">
         <header class="st-h">
           <p class="st-f"><b>91.3</b> <span>FM</span></p>
-          <div class="st-t"><h3>Radio Tuit</h3><p class="st-net">X / Twitter · <span>@SanprietoG</span></p></div>
+          <div class="st-t"><h3>Radio Tuit</h3><p class="st-net">X / Twitter</p></div>
           <p class="stamp live">● En antena</p>
         </header>
         <p class="st-slogan">Pensamientos en 280 caracteres</p>
-        <p>X es mi red de ruido blanco productivo. Por ahí suelto lo que no da para un vídeo pero sí para un tuit: actualizaciones de los juegos que estoy desarrollando en Unity, memes del LoL que solo entiende quien ha sufrido la Grieta del Invocador, cositas de gaming retro y la nostalgia de los 90 que a veces no puedo evitar.</p>
-        <p>Sin algoritmo de por medio, sin producción, sin guion. Solo lo que pienso en el momento. El formato más honesto. Por eso es la única emisora del dial que se oye con ruido a propósito.</p>
-        <p class="st-k">// Suena</p>
-        <ul class="chips"><li>🎮 GameDev</li><li>😂 Memes LoL</li><li>👾 Gaming</li><li>📟 Nostalgia 90s</li><li>🔧 Unity dev</li></ul>
-        
-        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="91.3">📻 Sintonizar</button> <a class="fk-btn" href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer">✖ Seguir en X ↗</a></p>
+        <p>Lo que no da para un vídeo pero sí para un tuit: avances de mis juegos en Unity, memes del LoL y nostalgia noventera. Sin guion. Por eso es la única emisora que se oye con ruido a propósito.</p>
+        <ul class="chips"><li>🎮 GameDev</li><li>😂 Memes LoL</li><li>📟 Nostalgia 90s</li></ul>
+        <p class="st-btns"><a class="go" href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer" data-go="x"><canvas class="go-ico" data-ico="x" width="12" height="12" aria-hidden="true"></canvas><span class="go-txt"><b>Seguir en X</b><small>@SanprietoG · gratis y sin permanencia</small></span><span class="go-arr" aria-hidden="true">▶▶</span></a><button type="button" class="tune-b" data-f="91.3">📻 Sintonizar el 91.3</button></p>
       </article>
       <article class="station st-yt" id="st-yt" data-f="95.0" data-id="yt">
         <header class="st-h">
           <p class="st-f"><b>95.0</b> <span>FM</span></p>
-          <div class="st-t"><h3>Play FM</h3><p class="st-net">YouTube · <span>@sanprieto</span></p></div>
+          <div class="st-t"><h3>Play FM</h3><p class="st-net">YouTube</p></div>
           <p class="stamp soon">◐ Relanzando</p>
         </header>
         <p class="st-slogan">El canal generalista. De vuelta</p>
-        <p>Tengo un canal de YouTube desde hace tiempo, pero ha estado bastante dormido. Eso está a punto de cambiar. Con la web ya en marcha, el plan es subir contenido friki variado de verdad: gaming, gamedev, nostalgia, análisis sin pretensiones y todo lo que surja.</p>
-        <p>Es el canal generalista: todo lo que no cabe en un formato concreto acaba aquí. Suscríbete antes de que empiece a subir: así luego puedes decir que estabas desde el principio.</p>
-        <p class="st-k">// Suena</p>
-        <ul class="chips"><li>🎮 Gaming</li><li>👾 GameDev</li><li>📼 Nostalgia</li><li>🎲 Frikismo</li><li>🔜 Próximamente</li></ul>
-        
-        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="95.0">📻 Sintonizar</button> <a class="fk-btn" href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer">▶ Ver el canal ↗</a></p>
+        <p>Estaba dormido y se despierta: gaming, gamedev, nostalgia y lo mejor de los directos. Suscríbete ahora y luego podrás decir que estabas desde el principio.</p>
+        <ul class="chips"><li>🎮 Gaming</li><li>👾 GameDev</li><li>📼 Nostalgia</li></ul>
+        <p class="st-btns"><a class="go" href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer" data-go="yt"><canvas class="go-ico" data-ico="yt" width="12" height="12" aria-hidden="true"></canvas><span class="go-txt"><b>Suscribirme</b><small>@sanprieto · y dale a la campanita</small></span><span class="go-arr" aria-hidden="true">▶▶</span></a><button type="button" class="tune-b" data-f="95.0">📻 Sintonizar el 95.0</button></p>
       </article>
       <article class="station st-itch" id="st-itch" data-f="98.4" data-id="itch">
         <header class="st-h">
           <p class="st-f"><b>98.4</b> <span>FM</span></p>
-          <div class="st-t"><h3>Itch FM</h3><p class="st-net">itch.io · <span>sanprieto.itch.io</span></p></div>
+          <div class="st-t"><h3>Itch FM</h3><p class="st-net">itch.io</p></div>
           <p class="stamp live">● 2 juegos</p>
         </header>
         <p class="st-slogan">Mis juegos, hechos en Unity</p>
-        <p>Itch.io es donde viven los juegos que he hecho. Dos publicados hasta ahora, <em>Samurai Kitchen</em> y <em>Stars Lander</em>, y <em>Fallen Valkyrie</em> en desarrollo. Todos hechos desde cero en Unity: aprendiendo, rompiendo cosas, arreglándolas y publicando igual.</p>
-        <p>Pásate, juega y, si algo te gusta, un comentario vale más que mil descargas para seguir motivado. Están los dos en el cargador de CD de aquí abajo.</p>
-        <p class="st-k">// Suena</p>
-        <ul class="chips"><li>🍣 Samurai Kitchen</li><li>🚀 Stars Lander</li><li>🗡 Fallen Valkyrie (en obras)</li><li>🔧 Unity</li><li>👾 Indie</li></ul>
-        
-        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="98.4">📻 Sintonizar</button> <a class="fk-btn" href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer">🕹 Ver mis juegos ↗</a></p>
+        <p><em>Samurai Kitchen</em> y <em>Stars Lander</em>, gratis y en el navegador. Juega y déjame un comentario: vale más que mil descargas.</p>
+        <ul class="chips"><li>🍣 Samurai Kitchen</li><li>🚀 Stars Lander</li><li>🗡 Fallen Valkyrie (en obras)</li></ul>
+        <p class="st-btns"><a class="go" href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer" data-go="itch"><canvas class="go-ico" data-ico="itch" width="12" height="12" aria-hidden="true"></canvas><span class="go-txt"><b>Jugar a mis juegos</b><small>sanprieto.itch.io · gratis, como debe ser</small></span><span class="go-arr" aria-hidden="true">▶▶</span></a><button type="button" class="tune-b" data-f="98.4">📻 Sintonizar el 98.4</button></p>
       </article>
       <article class="station st-tw" id="st-tw" data-f="101.1" data-id="tw">
         <header class="st-h">
           <p class="st-f"><b>101.1</b> <span>FM</span></p>
-          <div class="st-t"><h3>Directo FM</h3><p class="st-net">Twitch · <span>twitch.tv/sanprieto</span></p></div>
-          <p class="stamp test">▲ Emisión en pruebas</p>
+          <div class="st-t"><h3>Directo FM</h3><p class="st-net">Twitch</p></div>
+          <p class="stamp test">▲ En pruebas</p>
         </header>
         <p class="st-slogan">Directos. Arrancando en breve</p>
-        <p>Twitch es el siguiente paso. Todavía no he hecho ningún directo, pero el plan está claro: en cuanto la web esté publicada, empiezo. Por eso en el dial solo se oye la carta de ajuste: «piiiiii».</p>
-        <p>Sígueme ya para que te avise cuando arranque. No te quiero perder cuando pulse por primera vez el botón de «Ir en directo». Lo que salga en directo acabará también en YouTube: para eso está la doble pletina.</p>
-        <p class="st-k">// Suena</p>
-        <ul class="chips"><li>🔜 Próximamente</li><li>🎮 FFVII con mods</li><li>📜 Retraducción</li><li>🎙 Directos</li><li>📼 → YouTube</li></ul>
-        <div class="jcard"><p class="jc-k">Primer directo anunciado</p><p class="jc-t">🎮 Final Fantasy VII · versión con mods + retraducción</p><p class="jc-q">«El clásico de clásicos. Como debe jugarse. Completo.»</p></div>
-        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="101.1">📻 Sintonizar</button> <a class="fk-btn" href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer">🎙 Seguir en Twitch ↗</a></p>
+        <p>Aún no he hecho ningún directo: en el dial solo suena la carta de ajuste. Sígueme y te enteras el primero cuando pulse «Ir en directo».</p>
+        <div class="jcard"><p class="jc-k">Primer directo anunciado</p><p class="jc-t">🎮 Final Fantasy VII · con mods + retraducción</p></div>
+        <p class="st-btns"><a class="go" href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer" data-go="tw"><canvas class="go-ico" data-ico="tw" width="12" height="12" aria-hidden="true"></canvas><span class="go-txt"><b>Seguir en Twitch</b><small>twitch.tv/sanprieto · te aviso del primero</small></span><span class="go-arr" aria-hidden="true">▶▶</span></a><button type="button" class="tune-b" data-f="101.1">📻 Sintonizar el 101.1</button></p>
       </article>
       <article class="station st-mail" id="st-mail" data-f="104.6" data-id="mail">
         <header class="st-h">
           <p class="st-f"><b>104.6</b> <span>FM</span></p>
-          <div class="st-t"><h3>Línea directa</h3><p class="st-net">Correo · <span>sanprietogamer@gmail.com</span></p></div>
+          <div class="st-t"><h3>Línea directa</h3><p class="st-net">Correo</p></div>
           <p class="stamp live">● Leo todo</p>
         </header>
         <p class="st-slogan">Llama a la radio (por escrito)</p>
-        <p>¿Tienes algo que decirme? ¿Una colaboración, una pregunta sobre los juegos, feedback o simplemente quieres hablar de frikismo? Escríbeme. Leo todos los mensajes.</p>
-        <p>Y si quieres hacerlo como en la radio de antes, más abajo puedes escribir una dedicatoria con canción incluida. La leo en antena. Bueno, la lee tu navegador.</p>
-        <p class="st-k">// Suena</p>
-        <ul class="chips"><li>🤝 Colaboraciones</li><li>🎮 Dudas de los juegos</li><li>💬 Feedback</li><li>🎲 Frikismo</li></ul>
-        
-        <p class="st-btns"><button type="button" class="fk-btn fk-btn--ghost tune-b" data-f="104.6">📻 Sintonizar</button> <a class="fk-btn" href="mailto:sanprietogamer@gmail.com">✉ Escribirme</a> <a class="fk-btn fk-btn--ghost" href="#dedicatorias">💌 Dedicatoria</a></p>
+        <p>Colaboraciones, dudas de los juegos, feedback o frikismo sin más. Contesto a todo. A veces tarde, pero contesto. Y si te va lo clásico, <a href="#dedicatorias">mándame una dedicatoria</a>.</p>
+        <ul class="chips"><li>🤝 Colaboraciones</li><li>💬 Feedback</li><li>🎲 Frikismo</li></ul>
+        <p class="st-btns"><a class="go" href="mailto:sanprietogamer@gmail.com" data-go="mail"><canvas class="go-ico" data-ico="mailc" width="12" height="12" aria-hidden="true"></canvas><span class="go-txt"><b>Escribirme</b><small>sanprietogamer@gmail.com</small></span><span class="go-arr" aria-hidden="true">▶▶</span></a><button type="button" class="tune-b" data-f="104.6">📻 Sintonizar el 104.6</button></p>
       </article>
       </div>
     </div>
@@ -299,7 +296,7 @@
 
   <!-- ═══ 4 · DEDICATORIAS ════════════════════════════════════════════════ -->
   <section class="part" id="dedicatorias" aria-labelledby="t-ded">
-    <header class="p-head"><p class="p-k">✉ 4 · Línea directa</p><h2 id="t-ded">Dedicatorias y contestador</h2></header>
+    <header class="p-head"><p class="p-k">✉ 4 · Línea directa</p><h2 id="t-ded">Dedicatorias y contestador</h2><p class="p-new">Nuevo · Deja tu mensaje y sale en antena</p></header>
     <div class="ded">
       <form class="ded-form" id="ded-form" autocomplete="off">
         <p class="who">// Como en la radio de antes</p>
@@ -313,7 +310,7 @@
       </form>
       <div class="phone">
         <div class="am" id="am">
-          <p class="am-k">Contestador automático</p>
+          <p class="am-k">El contestador de casa</p>
           <p class="am-led" id="am-led" aria-hidden="true">1</p>
           <p class="am-btns"><button type="button" class="key" id="am-play">▶ Escuchar mensajes</button></p>
           <p class="am-out" id="am-out" aria-live="polite">Tienes 1 mensaje nuevo.</p>
@@ -324,26 +321,90 @@
         </div>
       </div>
     </div>
+    <div class="tad" id="contestador">
+      <div class="tad-dev">
+        <p class="tad-brand">FREAKSONIC TAD-60 <span>· Contestador con microcasete</span></p>
+        <div class="tad-win"><canvas id="tad-tape" width="96" height="48" role="img" aria-label="La microcasete del contestador: las bobinas giran mientras grabas"></canvas></div>
+        <div class="tad-meter"><canvas id="tad-vu" width="64" height="6" aria-hidden="true"></canvas><p class="tad-time"><b id="tad-t">0:00</b> / 1:00</p></div>
+        <p class="tad-btns" role="group" aria-label="Mandos del contestador"><button type="button" class="key rec" id="tad-rec">● Grabar</button><button type="button" class="key" id="tad-stop" disabled>■ Parar</button><button type="button" class="key" id="tad-hear" disabled>▶ Oírlo en la radio</button><button type="button" class="key" id="tad-del" disabled>✖ Borrar</button></p>
+        <p class="tad-out" id="tad-out" aria-live="polite">Cinta rebobinada. Pulsa ● Grabar y habla después de la señal.</p>
+      </div>
+      <div class="tad-txt">
+        <p class="who">// La línea de los oyentes</p>
+        <h3>Deja tu mensaje y sale en antena</h3>
+        <p>Hasta un minuto, de lo que quieras: tu top de juegos, una teoría de Poniente, una batallita de rol o un saludo a tu madre. Los mejores suenan en <a href="#cadena" id="tad-k40">Los 40 Frikis (97.7)</a>, con filtro de teléfono y todo.</p>
+        <p class="tad-gold">🏅 <strong>Los mensajes de los socios del disco de oro salen en antena seguro.</strong> Los demás, si me hacen reír o me cuentan algo friki que no sabía.</p>
+        <p class="f tad-nick"><label for="tad-nick">Tu nick</label><input id="tad-nick" maxlength="24" autocomplete="off" spellcheck="false" placeholder="El mismo que en PayPal"></p>
+        <p class="tad-hint">Si eres (o vas a ser) socio del <a href="#oro">disco de oro</a>, pon el mismo nick que en el concepto de PayPal: así sé que es tuyo. Si no, el que quieras que lea en antena.</p>
+        <label class="tad-ok"><input type="checkbox" id="tad-ok"> <span>Te doy permiso para emitir mi mensaje en Freakonia FM (en esta web). Si un día quiero que lo quites, te lo pido y lo quitas.</span></label>
+        <p class="tad-send"><button type="button" class="fk-btn" id="tad-send" disabled>📮 Mandármelo</button> <span class="tad-how" id="tad-how">Primero graba algo.</span></p>
+        <p class="tad-priv">🔒 La grabación se queda en tu navegador: no se sube a ningún sitio. Solo me llega si tú me la mandas (por correo o por la app que elijas en el móvil). No digas datos personales. <a href="privacidad.html#contestador">Más, en privacidad</a>.</p>
+      </div>
+    </div>
   </section>
 
   <!-- ═══ 5 · LA PARTE DE ATRÁS ═══════════════════════════════════════════ -->
   <section class="part" id="trasera" aria-labelledby="t-tra">
-    <header class="p-head"><p class="p-k">🔌 5 · Cables, pegatinas y una percha</p><h2 id="t-tra">La parte de atrás</h2></header>
+    <header class="p-head"><p class="p-k">🔌 5 · Output · Enchúfate a mis redes</p><h2 id="t-tra">La parte de atrás</h2></header>
     <div class="back">
       <div class="backplate">
         <p class="bp-warn">⚠ No abrir. Riesgo de nostalgia. Sin piezas reparables por el usuario (salvo con un golpe).</p>
         <p class="bp-ser">FREAKSONIC FK-3000 · Nº de serie FK-0009 · Fabricado en el cuarto</p>
         <p class="bp-ant">📡 Antena FM: una percha doblada. Coge mejor que la original.</p>
       </div>
-      <div class="sticker">
-        <h3>Todas mis emisoras (la pegatina)</h3>
-        <ul class="links">
-          <li><a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer"><b>▶ YouTube</b><span>youtube.com/@sanprieto</span></a></li>
-          <li><a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer"><b>✖ X / Twitter</b><span>x.com/SanprietoG</span></a></li>
-          <li><a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer"><b>🕹 itch.io</b><span>sanprieto.itch.io</span></a></li>
-          <li><a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer"><b>🎙 Twitch</b><span>twitch.tv/sanprieto</span></a></li>
-          <li><a href="mailto:sanprietogamer@gmail.com"><b>✉ Correo</b><span>sanprietogamer@gmail.com</span></a></li>
+      <div class="outs">
+        <p class="outs-k"><b>Output</b> · Cinco salidas, cinco cables. Enchufa la cadena a mis redes: <span id="outs-n">0</span>/5 enchufadas</p>
+        <ul class="jacks">
+          <li class="jack j-yt"><a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener noreferrer" data-out="yt">
+            <span class="j-sock" aria-hidden="true"><i></i></span><span class="j-led" aria-hidden="true"></span>
+            <span class="j-plug" aria-hidden="true"><i></i></span>
+            <span class="j-face"><span class="j-ch">Out 1 · Vídeo</span><canvas class="go-ico" data-ico="yt" width="12" height="12" aria-hidden="true"></canvas><b class="j-net">YouTube</b><span class="j-user">@sanprieto</span><span class="j-cta">Enchufar ▶</span></span>
+          </a></li>
+          <li class="jack j-x"><a href="https://x.com/SanprietoG" target="_blank" rel="noopener noreferrer" data-out="x">
+            <span class="j-sock" aria-hidden="true"><i></i></span><span class="j-led" aria-hidden="true"></span>
+            <span class="j-plug" aria-hidden="true"><i></i></span>
+            <span class="j-face"><span class="j-ch">Out 2 · Ruido</span><canvas class="go-ico" data-ico="x" width="12" height="12" aria-hidden="true"></canvas><b class="j-net">X</b><span class="j-user">@SanprietoG</span><span class="j-cta">Enchufar ▶</span></span>
+          </a></li>
+          <li class="jack j-itch"><a href="https://sanprieto.itch.io/" target="_blank" rel="noopener noreferrer" data-out="itch">
+            <span class="j-sock" aria-hidden="true"><i></i></span><span class="j-led" aria-hidden="true"></span>
+            <span class="j-plug" aria-hidden="true"><i></i></span>
+            <span class="j-face"><span class="j-ch">Out 3 · Juegos</span><canvas class="go-ico" data-ico="itch" width="12" height="12" aria-hidden="true"></canvas><b class="j-net">itch.io</b><span class="j-user">sanprieto.itch.io</span><span class="j-cta">Enchufar ▶</span></span>
+          </a></li>
+          <li class="jack j-tw"><a href="https://www.twitch.tv/sanprieto" target="_blank" rel="noopener noreferrer" data-out="tw">
+            <span class="j-sock" aria-hidden="true"><i></i></span><span class="j-led" aria-hidden="true"></span>
+            <span class="j-plug" aria-hidden="true"><i></i></span>
+            <span class="j-face"><span class="j-ch">Out 4 · Directo</span><canvas class="go-ico" data-ico="tw" width="12" height="12" aria-hidden="true"></canvas><b class="j-net">Twitch</b><span class="j-user">twitch.tv/sanprieto</span><span class="j-cta">Enchufar ▶</span></span>
+          </a></li>
+          <li class="jack j-mail"><a href="mailto:sanprietogamer@gmail.com" data-out="mail">
+            <span class="j-sock" aria-hidden="true"><i></i></span><span class="j-led" aria-hidden="true"></span>
+            <span class="j-plug" aria-hidden="true"><i></i></span>
+            <span class="j-face"><span class="j-ch">Out 5 · Línea</span><canvas class="go-ico" data-ico="mailc" width="12" height="12" aria-hidden="true"></canvas><b class="j-net">Correo</b><span class="j-user">sanprietogamer<wbr>@gmail.com</span><span class="j-cta">Enchufar ▶</span></span>
+          </a></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 6 · EL DISCO DE ORO (antes, Pixel Patron) ══════════════════════ -->
+  <section class="part" id="oro" aria-labelledby="t-oro">
+    <header class="p-head"><p class="p-k">🏅 6 · Los socios de Freakonia FM</p><h2 id="t-oro">El disco de oro</h2></header>
+    <div class="gold">
+      <figure class="frame">
+        <button type="button" class="frame-b" id="gold-b" title="Darle un toquecito al disco"><canvas id="gold" width="96" height="120" role="img" aria-label="El disco de oro enmarcado de Freakonia FM, colgado encima de la minicadena"></canvas></button>
+        <figcaption><b id="oro-n">0</b> socios grabados en el disco</figcaption>
+      </figure>
+      <div class="gold-txt">
+        <p class="who">// Antes se llamaba Pixel Patron</p>
+        <h3>Por 5 € tu nick se graba en el disco de oro</h3>
+        <p>Y no solo eso: <strong>te doy emisora propia en el dial</strong> («Radio TUNICK», con su frecuencia y su sintonía), <strong>te compongo y te canto una canción dedicada</strong> (con mi voz: avisado quedas) y Los 40 Frikis leen tu nombre en antena cada vez que alguien sintoniza el 97.7. Y lo mejor: <strong>lo que me mandes al contestador sale en antena seguro</strong>. Tu voz, en mi radio.</p>
+        <p>No es una donación random: es café, hosting y horas para que Fallen Valkyrie salga y el cuarto siga creciendo.</p>
+        <ol class="oro-how"><li><b>1</b>Echas 5 € por PayPal con tu nick en el concepto</li><li><b>2</b>Emisora propia en el dial y canción dedicada</li><li><b>3</b>Tu nick en antena en Los 40 Frikis</li><li><b>4</b>Tus mensajes del <a href="#contestador">contestador</a>, en antena seguro</li></ol>
+        <p class="oro-btns"><a class="go go-gold" href="https://paypal.me/sanprieto/5" target="_blank" rel="noopener noreferrer" data-go="oro"><canvas class="go-ico" data-ico="coin" width="12" height="12" aria-hidden="true"></canvas><span class="go-txt"><b>Echar 5 € a la hucha</b><small>PayPal · tu nick en el concepto</small></span><span class="go-arr" aria-hidden="true">▶▶</span></a><button type="button" class="tune-b" id="oro-hear">🎤 Oír los nombres en el 97.7</button></p>
+      </div>
+      <div class="credits">
+        <p class="cr-k">Este programa ha sido posible gracias a…</p>
+        <div class="cr-roll"><ol id="oro-list"></ol></div>
+        <p class="cr-f">…y al que ponga el siguiente nombre. Hay hueco (y emisora libre en el dial).</p>
       </div>
     </div>
     <blockquote class="fk-note closing"><p>📻 «Hay que morir… pero de risa.»</p><p class="by">Lo que suena en esta casa, en bucle, desde los 90.</p></blockquote>
@@ -403,6 +464,8 @@
 <div class="pts-layer" id="pts" aria-hidden="true"></div>
 
 <script src="js/fk2/page.js"></script>
+<script src="js/pixels-data.js"></script>
+<script src="js/fm-data.js"></script>
 <script src="js/social-hifi.js"></script>
 <script src="js/fk2/inventory.js"></script>
 <script src="js/analytics.js" defer></script>

@@ -57,6 +57,8 @@
     pip: function () { tone('square', 1400, 1400, .03, .05); },
     level: function () { notes([523, 784, 1047, 1568], 'square', .05, .07); },
     trophy: function () { notes([784, 988, 1175, 1568], 'square', .04, .06); },
+    plug: function () { tone('sine', 140, 60, .12, .12); noise(.05, .1, 1800, .02, 'bandpass'); tone('square', 1568, 1568, .02, .05, .12); },
+    coin: function () { tone('square', 988, 988, .04, .07); tone('square', 1319, 1319, .04, .35, .07); },
     howl: function () { tone('sine', 500, 900, .05, .5); tone('sine', 900, 700, .05, .7, .5); }
   };
   function sfx(n) { try { SFX[n](); } catch (e) {} }
@@ -122,22 +124,24 @@
     rol: { root: 175, scale: MIN, wave: 'square', bpm: 104, seed: 29 },
     esports: { root: 220, scale: MIN, wave: 'sawtooth', bpm: 160, seed: 13 },
     nba: { root: 196, scale: MAJ, wave: 'square', bpm: 124, seed: 31 },
-    magic: { root: 294, scale: MAJ, wave: 'triangle', bpm: 100, seed: 9 }
+    magic: { root: 294, scale: MAJ, wave: 'triangle', bpm: 100, seed: 9 },
+    k40: { kind: 'voice', root: 220, scale: MAJ, wave: 'square', bpm: 104, seed: 40 }
   };
   function seeded(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-  Object.keys(MUSIC).forEach(function (k) {
-    var m = MUSIC[k]; if (m.kind) return; m.kind = 'music';
+  function compose(m) {
+    if (m.kind && m.kind !== 'voice') return; m.kind = m.kind || 'music';
     var r = seeded(m.seed * 7919 + 1), mel = [], bass = [];
     for (var i = 0; i < 32; i++) mel.push(r() < .22 ? null : m.scale[Math.floor(r() * m.scale.length)] + (i % 16 >= 12 && r() < .5 ? 12 : 0));
     for (var j = 0; j < 8; j++) bass.push([0, 0, 5, 7, 0, 3, 7, 5][Math.floor(r() * 8)] - 12);
     m.mel = mel; m.bass = bass;
-  });
+  }
+  Object.keys(MUSIC).forEach(function (k) { compose(MUSIC[k]); });
 
   var STATIONS = all('.station').map(function (a) {
-    var link = a.querySelector('.st-btns a');
+    var link = a.querySelector('.go');
     return { f: Math.round(parseFloat(a.dataset.f) * 10), id: a.dataset.id, card: a, official: true,
       name: a.querySelector('h3').textContent, slogan: a.querySelector('.st-slogan').textContent,
-      text: a.querySelector('.st-slogan ~ p').textContent, href: link ? link.getAttribute('href') : '', label: link ? link.textContent : '' };
+      text: a.querySelector('.st-slogan ~ p').textContent, href: link ? link.getAttribute('href') : '', label: link ? link.querySelector('b').textContent + (link.target ? ' ↗' : '') : '' };
   });
   var PIRATES = [
     { f: 888, id: 'gaming', name: 'Freakotext FM', href: 'gaming.html', label: 'Ir a la tele ►', text: 'La página 888 del teletexto, hecha radio: subtítulos de lo que no se oye. [RUIDO] [MÁS RUIDO] [ALGUIEN SOPLA UN CARTUCHO].' },
@@ -149,7 +153,224 @@
     { f: 1064, id: 'nba', name: 'Radio Parqué', href: 'nba.html', label: 'Ir a la pista ►', text: 'Carrusel de la NBA desde las dos de la mañana. Babylon siempre va uno por delante. Siempre.' },
     { f: 1079, id: 'magic', name: 'Maná FM', href: 'magic.html', label: 'Ir a la carpeta ►', text: 'Sortean un Black Lotus cada hora. Nunca toca. Como en los sobres de verdad.' }
   ];
-  var ALL = STATIONS.concat(PIRATES).sort(function (a, b) { return a.f - b.f; });
+  // La radiofórmula: no sale en la guía, pero el Seek sí se para en ella
+  var K40 = { f: 977, id: 'k40', name: 'Los 40 Frikis', special: true, href: '#oro', label: 'Ver el disco de oro (los socios que suenan aquí) ►',
+    kicker: '🎤 Radiofórmula · ', sub: ' · Karlete canta (fatal)', mq: 'KARLETE CANTA EN DIRECTO', col: 'var(--ttx-m)',
+    text: 'La radiofórmula del cuarto: canto yo, con mi voz. En directo, sin autotune y sin vergüenza. Sube el volumen. O no.' };
+
+  // Los socios del disco de oro (js/pixels-data.js): cada uno tiene SU emisora en el dial,
+  // con frecuencia fija sacada de su nick, su sintonía y, cuando la grabe, su canción dedicada.
+  var DONORS = (typeof PIXEL_DONORS !== 'undefined' ? PIXEL_DONORS : []).map(function (d) { return { name: d.name, date: d.date, ded: d.dedicatoria || '' }; });
+  function hashOf(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000003; return h; }
+  var taken = STATIONS.concat(PIRATES, [K40]).map(function (s) { return s.f; }), SOCIOS = [];
+  DONORS.forEach(function (d, i) {
+    var h = hashOf(d.name), f = 878 + h % 200, tries = 0;
+    while (tries++ < 200 && taken.some(function (t) { return Math.abs(t - f) < 7; })) f = 878 + ((f - 878 + 7) % 200);
+    if (tries > 200) return;   // el dial está lleno: sale en los créditos, pero sin emisora
+    taken.push(f);
+    var id = 'socio' + i;
+    MUSIC[id] = d.ded ? { kind: 'voice', root: 196 + h % 5 * 22, scale: MAJ, wave: 'square', bpm: 100 + h % 30, seed: h % 97 + 1 }
+      : { root: 196 + h % 5 * 22, scale: h % 2 ? MAJ : MIN, wave: ['square', 'triangle'][h % 2], bpm: 100 + h % 40, seed: h % 97 + 1 };
+    compose(MUSIC[id]);
+    d.st = { f: f, id: id, socio: d, special: true, name: 'Radio ' + d.name, href: '#oro', label: 'Ver el disco de oro ►',
+      kicker: '💿 Emisora de socio · ', sub: ' · Disco de oro', col: 'var(--ttx-y)', mq: d.ded ? 'SOCIO DEL DISCO DE ORO · SU CANCIÓN' : 'SOCIO DEL DISCO DE ORO · CANCIÓN EN EL ESTUDIO',
+      text: d.ded ? 'La emisora de ' + d.name + ', en el disco de oro desde el ' + d.date + '. Aquí suena su canción, cantada por mí. Lo siento, ' + d.name + '.'
+        : 'La emisora de ' + d.name + ', en el disco de oro desde el ' + d.date + '. Su canción dedicada, cantada por mí, está en el estudio de grabación. Cuando salga, sonará aquí.' };
+    SOCIOS.push(d.st);
+  });
+  var ALL = STATIONS.concat(PIRATES, [K40], SOCIOS).sort(function (a, b) { return a.f - b.f; });
+
+  // ════════════════════════════════════════════════════════════════════
+  //  LOS 40 FRIKIS (97.7): UN PROGRAMA DE RADIO DE VERDAD
+  //  · Yo (Karlete) soy el locutor y el cantante: mis grabaciones (assets/audio/k40/*.m4a,
+  //    se bajan solo al sintonizar) suenan por un filtro de transistor CON la música de
+  //    fondo (el «colchón»), que baja un poco mientras hablo.
+  //  · La continuidad (cuñas de publicidad, la hora, el contestador, los nicks) la hace
+  //    «el robot»: la voz del sistema, solo voces LOCALES (el texto no sale del ordenador),
+  //    o un robot de formantes si no hay ninguna.
+  //  · Cortinillas cantadas por el robot, señales horarias, timbre del teléfono, chisporroteo
+  //    de emisión y los mensajes del contestador (FM_MENSAJES, js/fm-data.js) por filtro de teléfono.
+  //  · Sin sonido, sale solo el texto en pantalla, como en un karaoke.
+  // ════════════════════════════════════════════════════════════════════
+  var SONGS = [
+    { t: 'Sígueme en la X (reguetón de habitación)', k: 'x', l: ['Sígueme en la equis, sígueme en la equis', 'Que yo no te sigo, pero tú sígueme', 'Doscientos ochenta caracteres de amor', 'Y tres son faltas de ortografía, baby'] },
+    { t: 'Balada del CD rayado', k: 'cd', l: ['Pista tres, pista tres, siempre la pista tres', 'Le di un golpe a la cadena y me dolió la mano', 'Mi madre grita desde la cocina: baja eso', 'Y yo lo subo hasta el once, uoooo'] },
+    { t: 'Jorge, ¿dónde está mi libro? (power ballad)', k: 'got', l: ['Jorge, Jorge, dónde está mi libro', 'Desde dos mil once esperando en el sofá', 'Los cuervos vuelven sin noticias', 'Se acerca el invierno, el libro no'] },
+    { t: 'Suscríbete (heavy metal de cuarto)', k: 'yt', l: ['Suscríbete, suscríbete, dale a la campanita', 'Mi canal está dormido pero sueña contigo', 'Cuando empiece el directo tú vas a estar allí', 'Bueno, eso espero. Por favor. Gracias'] }
+  ];
+  var DJ_HELLO = { dj: 'Estáis escuchando Los cuarenta frikis, en el noventa y siete punto siete. Soy Karlete y canto fatal. Empezamos.', clip: 'dj-hola' };
+  var DJ = [
+    { dj: 'Eso ha sido un temazo. Lo digo yo, que lo he compuesto en cinco minutos.', clip: 'dj-1' },
+    { dj: 'Si tienes quejas, déjalas en el contestador. No lo escucha nadie.', clip: 'dj-2' },
+    { dj: 'Kinder me pide que deje de cantar. Kinder, esto es arte.', clip: 'dj-3' },
+    { dj: 'Próximamente, en este dial: alguien que cante bien. De momento, yo.', clip: 'dj-4' },
+    { dj: 'Récord de audiencia: tres oyentes. Hola, mamá.', clip: 'dj-5' }];
+  // Cuñas: productos inventados del cuarto, leídas por el robot a toda prisa
+  var ADS = [
+    { b: 'Bolis Rebobinator', t: '¿Se le ha comido la cinta el radiocasete? Bolis Rebobinator. Seis vueltas y como nuevo. Porque la tecnología falla. El boli, no.' },
+    { b: 'Academia Bretonia', t: 'Academia de pintura Bretonia. Aprenda a pintar caballeros sin salirse. Bueno, saliéndose un poco. Imprimación no incluida.' },
+    { b: 'Sobres Cánovas', t: 'Sobres de Magic Cánovas. En cada sobre, un Loto Negro. Es mentira. Pero el olor a sobre nuevo es de verdad.' },
+    { b: 'Cuervos Exprés', t: 'Cuervos Exprés, mensajería a Poniente. Lo entregamos todo. Menos Vientos de Invierno.' },
+    { b: 'Seguros Kinder', t: 'Seguros Kinder. Si su perro se come el cable de la minicadena, no le pagamos nada. Pero le rascamos detrás de la oreja.' },
+    { b: 'Golpe Fix', t: '¿Su CD salta a la pista tres? Golpe Fix: la palma de la mano de toda la vida. Ahora con fe incluida.' },
+    { b: 'El disco de oro', t: 'Hágase socio del disco de oro de Freakonia FM. Por cinco euros: emisora propia, canción dedicada y su mensaje en antena. No llame. Grábelo.' }
+  ];
+  var DONORS_ON_AIR = function () { return DONORS.map(function (d) { return d.name; }).join(', '); };
+  function sponsorBlock() {
+    if (!DONORS.length) return [{ dj: 'Este programa no tiene socios todavía. El disco de oro está vacío. Hay hueco para tu nombre.', clip: 'dj-socios-0' }];
+    return [{ dj: 'Este programa llega gracias a los socios del disco de oro:', clip: 'dj-socios-in' }, { names: DONORS_ON_AIR() },
+      { dj: 'Gracias, de verdad. Os quiero. Un poco.', clip: 'dj-socios-out' }];
+  }
+  var MSGS = (typeof FM_MENSAJES !== 'undefined' ? FM_MENSAJES : []).filter(function (m) { return m && m.file; }), msgI = 0;
+  function callsBlock() {
+    if (!MSGS.length) return [{ ring: 1 }, { bot: 'Ha llamado usted al contestador de Freakonia FM. Todavía no hay mensajes en antena. Grabe el suyo en la minicadena: hasta un minuto, de lo que quiera. Los de los socios del disco de oro salen seguro.' }];
+    var m = MSGS[msgI++ % MSGS.length];
+    return [{ ring: 1 }, { bot: 'Mensaje de ' + m.from + (m.title ? '. ' + m.title : '') + '.' }, { msg: m, url: m.file }];
+  }
+  var PLAN = ['song', 'dj', 'ads', 'song', 'sponsors', 'time', 'song', 'calls', 'dj', 'ads', 'song', 'calls'];
+  var SING = { run: false, gen: 0, mode: '', queue: [], st: null, talk: false }, prog = 0, songI = Math.floor(Math.random() * SONGS.length), djI = Math.floor(Math.random() * DJ.length), adI = Math.floor(Math.random() * ADS.length), spons = false, callsNow = false;
+  function nextBlock() {
+    var st = SING.st;
+    if (st.socio) return [{ title: 'Dedicatoria para ' + st.socio.name }, { line: '♪ (canción dedicada a ' + st.socio.name + ')', url: st.socio.ded }, { end: st }, { pause: 3000 }];
+    if (spons) { spons = false; return sponsorBlock(); }
+    if (callsNow) { callsNow = false; return callsBlock(); }
+    var n = prog++;
+    if (n === 0) return [{ ident: 1 }, DJ_HELLO];
+    var kind = PLAN[(n - 1) % PLAN.length];
+    if (kind === 'dj') return [DJ[djI++ % DJ.length]];
+    if (kind === 'ads') return [{ cue: 'Publicidad' }, { ad: ADS[adI++ % ADS.length] }, { ad: ADS[adI++ % ADS.length] }, { cue: 'Seguimos' }];
+    if (kind === 'sponsors') return sponsorBlock();
+    if (kind === 'time') return [{ time: 1 }];
+    if (kind === 'calls') return callsBlock();
+    var s = SONGS[songI++ % SONGS.length], b = [{ ident: 1 }, { title: s.t }];
+    s.l.forEach(function (line, i) { b.push({ line: line, clip: s.k + '-' + (i + 1) }); });
+    b.push({ end: s }); return b;
+  }
+
+  // Las grabaciones: se bajan y decodifican al pedirlas; fuera el silencio de los bordes y todas al mismo volumen
+  var CLIPS = {};
+  function clipUrl(c) { return c.url || (c.clip ? 'assets/audio/k40/' + c.clip + '.m4a' : null); }
+  function decodeTrim(ab) {
+    var c = ac(); if (!c) return Promise.resolve(null);
+    return new Promise(function (ok, ko) { c.decodeAudioData(ab, ok, ko); }).then(function (buf) {
+      var d = buf.getChannelData(0), a = 0, z = d.length - 1, th = .025;
+      while (a < z && Math.abs(d[a]) < th) a++; while (z > a && Math.abs(d[z]) < th) z--;
+      var pk = .05; for (var q = a; q < z; q += 16) pk = Math.max(pk, Math.abs(d[q]));
+      var pad = buf.sampleRate * .06; return { buf: buf, g: Math.min(2.5, .8 / pk), from: Math.max(0, a - pad) / buf.sampleRate, len: Math.min(d.length, z - a + pad * 2) / buf.sampleRate };
+    });
+  }
+  function loadClip(url) {
+    if (!url) return null; if (CLIPS[url]) return CLIPS[url]; if (!ac()) return null;
+    CLIPS[url] = fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(decodeTrim).catch(function () { delete CLIPS[url]; return null; });
+    return CLIPS[url];
+  }
+  function playClip(k, dest) { var e = engine(); if (!e || !k) return 0; var s = e.c.createBufferSource(), n = e.c.createGain(); s.buffer = k.buf; n.gain.value = k.g; s.connect(n); n.connect(dest || e.radIn); s.start(e.c.currentTime + .02, k.from, k.len); return k.len * 1000 + 40; }
+
+  // El robot: voz local del sistema (o formantes si no hay)
+  var synth = window.speechSynthesis || null, voice = null;
+  function pickVoice() {
+    if (!synth) return; var vs = synth.getVoices().filter(function (v) { return v.localService; });
+    var es = vs.filter(function (v) { return /^es/i.test(v.lang); });
+    voice = es.filter(function (v) { return /pablo|jorge|diego|[aá]lvaro|carlos|enrique|juan|ra[uú]l/i.test(v.name); })[0] || es[0] || vs[0] || null;
+  }
+  if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); }
+  function spoken(t) { return t.replace(/_/g, ' ').replace(/\b([A-ZÁÉÍÓÚÑ])([A-ZÁÉÍÓÚÑ]+)\b/g, function (m, a, b) { return a + b.toLowerCase(); }); }
+  var FORM = { a: [800, 1200], e: [450, 1900], i: [300, 2300], o: [500, 900], u: [330, 800] };
+  function formant(v, f, dur, at, dest) {
+    var c = ac(); if (!c) return; var t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); lfo.frequency.value = 7; lg.gain.value = f * .035; lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .02); g.gain.setValueAtTime(1, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g);
+    FORM[v].forEach(function (ff, k) { var bp = c.createBiquadFilter(), bg = c.createGain(); bp.type = 'bandpass'; bp.frequency.value = ff; bp.Q.value = 6; bg.gain.value = k ? 1.6 : 2.6; g.connect(bp); bp.connect(bg); bg.connect(dest); });
+    o.start(t); o.stop(t + dur + .05); lfo.start(t); lfo.stop(t + dur + .05);
+  }
+  function robot(txt) {
+    var vs = (txt.toLowerCase().normalize('NFD').replace(/[^aeiou]/g, '') || 'a').slice(0, 60), e = engine();
+    if (e) for (var i = 0; i < vs.length; i++) formant(vs[i], 120 + (i % 3) * 14, .1, i * .11, e.vox);
+    return vs.length * 110;
+  }
+  function botSay(txt, pitch, rate, fin) {
+    if (voice) {
+      var u = new SpeechSynthesisUtterance(spoken(txt)); u.voice = voice; u.lang = voice.lang; u.pitch = pitch; u.rate = rate;
+      u.volume = Math.min(1, Math.pow(save.vol / 11, 1.3) * 1.3); u.onend = fin; u.onerror = fin; synth.speak(u);
+      return 2500 + txt.length * 140;   // red de seguridad por si el navegador no avisa al acabar
+    }
+    var ms = robot(txt) + 60; setTimeout(fin, ms); return ms + 400;
+  }
+  // La cortinilla: el robot canta «LOS CUA-REN-TA FRI-KIS» sobre un acorde, y un barrido
+  function ident() {
+    var e = engine(); if (!e) return 1800;
+    var syl = ['o', 'a', 'e', 'a', 'i', 'i'], NOTE = [0, 4, 7, 12, 7, 16];
+    syl.forEach(function (v, i) { formant(v, 220 * Math.pow(2, NOTE[i] / 12), i === 5 ? .5 : .16, .1 + i * .17, e.vox); });
+    [0, 4, 7].forEach(function (s) { tone('triangle', 220 * Math.pow(2, s / 12), 220 * Math.pow(2, s / 12), .03, 1.4, 1.0, e.mus); });
+    tone('sawtooth', 200, 2400, .015, .7, 1.5, e.mus); noise(.7, .05, 3000, 1.5, 'bandpass', e.mus);
+    return 2400;
+  }
+  function pips() { for (var i = 0; i < 5; i++) tone('sine', 1000, 1000, .06, .1, i * .5); tone('sine', 1000, 1000, .06, .5, 2.5); return 3200; }
+  function ring() { for (var r = 0; r < 2; r++) for (var i = 0; i < 10; i++) { tone('sine', 440, 440, .035, .045, r * 1.2 + i * .05); tone('sine', 480, 480, .035, .045, r * 1.2 + i * .05); } return 2500; }
+  function cue() { notes([784, 1047, 1319, 0, 1568], 'square', .045, .08); return 1100; }
+
+  function lyric(c) {
+    var st = SING.st; if (!cur || cur !== st) return; var p = $('oa-p'), t = $('oa-t'); p.className = 'oa-p karaoke';
+    function put(txt, markTxt, after) { p.textContent = txt; if (markTxt) p.appendChild(el('mark', null, markTxt)); if (after) p.appendChild(document.createTextNode(after)); }
+    if (c.ident) { t.textContent = st.name + ' · Cortinilla'; put('', '♪ LOS 40 FRIKIS ♪', ' (la canta el robot, que entona mejor que yo)'); }
+    else if (c.title) { t.textContent = st.name + ' · ♪ ' + c.title; marquee('♪ AHORA SUENA: ' + c.title.toUpperCase() + ' · ' + st.name.toUpperCase() + ' ' + fmt(st.f), true); put('♪ (intro de sintetizador que me he hecho yo)'); }
+    else if (c.dj) { t.textContent = st.name + ' · Habla el locutor'; put('🎙 «' + c.dj + '»'); }
+    else if (c.names) { put('🎙 «… ', c.names, ' …»'); }
+    else if (c.line) { put('', '♪ ' + c.line); }
+    else if (c.cue) { t.textContent = st.name + ' · ' + c.cue; put('📢 ', c.cue.toUpperCase()); marquee('· · · ' + c.cue.toUpperCase() + ' · · ·', true); }
+    else if (c.ad) { t.textContent = st.name + ' · Publicidad · ' + c.ad.b; put('📢 ', c.ad.b, ' · «' + c.ad.t + '»'); }
+    else if (c.time) { t.textContent = st.name + ' · Señal horaria'; put('🕐 Pip, pip, pip, pip, pip, piiii… ', 'Son las ' + c.hm, '. Una hora menos en Canarias.'); }
+    else if (c.ring) { t.textContent = st.name + ' · El contestador'; put('📞 Ring, ring… ', 'Llamada al contestador de Freakonia FM'); marquee('📞 LLAMADAS DE LOS OYENTES · ' + st.name.toUpperCase(), true); }
+    else if (c.bot) { put('🤖 «' + c.bot + '»'); }
+    else if (c.msg) { t.textContent = st.name + ' · Mensaje de ' + c.msg.from; put('📞 ', 'Mensaje de ' + c.msg.from, c.msg.title ? ' · «' + c.msg.title + '»' : ''); }
+  }
+  function singStop() { SING.run = false; SING.talk = false; SING.song = false; SING.gen++; if (synth) synth.cancel(); }
+  function singStart(mode) {
+    singStop(); SING.run = true; SING.mode = mode; SING.queue = []; SING.st = cur; prog = 0; var g = SING.gen;
+    (function step() {
+      if (g !== SING.gen) return;
+      if (!SING.queue.length) SING.queue = nextBlock();
+      var c = SING.queue.shift(), done = false, safe = 0, voiceOn = mode === 'voice';
+      function fin() { if (done || g !== SING.gen) return; done = true; SING.talk = false; SING.song = false; clearTimeout(safe); setTimeout(step, c.line ? 350 : 450); }
+      function after(ms) { safe = setTimeout(fin, ms); }
+      if (voiceOn) { loadClip(clipUrl(c)); if (SING.queue[0]) loadClip(clipUrl(SING.queue[0])); }
+      if (c.time) { var d = new Date(); c.hm = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); c.say = 'Son las ' + d.getHours() + ' y ' + d.getMinutes() + '. Una hora menos en Canarias.'; }
+      SING.last = c; SING.song = !!c.line; lyric(c);
+      var txt = c.dj || c.line || c.names || c.bot || (c.ad && c.ad.t) || '';
+      if (c.pause) return after(c.pause);
+      if (c.end) {
+        if (voiceOn) { if (c.end.socio) achieve('socio', 'Dedicatoria de oro', 'Has escuchado la canción de un socio del disco de oro. Esto es lo que se lleva por 5 €. Y la gloria.'); else achieve('k40', 'Superviviente', 'Has aguantado una canción entera de Los 40 Frikis cantada por mí. Hay gente que no pasa del estribillo.'); }
+        return after(0);
+      }
+      if (!voiceOn) return after(c.ident ? 1800 : c.title ? 1300 : c.cue ? 1100 : c.ring ? 2200 : c.time ? 4500 : 900 + txt.length * 60);
+      if (c.ident) return after(ident());
+      if (c.title) { sfx('jingle'); return after(2600); }   // dos compases de intro: que se oiga la canción antes de que entre yo
+      if (c.cue) return after(cue());
+      if (c.ring) return after(ring());
+      if (c.time) { var pm = pips(); setTimeout(function () { if (g === SING.gen) safe = setTimeout(fin, botSay(c.say, .8, 1, fin)); }, pm); return; }
+      if (c.ad) { notes([523, 659, 784, 659], 'square', .03, .1); SING.talk = true; mix(); return after(botSay(c.ad.t, 1.5, 1.35, fin)); }
+      if (c.names || c.bot) { SING.talk = true; mix(); return after(botSay(txt, c.names ? .4 : .7, c.names ? .95 : 1.05, fin)); }
+      if (c.clip || c.url) {
+        SING.talk = true; mix(); var e = engine();
+        Promise.resolve(loadClip(clipUrl(c))).then(function (k) {
+          if (g !== SING.gen) return;
+          var ms = playClip(k, c.msg ? e.telIn : e.radIn);
+          clearTimeout(safe); if (ms) safe = setTimeout(fin, ms); else { SING.talk = false; safe = setTimeout(fin, 600 + txt.length * 60); }
+        });
+        return after(c.msg ? 75000 : 20000);
+      }
+      after(500);
+    })();
+  }
+  // Suena si estás bien sintonizado en el 97.7 (o en una emisora de socio con su canción)
+  setInterval(function () {
+    var want = power && cur && (cur.id === 'k40' || (cur.socio && cur.socio.ded)) && lock >= .85 && !document.hidden;
+    var mode = window.FK && FK.sound && FK.sound.on() && ac() ? 'voice' : 'mute';
+    if (want && (!SING.run || SING.mode !== mode || SING.st !== cur)) singStart(mode);
+    else if (!want && SING.run) singStop();
+  }, 250);
+  addEventListener('pagehide', singStop);
 
   // Lista de piratas (huecos)
   var pirList = $('pir-list');
@@ -184,16 +405,27 @@
     var nf = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 2600; nf.Q.value = .5;
     var ng = c.createGain(); ng.gain.value = 0; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
     var mus = c.createGain(); mus.gain.value = 0; mus.connect(master);
+    var vox = c.createGain(), ws = c.createWaveShaper(), cv = new Float32Array(256); vox.gain.value = .5;
+    for (var q = 0; q < 256; q++) { var xq = q / 128 - 1; cv[q] = Math.round(Math.tanh(xq * 4) * 6) / 6; }   // saturado y a escalones: voz de lata
+    ws.curve = cv; vox.connect(ws); ws.connect(mus);
+    // la radio de transistor para mis grabaciones: corta graves y agudos y satura un pelín
+    var radIn = c.createBiquadFilter(), rlp = c.createBiquadFilter(), rws = c.createWaveShaper(), rcv = new Float32Array(256), rad = c.createGain();
+    radIn.type = 'highpass'; radIn.frequency.value = 280; rlp.type = 'lowpass'; rlp.frequency.value = 3600;
+    for (var q2 = 0; q2 < 256; q2++) rcv[q2] = Math.tanh((q2 / 128 - 1) * 1.8);
+    rws.curve = rcv; rad.gain.value = 0; radIn.connect(rlp); rlp.connect(rws); rws.connect(rad); rad.connect(master);
+    // y el teléfono para los mensajes del contestador: banda estrecha y un pelín roto
+    var telIn = c.createBiquadFilter(), tlp = c.createBiquadFilter(); telIn.type = 'highpass'; telIn.frequency.value = 500; tlp.type = 'lowpass'; tlp.frequency.value = 2800; telIn.connect(tlp); tlp.connect(rws);
     var to = c.createOscillator(); to.type = 'sine'; to.frequency.value = 1000; var tg = c.createGain(); tg.gain.value = 0; to.connect(tg); tg.connect(master); to.start();
-    eng = { c: c, master: master, an: an, ng: ng, mus: mus, tg: tg, next: c.currentTime, step: 0, bins: new Uint8Array(32) };
+    eng = { c: c, master: master, an: an, ng: ng, mus: mus, vox: vox, radIn: radIn, telIn: telIn, rad: rad, tg: tg, next: c.currentTime, step: 0, bins: new Uint8Array(32) };
     return eng;
   }
   function mix() {
     var e = engine(); if (!e) return; var t = e.c.currentTime, on = power ? 1 : 0, m = MUSIC[cur && cur.id] || {};
     e.master.gain.setTargetAtTime(on * Math.pow(save.vol / 11, 1.3) * .9, t, .05);
-    var hiss = (1 - lock) * .16 + (cur && cur.id === 'x' && lock > 0 ? .05 : 0);
+    var hiss = (1 - lock) * .16 + (cur && cur.id === 'x' && lock > 0 ? .05 : 0) + (cur && cur.id === 'k40' ? .012 : 0);
     e.ng.gain.setTargetAtTime(hiss, t, .03);
-    e.mus.gain.setTargetAtTime(m.kind === 'tone' ? 0 : lock * .55, t, .03);
+    e.mus.gain.setTargetAtTime(m.kind === 'tone' ? 0 : lock * (m.kind === 'voice' ? (SING.talk && !SING.song ? .7 : 1) : .55), t, .03);
+    e.rad.gain.setTargetAtTime(lock * .9, t, .03);   // mi voz, por encima de la música pero sin taparla
     e.tg.gain.setTargetAtTime(m.kind === 'tone' ? lock * .08 : 0, t, .03);
   }
   // Secuenciador: corre mientras la cadena está encendida y hay sonido
@@ -205,7 +437,16 @@
     if (e.next < e.c.currentTime) e.next = e.c.currentTime + .02;
     while (e.next < e.c.currentTime + .25) {
       var i = e.step % 32, t = e.next - e.c.currentTime;
-      if (m.kind === 'music') {
+      if (m.kind === 'voice') {
+        // el colchón de la radio: acordes I–V–vi–IV en arpegio, bajo, bombo, charles y chisporroteo de emisión
+        var CH = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]], ch = CH[((e.step / 16) | 0) % 4], fq = m.root * 2 * Math.pow(2, ch[(i / 2 | 0) % 3] / 12);
+        if (i % 2 === 0) tone(m.wave, fq, fq, .045, dt * 1.6, t, e.mus);
+        if (i % 16 === 0) ch.forEach(function (n) { var fp = m.root * Math.pow(2, n / 12); tone('triangle', fp, fp, .03, dt * 15, t, e.mus); });
+        if (i % 8 === 4) noise(.09, .07, 1800, t, 'bandpass', e.mus);
+        if (i % 8 === 0) { var fb = m.root / 2 * Math.pow(2, ch[0] / 12); tone('triangle', fb, fb, .11, dt * 7, t, e.mus); tone('sine', 110, 45, .1, .12, t, e.mus); }
+        if (i % 4 === 2) noise(.03, .03, 7000, t, 'highpass', e.mus);
+        if (Math.random() < .15) noise(.008, .05, 4000, t + Math.random() * dt, 'highpass', e.mus);
+      } else if (m.kind === 'music') {
         var n = m.mel[i]; if (n != null) tone(m.wave, m.root * 2 * Math.pow(2, n / 12), m.root * 2 * Math.pow(2, n / 12), .05, dt * .9, t, e.mus);
         if (i % 4 === 0) tone('triangle', m.root * Math.pow(2, m.bass[(i / 4) | 0] / 12), m.root * Math.pow(2, m.bass[(i / 4) | 0] / 12), .09, dt * 3.5, t, e.mus);
         if (i % 4 === 2) noise(.04, .05, 6000, t, 'highpass', e.mus);
@@ -230,19 +471,20 @@
     $('vfd-tune').classList.toggle('lit', power && lock >= .85);
     STATIONS.forEach(function (s) { s.card.classList.toggle('on', power && s === cur && lock >= .5); });
     var oa = $('onair'), k = $('oa-k'), t = $('oa-t'), p = $('oa-p'), l = $('oa-l');
-    l.innerHTML = '';
+    l.innerHTML = ''; p.className = 'oa-p';
     if (!power) {
       marquee('— APAGADA —'); oa.style.removeProperty('--c');
       k.textContent = '📻 En antena'; t.textContent = 'La cadena está apagada.'; p.textContent = 'Dale al botón de encendido. O pulsa «Sintonizar» en cualquier emisora de la guía.';
     } else if (cur && lock >= .5) {
-      var pir = !cur.official;
-      oa.style.setProperty('--c', pir ? 'var(--st-pirate)' : 'var(--st-' + cur.id + ')');
-      k.textContent = (pir ? '🏴 Emisora pirata · ' : '📻 En antena · ') + fmt(cur.f) + ' FM';
-      t.textContent = cur.name + (cur.official ? ' · ' + cur.slogan : '');
+      var pir = !cur.official && !cur.special;
+      oa.style.setProperty('--c', cur.special ? cur.col : pir ? 'var(--st-pirate)' : 'var(--st-' + cur.id + ')');
+      k.textContent = (cur.special ? cur.kicker : pir ? '🏴 Emisora pirata · ' : '📻 En antena · ') + fmt(cur.f) + ' FM';
+      t.textContent = cur.name + (cur.official ? ' · ' + cur.slogan : cur.special ? cur.sub : '');
       p.textContent = cur.text;
       if (cur.href) { var a = el('a', null, cur.label); a.href = cur.href; if (cur.official && cur.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } if (cur.back) a.setAttribute('data-back', ''); l.appendChild(a); }
-      marquee(cur.name + ' · ' + (cur.official ? cur.slogan : 'EMISORA PIRATA') + ' · ' + fmt(cur.f) + ' FM');
+      marquee(cur.name + ' · ' + (cur.official ? cur.slogan : cur.special ? cur.mq : 'EMISORA PIRATA') + ' · ' + fmt(cur.f) + ' FM');
       heard(cur);
+      if (SING.run && SING.st === cur && SING.last) lyric(SING.last);   // al afinar el dial no se pierde la letra
     } else if (cur) {
       oa.style.setProperty('--c', 'var(--vfd-dim)');
       k.textContent = '📻 ' + fmt(freq) + ' FM'; t.textContent = 'Se oye algo…'; p.textContent = 'Hay una emisora muy cerca. Afina un poco más el dial.';
@@ -260,6 +502,14 @@
     s.classList.toggle('run', !reduced && txt.length > 26); s.parentNode.style.setProperty('--mq', Math.max(6, txt.length * .25) + 's');
   }
   function heard(s) {
+    if (s.socio) {
+      if (once('socio-' + s.socio.name, 10, $('vfd'))) {
+        say('Radio ' + s.socio.name + ': la emisora de un socio del disco de oro. ' + (s.socio.ded ? 'Suena su canción. Cantada por mí. Perdón.' : 'Su canción, cantada por mí, está en el estudio. Aviso: canto fatal.'));
+        if (SOCIOS.every(function (o) { return save.seen.indexOf('socio-' + o.socio.name) >= 0; })) achieve('socios', 'Oyente de oro', 'Has sintonizado las emisoras de todos los socios del disco de oro. Ellos lo agradecen. Yo también.');
+      }
+      return;
+    }
+    if (s.special) { if (once('k40', 10, $('vfd'))) say(window.FK && FK.sound && FK.sound.on() ? 'Los 40 Frikis. Aquí canto yo. Lo siento por tus oídos.' : 'Aquí canto yo. Activa el sonido (🔈, arriba) para sufrirlo. Si no, al menos tienes la letra.'); return; }
     if (s.official) {
       if (save.heard.indexOf(s.id) < 0) {
         save.heard.push(s.id); fans(15, $('vfd'));
@@ -305,14 +555,14 @@
     }, 40);
   }
   function seek(dir) {
-    var list = STATIONS.map(function (s) { return s.f; }), t = null;
+    var list = STATIONS.concat([K40], SOCIOS).map(function (s) { return s.f; }), t = null;
     if (dir > 0) { list.forEach(function (f) { if (f > freq && (t == null || f < t)) t = f; }); if (t == null) t = list[0]; }
     else { list.forEach(function (f) { if (f < freq && (t == null || f > t)) t = f; }); if (t == null) t = list[list.length - 1]; }
     sfx('key'); sweep(t);
   }
   $('seek-u').addEventListener('click', function () { seek(1); });
   $('seek-d').addEventListener('click', function () { seek(-1); });
-  all('.tune-b').forEach(function (b) {
+  all('.tune-b[data-f]').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = Math.round(parseFloat(b.dataset.f) * 10); sfx('key');
       $('cadena').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -351,6 +601,57 @@
   var P = { body: '#1e1d23', hi: '#3a3942', lo: '#0e0d11', silver: '#b8bcc4', silverLo: '#7d8590', vfd: '#7fe8d2', vfdDim: '#1d3532', amber: '#f0a04b', red: '#c8412f', label: '#fff3d6', shell: '#2b2630', tape: '#5a3a24', win: '#14121a', cd: '#c9ccd4', cdHi: '#eef0f4' };
   function ell(x, cx, cy, rx, ry, col) { x.fillStyle = col; for (var y = -ry; y <= ry; y++) { var w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry)))); x.fillRect(Math.round(cx - w), Math.round(cy + y), w * 2 + 1, 1); } }
   function circ(x, cx, cy, r, col) { ell(x, cx, cy, r, r, col); }
+
+  // Iconos en pixel art (12×12): el dial lateral, los botones de seguir y las salidas de atrás
+  var ICONS = {
+    radio: { c: { a: P.silverLo, s: P.silver, d: P.lo, v: P.vfd, r: P.red }, px: ['........a...', '.......a....', '......a.....', 'ssssssssssss', 'sddddssvvvvs', 'sdssdsssssss', 'sdssdssrsrss', 'sddddsssssss', 'ssssssssssss', '.d........d.', '', ''] },
+    guide: { c: { p: P.label, r: P.red, i: '#2b211c' }, px: ['', '.pppppppppp.', '.prrrrrrrrp.', '.pppppppppp.', '.piiiipiiip.', '.pppppppppp.', '.piiiipiiip.', '.pppppppppp.', '.piiiipiiip.', '.pppppppppp.', '', ''] },
+    tape: { c: { k: P.silverLo, l: P.label, r: P.red, d: P.lo }, px: ['', '', 'kkkkkkkkkkkk', 'kllllllllllk', 'krrrrrrrrrrk', 'kllddllddllk', 'kllddllddllk', 'kllllllllllk', 'kkkkkkkkkkkk', '..kkkkkkkk..', '', ''] },
+    cd: { c: { s: P.cd, c: P.vfd, r: P.red }, px: ['....ssss....', '..sscsssss..', '.scssssssss.', '.csssrrssss.', 'sssrr..rrsss', 'sssr....rsss', 'sssr....rsss', 'sssrr..rrsss', '.ssssrrssss.', '.sssssssscs.', '..sssssscs..', '....ssss....'] },
+    mail: { c: { p: P.label, i: P.red }, px: ['', '', 'pppppppppppp', 'pippppppppip', 'ppippppppipp', 'pppippppippp', 'ppppiiiipppp', 'pppppppppppp', 'pppppppppppp', 'pppppppppppp', '', ''] },
+    plug: { c: { s: P.silver, d: P.silverLo, r: P.red, c: P.amber }, px: ['...s..s.....', '...s..s.....', '..dddddd....', '..drrrrd....', '..dddddd....', '...dddd.....', '....cc......', '....c.......', '.....c......', '.....cc.....', '.......c....', '........cccc'] },
+    gold: { c: { s: '#f2c14e', c: P.label, r: P.red }, px: ['....ssss....', '..sscsssss..', '.scssssssss.', '.csssrrssss.', 'sssrr..rrsss', 'sssr....rsss', 'sssr....rsss', 'sssrr..rrsss', '.ssssrrssss.', '.sssssssscs.', '..sssssscs..', '....ssss....'] },
+    x: { bg: '#eadfc8', c: { i: '#14121a' }, px: ['', '.ii......ii.', '..ii....ii..', '...ii..ii...', '....iiii....', '.....ii.....', '....iiii....', '...ii..ii...', '..ii....ii..', '.ii......ii.', '', ''] },
+    yt: { bg: P.red, c: { w: P.label }, px: ['', '', '....w.......', '....ww......', '....www.....', '....wwww....', '....wwww....', '....www.....', '....ww......', '....w.......', '', ''] },
+    itch: { bg: '#e0604c', c: { w: P.label, i: '#14121a' }, px: ['', '', '', '..wwwwwwww..', '.wwiwwwwwiw.', '.wiiiwwwiwi.', '.wwiwwwwwiw.', '.wwwwwwwwww.', '.ww......ww.', '', '', ''] },
+    tw: { bg: '#8a6cc9', c: { w: P.label, i: '#14121a' }, px: ['', '.wwwwwwwwww.', '.wwwwwwwwww.', '.wwwiwwiwww.', '.wwwiwwiwww.', '.wwwiwwiwww.', '.wwwwwwwwww.', '.wwwwwwwwww.', '.www........', '.ww.........', '.w..........', ''] },
+    mailc: { bg: '#f2c14e', c: { p: P.label, i: '#14121a' }, px: ['', '', 'pppppppppppp', 'pippppppppip', 'ppippppppipp', 'pppippppippp', 'ppppiiiipppp', 'pppppppppppp', 'pppppppppppp', 'pppppppppppp', '', ''] },
+    coin: { bg: '#14121a', c: { o: '#745d25', g: '#f2c14e', i: '#745d25' }, px: ['', '...oooooo...', '..oggggggo..', '.oggiiiiggo.', '.oggigggggo.', '.oggiiiiggo.', '.ogggggiggo.', '.oggiiiiggo.', '..oggggggo..', '...oooooo...', '', ''] }
+  };
+  function drawIcon(cv) {
+    var s = ICONS[cv.dataset.ico]; if (!s) return; var x = cv.getContext('2d'); x.clearRect(0, 0, 12, 12);
+    if (s.bg) { x.fillStyle = s.bg; x.fillRect(0, 0, 12, 12); }
+    s.px.forEach(function (row, y) { for (var i = 0; i < row.length; i++) { var col = s.c[row[i]]; if (col) { x.fillStyle = col; x.fillRect(i, y, 1, 1); } } });
+  }
+  all('canvas[data-ico]').forEach(drawIcon);
+
+  // El disco de oro enmarcado (96×120): marco, paspartú, disco con surcos y brillo que gira, placa
+  var GOLD = { g: '#f2c14e', d: '#d98c3a', lo: '#745d25', hi: P.label };
+  var gxx = $('gold').getContext('2d'), sparkle = null;
+  function paintGold() {
+    var x = gxx; x.fillStyle = P.lo; x.fillRect(0, 0, 96, 120);
+    x.fillStyle = P.shell; x.fillRect(2, 2, 92, 116); x.fillStyle = P.silverLo; x.fillRect(6, 6, 84, 108); x.fillStyle = P.label; x.fillRect(8, 8, 80, 104);
+    var cx = 48, cy = 48, R = 34;
+    for (var y = -R; y <= R; y++) for (var xx = -R; xx <= R; xx++) {
+      var r = Math.sqrt(xx * xx + y * y); if (r > R) continue; var n = r / R, col;
+      if (n < .07) continue;
+      else if (n < .3) col = P.red;
+      else if (n < .34) col = GOLD.lo;
+      else {
+        col = Math.round(r) % 3 === 0 ? GOLD.d : GOLD.g; var a = Math.atan2(y, xx) - spinA * .4, c = Math.cos(2 * a);
+        if (c > .93) col = GOLD.hi; else if (c > .8 && Math.round(r) % 2) col = GOLD.hi;
+      }
+      if (n > .96) col = GOLD.lo;
+      x.fillStyle = col; x.fillRect(cx + xx, cy + y, 1, 1);
+    }
+    x.fillStyle = P.label; x.fillRect(cx - 5, cy - 6, 10, 1); x.fillRect(cx - 4, cy + 5, 8, 1);
+    // la placa: «FREAKONIA FM · DISCO DE ORO» (en rayitas, que a 1 px no se lee nada)
+    x.fillStyle = GOLD.lo; x.fillRect(18, 88, 60, 18); x.fillStyle = GOLD.g; x.fillRect(19, 89, 58, 16);
+    x.fillStyle = '#2b211c'; x.fillRect(24, 92, 48, 2); x.fillRect(30, 97, 36, 1); x.fillRect(34, 101, 28, 1);
+    // un destello de vez en cuando
+    if (!reduced && frame % 15 === 0) { var aa = Math.random() * Math.PI * 2, rr = 16 + Math.random() * 16; sparkle = [Math.round(cx + Math.cos(aa) * rr), Math.round(cy + Math.sin(aa) * rr), 3]; }
+    if (sparkle && sparkle[2]-- > 0) { x.fillStyle = '#fff8e6'; x.fillRect(sparkle[0] - 2, sparkle[1], 5, 1); x.fillRect(sparkle[0], sparkle[1] - 2, 1, 5); }
+  }
 
   // Altavoces (40×72): tweeter, woofer que bombea y la bass reflex
   var spk = [$('spk-l').getContext('2d'), $('spk-r').getContext('2d')], pump = 0;
@@ -457,11 +758,11 @@
   }
 
   // Bucle de dibujo a 10 fps (a pasos, como todo el cuarto)
-  var vis = { hero: true, decks: false, cds: false };
+  var vis = { hero: true, decks: false, cds: false, gold: false };
   if (IO) {
     var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target.dataset.v] = e.isIntersecting; }); });
-    [[$('hifi'), 'hero'], [$('decks'), 'decks'], [$('carousel'), 'cds']].forEach(function (p) { p[0].dataset.v = p[1]; vio.observe(p[0]); });
-  } else vis.decks = vis.cds = true;
+    [[$('hifi'), 'hero'], [$('decks'), 'decks'], [$('carousel'), 'cds'], [$('gold'), 'gold']].forEach(function (p) { p[0].dataset.v = p[1]; vio.observe(p[0]); });
+  } else vis.decks = vis.cds = vis.gold = true;
   var tmode = 'stop', disco = false, frame = 0;
   function tick() {
     frame++;
@@ -478,6 +779,8 @@
     if (vis.hero) { paintSpk(); paintEq(); }
     if (vis.hero || vis.cds) paintCarousel();
     paintDecks();
+    if (vis.gold) paintGold();
+    if (tadPaint) tadPaint();
   }
   tick(); setInterval(tick, 100);
 
@@ -639,22 +942,184 @@
   if (save.ach.indexOf('phone') < 0) $('am-led').classList.add('blink'); else { $('am-led').textContent = '0'; $('am-out').textContent = 'No hay mensajes nuevos. Bueno, está el de siempre.'; }
 
   // ════════════════════════════════════════════════════════════════════
-  //  EL MANDO A DISTANCIA Y LAS SECCIONES
+  //  EL CONTESTADOR DE FREAKONIA FM: graba hasta 1 minuto EN EL NAVEGADOR
+  //  (MediaRecorder). Nada se sube: «Mandármelo» abre el menú de compartir del
+  //  móvil con el archivo o, en el ordenador, lo descarga y abre el correo.
+  //  Lo que llega y tiene permiso lo emito yo a mano (js/fm-data.js).
   // ════════════════════════════════════════════════════════════════════
-  var railLinks = all('.remote ol a'), rail = $('rail');
-  function railAway() { rail.classList.toggle('away', scrollY > innerHeight * .8); }
-  addEventListener('scroll', railAway, { passive: true }); railAway();
-  all('.remote a').forEach(function (a) { a.addEventListener('click', function () { sfx('pip'); rail.classList.add('ir'); setTimeout(function () { rail.classList.remove('ir'); }, 200); }); });
+  var tadPaint = null;
+  (function () {
+    var recB = $('tad-rec'), stopB = $('tad-stop'), hearB = $('tad-hear'), delB = $('tad-del'), sendB = $('tad-send'), ok = $('tad-ok'), nickI = $('tad-nick'), out = $('tad-out'), how = $('tad-how'), tT = $('tad-t');
+    var MAX = 60, mr = null, chunks = [], blob = null, stream = null, t0 = 0, timer = 0, mctx = null, an = null, abuf = null, rec = false, playing = false, dur = 0;
+    var tape = { label: '', amt: .85, ang: 0 }, tx = $('tad-tape').getContext('2d'), vx = $('tad-vu').getContext('2d'), lvl = 0;
+    var canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    function mime() { var c = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm']; for (var i = 0; i < c.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[i])) return c[i]; return ''; }
+    function ext(t) { return /mp4|aac|m4a/.test(t) ? 'm4a' : /ogg/.test(t) ? 'ogg' : 'webm'; }
+    function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+    // El nick va en el nombre del archivo y en el asunto: así lo busco en PayPal de un vistazo
+    function nick() { return nickI.value.trim().replace(/\s+/g, ' ').slice(0, 24); }
+    function nickFile() { return nick().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').toUpperCase() || 'ANONIMO'; }
+    function file() { return blob ? new File([blob], 'freakonia-fm-' + nickFile() + '.' + ext(blob.type), { type: blob.type }) : null; }
+    function canShare() { try { return !!(navigator.canShare && blob && navigator.canShare({ files: [file()] })); } catch (e) { return false; } }
+    function paint() {
+      var has = !!blob; recB.disabled = rec || !canRec; stopB.disabled = !rec; hearB.disabled = !has || rec; delB.disabled = !has || rec; sendB.disabled = !has || !nick() || !ok.checked || rec;
+      sendB.textContent = canShare() ? '📮 Mandármelo (elige app)' : '📮 Descargar y mandármelo por correo';
+      how.textContent = !has ? 'Primero graba algo.' : !nick() ? 'Pon tu nick, que si no no sé de quién es.' : !ok.checked ? 'Marca la casilla del permiso y listo.'
+        : canShare() ? 'Elige el correo (o la app que uses) y mándalo a sanprietogamer@gmail.com.' : 'Se descarga el archivo y se abre tu correo: adjúntalo y envía.';
+    }
+    if (!canRec) out.textContent = 'Tu navegador no deja grabar desde aquí. Puedes mandarme una nota de voz por correo igualmente: sanprietogamer@gmail.com.';
+    paint(); ok.addEventListener('change', paint); nickI.addEventListener('input', paint);
+
+    function stop() { if (mr && mr.state !== 'inactive') { mr.stop(); sfx('eject'); } }
+    recB.addEventListener('click', function () {
+      if (!canRec) return;
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
+        stream = s; chunks = []; blob = null; abuf = null; var mt = mime();
+        try { mr = mt ? new MediaRecorder(s, { mimeType: mt, audioBitsPerSecond: 64000 }) : new MediaRecorder(s); } catch (e) { mr = new MediaRecorder(s); }
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = function () {
+          dur = (Date.now() - t0) / 1000; blob = new Blob(chunks, { type: mr.mimeType || mt || 'audio/webm' });
+          stream.getTracks().forEach(function (tr) { tr.stop(); }); if (mctx) { mctx.close(); mctx = null; an = null; }
+          rec = false; tape.label = 'MENSAJE'; paint();
+          out.textContent = 'Grabado: ' + fmtT(dur) + '. Dale a «Oírlo en la radio» para escucharte con filtro de teléfono. Suena raro. Todos sonamos raros en la radio.';
+          achieve('tad', 'En antena (casi)', 'Has grabado un mensaje para el contestador de Freakonia FM. Ahora solo falta mandármelo.');
+        };
+        try { mctx = new (window.AudioContext || window.webkitAudioContext)(); an = mctx.createAnalyser(); an.fftSize = 256; mctx.createMediaStreamSource(s).connect(an); } catch (e) { an = null; }
+        sfx('beep'); out.textContent = '«Deja tu mensaje después de la señal.» PIIIII…';
+        setTimeout(function () {
+          mr.start(250); rec = true; t0 = Date.now(); tape.amt = .85; paint(); out.textContent = '● Grabando… Habla ahora. Tienes un minuto. (Sin datos personales, que esto sale en la radio.)';
+          clearInterval(timer); timer = setInterval(function () { if (!rec) { clearInterval(timer); return; } var sec = (Date.now() - t0) / 1000; tT.textContent = fmtT(sec); tape.amt = Math.max(.15, .85 - sec / MAX * .7); if (sec >= MAX) stop(); }, 200);
+        }, reduced ? 0 : 700);
+      }).catch(function () { out.textContent = 'No me has dejado usar el micrófono. Normal: yo tampoco me fío de mí. Si cambias de idea, permítelo en el candado de la barra de direcciones.'; });
+    });
+    stopB.addEventListener('click', stop);
+    delB.addEventListener('click', function () { blob = null; abuf = null; tape.label = ''; tape.amt = .85; tT.textContent = '0:00'; ok.checked = false; sfx('rew'); out.textContent = 'Borrado. Cinta rebobinada. A la segunda sale mejor.'; paint(); });
+    // Oírlo «en la radio»: el timbre, el filtro de teléfono y el chisporroteo
+    hearB.addEventListener('click', function () {
+      if (!blob || playing) return;
+      if (window.FK && FK.sound && !FK.sound.on()) { FK.sound.set(true); paintSnd(); }
+      setTimeout(function () {
+        var c = ac(); if (!c) { out.textContent = 'Sin sonido no hay radio. Activa el sonido (🔈, arriba).'; return; }
+        (abuf ? Promise.resolve(abuf) : blob.arrayBuffer().then(decodeTrim)).then(function (k) {
+          if (!k) { out.textContent = 'Uy, esta cinta no hay quien la lea. Prueba a grabar otra vez.'; return; }
+          abuf = k; playing = true; var r = ring();
+          out.textContent = '📞 Ring, ring… En antena, Freakonia FM. Adelante, te escuchamos:';
+          setTimeout(function () {
+            var s = c.createBufferSource(), g = c.createGain(), hp = c.createBiquadFilter(), lp = c.createBiquadFilter();
+            s.buffer = k.buf; g.gain.value = k.g * Math.max(.35, Math.pow(save.vol / 11, 1.3)) * 1.4; hp.type = 'highpass'; hp.frequency.value = 500; lp.type = 'lowpass'; lp.frequency.value = 2800;
+            s.connect(g); g.connect(hp); hp.connect(lp); lp.connect(c.destination); s.start(c.currentTime + .02, k.from, k.len);
+            noise(k.len, .012, 5000, 0, 'highpass');
+            s.onended = function () { playing = false; tape.amt = .85; out.textContent = '«Gracias por tu llamada.» Si te gusta cómo suena, márcame la casilla y mándamelo.'; };
+          }, r);
+        });
+      }, 80);
+    });
+    function sent() { out.textContent = '📮 ¡Mensaje en camino! Lo escucho seguro. Si sale en antena, lo oirás en el 97.7.'; sfx('level'); once('tad-send', 20, sendB); }
+    sendB.addEventListener('click', function () {
+      var f = file(); if (!f || !nick() || !ok.checked) return;
+      var subject = 'Mensaje para Freakonia FM — ' + nick(), body = 'Te mando mi mensaje para Freakonia FM. Te doy permiso para emitirlo en la web.\n\nMi nick: ' + nick() + '\nDe qué va: \n';
+      if (canShare()) { navigator.share({ files: [f], title: subject, text: body + '\nPara: sanprietogamer@gmail.com' }).then(sent).catch(function () {}); return; }
+      var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      setTimeout(function () { location.href = 'mailto:sanprietogamer@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body + '\n(Adjunto el archivo ' + f.name + ', que se me acaba de descargar.)'); }, 700);
+      sent();
+    });
+    $('tad-k40').addEventListener('click', function (e) { e.preventDefault(); goStation(K40.f); });
+
+    // La microcasete y el vúmetro (en el bucle de 10 fps)
+    tadPaint = function () {
+      if (rec || playing) tape.ang += .5;
+      tx.fillStyle = P.lo; tx.fillRect(0, 0, 96, 48); cassette(tx, 12, 2, 72, tape, 1);
+      if (rec && beat % 2) { tx.fillStyle = P.red; tx.fillRect(86, 4, 4, 4); }
+      if (an) { var d = new Uint8Array(an.fftSize); an.getByteTimeDomainData(d); var m = 0; for (var i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i] - 128)); lvl = Math.max(m / 64, lvl * .7); } else lvl *= .6;
+      vx.fillStyle = '#0b0a10'; vx.fillRect(0, 0, 64, 6);
+      for (var b = 0; b < 16; b++) { vx.fillStyle = b < Math.round(Math.min(1, lvl) * 16) ? (b >= 13 ? P.red : b >= 10 ? P.amber : P.vfd) : P.vfdDim; vx.fillRect(b * 4, 1, 3, 4); }
+    };
+  })();
+
+  // ════════════════════════════════════════════════════════════════════
+  //  EL DIAL LATERAL: bajar por la página es girar el dial
+  //  La aguja va de capítulo en capítulo con el scroll; la frecuencia y las
+  //  rayitas de señal se mueven con ella. Entre capítulo y capítulo, ruido.
+  // ════════════════════════════════════════════════════════════════════
+  var railLinks = all('.sdial ol a'), rail = $('rail'), needle = $('sd-needle'), sigs = all('.sd-sig i'), railOn = -1, railRaf = 0;
+  var chapters = railLinks.map(function (a) { return $(a.getAttribute('href').slice(1)); });
+  function topOf(n) { return n.getBoundingClientRect().top + scrollY; }
+  function railPaint() {
+    railRaf = 0; rail.classList.toggle('away', scrollY > innerHeight * .8);
+    if (!needle.offsetParent) return;
+    var mid = scrollY + innerHeight * .45, last = chapters.length - 1, i = 0, t = 0, k;
+    for (k = 0; k <= last; k++) if (topOf(chapters[k]) <= mid) i = k;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { i = last; t = 0; }
+    else if (i < last) { var a0 = topOf(chapters[i]), a1 = topOf(chapters[i + 1]); t = Math.max(0, Math.min(1, (mid - a0) / Math.max(1, a1 - a0))); }
+    var A = railLinks[i], B = railLinks[Math.min(i + 1, last)], ol = A.closest('ol');
+    var y0 = ol.offsetTop + A.offsetTop + A.offsetHeight / 2, y1 = ol.offsetTop + B.offsetTop + B.offsetHeight / 2;
+    needle.style.transform = 'translateY(' + (Math.round((y0 + (y1 - y0) * t) / 2) * 2 - 2) + 'px)';
+    var f0 = parseFloat(A.dataset.f), f1 = parseFloat(B.dataset.f);
+    $('sd-f').textContent = (f0 + (f1 - f0) * t).toFixed(1);
+    var near = Math.min(t, 1 - t), lvl = Math.max(0, Math.round(4 - near * 9));
+    sigs.forEach(function (s, n) { s.classList.toggle('lit', n < lvl); });
+    var on = t < .5 ? i : Math.min(i + 1, last);
+    if (on !== railOn) { if (railOn >= 0) noise(.08, .03, 3000, 0, 'bandpass'); railOn = on; railLinks.forEach(function (l, n) { l.classList.toggle('on', n === on); }); }
+  }
+  function railAsk() { if (!railRaf) railRaf = requestAnimationFrame(railPaint); }
+  addEventListener('scroll', railAsk, { passive: true }); addEventListener('resize', railAsk); railAsk();
+  all('.sdial a').forEach(function (a) { a.addEventListener('click', function () { sfx('pip'); rail.classList.add('ir'); setTimeout(function () { rail.classList.remove('ir'); }, 300); }); });
   if (IO) {
-    var sio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return; var id = e.target.id;
-        railLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
-        once('sec-' + id, 3);
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) once('sec-' + e.target.id, 3); }); }, { rootMargin: '-40% 0px -55% 0px' });
     all('main > section').forEach(function (s) { sio.observe(s); });
   }
+
+  // ════════════════════════════════════════════════════════════════════
+  //  SEGUIR, ENCHUFAR Y EL DISCO DE ORO
+  // ════════════════════════════════════════════════════════════════════
+  var GO_SAY = {
+    x: 'Gracias por pasarte por X. No sé si me has seguido de verdad, pero te creo.',
+    yt: 'Si te has suscrito, ya puedes decir que estabas antes de que fuera famoso. Si no, también puedes decirlo: no lo voy a comprobar.',
+    itch: 'Si juegas a Samurai Kitchen, no quemes el arroz. Es lo único que te pido.',
+    tw: 'Cuando haga el primer directo te saludaré. A ti. Personalmente. Bueno, al chat.',
+    mail: 'Se abre tu correo. Escribe lo que quieras: lo leo todo, hasta los «hola, qué tal».',
+    oro: 'Gracias. De verdad. Te doy emisora en el dial y te compongo tu canción. Cantada fatal, pero con todo el cariño.'
+  };
+  all('.go').forEach(function (a) {
+    a.addEventListener('click', function () { var id = a.dataset.go; sfx('level'); if (once('go-' + id, 20, a) && GO_SAY[id]) setTimeout(function () { say(GO_SAY[id]); }, 300); });
+  });
+  save.out = save.out || [];
+  var jacks = all('.jack');
+  function paintJacks() { jacks.forEach(function (j) { j.classList.toggle('plugged', save.out.indexOf(j.querySelector('a').dataset.out) >= 0); }); $('outs-n').textContent = save.out.length; }
+  jacks.forEach(function (j) {
+    var a = j.querySelector('a');
+    a.addEventListener('click', function () {
+      var id = a.dataset.out; sfx('plug'); j.classList.remove('zap'); void j.offsetWidth; j.classList.add('zap');
+      if (save.out.indexOf(id) < 0) { save.out.push(id); persist(); fans(10, a); paintJacks(); }
+      if (save.out.length === jacks.length) achieve('plug', 'Todo enchufado', 'Las cinco salidas conectadas. La cadena ya suena en todas mis redes (y la factura de la luz, también).');
+    });
+  });
+  paintJacks();
+
+  // Los créditos: los socios del disco de oro (js/pixels-data.js, el de toda la vida)
+  (function () {
+    var ol = $('oro-list'), roll = ol.parentNode;
+    $('oro-n').textContent = DONORS.length;
+    if (!DONORS.length) { ol.appendChild(el('li', null, 'Tu nombre aquí')); return; }
+    var list = DONORS.concat(DONORS.length < 6 ? DONORS : []);
+    list.forEach(function (d) {
+      var li = el('li', null, d.name); li.appendChild(el('small', null, 'Socio desde el ' + d.date));
+      if (d.st) { var b = el('button', 'cr-tune', '📻 Radio ' + d.name + ' · ' + fmt(d.st.f)); b.type = 'button'; b.addEventListener('click', function () { goStation(d.st.f); }); li.appendChild(b); }
+      ol.appendChild(li);
+    });
+    if (!reduced) { roll.classList.add('run'); roll.style.setProperty('--roll', Math.max(10, list.length * 2.4) + 's'); } else roll.style.overflow = 'auto';
+  })();
+  var GOLD_SAY = ['Es de oro de verdad. Bueno, de pintura dorada de Warhammer.', 'No lo toques, que se le quedan las huellas.', 'Cada nombre grabado aquí suena en el 97.7. Sí, cantado. Lo siento.', 'Me lo dio la discográfica. La discográfica soy yo.'], goldN = 0;
+  $('gold-b').addEventListener('click', function () { sfx('coin'); say(GOLD_SAY[goldN++ % GOLD_SAY.length]); once('gold', 5, $('gold-b')); });
+  function goStation(f, withSponsors) {
+    sfx('key'); if (withSponsors) { spons = true; SING.queue = []; }
+    $('cadena').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { sweep(f); }, reduced ? 0 : 450);
+    if (!(window.FK && FK.sound && FK.sound.on())) setTimeout(function () { say('Sin sonido solo verás la letra. Dale a 🔈 en el marcador para oírme cantar. Bajo tu responsabilidad.'); }, 900);
+  }
+  $('k40-b').addEventListener('click', function () { goStation(K40.f); });
+  $('oro-hear').addEventListener('click', function () { goStation(K40.f, true); });
 
   // ── Konami: modo discoteca ───────────────────────────────────────────
   var KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], kp = 0;
