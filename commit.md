@@ -2,6 +2,19 @@
 
 ---
 
+## Sesión 90 — 2026-12-12
+
+### news: 5 noticias para estrenar el 2.0 (gaming, got, gamedev, rol, warhammer)
+
+- **Gaming**: The Game Awards 2026, GTA VI gana el GOTY y 8 de 9 premios.
+- **GoT**: tráiler de la T2 de *A Knight of the Seven Kingdoms* (estreno 21/02/2027, «La espada leal»).
+- **GameDev**: W4 Games dona a la Godot Foundation su tecnología para portar a consolas (gratis en 2027).
+- **Rol**: Wizards of the Coast compra Hero Forge.
+- **Warhammer**: los Elfos Silvanos clásicos de The Old World vuelven bajo pedido (hasta el 14/12).
+- Imágenes genéricas del topic (the_old_world.jpg en Warhammer). Índice: 234 noticias. Sitemap al día.
+
+---
+
 ## Sesión 89 — 2026-12-12
 
 ### feat: Freakonia 2.0 «El Cuarto» terminado — todas las páginas migradas y publicadas (F4–F7)
