@@ -113,6 +113,21 @@
   --jersey: #5b3c8f; --jersey-num: #f2c14e; --ball: #d9772b; --ball-lo: #8a4a1f;
 }
 
+/* ── «La ficha de friki»: el póster del caballero (quiz.html) ──
+   El fotomatón, la cara en pixel art y el carnet plastificado. El carnet es un objeto: igual de día y de noche.
+   Texto solo sobre --fi-card (con --fi-ink 12:1, --fi-soft 7:1, --fi-stamp-ink 6,4:1), sobre --panel o sobre --screen.
+   Pieles, pelos y ropa son solo para dibujar la cara (canvas). */
+:root {
+  --fi-skin-1: #f3d2b3; --fi-skin-2: #e0b48c; --fi-skin-3: #c68d5e; --fi-skin-4: #8d5a3b; --fi-skin-5: #5c3a25;
+  --fi-hair-1: #2b211c; --fi-hair-2: #6b4528; --fi-hair-3: #c8692f; --fi-hair-4: #e8c66a; --fi-hair-5: #b8b2a4; --fi-hair-6: #3c5a8f; --fi-hair-7: #b04a8a;
+  --fi-cloth-1: #c8412f; --fi-cloth-2: #3c5a8f; --fi-cloth-3: #3e6b50; --fi-cloth-4: #2b211c; --fi-cloth-5: #f2c14e; --fi-cloth-6: #6b4c8f;
+  --fi-backdrop: #9ec7d8; --fi-backdrop-lo: #72909b; --fi-eye: #2b211c; --fi-white: #fff8e6; --fi-lens: #6fc3c9; --fi-gold: #f2c14e; --fi-gold-lo: #b8862a;
+  --fi-steel: #a8a294; --fi-steel-hi: #d6d0c0; --fi-steel-lo: #6e6a60; --fi-plume: #c8412f;
+  --fi-booth: #902f22; --fi-booth-lo: #5e1f17; --fi-curtain: #c8412f;
+  --fi-card: #fff8e6; --fi-card-lo: #efe4cc; --fi-ink: #2b211c; --fi-soft: #5a5550; --fi-stamp: #c8412f; --fi-stamp-ink: #902f22;
+  --fi-poster: #2c4a7a; --fi-poster-lo: #1b2f50; --fi-poster-ink: #fff8e6;
+}
+
 /* ── «El tocho»: la Biblia de Java sobre la mesa (java.html) ──
    Texto solo sobre --jb-page (con --clip-ink 12:1, --jb-blue 8:1, --jb-red 6,5:1, --clip-soft 6:1), sobre la tapa --jb-cover
    (con --jb-cover-ink 8,9:1), sobre la banda --jb-orange (con --clip-ink 5,3:1), sobre --jb-stone (con --clip-ink 6,3:1) o en --jb-code (con --jb-k-*, todas ≥ 6,5:1).
