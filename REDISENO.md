@@ -32,6 +32,8 @@ Cosas que no han cambiado: sin cookies de terceros (ni Google Fonts, ni GA4), fu
 - **Logros**: avisos de trofeo; se guardan en el navegador.
 - **Inventario** al pie: todos los objetos del cuarto como enlaces. El de la página en la que estás sale marcado.
 - **Movimiento reducido**: si el sistema lo pide (`prefers-reduced-motion`), no se anima nada.
+- **Icono**: adiós a la F verde sobre negro. Ahora es un post-it amarillo del cuarto con su chincheta roja y la F en tinta.
+- **Al compartir un enlace** (WhatsApp, X, Discord…): la portada sale con el cuarto entero; cada página, con su objeto del cuarto en grande y perfilado, su título y un post-it troll («Sopla el cartucho. Siempre funciona.»). Están en `assets/img/og/`.
 
 ---
 
@@ -138,5 +140,5 @@ La web de antes, tal cual, como recuerdo. Sale al pulsar la papelera del cuarto 
 | El cuarto | `index.html`, `css/room.css`, `js/room.js`, `js/room-anim.js`, `js/room-i18n.js`, `assets/room/` |
 | Cada página | `css/[objeto].css` + `js/[objeto].js` (p. ej. `gaming-tv`, `got-shelf`, `java-bible`, `ficha`) |
 | Noticias | `js/articles-index.js`, `article-template.html`, `articles/`, `css/article-clip.css`, `js/article-clip.js` |
-| Generadores | `_gen_presence.js`, `_gen_javabible.js`, `_gen_sitemap.js`, `_gen_favicons.js`, `_migrate_articles.js` (pasó las noticias al 2.0) |
+| Generadores | `_gen_presence.js`, `_gen_javabible.js`, `_gen_sitemap.js`, `_gen_social.py` (favicon y tarjetas para compartir), `_migrate_articles.js` (pasó las noticias al 2.0) |
 | Reglas | `CLAUDE.md` |

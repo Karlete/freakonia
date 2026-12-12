@@ -14,6 +14,7 @@
 - **404** «GAME OVER · CONTINUE?» y **privacidad** como papel del cuarto (al día con lo que se guarda en el navegador).
 - **Repaso general**: una noticia duplicada pasa a stub, dos noticias sin sección (misc → rol / warhammer), `quiz.html` al sitemap, fuera `css/social.css` y `js/twitter.js`. Arreglado el scroll lateral en móvil (esports, Freakochapas, privacidad). Todas las páginas sin errores en consola; enlaces comprobados.
 - **Docs**: `REDISENO.md` (qué cambió y cómo funciona cada página). `CLAUDE.md`: design system solo 2.0 (objetos del cuarto, tokens por página, esqueleto, checklist) y el diseño clásico queda solo para `clasico.html` (la papelera).
+- **Icono y tarjetas para compartir** (`_gen_social.py`, sustituye a `_gen_favicons.js`): el favicon deja de ser la F verde sobre negro y pasa a ser un post-it del cuarto con chincheta (SVG, PNG, ICO y manifiesto con los colores 2.0; `?v=2` en los enlaces para saltar la caché). Tarjetas de 1200×630 en `assets/img/og/`: el cuarto entero para la portada y, para cada página, su objeto en grande y perfilado, con título y un post-it troll. Las redirecciones `quiz-*.html` usan la de la ficha.
 - La rama `feat/el-cuarto` se fusiona en `main` y se publica.
 
 ---

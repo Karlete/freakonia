@@ -1,11 +1,11 @@
 {
   "name": "Freakonia",
   "short_name": "FREAKONIA",
-  "description": "Fandom, gamedev y cultura gamer — el universo pixel de Karlete.",
+  "description": "El cuarto de Karlete: gaming, gamedev y fandom en pixel art. Cada objeto es una sección.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#00ff41",
-  "background_color": "#0a0a0a",
+  "theme_color": "#2b211c",
+  "background_color": "#efe4cc",
   "icons": [
     {
       "src": "/assets/icons/favicon-192x192.png",

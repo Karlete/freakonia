@@ -48,7 +48,7 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 | `css/[página].css` + `js/[página].js` | Lo propio de cada página (nombre = el objeto: `gaming-tv`, `got-shelf`, `java-bible`, `ficha`…). |
 | `css/room.css` · `js/room*.js` | La portada (El Cuarto). Textos en inglés en `js/room-i18n.js`. |
 
-### Objetos del cuarto (`SPOTS` en `js/room.js`; el id es el gris de la máscara / 15)
+### Objetos del cuarto (`SPOTS` en `js/room.js`; el id es el gris de la máscara / 8)
 | id | Objeto | Lleva a / hace |
 |---|---|---|
 | 1 | la tele y la consola | `gaming.html` |
@@ -153,6 +153,10 @@ Componentes propios de una página: en su CSS, usando solo tokens. Antes de crea
 ```
 El JS de la página: IIFE en `'use strict'`, sin librerías. Lee los colores de los tokens; el sonido es Web Audio sintetizado y **solo suena si `FK.sound` está encendido** (apagado por defecto, compartido con el cuarto); la partida se guarda en `localStorage` con una clave `fk_[página]` (y si es una clave nueva, se nombra en `privacidad.html`). Logros con `.fk-toast`, mensajes con `.say`. Al acabar: `new Function(fichero)` para la sintaxis, la página en el navegador **de día y de noche**, sin errores en consola.
 
+### Icono y tarjetas para compartir
+- **Favicon**: un post-it del cuarto (`--note`) con chincheta (`--accent`) y la F en tinta, en pixel art 32×32 (y uno propio a 16×16). Lo dibuja `_gen_social.py`: SVG, PNG 16/32/180/192/512 (el de 512 vale de *maskable*) y `favicon.ico`. Manifiesto con `theme_color` = `--ink` y fondo = `--bg`.
+- **Al compartir** (`og:image` 1200×630): la portada enseña el cuarto entero; cada página, su objeto del cuarto en grande y perfilado como al pasar el ratón, con título, sección, una línea y un post-it troll. Las noticias usan su foto. `clasico.html` conserva su banner viejo.
+
 ### Checklist de una página nueva
 1. Es un objeto del cuarto (o va dentro de uno) y tiene su `data-spot`.
 2. Tiene marcador (HUD), cosas que tocar y logros; nada de «página folleto».
@@ -161,7 +165,8 @@ El JS de la página: IIFE en `'use strict'`, sin librerías. Lee los colores de 
 5. Sin redondeos, sombras duras, animaciones a pasos y `prefers-reduced-motion`.
 6. Inventario y pie copiados; «◄ Cuarto» con `data-back`.
 7. Nada de terceros con cookies; vídeos de YouTube con fachada (`youtube-nocookie`); nada se sube a ningún sitio.
-8. Fila nueva en «Mapa del sitio» de este fichero + URL en `sitemap.xml`.
+8. Tarjeta para compartir propia: añadirla a `PAGES` en `_gen_social.py` (objeto del cuarto perfilado + título + frase troll), `python _gen_social.py` y `og:image`/`twitter:image` → `https://freakonia.com/assets/img/og/[página].png`.
+9. Fila nueva en «Mapa del sitio» de este fichero + URL en `sitemap.xml`.
 
 ### Textos
 Primera persona, en masculino, con humor y **trolleo** (Karlete es así). Los textos de MIRAR escalan al repetir. Ningún texto genérico: errores, botones y avisos hablan el idioma del cuarto. No inventar datos personales de Karlete ni de Kinder.
@@ -197,7 +202,7 @@ La web de antes (fondo negro, verde matrix, Press Start 2P + VT323, `css/main.cs
 JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js`. Arte: `assets/room/` (se genera en Blender; al regenerarlo, subir `ART_V` en `room.js` **y** en `js/fk2/inventory.js`).
 Común a las páginas interiores 2.0: `js/fk2/page.js` (día/noche compartido, volver al cuarto, `FK.sound`: sonido apagado por defecto y compartido con el cuarto en la sesión) · `js/fk2/inventory.js`.
 JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `youtube.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `analytics.js`.
-Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_favicons.js`, `_seo_patch.js`, `_update_imgs2.js`.
+Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_social.py` (favicon «post-it con chincheta» y tarjetas para compartir de `assets/img/og/`; si cambia el icono, subir el `?v=N` de los enlaces de iconos en todas las páginas), `_seo_patch.js`, `_update_imgs2.js`.
 
 ---
 

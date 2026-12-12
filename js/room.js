@@ -35,7 +35,7 @@
     var a = latest(topic); return a ? prefix + ' «' + cut(a.title, 95) + '»' : '';
   }
 
-  // ── Zonas del cuarto (el número es el gris del mapa mask.png / 15) ───
+  // ── Zonas del cuarto (el número es el gris del mapa mask.png / 8) ───
   var SPOTS = {
     1: { name: 'la tele y la consola', key: 'Gaming', use: 'Encender la consola', href: 'gaming.html', live: function () { return headline('gaming', tr('📺 Ahora en la tele:')); },
          looks: ['Mi tele de tubo. Pesa como un enano de Khazad-dûm y sigue funcionando mejor que muchas teles planas.',
