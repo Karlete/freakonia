@@ -2,6 +2,22 @@
 
 ---
 
+## Sesión 89 — 2026-12-12
+
+### feat: Freakonia 2.0 «El Cuarto» terminado — todas las páginas migradas y publicadas (F4–F7)
+
+- **Social**: el contestador pide el nick (va en el nombre del audio y en el asunto del correo). Los 40 Frikis (97.7): la música ya se oye debajo de mi voz.
+- **Java** (`java.html`, `css/java-bible.css`, `js/java-bible.js`, `_gen_javabible.js` → `js/javabible-data.js` + `js/javabible-qa.js`): «el tocho», la JavaDev Bible como libraco de los 90 (taza de café, índice real, mandamientos, entrevista, CD-ROM = servidor MCP, fe de erratas, Génesis de Java 1.2 a 25). En el cuarto, el libro de la mesa lleva a Java y los dados a Rol.
+- **Noticias** (`article-template.html`, `css/article-clip.css`, `js/article-clip.js`, `_migrate_articles.js`): las 230 noticias pasan a «el recorte en grande». Lectura en una columna con rotulador en la frase clave, cita destacada, lupa, minutos y Kinder en la barra de progreso. Freakochapas con tabla de Freakcoins ordenable y una ficha por juego. Fuera `article.html`, `article-page.js` y `freakcoin.*`.
+- **La ficha de friki** (`quiz.html`, `css/ficha.css`, `js/ficha.js`): sustituye al quiz. Fotomatón en pixel art, hoja de personaje (stats → clase, sellos de fandom) y carnet que sella el caballero del póster (PNG y enlace para compartir). Los `quiz-*.html` viejos siguen funcionando.
+- **Universo**: `universo.html` redirige al cuarto y la ventana (objeto 12) es una acción (dragón, ovni o estrella fugaz). Fuera `js/universo.js`.
+- **404** «GAME OVER · CONTINUE?» y **privacidad** como papel del cuarto (al día con lo que se guarda en el navegador).
+- **Repaso general**: una noticia duplicada pasa a stub, dos noticias sin sección (misc → rol / warhammer), `quiz.html` al sitemap, fuera `css/social.css` y `js/twitter.js`. Arreglado el scroll lateral en móvil (esports, Freakochapas, privacidad). Todas las páginas sin errores en consola; enlaces comprobados.
+- **Docs**: `REDISENO.md` (qué cambió y cómo funciona cada página). `CLAUDE.md`: design system solo 2.0 (objetos del cuarto, tokens por página, esqueleto, checklist) y el diseño clásico queda solo para `clasico.html` (la papelera).
+- La rama `feat/el-cuarto` se fusiona en `main` y se publica.
+
+---
+
 ## Sesión 88 — 2026-12-11
 
 ### feat: GoT (libro de armas y cuervos), «la mesa de rol» y «la minicadena» (F4, rama feat/el-cuarto)

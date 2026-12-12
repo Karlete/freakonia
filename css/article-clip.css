@@ -216,6 +216,8 @@ canvas { image-rendering: pixelated; }
   .topbar .where { order: 9; flex-basis: 100%; }
   .wall { max-width: 100%; border-width: 8px; padding: var(--sp-4) var(--sp-2) var(--sp-5); }
   .big-clip { padding: var(--sp-5) var(--sp-4) var(--sp-6); transform: none; }
+  .big-clip.chapa { transform: none; }
+  .game { padding: var(--sp-4) var(--sp-3); }
   .chapa .hl { padding-right: 0; min-height: 0; }
   .chapa-note { position: static; width: auto; transform: rotate(-1deg); margin-bottom: var(--sp-3); }
 }

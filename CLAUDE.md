@@ -14,6 +14,7 @@ Este fichero es la **única fuente de reglas y estado** del proyecto (`estado.md
 | `task.md` | Tarea/noticias de la sesión; se vacía al terminar | no (gitignored) |
 | `news_source.md` | Fuentes recomendadas por topic | sí |
 | `article-template.html` | Plantilla de los artículos de noticias | sí |
+| `REDISENO.md` | El rediseño 2.0 «El Cuarto»: qué cambió y, página a página, qué se puede hacer y cómo funciona | sí |
 | `WEB_LANDING_FREAKONIA.md`, `freakonia_plan_actuacion.md`, `docs/` | Documentos privados de Fallen Valkyrie | no (gitignored) |
 
 **Privacidad:** el repo es público. Nunca subir datos personales ni documentos/info no publicada de Fallen Valkyrie.
@@ -28,25 +29,55 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 
 ---
 
-## Design system
+## Design system 2.0 «El Cuarto»
 
-Conviven dos sistemas mientras dura el rediseño: la **portada (`index.html`) ya es la 2.0 «El Cuarto»**; el resto de páginas siguen con el diseño clásico hasta que se migren (F4 del plan). **No mezclarlos en la misma página.**
+**Toda la web es 2.0.** La única excepción es `clasico.html` («la web de antes», noindex): se queda tal cual como el objeto de la papelera del cuarto (ver «La papelera» al final de esta sección). **Nada nuevo se hace con el diseño clásico.**
 
-### Design system 2.0 «El Cuarto» (portada y páginas migradas)
+### Concepto
+- **Una sola metáfora: el cuarto.** La portada es el cuarto de Karlete en pixel art (point & click); **cada sección es un objeto del cuarto** y su página es ese objeto «en grande»: la tele (Gaming), la estantería (GoT), la mesa de pintar (Warhammer)… Cada componente es algo físico (papel, post-it, caja, cinta, tecla de consola). Si no puedes decir qué objeto es, no es un componente de Freakonia.
+- **Cada página es un juego pequeño**, no un folleto: tiene su marcador, cosas que tocar, logros y textos que trollean. Antes de diseñar una página nueva, mira dos o tres de las que ya hay (tabla de objetos y «Mapa del sitio»).
+- **Pixel art retro, nunca realista.** Nada de degradados suaves, desenfoques, redondeos ni imágenes de otro estilo: las fotos se pixelan al vuelo (canvas + tramado Bayer, como en Gaming, el corcho o los recortes).
 
-#### Concepto
-- **Una sola metáfora: el cuarto.** Cada sección es un objeto; cada componente es algo físico del cuarto (papel, post-it, caja, cinta, tecla de consola). Si no puedes decir qué objeto es, no es un componente de Freakonia.
-- **Pixel art retro, nunca realista.** Nada de degradados suaves, desenfoques, redondeos ni imágenes de otro estilo.
-
-#### Ficheros
+### Ficheros
 | Fichero | Qué tiene |
 |---|---|
-| `css/fk2/tokens.css` | Fuentes, paletas día/noche, tipografía, medidas, movimiento, capas. **Única fuente de colores.** |
-| `css/fk2/components.css` | Componentes `.fk-*` (ver abajo). Requiere `tokens.css`. |
+| `css/fk2/tokens.css` | Fuentes, paletas día/noche, tipografía, medidas, movimiento, capas **y un bloque de tokens por página** (`--jb-*` Java, `--fi-*` ficha, `--wh-*` Warhammer…). **Única fuente de colores.** |
+| `css/fk2/components.css` | Componentes `.fk-*`, HUD, inventario, pie, recortes (ver abajo). Requiere `tokens.css`. |
+| `js/fk2/page.js` | Común a las páginas interiores: día/noche (`FK.time()`, `FK.onTime()`, `FK.toggleTime()`), sonido (`FK.sound`), «volver al cuarto» (`data-back` + `data-spot` del body). |
+| `js/fk2/inventory.js` | Pinta los iconos del inventario recortados del arte del cuarto (`data-base="../"` desde `articles/`). |
+| `css/[página].css` + `js/[página].js` | Lo propio de cada página (nombre = el objeto: `gaming-tv`, `got-shelf`, `java-bible`, `ficha`…). |
 | `css/room.css` · `js/room*.js` | La portada (El Cuarto). Textos en inglés en `js/room-i18n.js`. |
 
-#### Dos paletas según la hora real
-`data-time="day"` (8:00–20:00) / `data-time="night"`: en `<body>` (lo pone JS; el flexo del cuarto lo cambia a mano). **Nunca colores sueltos: solo `var(--…)`.**
+### Objetos del cuarto (`SPOTS` en `js/room.js`; el id es el gris de la máscara / 15)
+| id | Objeto | Lleva a / hace |
+|---|---|---|
+| 1 | la tele y la consola | `gaming.html` |
+| 2 | la mesa de pintar | `warhammer.html` |
+| 3 | el tocho de Java | `java.html` |
+| 4 | el flexo | día / noche |
+| 5 | la estantería | `got.html` |
+| 6 | los dados | tira un d20 → `rol.html` |
+| 7 | el póster del caballero | `quiz.html` (la ficha de friki) |
+| 8 | el póster del balón | `nba.html` |
+| 9 | la minicadena | `social.html` |
+| 10 | el calendario | efemérides del día |
+| 11 | los post-its | `gamedev.html#devlog` |
+| 12 | la ventana | asomarse: dragón, ovni o estrella fugaz |
+| 13 | la papelera | `clasico.html` (la web de antes) |
+| 14 | Kinder | acariciarlo |
+| 15 | la silla | `#sobre-mi` |
+| 16 | la consola portátil | `esports.html` |
+| 17 | las plantas | regar |
+| 18 | el acuario | dar de comer |
+| 19 | Karlete | hablar (qué hay de nuevo) |
+| 20 | el PC | `gamedev.html` |
+| 21 | la carpeta de Magic | `magic.html` |
+| 22 | el corcho | `news.html` |
+
+Un objeto que cambia de destino se cambia en **todos** los sitios: `SPOTS` (+ su texto en inglés en `room-i18n.js`), el `data-spot` del `<body>` de la página, el inventario (`.pocket-list`) de **todas** las páginas y, si sale, el CD rayado de `social.html`.
+
+### Dos paletas según la hora real
+`data-time="day"` (8:00–20:00) / `data-time="night"`: en `<body>` (lo pone JS; el flexo lo cambia a mano y se recuerda en la sesión). **Nunca colores sueltos: solo `var(--…)`**, también en los canvas (leer los tokens con `getComputedStyle` y repintar en `FK.onTime`).
 
 | Token semántico | ☀ Día «Sábado por la mañana» | ☾ Noche «Las 3 de la madrugada» | Uso |
 |---|---|---|---|
@@ -58,104 +89,85 @@ Conviven dos sistemas mientras dura el rediseño: la **portada (`index.html`) ya
 | `--accent-ink` | `#902f22` | `#f0a04b` | Acento **para texto** |
 | `--link` | `#3c5a8f` vaquero | `#6fc3c9` tele | Enlaces |
 | `--note` / `--note-ink` | `#f2c14e` / `#745d25` | `#c9a13c` / `#c9a13c` | Resaltado (post-it) / dorado para texto |
+| `--on-note` | `#2b211c` | `#14121a` | Texto sobre `--note` |
 | `--ok` | `#3e6b50` | `#5a8f5e` | Éxito |
+| `--clip-paper` / `--clip-ink` / `--clip-soft` | `#fff8e6` / `#2b211c` / `#5a5550` | `#d8ccb2` / igual / igual | Papel (recortes, hojas, páginas) y su texto |
+| `--screen` + `--ttx-*` | pantalla oscura con colores de teletexto | igual | HUD, pantallas, teletexto |
+| `--t-gaming` … `--t-gamedev` (+ `-on`) | un color por sección | igual | Banda y chincheta de cada topic (corcho, recortes, sellos) |
 | `--toast-title` | `#f2c14e` | `#80291f` | Título de logro |
 
 Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus derivados ×0.72 y ×0.48.
 **Contraste:** todo texto ≥ 4,5:1 (AA). De día `--accent` da 3,9:1 → **nunca para texto pequeño** (usa `--accent-ink`). De noche, **prohibidos para texto**: `--c-red`, `--c-steel`, `--c-wood`, `--c-blue`.
 
-#### Tipografía
-- Títulos, UI, botones, etiquetas → `var(--font-title)` → **Silkscreen**, siempre en MAYÚSCULAS. Nítida a 16 · 24 · 32 px en titulares.
-- Cuerpo y diálogos → `var(--font-body)` → **Pixelify Sans**, mínimo 16 px.
+**Tokens de una página nueva:** en un bloque propio de `tokens.css` con prefijo corto (`--xx-*`), con un comentario que diga **sobre qué fondos va el texto y con qué contraste** (copiar el formato de los bloques que ya hay). Comprobar el contraste de cada par texto/fondo (día y noche) antes de usarlo; si no llega a 4,5:1, se cambia el color, no la regla. Los objetos físicos (un carnet, un libro, una pantalla) pueden ser iguales de día y de noche (`:root`).
+
+### Tipografía
+- Títulos, UI, botones, etiquetas → `var(--font-title)` → **Silkscreen**, siempre en MAYÚSCULAS. Nítida a 8 · 16 · 24 · 32 px.
+- Cuerpo y diálogos → `var(--font-body)` → **Pixelify Sans**, mínimo 16 px. Textos largos (noticias): una sola columna de ~34em, 20 px e interlineado 1,7.
 - Escala: `--fs-label` 11 · `--fs-ui` 13 · `--fs-h3` 16 · `--fs-h2` 24 · `--fs-h1` 32 · `--fs-small` 16 · `--fs-body` 20 · `--fs-lead` 22.
-- Fuentes autoalojadas (licencia OFL). **Nunca** Google Fonts ni CDNs.
+- Fuentes autoalojadas en `assets/fonts/fk2/` (licencia OFL, con sus `OFL-*.txt`). **Nunca** Google Fonts ni CDNs. En los canvas: `'Silkscreen'` / `'Pixelify'`, y repintar cuando `document.fonts.load` termine.
 
-#### Reglas visuales
-- **Sin redondeos** (`border-radius: 0`). Esquinas «escalonadas» con `.fk-steps`.
-- Bordes de 2 px (`--bd`) o 4 px (`--bd-thick`). Sombras **duras**, sin desenfoque (`3px 3px 0`).
+### Reglas visuales
+- **Sin redondeos** (`border-radius: 0`). Esquinas «escalonadas» con `.fk-steps`; formas redondas con `clip-path` poligonal (monedas, chinchetas).
+- Bordes de 2 px (`--bd`) o 4 px (`--bd-thick`). Sombras **duras**, sin desenfoque (`3px 3px 0`). Al pulsar, el botón se hunde (`translate` + sin sombra).
 - Medidas en múltiplos de 4 px (`--sp-1` … `--sp-7`).
-- Movimiento siempre **a pasos** (`--t-fast`, `--t-med`, `--t-slow`, `steps()`); animaciones a 10 fps. `prefers-reduced-motion` las apaga todas.
+- Movimiento siempre **a pasos** (`--t-fast`, `--t-med`, `--t-slow`, `steps()`); animaciones de canvas a 10 fps. `prefers-reduced-motion` las apaga todas (CSS y JS).
 - Foco de teclado visible: marco discontinuo en `--accent`.
-- Arte del cuarto: escala **entera** con `image-rendering: pixelated`.
+- Pixel art (cuarto, canvas, fotos pixeladas): escala **entera** con `image-rendering: pixelated`.
+- Responsive: probado a 1440, 1000 y 375 px. Los carriles y bandejas fijos de los lados pasan a cajón en pantallas estrechas.
 
-#### Componentes (`css/fk2/components.css`)
+### Componentes (`css/fk2/components.css`)
 | Clase | Objeto | Para qué |
 |---|---|---|
 | `.fk` | — | Contenedor base (fondo, tinta, tipografía) |
 | `.fk-btn` (`--ghost`, `--hud`) | Tecla de consola | Botones y acciones |
-| `.fk-panel` + `.fk-dialog` (`.fk-who`, `.fk-say`, `.fk-live`, `.fk-actions`) | Cuadro de diálogo RPG | Textos de MIRAR, avisos |
-| `.fk-toast` | Aviso de trofeo | Logros |
-| `.fk-clip` (`.fk-kicker`) | Recorte de periódico con chincheta | Noticias |
+| `.fk-panel` + `.fk-dialog` (`.fk-who`, `.fk-say`, `.fk-live`, `.fk-actions`) | Cuadro de diálogo RPG | Textos de MIRAR, lo que dice Karlete (`.say`: bocadillo fijo abajo) |
+| `.fk-toast` + `.trophy` | Aviso de trofeo | Logros |
+| `.clip` (`.thumb`, `.kick`, `.band`, `.hl`) · `.cork` | Recorte con chincheta · corcho | Noticias (corcho, «más del corcho», portada) |
+| `.tape` | Cinta de carrocero | Títulos de bloque |
 | `.fk-postit` (`--blue`) | Post-it | Avisos cortos, devlog, «nuevo» |
 | `.fk-box` (`__body`, `__band`) | Caja de juego con lomo | Juegos, demos, secciones |
 | `.fk-note` | Nota con celo | Citas, avisos importantes, «sobre mí» |
 | `.fk-tag` (`--new`, `--fill`) | Etiqueta | Topics y tags |
-| `.fk-inv` (`__ico`, `__key`) | Objeto del inventario | Menú accesible (icono recortado del cuarto) |
-| `.pocket` + `.pocket-list` | El inventario al pie | En las páginas interiores: los objetos del cuarto como enlaces a cada sección (`js/fk2/inventory.js` pinta los iconos; `data-spot` = id del objeto) |
+| `.fk-inv` (`__ico`, `__key`) + `.pocket`/`.pocket-list` | El inventario al pie | En todas las páginas interiores: los objetos del cuarto como enlaces (`data-spot` = id del objeto) |
 | `.fk-bang` | «!» de misión | Novedad |
-| `.hud` (`.hud-btn`, `.hud-cell`) + `.pts-layer`/`.pt` + `.trophy` | Marcador arcade | Barra fija de las páginas-juego (gaming, esports): puntos, oro, sonido, flexo |
+| `.hud` (`.hud-logo`, `.hud-btn`, `.hud-cell` > `.lbl` + `.val`) + `.pts-layer`/`.pt` | Marcador arcade | Barra fija de arriba de cada página: lo que se cuenta en ella (puntos, maná, PV, cafés…), sonido y flexo |
+| `.site-foot` (`.foot-in`) | El pie | Igual en todas las páginas |
 | `.fk-label` · `.fk-soft` · `.fk-steps` | — | Utilidades |
 
-Componentes propios de una página: en su CSS, con prefijo `.fk-` y usando solo tokens. Antes de crear uno, mirar los que ya hay.
+Componentes propios de una página: en su CSS, usando solo tokens. Antes de crear uno, mirar los que ya hay (aquí y en las otras páginas).
 
-#### Textos
-Primera persona, en masculino, con humor y **trolleo** (Karlete es así). Los textos de MIRAR escalan al repetir. Ningún texto genérico: errores, botones y avisos hablan el idioma del cuarto. No inventar datos personales de Karlete ni de Kinder.
-
-### Diseño clásico (resto de páginas, hasta migrarlas a la 2.0)
-
-#### Colores (variables en `css/main.css` — no cambiar los hex, no usar colores sueltos)
-
-| Variable | Valor | Uso |
-|---|---|---|
-| `--bg` | `#0a0a0a` | Fondo de página |
-| `--bg-surface` | `#111111` | Navbar, footer, paneles |
-| `--bg-card` | `#161616` | Cards y bloques |
-| `--accent-primary` | `#00ff41` | Verde matrix: acento principal, títulos, bordes |
-| `--accent-secondary` | `#ff00ff` | Magenta: hover, detalles, badges |
-| `--accent-tertiary` | `#00bfff` | Azul eléctrico: info, secundarios |
-| `--accent-warn` | `#ffcc00` | Oro: WIP, avisos, destacados |
-| `--text` / `--text-dim` / `--text-bright` | `#e0e0e0` / `#888888` / `#ffffff` | Texto normal / secundario / títulos |
-
-Glows: `--glow-green`, `--glow-pink`, `--glow-blue`, `--glow-gold` (para `box-shadow` en hover).
-
-#### Tipografía
-- Títulos, UI, botones, labels: `var(--font-primary)` → **Press Start 2P** (mínimo `0.45rem`).
-- Cuerpo y párrafos: `var(--font-secondary)` → **VT323** (mínimo `16px`).
-- Las fuentes se sirven desde `assets/fonts/` (woff2 locales). **Nunca** Google Fonts ni CDNs.
-
-#### Reglas visuales
-- **Sin `border-radius` en ningún sitio.** Todo cuadrado o escalonado.
-- Borde estándar: `border: 4px solid var(--accent-primary)`; acento/hover: `border-color: var(--accent-secondary)`.
-- Hover: glow neón con `box-shadow`.
-- Sin librerías externas; no redefinir clases globales en el CSS de una página.
-
-#### Componentes reutilizables
-- `css/components.css`: `.btn` (`-pink` `-blue` `-gold` `-green` `-small` `-block`), `.card*`, `.game-card*`, `.bar-container/.bar-track/.bar-fill.(green|pink|blue|gold)`, `.stats-row/.stat-box`, navbar y dropdowns, `.scroll-to-top`, footer.
-- `css/main.css`: `.section-title`, `.pixel-divider`, `.tag`, `.status-badge`, `.page-header`, `.crt-overlay`, `.reveal`.
-- `css/animations.css`: keyframes, `.glitch`, `.stagger`.
-- Componentes propios de una página viven en su `css/[página].css` o en su `<style>` inline: búscalos ahí antes de crear uno nuevo.
-
-#### Esqueleto de una página (raíz)
+### Esqueleto de una página interior
 ```html
-<head>  main.css + components.css + animations.css + css/[página].css · canonical · OG/Twitter (og:image absoluta) · JSON-LD </head>
-<body>
-  <div class="crt-overlay" aria-hidden="true"></div>
-  <button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-  <nav class="navbar">…</nav>            <!-- menú de abajo -->
-  page-header o hero propio
-  <main> secciones .section > .container </main>
-  <footer class="site-footer">…</footer> <!-- copiar de clasico.html -->
-  <script src="js/main.js"></script>
-  <script src="js/analytics.js" defer></script>
+<head>  favicons · description · <title> · preload de los dos woff2 (fk2) · css/fk2/tokens.css + css/fk2/components.css + css/[página].css
+        · canonical · OG/Twitter (og:image absoluta) · JSON-LD </head>
+<body data-time="day" data-spot="[id del objeto]" class="boot">
+  <header class="hud">  ◄ Cuarto (data-back) · logo · .hud-cell con lo que cuente la página · 🔈 sonido (#snd) · ☀ flexo (#lamp) </header>
+  <main> las secciones de la página (con su riel/carril de capítulos si es larga) </main>
+  <nav class="pocket"> el inventario: copiar la lista de cualquier página 2.0 </nav>
+  <footer class="site-foot"> copiar de cualquier página 2.0 </footer>
+  .fk-toast.trophy (#toast) · .say (#say) · .pts-layer (#pts)
+  <script src="js/fk2/page.js"></script>  datos  <script src="js/[página].js"></script>
+  <script src="js/fk2/inventory.js"></script>  <script src="js/analytics.js" defer></script>
 </body>
 ```
+El JS de la página: IIFE en `'use strict'`, sin librerías. Lee los colores de los tokens; el sonido es Web Audio sintetizado y **solo suena si `FK.sound` está encendido** (apagado por defecto, compartido con el cuarto); la partida se guarda en `localStorage` con una clave `fk_[página]` (y si es una clave nueva, se nombra en `privacidad.html`). Logros con `.fk-toast`, mensajes con `.say`. Al acabar: `new Function(fichero)` para la sintaxis, la página en el navegador **de día y de noche**, sin errores en consola.
 
-#### Menú (igual en todas las páginas)
-Copiar el `<ul class="nav-menu">` de `clasico.html` (en `articles/` las rutas llevan `../`; la plantilla ya lo tiene). Estructura:
+### Checklist de una página nueva
+1. Es un objeto del cuarto (o va dentro de uno) y tiene su `data-spot`.
+2. Tiene marcador (HUD), cosas que tocar y logros; nada de «página folleto».
+3. Solo tokens (también en canvas); contraste AA comprobado de día y de noche.
+4. Silkscreen en mayúsculas para la UI, Pixelify ≥ 16 px para leer.
+5. Sin redondeos, sombras duras, animaciones a pasos y `prefers-reduced-motion`.
+6. Inventario y pie copiados; «◄ Cuarto» con `data-back`.
+7. Nada de terceros con cookies; vídeos de YouTube con fachada (`youtube-nocookie`); nada se sube a ningún sitio.
+8. Fila nueva en «Mapa del sitio» de este fichero + URL en `sitemap.xml`.
 
-`🏠 Inicio` · `🎮 GameDev` · **🕹 Gaming ▾** (Gaming, Esports, 🎯 Quiz Retro) · **🐉 Fantasía ▾** (GoT, Warhammer, MtG, Rol) · `🏀 NBA` · **📡 Comunidad ▾** (Java, Social) · `📰 News` · `🗺 Universo` · botón `🌐 EN`
+### Textos
+Primera persona, en masculino, con humor y **trolleo** (Karlete es así). Los textos de MIRAR escalan al repetir. Ningún texto genérico: errores, botones y avisos hablan el idioma del cuarto. No inventar datos personales de Karlete ni de Kinder.
 
-El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a mano. Desktop: hover abre el submenú; móvil: click.
+### La papelera: `clasico.html` (diseño antiguo)
+La web de antes (fondo negro, verde matrix, Press Start 2P + VT323, `css/main.css` + `css/components.css` + `css/animations.css` + `js/main.js`). Se conserva **tal cual** como recuerdo: sale al pulsar la papelera del cuarto y en el pie. No se le añaden secciones ni se copia nada de ella a las páginas 2.0; esos CSS/JS (y sus imágenes en `assets/img/`) solo los usa ella, así que **no se borran**.
 
 ---
 
@@ -163,9 +175,9 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 
 | Página | Notas |
 |---|---|
-| `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares, novedades, dado) y `presence.json`. Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
+| `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares y novedades en los objetos), `GAMING_HISTORY` (el calendario) y `presence.json` (Karlete conectado o «ha ido a por pizza»). Objetos con acción: flexo, calendario, ventana, papelera, Kinder, plantas, acuario, Karlete y los dados (d20). Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
 | `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
-| `gamedev.html` | Hub único: Fallen Valkyrie (partida en curso + registro de hitos) + **devlog** «save points» + demos itch.io + mi historia |
+| `gamedev.html` | **Freakonia OS** (2.0, el PC del cuarto, objeto 20; `css/gamedev.css` + `js/gamedev-os.js`): el PC por dentro. Arranque de BIOS (una vez por sesión) y escritorio con ventanas: `FALLEN_VALKYRIE.EXE` (partida en curso + registro de hitos), `C:\FREAKONIA\DEVLOG` (el devlog «save points»; los post-its del cuarto, objeto 11, llevan a `#devlog`), `C:\JUEGOS` (demos de itch.io) y `MI_HISTORIA.TXT`. Sin JS se lee igual (ventanas una debajo de otra) |
 | `gaming.html` | **La tele y la consola** (2.0, `css/gaming-tv.css` + `js/gaming-tv.js`): marcador arcade (puntos, récord, créditos), tele con canales (1 = minijuego *Kinder Run*, 2 = teletexto con las últimas de gaming de `ARTICLES_INDEX`, 3 = efemérides de `GAMING_HISTORY`; teclear 100/150/888…), mapa del mundo y una fase por consola con la pantalla de su época (Master System, Game Boy, SNES, PlayStation, MS-DOS) + videoclub (YouTube con fachada, nocookie). Fotos pixeladas al vuelo (`img.px`). Partida en localStorage `fk_gaming` |
 | `esports.html` | **La partida** (2.0, `css/esports-rift.css` + `js/esports-rift.js`): pantalla de carga 5 contra 5, perfil del invocador, notas del parche, el Tribunal (jugable), el chat de Twitch y la Grieta: cada temporada (S1–S16) es una torre que cae al bajar, minimapa en pantallas anchas, ¡Victoria! en la última. Logros en localStorage `fk_esports` |
 | `nba.html` | **La pista** (2.0, `css/nba-court.css` + `js/nba-court.js`): parqué de fondo, marcador del pabellón Karlete contra Babylon (siempre va uno por delante), cada parte es un cuarto (1º, 2º, descanso, 3º, 4º, prórroga). Tiros libres de 24 s con física (aro y tablero), mates de 2016 pixelados en directo en el videomarcador, jueces, madrugada del All-Star, máquina de trades, álbum de cromos. Récord y logros en localStorage `fk_nba` |
@@ -287,7 +299,7 @@ El socio paga 5 € por PayPal con su nick en el concepto → añadir un objeto 
 ---
 
 ## Pendientes
-- **Rediseño «El Cuarto» (Freakonia 2.0) en marcha:** antes de tocarlo, leer `docs/PLAN_REDISENO.md` (estado, reglas, fases; privado, gitignored). Portada publicada (F3); quedan las páginas interiores (F4).
+- **Rediseño «El Cuarto» (Freakonia 2.0) terminado** (12/12/2026): todas las páginas migradas. Qué cambió y cómo funciona cada página: `REDISENO.md`. El plan y el registro de sesiones del rediseño siguen en `docs/PLAN_REDISENO.md` (privado, gitignored).
 - i18n ES/EN en el resto de páginas (hoy solo la portada está completa).
 - Probar el layout en móviles reales.
 - La rama `feat/fallen-valkyrie-landing` mueve el devlog a `fallen-valkyrie/devlog/`: adaptarla antes de mergear (el devlog se queda en `gamedev.html`). No pushearla antes de la demo.
