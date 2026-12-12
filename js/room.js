@@ -46,19 +46,20 @@
                  'Ese de rojo es el Gran Maestre. No lo toques, la pintura está fresca.',
                  'He dicho que no.',
                  '…vale, sí, lleva fresca desde 2019 también.'] },
-    3: { name: 'el manual de rol abierto', key: 'Rol', use: 'Leer el manual', href: 'rol.html', live: function () { return headline('rol', tr('🎲 En la mesa de rol:')); },
-         looks: ['Un manual de rol abierto por la tabla de críticos. Como debe ser.',
-                 'Tiene una mancha de Fanta del 98. Es la página más consultada.'] },
+    3: { name: 'el tocho de Java', key: 'Java', use: 'Abrir el tocho', href: 'java.html',
+         looks: ['La Biblia de Java. Mil páginas de tapa dura… bueno, en realidad es una web. Pero ocupa la mesa igual.',
+                 'Está abierta por el capítulo de Optional. Tiene un cerco de café justo encima del NullPointerException. Es la página más consultada.',
+                 'La escribí yo. Es gratis. Sí, de verdad: ni registro, ni anuncios.'] },
     4: { name: 'el flexo', key: 'Día / noche', use: 'Darle al interruptor', action: 'lamp',
          looks: ['Mi flexo. A las 3 de la mañana es la única luz del cuarto. Y del barrio.',
                  'Si le das, cambias la hora del cuarto. Sí, tengo ese poder.'] },
     5: { name: 'la estantería', key: 'Juego de Tronos', use: 'Coger un libro', href: 'got.html', live: function () { return headline('got', tr('🐉 Desde Poniente:')); },
          looks: ['Mi estantería. Faltan dos libros de Canción de Hielo y Fuego… y no son los que he prestado.',
                  'Winter is coming. El libro, no tanto.'] },
-    6: { name: 'los dados', key: 'Aleatorio', use: 'Tirar el d20', action: 'dice',
+    6: { name: 'los dados', key: 'Rol', use: 'Tirar los dados', href: 'rol.html', action: 'dice', live: function () { return headline('rol', tr('🎲 En la mesa de rol:')); },
          looks: ['Mi tirada completa: d4, dos d6, d8 y el d20 rojo. El d20 está maldito: solo saca unos cuando juego yo.',
                  'El d4 lo dejo en el borde de la estantería a propósito. Si se cae, es una trampa para pies descalzos. La más letal del rol.',
-                 'Tíralo y el destino te llevará a una noticia al azar.'] },
+                 'Tíralos y te llevan a la mesa de rol. Si sacas un crítico, con honores.'] },
     7: { name: 'el póster del caballero', key: 'Quiz retro', use: 'Aceptar su reto', href: 'quiz.html',
          looks: ['Un caballero pixelado. Me lo dibujé yo. Mentira: lo renderizó un ordenador.',
                  'Dicen que si lo miras fijamente te pregunta qué clase de friki eres.',
@@ -118,7 +119,7 @@
   };
   if (I18N) Object.keys(I18N.spots).forEach(function (k) { if (SPOTS[k]) Object.keys(I18N.spots[k]).forEach(function (f) { SPOTS[k][f] = I18N.spots[k][f]; }); });
   // Topic de cada objeto (para las marcas «!» de novedades)
-  var TOPIC_SPOT = { gaming: 1, warhammer: 2, rol: 3, got: 5, nba: 8, esports: 16, gamedev: 20, magic: 21 };
+  var TOPIC_SPOT = { gaming: 1, warhammer: 2, rol: 6, got: 5, nba: 8, esports: 16, gamedev: 20, magic: 21 };
 
   // ── Elementos ────────────────────────────────────────────────────────
   var body = document.body, stage = document.getElementById('stage');
@@ -474,10 +475,10 @@
         'Pintar miniaturas es fácil: solo hacen falta pulso, paciencia y la autoestima de un caracol.',
         'Ese pincel cuesta más que tu móvil. No lo mires tanto que se gasta.',
         '¿Ves esa mancha en la mesa? Es arte. Bueno, es tinta. Es arte de tinta.'],
-    3: ['Si lo lees en voz alta invocas a un máster. Cuidado, piden pizza.',
-        'Ese manual tiene más reglas que mi comunidad de vecinos. Y menos discusiones.',
-        'Página 147: «el máster siempre tiene razón». La escribí yo con boli.',
-        'Tirada de Sabiduría para dejar de mirarlo. Has fallado.'],
+    3: ['Si lo lees en voz alta compila. Prueba. No, no lo pruebes.',
+        'Pesa tanto que la mesa ya tiene la marca. Es la única dependencia que no se puede actualizar.',
+        'Página 404: «tema no encontrado». Es broma. Lo comprueba un script cada vez que subo algo.',
+        'Tirada de Sabiduría para no copiar de Stack Overflow. Has fallado.'],
     4: ['Click. Clack. Click. Clack. Sí, ya sé que es divertido.',
         'Cada vez que lo enciendes, una polilla en algún lugar del mundo encuentra su propósito.',
         'Ese flexo ha visto cosas. Muchas a las 3 de la mañana. Ninguna buena.'],
@@ -616,10 +617,10 @@
     if (s.action === 'bin') { sfx('paper'); achieve('basura', 'Rebuscador', 'Has rebuscado en la papelera de un desconocido.'); say('Karlete', tr('Encuentras: un boceto de la web antigua, un ticket de una pizza y un d6 que juraría que estaba trucado. El boceto aún funciona, por si te pica la nostalgia.'), '', tr('Ver la web de antes ▸'), function () { go(13, 'clasico.html'); }); return; }
     if (s.action === 'dice') {
       sfx('dice');
-      var roll = 1 + Math.floor(Math.random() * 20), a = ARTS[Math.floor(Math.random() * ARTS.length)];
-      var msg = roll === 20 ? tr('¡CRÍTICO! Sale un 20. Los dioses del rol te sonríen…') : roll === 1 ? tr('Pifia. Sale un 1. El dado rueda bajo la mesa y despierta a Kinder.') : tr('Sale un {n}. El destino te lleva a…', { n: roll });
+      var roll = 1 + Math.floor(Math.random() * 20);
+      var msg = roll === 20 ? tr('¡CRÍTICO! Sale un 20. Los dioses del rol te sonríen… y te abren la mesa de rol.') : roll === 1 ? tr('Pifia. Sale un 1. El dado rueda bajo la mesa y despierta a Kinder. Aun así, la partida te espera.') : tr('Sale un {n}. Suficiente para sentarte a la mesa de rol.', { n: roll });
       if (roll === 20) achieve('critico', '¡Crítico!', 'Has sacado un 20 natural en el cuarto.');
-      say(tr('El d20'), msg, a ? '→ «' + cut(a.title, 90) + '»' : '', a ? tr('Ir allí ▸') : null, a ? function () { go(id, 'articles/' + a.id + '.html'); } : null);
+      say(tr('El d20'), msg, s.live ? s.live() : '', tr('A la mesa de rol ▸'), function () { go(id, s.href); });
       return;
     }
     go(id, s.href);

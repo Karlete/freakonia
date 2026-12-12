@@ -113,6 +113,25 @@
   --jersey: #5b3c8f; --jersey-num: #f2c14e; --ball: #d9772b; --ball-lo: #8a4a1f;
 }
 
+/* ── «El tocho»: la Biblia de Java sobre la mesa (java.html) ──
+   Texto solo sobre --jb-page (con --clip-ink 12:1, --jb-blue 8:1, --jb-red 6,5:1, --clip-soft 6:1), sobre la tapa --jb-cover
+   (con --jb-cover-ink 8,9:1), sobre la banda --jb-orange (con --clip-ink 5,3:1), sobre --jb-stone (con --clip-ink 6,3:1) o en --jb-code (con --jb-k-*, todas ≥ 6,5:1).
+   La mesa y el café son decoración. */
+[data-time="day"] {
+  --jb-desk: #5e3d27; --jb-desk-grain: #6b4528; --jb-desk-lo: #3a2618;
+  --jb-page: #f6eedb; --jb-page-lo: #e6dcc2; --jb-page-edge: #cfc3a6;
+}
+[data-time="night"] {
+  --jb-desk: #2a1e16; --jb-desk-grain: #33251b; --jb-desk-lo: #17100b;
+  --jb-page: #d8ccb2; --jb-page-lo: #e2d8bf; --jb-page-edge: #a89b7c;
+}
+:root {
+  --jb-cover: #2c4a7a; --jb-cover-hi: #3c5f96; --jb-cover-lo: #1b2f50; --jb-cover-ink: #fff8e6;
+  --jb-orange: #e07a1f; --jb-orange-lo: #a8560f; --jb-blue: #2c4a7a; --jb-red: #9b2a1f;
+  --jb-coffee: #6b4528; --jb-coffee-lo: #3a2618; --jb-marker: #f2e04e; --jb-stone: #a8a294; --jb-stone-lo: #6e6a60;
+  --jb-code: #1b2230; --jb-k-fg: #e8e2d0; --jb-k-key: #f0a04b; --jb-k-str: #9fd38a; --jb-k-com: #9aa4b8; --jb-k-num: #6fc3c9;
+}
+
 /* ── «Freakonia OS»: el PC del cuarto por dentro (gamedev.html) ──
    Contrastes: barra activa 6,5:1 · inactiva 8,6:1 · etiquetas del escritorio 5,2:1 (noche 6,2 / 12,6). */
 [data-time="day"] {
