@@ -176,16 +176,15 @@ El estado activo lo pone `setActiveNav()` en `js/main.js`: no añadir `active` a
 | `social.html` | **La minicadena** (2.0, `css/social-hifi.css` + `js/social-hifi.js`): tela de altavoz de fondo y la minicadena de tres pisos. «Darle al play», dial de FM con ruido entre emisoras, Seek y volumen hasta el 11 (el vecino golpea la pared). Cinco emisoras oficiales (X, YouTube, itch.io, Twitch en pruebas con carta de ajuste, correo) y **ocho piratas** fuera de la guía, una por rincón del cuarto, que se quedan enlazadas al encontrarlas. Doble pletina (Rec en la A = Twitch, copia a alta velocidad a la B = YouTube, cinta que se engancha y se rebobina con boli), cargador de tres CD (Samurai Kitchen, Stars Lander y el CD rayado «Grandes éxitos» con todas las secciones, que salta a la pista 3 hasta que le das un golpe), dedicatorias (en antena y por `mailto:`; no se guarda nada) y contestador. **Los 40 Frikis** (97.7): un programa de radio (Karlete habla y canta con su voz sobre un colchón chiptune; el robot hace cortinillas, cuñas inventadas, señal horaria y el contestador). **Contestador** (`#contestador`): graba hasta 1 min en el navegador y se manda a mano. Salidas traseras = enlaces a las redes (conectores que se enchufan). **El disco de oro** (`#oro`): los socios de `PIXEL_DONORS`, cada uno con su emisora. Dial lateral = capítulos (la aguja sigue al scroll). Música de emisora generada y original. Guardado en localStorage `fk_social` |
 | `java.html` | **El tocho** (2.0, `css/java-bible.css` + `js/java-bible.js`): la JavaDev Bible como libraco de programación de los 90 sobre la mesa de madera. Portada con taza de café (sorbos = cafés; demasiados y tiemblas), dedicatoria y prólogo, **índice** de los temas reales (buscador, filtros ES/revisados/sin leer, nota al margen, esquina doblada en los abiertos, «abrir por cualquier página»), los diez mandamientos + confesionario, **la entrevista** (preguntas junior/senior reales, 5 por ronda), el CD-ROM (= servidor MCP, con instalador), fe de erratas (`verify.sh` animado), Génesis + «la Vulgata» (el mismo programa de Java 1.2 a Java 25) y colofón. Datos: `js/javabible-data.js` + `js/javabible-qa.js` (se carga al usarla), **generados** con `node _gen_javabible.js` desde `../JavadevBible`: regenerar cuando cambie la biblia. Guardado en localStorage `fk_java`. En el cuarto es el libro abierto de la mesa (objeto 3); los dados (objeto 6) llevan a Rol |
 | `news.html` | **El corcho en grande** (2.0, `css/news-board.css` + `js/news-board.js`): lee `ARTICLES_INDEX`; caja de chinchetas = filtro por topic (`#gaming`), lupa = búsqueda, capas = paginación, «hilo rojo» une recortes con tags en común |
-| `articles/[id].html` | Un HTML estático por noticia. Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap) |
+| `articles/[id].html` | **El recorte en grande** (2.0, `css/article-clip.css` + `js/article-clip.js`): un HTML estático por noticia, sacado de `article-template.html`. El recorte despinchado del corcho: chincheta y banda del color de la sección, foto pixelada (o el emoji si es genérica), entradilla, columnas de periódico, fuente como sello; al lado, el recorte anterior/siguiente y lo último. Freakochapa = página de revista con post-it de opinión (y su Freakcoin si el índice lo trae). Lo marca como leído en el corcho (`fk_news`). Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap). `_migrate_articles.js` pasó las 230 al 2.0 (12/2026) |
 | `quiz.html` + `quiz-*.html` | Quiz retro (5 arquetipos, chico/chica); los `quiz-*` son redirecciones con OG propio para compartir |
 | `universo.html` | Mapa canvas interactivo (`js/universo.js`) |
 | `privacidad.html` · `404.html` | Legal / error |
 | `fallen-valkyrie.html` | Solo redirección → `gamedev.html#devlog` |
-| `article.html` | ⚠ Obsoleto, no se enlaza desde ningún sitio. Pendiente de borrar |
 
 JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js`. Arte: `assets/room/` (se genera en Blender; al regenerarlo, subir `ART_V` en `room.js` **y** en `js/fk2/inventory.js`).
 Común a las páginas interiores 2.0: `js/fk2/page.js` (día/noche compartido, volver al cuarto, `FK.sound`: sonido apagado por defecto y compartido con el cuarto en la sesión) · `js/fk2/inventory.js`.
-JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `article-page.js` · `freakcoin.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
+JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `youtube.js` · `twitter.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `universo.js` · `analytics.js`.
 Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_favicons.js`, `_seo_patch.js`, `_update_imgs2.js`.
 
 ---
@@ -213,7 +212,9 @@ Copiar `article-template.html` y sustituir los marcadores:
 - `[SUMMARY_155]` → primeros 155 caracteres del summary, corte tal cual, escapando `"` y `&`.
 - `[TAGS_HTML]` → cada tag como `<span class="tag">TAG</span>`.
 - `[SOURCE_BTN]` → con URL: `<a href="[URL]" target="_blank" rel="noopener" class="btn">&gt;&gt; FUENTE: [SOURCE]</a>`; sin URL, quitarlo.
-- Párrafos `[P1]`…`[P4]`: usar solo los que haya. Si `task.md` solo trae `summary` (lo habitual), quitar entero el `<div>` de párrafos: la página muestra el summary destacado.
+- Párrafos `[P1]`…`[P4]`: usar solo los que haya. Si `task.md` solo trae `summary` (lo habitual), quitar entero el `<div class="cl-body">`: la página muestra el summary como entradilla.
+- `[TITLE]` va también en atributos (`alt`, `og:title`): si lleva comillas dobles, escribirlas como `&quot;`. `[TOPIC]` pone el color del recorte (`data-topic`).
+- La plantilla es la 2.0 («el recorte en grande»): no añadir estilos en línea; el diseño sale de `css/article-clip.css`.
 
 ### OPERACIÓN 2 — Una línea al TOP de `js/articles-index.js`
 Justo debajo de `var ARTICLES_INDEX = [`:
@@ -287,7 +288,6 @@ El socio paga 5 € por PayPal con su nick en el concepto → añadir un objeto 
 
 ## Pendientes
 - **Rediseño «El Cuarto» (Freakonia 2.0) en marcha:** antes de tocarlo, leer `docs/PLAN_REDISENO.md` (estado, reglas, fases; privado, gitignored). Portada publicada (F3); quedan las páginas interiores (F4).
-- Borrar `article.html` (obsoleto).
 - i18n ES/EN en el resto de páginas (hoy solo la portada está completa).
 - Probar el layout en móviles reales.
 - La rama `feat/fallen-valkyrie-landing` mueve el devlog a `fallen-valkyrie/devlog/`: adaptarla antes de mergear (el devlog se queda en `gamedev.html`). No pushearla antes de la demo.

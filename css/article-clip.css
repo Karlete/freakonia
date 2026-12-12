@@ -1,0 +1,135 @@
+/* ════════════════════════════════════════════════════════════════════
+   Freakonia 2.0 · Una noticia = «EL RECORTE EN GRANDE» (articles/*.html)
+   Has despinchado un recorte del corcho (news.html) y lo lees de cerca: papel de periódico
+   con la chincheta y la banda del color de su sección (--t-*), foto pixelada como el cuarto,
+   entradilla, columnas de periódico y, al lado, más recortes del corcho.
+   Freakochapa (opinión de Karlete) = página de revista con su post-it de «opinión».
+   Texto solo sobre --clip-paper (con --clip-ink / --clip-soft) o --panel. Requiere tokens.css + components.css.
+   ════════════════════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;
+  background: var(--bg) var(--wallpaper) repeat; color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body);
+  --tc: var(--ink); --ton: var(--panel);
+}
+[data-topic="gaming"] { --tc: var(--t-gaming); --ton: var(--t-gaming-on); }
+[data-topic="esports"] { --tc: var(--t-esports); --ton: var(--t-esports-on); }
+[data-topic="nba"] { --tc: var(--t-nba); --ton: var(--t-nba-on); }
+[data-topic="warhammer"] { --tc: var(--t-warhammer); --ton: var(--t-warhammer-on); }
+[data-topic="got"] { --tc: var(--t-got); --ton: var(--t-got-on); }
+[data-topic="magic"] { --tc: var(--t-magic); --ton: var(--t-magic-on); }
+[data-topic="rol"] { --tc: var(--t-rol); --ton: var(--t-rol-on); }
+[data-topic="gamedev"] { --tc: var(--t-gamedev); --ton: var(--t-gamedev-on); }
+body.boot, body.boot * { transition: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--link); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 400; }
+canvas { image-rendering: pixelated; }
+.site-foot, .pocket { position: relative; z-index: 1; }
+
+/* ── Barra de arriba (la misma que el corcho) ── */
+.topbar {
+  width: 1320px; max-width: 100%; margin: 0 auto; display: flex; align-items: center; gap: var(--sp-4);
+  padding: 12px 24px 8px; font-family: var(--font-title); font-size: 14px; text-transform: uppercase;
+}
+.topbar .logo { margin: 0; font-size: 22px; letter-spacing: 1px; color: var(--accent-ink); text-shadow: 2px 2px 0 var(--note); }
+.topbar .where { margin-right: auto; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.topbar .back, .topbar .lamp {
+  flex: none; background: var(--panel); color: var(--ink); border: 2px solid var(--ink); padding: 4px 8px;
+  box-shadow: 3px 3px 0 var(--ink); text-decoration: none; white-space: nowrap; font-family: var(--font-title); font-size: 14px; text-transform: uppercase;
+}
+.topbar .back:hover, .topbar .back:focus-visible, .topbar .lamp:hover, .topbar .lamp:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+.topbar .back:active, .topbar .lamp:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ── El trozo de corcho donde está pinchado ── */
+.wall {
+  flex: 1; width: 1320px; max-width: calc(100% - 32px); margin: var(--sp-2) auto var(--sp-7);
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-6); align-items: start;
+  background-color: var(--cork);
+  background-image: linear-gradient(90deg, var(--cork-dot) 2px, transparent 2px), linear-gradient(var(--cork-dot) 2px, transparent 2px);
+  background-size: 14px 10px, 10px 14px;
+  border: 12px solid var(--cork-frame); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25), 6px 6px 0 rgba(0, 0, 0, .3);
+  padding: var(--sp-6) var(--sp-6) var(--sp-7);
+}
+
+/* ══ EL RECORTE ═════════════════════════════════════════════════════ */
+.big-clip {
+  position: relative; max-width: 900px; justify-self: center; width: 100%;
+  background: var(--clip-paper); color: var(--clip-ink); padding: var(--sp-6) var(--sp-6) var(--sp-7);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .35); transform: rotate(-.3deg);
+  --link: var(--clip-ink);
+  clip-path: polygon(0 6px, 3% 0, 7% 5px, 12% 1px, 18% 6px, 25% 0, 33% 4px, 41% 1px, 50% 6px, 58% 0, 66% 5px, 74% 1px, 82% 6px, 89% 0, 95% 5px, 100% 1px,
+    100% calc(100% - 5px), 96% 100%, 90% calc(100% - 6px), 83% calc(100% - 1px), 76% calc(100% - 5px), 68% 100%, 60% calc(100% - 6px), 51% calc(100% - 1px), 43% calc(100% - 5px), 35% 100%, 27% calc(100% - 6px), 19% calc(100% - 1px), 11% calc(100% - 5px), 4% 100%, 0 calc(100% - 4px));
+}
+.big-clip p { margin: 0 0 var(--sp-3); }
+/* la chincheta (fuera del clip-path: la pone el JS en el envoltorio) */
+.clip-wrap { position: relative; max-width: 900px; width: 100%; justify-self: center; }
+.clip-wrap .big-clip { max-width: none; }
+.pin { position: absolute; z-index: 3; width: 16px; height: 16px; left: calc(50% - 8px); top: -4px;
+  background: var(--tc); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .35), inset 3px 3px 0 rgba(255, 255, 255, .35), 3px 3px 0 rgba(0, 0, 0, .35); }
+.masthead { display: flex; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding: 6px 0; border-top: 4px double var(--clip-ink); border-bottom: 4px double var(--clip-ink);
+  font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; }
+.kick { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; margin-top: var(--sp-3) !important; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; }
+.kick .band { background: var(--tc); color: var(--ton); padding: 3px 8px; }
+.kick .sec { color: var(--clip-ink); }
+.kick .sec:hover, .kick .sec:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+.hl { margin: var(--sp-2) 0 var(--sp-4); font-family: var(--font-title); font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; text-transform: uppercase; }
+.photo { margin: 0 0 var(--sp-4); border: 3px solid var(--clip-ink); background: var(--tc); line-height: 0; position: relative; }
+.photo img, .photo canvas { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; }
+.photo canvas { image-rendering: pixelated; }
+.photo.generic { aspect-ratio: 16 / 6; display: grid; place-items: center; }
+.photo.generic img { display: none; }
+.photo.generic::after { content: attr(data-emoji); font-size: 72px; line-height: 1; }
+.lead { font-size: var(--fs-lead); line-height: 1.35; border-left: 6px solid var(--tc); padding-left: var(--sp-3); }
+.cl-body { margin-top: var(--sp-4); columns: 2 300px; column-gap: var(--sp-6); column-rule: 2px solid var(--clip-soft); }
+.cl-body p { font-size: 19px; line-height: 1.5; break-inside: avoid-column; }
+.cl-body p:first-child::first-letter { float: left; font-family: var(--font-title); font-size: 52px; line-height: .9; margin: 4px 8px 0 0; color: var(--clip-ink); }
+.cl-body img { display: block; width: 100%; max-width: 320px; height: auto; margin: var(--sp-2) 0; border: 3px solid var(--clip-ink); image-rendering: pixelated; }
+.cl-body a { color: var(--link); }
+.cl-foot { margin-top: var(--sp-5); padding-top: var(--sp-3); border-top: 4px double var(--clip-ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags .tag { display: inline-block; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 1px; padding: 2px 6px; border: 2px solid var(--clip-ink); }
+.btns { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.big-clip .fk-btn { --ink: var(--clip-ink); --panel: var(--clip-paper); }
+/* el botón de la fuente: un sello de «vía» */
+.btns .btn { display: inline-block; padding: 6px 10px; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; text-decoration: none;
+  color: var(--clip-ink); border: 3px solid var(--stamp); box-shadow: inset 0 0 0 1px var(--stamp); transform: rotate(-2deg); }
+.btns .btn:hover, .btns .btn:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+
+/* Freakochapa: la página de revista con la opinión de Karlete */
+.big-clip.chapa { border-top: 12px solid var(--tc); transform: rotate(.4deg); clip-path: none; }
+.chapa .masthead { border-color: var(--tc); }
+.chapa .hl { padding-right: 190px; min-height: 96px; }
+.chapa-note { position: absolute; right: -10px; top: 104px; z-index: 2; width: 170px; padding: var(--sp-3); transform: rotate(4deg);
+  background: var(--note); color: var(--on-note); font-size: 16px; line-height: 1.2; box-shadow: 3px 3px 0 rgba(0, 0, 0, .3); }
+.chapa-note b { display: block; font-family: var(--font-title); font-size: var(--fs-label); font-weight: 400; text-transform: uppercase; margin-bottom: 4px; }
+
+/* ══ AL LADO: MÁS RECORTES ══════════════════════════════════════════ */
+.more { display: grid; gap: var(--sp-5); }
+.more h2 { margin: 0; justify-self: start; }
+.more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
+.more li:nth-child(odd) { transform: rotate(-1deg); }
+.more li:nth-child(even) { transform: rotate(.8deg); }
+.more .clip .hl { font-size: 17px; margin: 0; font-family: var(--font-body); text-transform: none; }
+.more .clip .who { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--clip-soft); }
+.more .read { position: absolute; right: 6px; bottom: 6px; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--clip-soft); }
+
+@media (max-width: 1100px) {
+  .wall { grid-template-columns: 1fr; padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+  .more ul { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+@media (max-width: 720px) {
+  .topbar { flex-wrap: wrap; gap: var(--sp-2); padding: 10px 12px 6px; font-size: 12px; }
+  .topbar .logo { font-size: 18px; margin-right: auto; }
+  .topbar .where { order: 9; flex-basis: 100%; }
+  .wall { max-width: 100%; border-width: 8px; padding: var(--sp-4) var(--sp-2) var(--sp-5); }
+  .big-clip { padding: var(--sp-5) var(--sp-4) var(--sp-6); transform: none; }
+  .chapa .hl { padding-right: 0; min-height: 0; }
+  .chapa-note { position: static; width: auto; transform: rotate(-1deg); margin-bottom: var(--sp-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

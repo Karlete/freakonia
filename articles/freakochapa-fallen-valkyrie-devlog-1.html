@@ -8,145 +8,96 @@
   <meta name="description" content="Primer devlog de Fallen Valkyrie, mi metroidvania en Unity. Un año de tutoriales, minijuegos publicados en itch.io y el primer enemigo ya implementado. Aqu"/>
   <title>Fallen Valkyrie devlog #1: primer año en Unity — Freakonia</title>
   <link rel="canonical" href="https://freakonia.com/articles/freakochapa-fallen-valkyrie-devlog-1.html"/>
-  <link rel="stylesheet" href="../css/main.css"/>
-  <link rel="stylesheet" href="../css/components.css"/>
-  <link rel="stylesheet" href="../css/animations.css"/>
-  <link rel="stylesheet" href="../css/news.css"/>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Freakonia">
+  <meta property="og:url" content="https://freakonia.com/articles/freakochapa-fallen-valkyrie-devlog-1.html">
+  <meta property="og:title" content="Fallen Valkyrie devlog #1: primer año en Unity">
+  <meta property="og:description" content="Primer devlog de Fallen Valkyrie, mi metroidvania en Unity. Un año de tutoriales, minijuegos publicados en itch.io y el primer enemigo ya implementado. Aqu">
+  <meta property="og:image" content="https://freakonia.com/assets/img/news/gamedev_generic.webp">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SanprietoG">
+  <link rel="preload" href="../assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/fk2/tokens.css"/>
+  <link rel="stylesheet" href="../css/fk2/components.css"/>
+  <link rel="stylesheet" href="../css/article-clip.css"/>
 </head>
-<body>
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="../" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="../" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="../gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="../gaming.html">🕹 Gaming</a></li>
-          <li><a href="../esports.html">🏆 Esports</a></li>
-          <li><a href="../quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="../got.html">🐉 GoT</a></li>
-          <li><a href="../warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="../magic.html">✨ MtG</a></li>
-          <li><a href="../rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="../nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="../java.html">☕ Java</a></li>
-          <li><a href="../social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="../news.html" class="nav-link">📰 News</a></li>
-      <li><a href="../universo.html" class="nav-link">🗺 Universo</a></li>
-      <li>
-        <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" title="Switch language / Cambiar idioma">
-          🌐 EN
-        </button>
-      </li>
-    </ul>
-  </div>
-</nav>
-<div class="page-header">
-  <div class="container">
-    <p class="page-header-pre"><a href="../news.html" style="color:inherit;text-decoration:none;">← NOTICIAS</a></p>
-    <h1 class="page-header-title" style="font-size:clamp(0.6rem,2vw,1rem);line-height:1.6;">Fallen Valkyrie devlog #1: primer año en Unity</h1>
-  </div>
-</div>
-<main>
-  <div class="container" style="max-width:860px;">
-    <article style="margin:var(--sp-6) 0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);flex-wrap:wrap;gap:var(--sp-2);">
-        <span class="news-card-cat news-cat--gamedev" style="border-color:#00ff41;color:#00ff41;">🎮 FREAKOCHAPA</span>
-        <span class="news-card-date">📅 21 · ABR · 2026</span>
-      </div>
-      <img src="../assets/img/news/gamedev_generic.webp" alt="Fallen Valkyrie devlog #1: primer año en Unity" style="width:100%;display:block;margin-bottom:var(--sp-5);border:4px solid #00ff41;">
-      <div style="font-family:var(--font-secondary);font-size:1.25rem;line-height:1.8;color:var(--text-muted);margin-bottom:var(--sp-5);padding:var(--sp-4);border-left:4px solid #00ff41;">
-        Primer devlog de Fallen Valkyrie, mi metroidvania en Unity. Un año de tutoriales, minijuegos publicados en itch.io y el primer enemigo ya implementado. Aquí cuento de dónde vengo, qué he construido y hacia dónde va el juego.
-      </div>
-      <div style="font-family:var(--font-secondary);font-size:1.15rem;line-height:1.9;">
-        <p class="article-paragraph">Empecé a interesarme por el desarrollo de videojuegos en el Covid, justo al poco tiempo de empezar el grado. El problema es que necesitas mucha dedicación y constancia, cosa imposible casi de compaginar con un trabajo a tiempo completo.</p>
-<p class="article-paragraph">Por ello, lo vivo como un hobby en el que avanzo cuando puedo, sin prisas ni ansias. Aunque eso sí, sigo con el síndrome de hacer y hacer más tutoriales, también me compré un libro. Hasta ahora, he completado varios minijuegos de los cuales solo he subido 2 a itch.io: uno sobre naves espaciales, StarsLander, y otro sobre cocinar tus recetas de sushi, Samurai Kitchen. Todo gracias a Alva Majo, DevAlen, AlexDev, Imphenzia, Jonathan Weinberger y el gran Hugo CodeMonkey, mis referentes.</p>
-<p class="article-paragraph">He metido mucha caña y muchas horas al tutorial sobre crear un RPG de AlexDev, y con todo lo que ese tutorial aporta vamos de cabeza a crear un juego estilo 2D. En términos de género, lo que estoy construyendo es un metroidvania: exploración no lineal, habilidades que desbloquean nuevas zonas, y ese feeling de ir haciéndote más poderoso poco a poco. Me gustaría que sea una mezcla entre Castlevania SOTN y el Ghouls and Ghosts. Vamos muy poco a poco, ya que no puedo dedicarme a tiempo completo, pero estamos avanzando mucho y quiero cerrarlo como un juego completo, que no se sienta una demo.</p>
-<p class="article-paragraph">Fallen Valkyrie trata sobre una guerrera que ha perdido su camino y necesita reunir los 5 sellos para volver al Valhalla. Estos sellos están ocultos en 5 reinos distintos: el reino de Arena (me basaré en temática, lore, dioses y animales de Egipto), el reino del Agua (me basaré en mitología submarina, Poseidón, krakens...), el mundo de Fuego (estilo infierno, diablos, satánico), el reino de las Sombras (basado en vampiros, criaturas nocturnas, animales oscuros) y el reino del Aire (seres mitológicos alados, dioses alados, elementales del aire).</p>
-<p class="article-paragraph">Mi idea es poder acabar cada reino en el orden que se quiera, mostrar un minimapa para elegir por qué reino empezar. En cada reino habrá muchos caminos que elegir, pero al final de cada uno espera la lucha contra el boss final. Cada boss te dará un objeto, arma o lo que sea, que te dará alguna pequeña bonificación para que el juego te resulte algo más fácil, mientras que el juego sabe por detrás cuántos sellos tienes y entonces aumentaremos la dificultad de alguna forma para dar sensación al jugador de que va avanzando y de que conseguir los sellos vale para algo. Al tener los 5 sellos, acabaremos con una pequeña cinemática de nuestra guerrera llegando por fin al Valhalla.</p>
-<p class="article-paragraph">Por ahora tenemos hecho casi completamente a la guerrera principal con todas sus animaciones, movimientos y estados (uso state machine), y acabo de implementar también al primer enemigo, de cuya state machine luego podré ampliar a un sinfín de enemigos con más facilidad al ser escalable. Me falta terminar de implementar el combate por completo: impactar, añadir puntos de vida, reacción a los golpes, iluminación o avisar de alguna forma para saber que has impactado y demás.</p>
-<p class="article-paragraph">Luego ya empezaré a implementar el primer mundo con todas sus plataformas, el mapa completo, los enemigos y el primer boss final. Continuaremos el devlog cuando implemente el combate totalmente contra el primer enemigo, el esqueleto. Poco a poco, pero hacia adelante. Esto es una idea muy básica y general sobre lo que quiero construir, pero habrá muchos cambios durante el desarrollo. ¡Segurisimo!</p>
-      </div>
-      <div style="margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:2px solid var(--border-color);">
-        <div class="news-card-tags" style="margin-bottom:var(--sp-4);"><span class="tag">Fallen Valkyrie</span><span class="tag">devlog</span><span class="tag">Unity</span><span class="tag">metroidvania</span><span class="tag">gamedev</span><span class="tag">indie</span><span class="tag">itch.io</span><span class="tag">2026</span></div>
-        <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;">
-          <a href="../gamedev.html" target="_blank" rel="noopener" class="btn">>> FUENTE: freakonia.com</a>
-          <a href="../gamedev.html" class="btn btn-pink">>> IR A GameDev</a>
-          <a href="../news.html" class="btn btn-small" style="border-color:var(--text-dim);color:var(--text-dim);">← TODAS LAS NOTICIAS</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</main>
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="../">Inicio</a></li>
-      <li><a href="../gamedev.html">GameDev</a></li>
-      <li><a href="../gaming.html">Gaming</a></li>
-      <li><a href="../esports.html">Esports</a></li>
-      <li><a href="../got.html">GoT</a></li>
-      <li><a href="../warhammer.html">Warhammer</a></li>
-      <li><a href="../magic.html">MtG</a></li>
-      <li><a href="../rol.html">Rol</a></li>
-      <li><a href="../nba.html">NBA</a></li>
-      <li><a href="../java.html">Java</a></li>
-      <li><a href="../social.html">Social</a></li>
-      <li><a href="../news.html">News</a></li>
-    </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
+<body data-time="day" data-spot="22" data-topic="gamedev" class="boot">
 
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+<header class="topbar">
+  <a class="back" href="../news.html">◄ Al corcho</a>
+  <p class="logo">Freakonia</p>
+  <span class="where">Estás leyendo: un recorte de GameDev</span>
+  <a class="back" href="../" data-back>Al cuarto</a>
+  <button type="button" class="lamp" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
+</header>
+
+<main class="wall">
+  <article class="big-clip" id="clip">
+    <p class="masthead"><span>Freakonia · El diario del cuarto</span><span class="date">21 · ABR · 2026</span></p>
+    <p class="kick"><span class="band">🎮 FREAKOCHAPA</span> <a class="sec" href="../gamedev.html">Sección: GameDev ▸</a></p>
+    <h1 class="hl">Fallen Valkyrie devlog #1: primer año en Unity</h1>
+    <figure class="photo"><img src="../assets/img/news/gamedev_generic.webp" alt="Fallen Valkyrie devlog #1: primer año en Unity"></figure>
+    <p class="lead">Primer devlog de Fallen Valkyrie, mi metroidvania en Unity. Un año de tutoriales, minijuegos publicados en itch.io y el primer enemigo ya implementado. Aquí cuento de dónde vengo, qué he construido y hacia dónde va el juego.</p>
+    <div class="cl-body">
+      <p>Empecé a interesarme por el desarrollo de videojuegos en el Covid, justo al poco tiempo de empezar el grado. El problema es que necesitas mucha dedicación y constancia, cosa imposible casi de compaginar con un trabajo a tiempo completo.</p>
+      <p>Por ello, lo vivo como un hobby en el que avanzo cuando puedo, sin prisas ni ansias. Aunque eso sí, sigo con el síndrome de hacer y hacer más tutoriales, también me compré un libro. Hasta ahora, he completado varios minijuegos de los cuales solo he subido 2 a itch.io: uno sobre naves espaciales, StarsLander, y otro sobre cocinar tus recetas de sushi, Samurai Kitchen. Todo gracias a Alva Majo, DevAlen, AlexDev, Imphenzia, Jonathan Weinberger y el gran Hugo CodeMonkey, mis referentes.</p>
+      <p>He metido mucha caña y muchas horas al tutorial sobre crear un RPG de AlexDev, y con todo lo que ese tutorial aporta vamos de cabeza a crear un juego estilo 2D. En términos de género, lo que estoy construyendo es un metroidvania: exploración no lineal, habilidades que desbloquean nuevas zonas, y ese feeling de ir haciéndote más poderoso poco a poco. Me gustaría que sea una mezcla entre Castlevania SOTN y el Ghouls and Ghosts. Vamos muy poco a poco, ya que no puedo dedicarme a tiempo completo, pero estamos avanzando mucho y quiero cerrarlo como un juego completo, que no se sienta una demo.</p>
+      <p>Fallen Valkyrie trata sobre una guerrera que ha perdido su camino y necesita reunir los 5 sellos para volver al Valhalla. Estos sellos están ocultos en 5 reinos distintos: el reino de Arena (me basaré en temática, lore, dioses y animales de Egipto), el reino del Agua (me basaré en mitología submarina, Poseidón, krakens...), el mundo de Fuego (estilo infierno, diablos, satánico), el reino de las Sombras (basado en vampiros, criaturas nocturnas, animales oscuros) y el reino del Aire (seres mitológicos alados, dioses alados, elementales del aire).</p>
+      <p>Mi idea es poder acabar cada reino en el orden que se quiera, mostrar un minimapa para elegir por qué reino empezar. En cada reino habrá muchos caminos que elegir, pero al final de cada uno espera la lucha contra el boss final. Cada boss te dará un objeto, arma o lo que sea, que te dará alguna pequeña bonificación para que el juego te resulte algo más fácil, mientras que el juego sabe por detrás cuántos sellos tienes y entonces aumentaremos la dificultad de alguna forma para dar sensación al jugador de que va avanzando y de que conseguir los sellos vale para algo. Al tener los 5 sellos, acabaremos con una pequeña cinemática de nuestra guerrera llegando por fin al Valhalla.</p>
+      <p>Por ahora tenemos hecho casi completamente a la guerrera principal con todas sus animaciones, movimientos y estados (uso state machine), y acabo de implementar también al primer enemigo, de cuya state machine luego podré ampliar a un sinfín de enemigos con más facilidad al ser escalable. Me falta terminar de implementar el combate por completo: impactar, añadir puntos de vida, reacción a los golpes, iluminación o avisar de alguna forma para saber que has impactado y demás.</p>
+      <p>Luego ya empezaré a implementar el primer mundo con todas sus plataformas, el mapa completo, los enemigos y el primer boss final. Continuaremos el devlog cuando implemente el combate totalmente contra el primer enemigo, el esqueleto. Poco a poco, pero hacia adelante. Esto es una idea muy básica y general sobre lo que quiero construir, pero habrá muchos cambios durante el desarrollo. ¡Segurisimo!</p>
+    </div>
+    <footer class="cl-foot">
+      <p class="tags"><span class="tag">Fallen Valkyrie</span><span class="tag">devlog</span><span class="tag">Unity</span><span class="tag">metroidvania</span><span class="tag">gamedev</span><span class="tag">indie</span><span class="tag">itch.io</span><span class="tag">2026</span></p>
+      <p class="btns"> <a class="fk-btn" href="../gamedev.html">Ir a GameDev ▸</a> <a class="fk-btn fk-btn--ghost" href="../news.html">◄ Volver al corcho</a></p>
+    </footer>
+  </article>
+  <aside class="more" id="more" aria-label="Más recortes del corcho"></aside>
+</main>
+
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto.</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="../" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="../news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="../gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="../esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="../nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="../got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="../warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="../magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="../rol.html" data-spot="6"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>Los dados</span></a></li>
+    <li><a class="fk-inv" href="../java.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Java</span>El tocho de Java</span></a></li>
+    <li><a class="fk-inv" href="../gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="../social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+  </ul>
+</nav>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="../" data-back>Volver al cuarto</a></li>
+      <li><a href="../news.html">Noticias</a></li>
+      <li><a href="../clasico.html">La web de antes</a></li>
+      <li><a href="../privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="../privacidad.html">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-      <p class="footer-trademark">
-        FREAKONIA™ IS A REGISTERED PERSONAL BRAND.
-        ALL CONTENT, DESIGNS, GAME CONCEPTS AND ORIGINAL TEXTS
-        ON THIS SITE ARE THE EXCLUSIVE PROPERTY OF THEIR AUTHOR.
-        UNAUTHORIZED REPRODUCTION, DISTRIBUTION OR USE OF ANY
-        CONTENT IS STRICTLY PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION.
-      </p>
-      <p class="footer-notice">
-        ⚠ THIS SITE CONTAINS STRONG OPINIONS ABOUT VIDEO GAMES,
-        FANTASY LORE AND BASKETBALL. READER DISCRETION IS ADVISED.
-        NO GOBLINS WERE HARMED IN THE MAKING OF THIS WEBSITE.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
   </div>
 </footer>
+
+<script src="../js/fk2/page.js"></script>
 <script src="../js/articles-index.js"></script>
-<script src="../js/article-page.js"></script>
-<script src="../js/main.js"></script>
-  <script src="../js/analytics.js" defer></script>
+<script src="../js/article-clip.js"></script>
+<script src="../js/fk2/inventory.js" data-base="../"></script>
+<script src="../js/analytics.js" defer></script>
 </body>
 </html>

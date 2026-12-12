@@ -5,9 +5,10 @@
    Este script pinta en cada .fk-inv__ico el objeto recortado del propio cuarto
    (mask.png + el arte del cuarto de la hora actual), igual que el inventario de la portada.
    Solo descarga el arte cuando el inventario está a punto de verse. Marca dónde estás (<body data-spot>).
-   Requiere js/fk2/page.js (FK.time / FK.onTime). */
+   Requiere js/fk2/page.js (FK.time / FK.onTime). Desde una subcarpeta (articles/): <script … data-base="../">. */
 (function () {
   'use strict';
+  var BASE = (document.currentScript && document.currentScript.dataset.base) || '';
   var ART_V = 5;               // = ART_V de js/room.js (súbelo a la vez al regenerar el arte)
   var W = 448, H = 264;
   var PARENT = { 24: 1, 25: 18, 26: 12, 27: 9, 28: 20 };   // regiones animadas → su objeto (como en room.js)
@@ -61,7 +62,7 @@
   function paint() {
     var t = window.FK ? FK.time() : 'day', data = art[t];
     if (!mask) return;
-    if (!data) { load('assets/room/room_' + t + '_x1.png?v=' + ART_V, function (im) { art[t] = pixels(im); paint(); }); return; }
+    if (!data) { load(BASE + 'assets/room/room_' + t + '_x1.png?v=' + ART_V, function (im) { art[t] = pixels(im); paint(); }); return; }
     items.forEach(function (a) {
       var id = +a.dataset.spot, box = a.querySelector('.fk-inv__ico'), b = mainPiece(id); if (!b || !box) return;
       var w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, k = Math.max(1, Math.ceil(Math.max(w, h) / 48));
@@ -84,7 +85,7 @@
       box.innerHTML = ''; box.appendChild(c);
     });
   }
-  function start() { load('assets/room/mask.png?v=' + ART_V, function (im) { readMask(im); paint(); }); }
+  function start() { load(BASE + 'assets/room/mask.png?v=' + ART_V, function (im) { readMask(im); paint(); }); }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' });
     io.observe(root);
