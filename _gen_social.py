@@ -200,7 +200,7 @@ def card_home():
     # banda de arriba: el cartel de la puerta
     d.rectangle([0, 0, W, 92], fill=rgb(INK))
     d.text((40, 22), 'FREAKONIA', font=T_SILK(48), fill=rgb(NOTE))
-    d.text((40 + d.textlength('FREAKONIA', font=T_SILK(48)) + 28, 34), 'EL CUARTO DE KARLETE', font=T_SILK(24), fill=rgb(PANEL))
+    d.text((40 + d.textlength('FREAKONIA', font=T_SILK(48)) + 28, 34), 'EL REINO FRIKI POR EXCELENCIA', font=T_SILK(24), fill=rgb(PANEL))
     f = T_SILK(16); t = 'GAMING · GAMEDEV · FANDOM'; d.text((W - 40 - d.textlength(t, font=f), 40), t, font=f, fill=rgb(NOTE))
     art = ROOM.resize((ROOM.width * 2, ROOM.height * 2), Image.NEAREST)   # 896×528, escala entera
     framed(im, art, 140, 98 - 6 + 4, border=4, shadow=0)
@@ -237,7 +237,7 @@ def card_page(spot, title, section, line, troll):
     pin(d, fx + art.width // 2 + 6, fy - 10)
     # el texto, como en la página
     X, MAXW = 640, 510
-    y = tape(d, X, 70, 'EL CUARTO DE KARLETE', T_SILK(16))
+    y = tape(d, X, 70, 'EL REINO FRIKI POR EXCELENCIA', T_SILK(16))
     y += 26
     ft = T_SILK(48 if len(title) <= 14 else 40)
     for l in wrap(d, title.upper(), ft, MAXW):
