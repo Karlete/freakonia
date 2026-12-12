@@ -13,117 +13,57 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="description" content="Página no encontrada — Freakonia" />
   <meta name="robots" content="noindex" />
-  <title>404 · Página no encontrada — Freakonia</title>
+  <title>404 · Game over — Freakonia</title>
+  <link rel="stylesheet" href="/css/fk2/tokens.css" />
+  <link rel="stylesheet" href="/css/fk2/components.css" />
+  <!-- «Game over»: la pantalla de la tele del cuarto cuando pierdes. Es una pantalla: igual de día y de noche. Solo tokens. -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: var(--screen); color: var(--ttx-fg); font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); text-align: center;
+      background-image: repeating-linear-gradient(180deg, transparent 0 3px, rgba(0, 0, 0, .35) 3px 4px); }
+    a { color: var(--ttx-c); }
+    :focus-visible { outline: 2px dashed var(--ttx-y); outline-offset: 3px; }
+    .go { max-width: 720px; }
+    .go p { margin: 0 0 var(--sp-4); }
+    h1 { margin: 0 0 var(--sp-2); font-family: var(--font-title); font-weight: 400; font-size: clamp(40px, 9vw, 88px); line-height: 1; text-transform: uppercase; color: var(--ttx-r); text-shadow: 4px 4px 0 var(--ttx-b); }
+    .code { font-family: var(--font-title); font-size: var(--fs-ui); text-transform: uppercase; letter-spacing: 2px; color: var(--ttx-y); }
+    .why { font-size: var(--fs-lead); }
+    .cont { font-family: var(--font-title); font-size: clamp(22px, 4vw, 32px); text-transform: uppercase; color: var(--ttx-y); }
+    .cont b { display: inline-block; min-width: 1.4em; font-weight: 400; color: var(--ttx-fg); }
+    .opts { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: center; }
+    .opts a { font-family: var(--font-title); font-size: var(--fs-ui); text-transform: uppercase; text-decoration: none; padding: 8px 14px; border: 2px solid var(--ttx-fg); color: var(--ttx-fg); }
+    .opts a:hover, .opts a:focus-visible { background: var(--ttx-y); border-color: var(--ttx-y); color: var(--screen); outline: none; }
+    .opts a:hover::before, .opts a:focus-visible::before { content: '▶ '; }
+    .coin { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--ttx-g); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
+  </style>
+</head>
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="stylesheet" href="/css/components.css" />
-  <link rel="stylesheet" href="/css/animations.css" />
-
-  </head>
-<body>
-
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
-
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="/" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="/index.html" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="/gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="/gaming.html">🕹 Gaming</a></li>
-          <li><a href="/esports.html">🏆 Esports</a></li>
-          <li><a href="/quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="/got.html">🐉 GoT</a></li>
-          <li><a href="/warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="/magic.html">✨ MtG</a></li>
-          <li><a href="/rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="/nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="/java.html">☕ Java</a></li>
-          <li><a href="/social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="/news.html" class="nav-link">📰 News</a></li>
-      <li><a href="/universo.html" class="nav-link">🗺 Universo</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header">
-  <div class="container">
-    <h1>404 · GAME OVER</h1>
-    <p class="subtitle">Esta página no existe o ha cambiado de sitio.</p>
-  </div>
-</header>
-
-<main>
-  <section class="section">
-    <div class="container">
-      <p>Puede que el enlace esté roto o que la noticia se haya movido. Prueba desde aquí:</p>
-      <p>
-        <a href="/" class="btn">&gt;&gt; INICIO</a>
-        <a href="/news.html" class="btn">&gt;&gt; NOTICIAS</a>
-      </p>
-    </div>
-  </section>
+<body data-time="night">
+<main class="go">
+  <p class="code">Error 404 · Nivel no encontrado</p>
+  <h1>Game over</h1>
+  <p class="why" id="why">Has caído por un agujero del mapa. Aquí no hay nada: ni enemigos, ni monedas, ni la página que buscabas.</p>
+  <p class="cont" aria-live="polite">Continue? <b id="n">9</b></p>
+  <p class="opts">
+    <a href="/" id="yes">Sí · Volver al cuarto</a>
+    <a href="/news.html">Mejor al corcho de noticias</a>
+  </p>
+  <p class="coin" id="coin">◄ Insert coin ►</p>
 </main>
-
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="/index.html">Inicio</a></li>
-      <li><a href="/gamedev.html">GameDev</a></li>
-      <li><a href="/gaming.html">Gaming</a></li>
-      <li><a href="/got.html">GoT</a></li>
-      <li><a href="/social.html">Social</a></li>
-      <li><a href="/java.html">Java</a></li>
-    </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
-
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
-      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
-      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
-      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="/privacidad.html" aria-current="page">Privacidad y cookies</a>
-    </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-    </div>
-  </div>
-</footer>
-
-<script src="/js/main.js"></script>
+<script>
+(function () {
+  var p = location.pathname, why = document.getElementById('why'), n = document.getElementById('n'), left = 9;
+  if (/^\/articles\//.test(p)) why.textContent = 'Este recorte se ha caído del corcho. Puede que la noticia se haya movido o que el enlace estuviera mal escrito. En el corcho están todas.';
+  var t = setInterval(function () {
+    left--; n.textContent = left;
+    if (left <= 0) { clearInterval(t); n.textContent = '0'; document.querySelector('.cont').firstChild.textContent = 'Sin créditos. '; document.getElementById('coin').textContent = 'Es broma: los créditos aquí son infinitos. Pulsa una opción.'; }
+  }, 1000);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && document.activeElement === document.body) location.href = '/'; });
+})();
+</script>
 <script src="/js/analytics.js" defer></script>
 </body>
 </html>

@@ -15,144 +15,56 @@
   <title>Privacidad y cookies — Freakonia</title>
   <link rel="canonical" href="https://freakonia.com/privacidad.html">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <!-- «La letra pequeña»: un papel pinchado en la pared del cuarto. Solo tokens. -->
   <style>
-    /* ── Privacidad — bloques de texto ── */
-    .privacy-wrap {
-      max-width: 860px;
-    }
-
-    .privacy-block {
-      background: var(--bg-card);
-      border: 2px solid #2a2a2a;
-      border-left: 4px solid var(--accent-primary);
-      padding: var(--sp-5);
-      margin-bottom: var(--sp-5);
-    }
-
-    .privacy-block h2 {
-      font-family: var(--font-primary);
-      font-size: 0.6rem;
-      line-height: 1.6;
-      color: var(--accent-primary);
-      margin-bottom: var(--sp-4);
-    }
-
-    .privacy-block p,
-    .privacy-block li {
-      font-family: var(--font-secondary);
-      font-size: 20px;
-      line-height: 1.6;
-      color: var(--text);
-    }
-
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg) var(--wallpaper) repeat; color: var(--ink);
+      font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); }
+    a { color: var(--link); }
+    :focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+    .topbar { width: 1000px; max-width: 100%; margin: 0 auto; display: flex; align-items: center; gap: var(--sp-4); padding: 12px 24px 8px;
+      font-family: var(--font-title); font-size: 14px; text-transform: uppercase; }
+    .topbar .logo { margin: 0 auto 0 0; font-size: 22px; letter-spacing: 1px; color: var(--accent-ink); text-shadow: 2px 2px 0 var(--note); }
+    .topbar a, .topbar button { flex: none; background: var(--panel); color: var(--ink); border: 2px solid var(--ink); padding: 4px 8px; box-shadow: 3px 3px 0 var(--ink);
+      text-decoration: none; white-space: nowrap; font: inherit; cursor: pointer; }
+    .topbar a:hover, .topbar a:focus-visible, .topbar button:hover, .topbar button:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+    .paper { position: relative; width: 860px; max-width: calc(100% - 24px); margin: var(--sp-5) auto var(--sp-7); padding: var(--sp-6) var(--sp-6) var(--sp-5);
+      background: var(--clip-paper); color: var(--clip-ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .3); --link: var(--clip-ink); }
+    .paper::before { content: ''; position: absolute; left: calc(50% - 8px); top: -6px; width: 16px; height: 16px; background: var(--accent);
+      box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .35), inset 3px 3px 0 rgba(255, 255, 255, .35), 3px 3px 0 rgba(0, 0, 0, .3); }
+    .paper h1 { margin: 0 0 var(--sp-2); font-family: var(--font-title); font-weight: 400; font-size: var(--fs-h1); text-transform: uppercase; line-height: 1.1; }
+    .subtitle { font-size: var(--fs-lead); margin: 0 0 var(--sp-3); }
+    .privacy-lang-link { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; }
+    .privacy-block { padding: var(--sp-4) 0; border-top: 4px double var(--clip-ink); }
+    .privacy-block h2, .privacy-en > h2 { margin: 0 0 var(--sp-3); font-family: var(--font-title); font-weight: 400; font-size: var(--fs-h3); text-transform: uppercase; }
+    .privacy-block p, .privacy-block li { font-size: 19px; line-height: 1.55; margin: 0; }
     .privacy-block p + p { margin-top: var(--sp-3); }
-
-    .privacy-block ul {
-      padding-left: var(--sp-5);
-      margin-top: var(--sp-3);
-    }
-
-    .privacy-block a {
-      color: var(--accent-tertiary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .privacy-block a:hover,
-    .privacy-block a:focus-visible {
-      color: var(--accent-secondary);
-    }
-
-    .privacy-block code {
-      font-family: var(--font-secondary);
-      color: var(--accent-warn);
-    }
-
-    .privacy-updated {
-      font-family: var(--font-primary);
-      font-size: 0.45rem;
-      color: var(--text-dim);
-      margin-top: var(--sp-6);
-    }
-
-    .privacy-lang-link {
-      font-family: var(--font-primary);
-      font-size: 0.5rem;
-      color: var(--accent-tertiary);
-    }
-
-    .privacy-en {
-      margin-top: var(--sp-8);
-    }
-
-    .privacy-en .privacy-block { border-left-color: var(--accent-tertiary); }
-    .privacy-en .privacy-block h2 { color: var(--accent-tertiary); }
+    .privacy-block ul { padding-left: var(--sp-5); margin: var(--sp-3) 0 0; }
+    .privacy-block a:hover, .privacy-block a:focus-visible { background: var(--note); color: var(--on-note); outline: none; }
+    .privacy-block code { background: var(--note); color: var(--on-note); padding: 0 4px; font-size: .85em; }
+    .privacy-updated { margin: var(--sp-3) 0 var(--sp-6); font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--clip-soft); }
+    .privacy-en { padding-top: var(--sp-5); border-top: 8px solid var(--clip-ink); }
+    .privacy-en > h2 { font-size: var(--fs-h2) !important; color: var(--clip-ink) !important; }
+    @media (max-width: 720px) { .paper { padding: var(--sp-5) var(--sp-4) var(--sp-4); } .topbar { padding: 10px 12px 6px; font-size: 12px; gap: var(--sp-2); } }
   </style>
 </head>
-<body>
+<body data-time="day" class="boot">
 
-<!-- CRT overlay -->
-<div class="crt-overlay" aria-hidden="true"></div>
-
-<!-- Scroll to top button -->
-<button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio (ESC)">▲</button>
-
-<!-- ─── Navigation ─────────────────────────────────────────────────────── -->
-<nav class="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="container">
-    <a href="./" class="nav-brand">⚔ FREAKONIA</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">▼ MENU</button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="./" class="nav-link">🏠 Inicio</a></li>
-      <li><a href="gamedev.html" class="nav-link">🎮 GameDev</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🕹 Gaming ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="gaming.html">🕹 Gaming</a></li>
-          <li><a href="esports.html">🏆 Esports</a></li>
-          <li><a href="quiz.html">🎯 Quiz Retro</a></li>
-        </ul>
-      </li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">🐉 Fantasía ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="got.html">🐉 GoT</a></li>
-          <li><a href="warhammer.html">⚙ Warhammer</a></li>
-          <li><a href="magic.html">✨ MtG</a></li>
-          <li><a href="rol.html">🎲 Rol</a></li>
-        </ul>
-      </li>
-      <li><a href="nba.html" class="nav-link">🏀 NBA</a></li>
-      <li class="nav-dropdown">
-        <span class="nav-link nav-dropdown-toggle">📡 Comunidad ▾</span>
-        <ul class="nav-submenu">
-          <li><a href="java.html">☕ Java</a></li>
-          <li><a href="social.html">📡 Social</a></li>
-        </ul>
-      </li>
-      <li><a href="news.html" class="nav-link">📰 News</a></li>
-      <li><a href="universo.html" class="nav-link">🗺 Universo</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ─── Page Header ─────────────────────────────────────────────────────── -->
-<header class="page-header">
-  <div class="container">
-    <h1>PRIVACIDAD Y COOKIES</h1>
-    <p class="subtitle">Corto y claro: esta web no usa cookies ni recoge tus datos.</p>
-    <p><a href="#en" class="privacy-lang-link" lang="en">🌐 ENGLISH VERSION ↓</a></p>
-  </div>
+<header class="topbar">
+  <p class="logo">Freakonia</p>
+  <a href="./" data-back>◄ Volver al cuarto</a>
+  <button type="button" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
 </header>
 
-<main>
-  <section class="section">
-    <div class="container privacy-wrap">
+<main class="paper">
+    <h1>Privacidad y cookies</h1>
+    <p class="subtitle">Corto y claro: esta web no usa cookies ni recoge tus datos.</p>
+    <p><a href="#en" class="privacy-lang-link" lang="en">🌐 English version ↓</a></p>
+    <div>
 
       <div class="privacy-block">
         <h2>QUIÉN ESTÁ DETRÁS</h2>
@@ -185,9 +97,15 @@
       <div class="privacy-block">
         <h2>LO QUE SE GUARDA EN TU NAVEGADOR</h2>
         <p>
-          Si cambias el idioma, la web recuerda tu elección en el almacenamiento local de tu navegador
-          (clave <code>sp-lang</code>). Ese dato no sale de tu dispositivo y puedes borrarlo
-          limpiando los datos del sitio.
+          Las páginas guardan tus partidas en el almacenamiento local de tu navegador: puntos, logros y lo que
+          has leído o descubierto (claves que empiezan por <code>fk_</code>, como <code>fk_room</code>,
+          <code>fk_news</code> o <code>fk_java</code>), y el idioma si lo cambias (<code>sp-lang</code>).
+          Mientras dura la visita guardan también la hora del cuarto (día o noche), si el sonido está encendido
+          y desde qué objeto vienes (<code>sessionStorage</code>, que se borra al cerrar la pestaña).
+        </p>
+        <p>
+          Nada de eso sale de tu dispositivo ni se envía a ningún sitio. Puedes borrarlo cuando quieras
+          limpiando los datos del sitio en tu navegador.
         </p>
       </div>
 
@@ -231,11 +149,11 @@
         </p>
       </div>
 
-      <p class="privacy-updated">ÚLTIMA ACTUALIZACIÓN · 02 · NOV · 2026</p>
+      <p class="privacy-updated">ÚLTIMA ACTUALIZACIÓN · 12 · DIC · 2026</p>
 
       <!-- ─── English ─────────────────────────────────────────────────── -->
       <div class="privacy-en" id="en" lang="en">
-        <h2 class="section-title" style="color:var(--accent-tertiary);">PRIVACY &amp; COOKIES</h2>
+        <h2>Privacy &amp; cookies</h2>
 
         <div class="privacy-block">
           <h2>WHO WE ARE</h2>
@@ -265,8 +183,14 @@
         <div class="privacy-block">
           <h2>STORED IN YOUR BROWSER</h2>
           <p>
-            If you switch language, your choice is kept in your browser's local storage
-            (key <code>sp-lang</code>). It never leaves your device.
+            The pages keep your progress in your browser's local storage: points, achievements and what you have
+            read or found (keys starting with <code>fk_</code>, such as <code>fk_room</code>, <code>fk_news</code>
+            or <code>fk_java</code>), plus your language if you switch it (<code>sp-lang</code>). During the visit
+            they also keep the room's time of day, whether sound is on and which object you came from
+            (<code>sessionStorage</code>, cleared when you close the tab).
+          </p>
+          <p>
+            None of it ever leaves your device. You can delete it at any time by clearing the site's data in your browser.
           </p>
         </div>
 
@@ -301,49 +225,34 @@
           </p>
         </div>
 
-        <p class="privacy-updated">LAST UPDATED · 02 · NOV · 2026</p>
+        <p class="privacy-updated">LAST UPDATED · 12 · DEC · 2026</p>
       </div>
 
     </div>
-  </section>
 </main>
 
-<!-- ─── Footer ──────────────────────────────────────────────────────────── -->
-<footer class="site-footer">
-  <div class="container">
-    <ul class="footer-links">
-      <li><a href="./">Inicio</a></li>
-      <li><a href="gamedev.html">GameDev</a></li>
-      <li><a href="gaming.html">Gaming</a></li>
-      <li><a href="got.html">GoT</a></li>
-      <li><a href="social.html">Social</a></li>
-      <li><a href="java.html">Java</a></li>
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
     </ul>
-    <p>⚔ FREAKONIA — KARLETE</p>
-    <p style="color:#444;">HECHO CON AMOR PIXELADO Y DEMASIADAS BEBIDAS ENERGÉTICAS</p>
-    <p style="color:#333;">◄ INSERT COIN ►</p>
-
-    <p class="footer-contact">
-      FREAKONIA · VALENCIA (46110) ·
-      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
-    </p>
-    <p class="footer-contact">
+    <p>
       <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
       <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
       <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
-      <a href="privacidad.html" aria-current="page">Privacidad y cookies</a>
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
     </p>
-
-    <div class="footer-legal">
-      <div class="pixel-divider"></div>
-      <p class="footer-copyright">
-        © 2026 FREAKONIA — KARLETE. ALL RIGHTS RESERVED.
-      </p>
-    </div>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/fk2/page.js"></script>
+<script>
+(function () { var b = document.getElementById('lamp'); if (!window.FK) return; function p() { var d = FK.time() === 'day'; b.textContent = d ? '☀' : '☾'; b.setAttribute('aria-label', d ? 'Es de día: apagar la luz' : 'Es de noche: encender la luz'); }
+  b.addEventListener('click', function () { FK.toggleTime(); }); FK.onTime(p); p(); })();
+</script>
 <script src="js/analytics.js" defer></script>
 </body>
 </html>
