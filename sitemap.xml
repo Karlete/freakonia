@@ -84,6 +84,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://freakonia.com/quiz.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 
   <url>
     <loc>https://freakonia.com/privacidad.html</loc>
@@ -120,12 +126,6 @@
   <url>
     <loc>https://freakonia.com/articles/noticia-magic-sin-bans-standard-rotacion-2027-nauctis.html</loc>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://freakonia.com/articles/noticia-tow-gran-cathay-defenders-marzo-2026.html</loc>
-    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
