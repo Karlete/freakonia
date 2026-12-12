@@ -198,6 +198,7 @@ La web de antes (fondo negro, verde matrix, Press Start 2P + VT323, `css/main.cs
 | `universo.html` | Ya no existe: redirige al cuarto (noindex). La ventana del cuarto (objeto 12) es ahora una acción: al asomarte pasa un dragón, un ovni o una estrella fugaz |
 | `privacidad.html` · `404.html` | Legal / error |
 | `fallen-valkyrie.html` | Solo redirección → `gamedev.html#devlog` |
+| `article.html` | Solo redirección (noindex): los enlaces antiguos `article.html?id=X` → `articles/X.html` (sin id, al corcho). **No borrar**: hay enlaces viejos compartidos por ahí |
 
 JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js`. Arte: `assets/room/` (se genera en Blender; al regenerarlo, subir `ART_V` en `room.js` **y** en `js/fk2/inventory.js`).
 Común a las páginas interiores 2.0: `js/fk2/page.js` (día/noche compartido, volver al cuarto, `FK.sound`: sonido apagado por defecto y compartido con el cuarto en la sesión) · `js/fk2/inventory.js`.

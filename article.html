@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>Este recorte se ha cambiado de chincheta — Freakonia</title>
+  <!-- Enlaces antiguos: article.html?id=X → articles/X.html (las noticias son estáticas desde 2026). Sin id, al corcho. -->
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      location.replace(id && /^[A-Za-z0-9_-]+$/.test(id) ? 'articles/' + id + '.html' : 'news.html');
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=news.html"></noscript>
+</head>
+<body>
+  <p>Este recorte se ha cambiado de chincheta. Búscalo en <a href="news.html">el corcho</a>.</p>
+</body>
+</html>
