@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wololol · La app más inútil del reino · Freakonia</title>
+  <meta name="description" content="Puzle de ovejas con 100 niveles y 15 chorradas útiles-inútiles para Android. Sin anuncios, sin cuentas, sin rastreo." />
+  <link rel="canonical" href="https://freakonia.com/wololol/">
+  <link rel="alternate" hreflang="es" href="https://freakonia.com/wololol/">
+  <link rel="alternate" hreflang="en" href="https://freakonia.com/wololol/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://freakonia.com/wololol/">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/wololol/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/wololol/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/wololol/icon-180.png">
+
+  <!-- Open Graph / WhatsApp / Telegram -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Freakonia">
+  <meta property="og:url" content="https://freakonia.com/wololol/">
+  <meta property="og:title" content="Wololol · La app más inútil del reino">
+  <meta property="og:description" content="Puzle de ovejas con 100 niveles y 15 chorradas útiles-inútiles para Android. Sin anuncios, sin cuentas, sin rastreo.">
+  <meta property="og:image" content="https://freakonia.com/assets/wololol/og-es.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Wololol: una oveja con aureola y el lema «La navaja suiza más inútil del reino»">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <!-- Twitter/X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SanprietoG">
+  <meta name="twitter:title" content="Wololol · La app más inútil del reino">
+  <meta name="twitter:description" content="Puzle de ovejas con 100 niveles y 15 chorradas útiles-inútiles para Android. Sin anuncios, sin cuentas, sin rastreo.">
+  <meta name="twitter:image" content="https://freakonia.com/assets/wololol/og-es.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Wololol",
+    "url": "https://freakonia.com/wololol/",
+    "image": "https://freakonia.com/assets/wololol/icon.png",
+    "description": "Puzle de ovejas con 100 niveles y 15 chorradas útiles-inútiles para Android. Sin anuncios, sin cuentas, sin rastreo.",
+    "operatingSystem": "Android",
+    "applicationCategory": "EntertainmentApplication",
+    "inLanguage": ["es", "en"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "author": { "@type": "Organization", "name": "Freakonia Estudio", "url": "https://freakonia.com/" },
+    "privacyPolicy": "https://freakonia.com/wololol/privacidad/"
+  }
+  </script>
+
+  <link rel="preload" href="/assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fk2/tokens.css" />
+  <link rel="stylesheet" href="/css/fk2/components.css" />
+  <link rel="stylesheet" href="/css/wololol.css" />
+</head>
+<!-- Wololol: el móvil de Karlete, olvidado encima de la cama (con la app abierta).
+     Se vuelve al cuarto por Karlete (data-spot 19): él es quien te cuenta que existe. -->
+<body data-time="day" data-spot="19" class="boot wl-page">
+
+<header class="hud wl-hud" aria-label="Marcador">
+  <a class="hud-btn" href="/" data-back data-i18n="hud.back">◄ Cuarto</a>
+  <p class="hud-logo">Wololol</p>
+  <p class="hud-cell"><span class="lbl" data-i18n="hud.team">⚑ Equipo</span> <b class="val" id="h-team">—</b></p>
+  <p class="hud-cell"><span class="lbl" data-i18n="hud.sheep">🐑 Ovejas</span> <b class="val" id="h-sheep">0/12</b></p>
+  <p class="hud-cell"><span class="lbl">✨ Wololos</span> <b class="val" id="h-wl">0</b></p>
+  <p class="hud-cell"><span class="lbl" data-i18n="hud.ach">🏆 Logros</span> <b class="val" id="h-ach">0/7</b></p>
+  <button type="button" class="hud-btn" id="lang" lang="en" hidden>EN</button>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" hidden>🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" hidden>☀</button>
+</header>
+
+<main class="wl-bed">
+
+  <!-- 1 · El móvil, con la app abierta -->
+  <section class="wl-hero" id="monje" aria-labelledby="t-app">
+    <div class="fk-postit wl-note" role="note"><span data-i18n="hero.note">Karlete se ha dejado el móvil encima de la cama. Está desbloqueado. Tú verás.</span></div>
+
+    <div class="wl-phone-sh"><div class="wl-phone wl-phone--big">
+      <span class="wl-cam" aria-hidden="true"></span>
+      <div class="wl-screen">
+        <p class="wl-status" aria-hidden="true"><span>12:00</span><span>3G ▮▮▮ ▮</span></p>
+        <h1 id="t-app" class="wl-title">Wololol</h1>
+        <p class="wl-tagline" data-i18n="hero.tag">La app más inútil del reino</p>
+        <div class="wl-monk">
+          <canvas id="monk" width="64" height="56" role="img" aria-label="El monje: capucha, barba blanca y báculo dorado" data-i18n-attr="aria-label:hero.monkAlt"></canvas>
+        </div>
+        <button type="button" class="wl-wololo" id="wololo">¡WOLOLO!</button>
+        <p class="wl-conv" id="conv" aria-live="polite" data-i18n="hero.conv0">Pulsa el botón. El monje no muerde: convierte.</p>
+      </div>
+      <span class="wl-home" aria-hidden="true"></span>
+    </div></div>
+
+    <p class="wl-claim" data-i18n="hero.claim">15 chorradas útiles-inútiles. Sin anuncios. Sin cuentas. Sin rastreo.</p>
+    <div class="wl-play" id="play">
+      <span class="wl-play-soon" aria-disabled="true" role="link" data-i18n="hero.soon">▶ Muy pronto en Google Play</span>
+    </div>
+  </section>
+
+  <!-- 2 · El prado -->
+  <section class="wl-sec" id="rebano" aria-labelledby="t-flock">
+    <h2 class="tape" id="t-flock" data-i18n="flock.t">Convierte el rebaño</h2>
+    <p class="wl-intro" data-i18n="flock.intro">Doce ovejas pastando sin rumbo ni fe. Tócalas y pasarán a tu equipo. Con aureola y todo.</p>
+    <div class="wl-meadow" id="meadow-wrap">
+      <canvas id="meadow" tabindex="0" width="240" height="120" aria-describedby="flock-help" aria-label="El prado con doce ovejas" data-i18n-attr="aria-label:flock.alt"></canvas>
+      <div class="wl-bubbles" id="bubbles" aria-hidden="true"></div>
+    </div>
+    <p class="wl-flock-status" id="flock-status" aria-live="polite"><span data-i18n="flock.count">Ovejas convertidas:</span> <b id="flock-n">0/12</b> <span id="flock-msg"></span></p>
+    <p class="wl-fine" id="flock-help" data-i18n="flock.help">Con teclado: ← → para elegir oveja, Intro para soltarle un wololo.</p>
+  </section>
+
+  <!-- 3 · Las 15 chorradas -->
+  <section class="wl-sec" id="chorradas" aria-labelledby="t-apps">
+    <h2 class="tape" id="t-apps" data-i18n="apps.t">Las 15 chorradas</h2>
+    <p class="wl-intro" data-i18n="apps.intro">Quince pergaminos con sabiduría de dudosa utilidad. Todos vienen en la app.</p>
+    <ul class="wl-scrolls" id="scrolls">
+      <li><button type="button" class="wl-scroll" data-k="flock"><span class="wl-emo" aria-hidden="true">🐑</span><b data-i18n="a1.t">El Rebaño</b><span data-i18n="a1.s">100 niveles para convertir al rebaño entero. Y un corral libre para desahogarse.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="pay"><span class="wl-emo" aria-hidden="true">🫵</span><b data-i18n="a2.t">¿Quién paga?</b><span data-i18n="a2.s">Todos un dedo en la pantalla. El monje elige a la víctima.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="moral"><span class="wl-emo" aria-hidden="true">🫠</span><b data-i18n="a3.t">Frases moralizadoras</b><span data-i18n="a3.s">Te suben el ánimo. Durante un segundo.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="clock"><span class="wl-emo" aria-hidden="true">🕰️</span><b data-i18n="a4.t">Horas inútiles</b><span data-i18n="a4.s">¿Qué hora es en Tuvalu? Nadie lo sabe. Tú sí.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="insult"><span class="wl-emo" aria-hidden="true">🎩</span><b data-i18n="a5.t">Insultos cultos</b><span data-i18n="a5.s">Ofende con diccionario.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="cinema"><span class="wl-emo" aria-hidden="true">🍿</span><b data-i18n="a6.t">¿A qué hora salgo del cine?</b><span data-i18n="a6.s">Tecnología punta. Tú pones los datos.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="planes"><span class="wl-emo" aria-hidden="true">✈️</span><b data-i18n="a7.t">Aviones en el cielo</b><span data-i18n="a7.s">Cuántos te sobrevuelan ahora mismo.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="excuse"><span class="wl-emo" aria-hidden="true">🙊</span><b data-i18n="a8.t">Excusómetro</b><span data-i18n="a8.s">8000 excusas. Todas creíbles.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="until"><span class="wl-emo" aria-hidden="true">⏳</span><b data-i18n="a9.t">¿Cuánto falta?</b><span data-i18n="a9.s">Para el viernes, Navidad o el Mundial.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="life"><span class="wl-emo" aria-hidden="true">💓</span><b data-i18n="a10.t">Vidómetro</b><span data-i18n="a10.s">Latidos, parpadeos y wololos que llevas.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="oracle"><span class="wl-emo" aria-hidden="true">🔮</span><b data-i18n="a11.t">Oráculo del monje</b><span data-i18n="a11.s">Agita el móvil. El monje decide tu vida.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="name"><span class="wl-emo" aria-hidden="true">👑</span><b data-i18n="a12.t">Tu nombre medieval</b><span data-i18n="a12.s">Con escudo de armas y todo.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="baby"><span class="wl-emo" aria-hidden="true">👶</span><b data-i18n="a13.t">Ponle nombre</b><span data-i18n="a13.s">Bíblico, de pueblo o de superhéroe. Tú eliges su trauma.</span></button></li>
+      <li><button type="button" class="wl-scroll" data-k="nostalgia"><span class="wl-emo" aria-hidden="true">📺</span><b data-i18n="a14.t">Nostalgiómetro</b><span data-i18n="a14.s">Dibujos de cuando eras feliz y no lo sabías.</span></button></li>
+      <li><button type="button" class="wl-scroll is-forbidden" data-k="forbidden" aria-disabled="true"><span class="wl-emo" aria-hidden="true">🚫</span><b data-i18n="a15.t">Botón prohibido</b><span data-i18n="a15.s">No lo pulses.</span></button></li>
+    </ul>
+  </section>
+
+  <!-- 4 · Capturas -->
+  <section class="wl-sec" id="capturas" aria-labelledby="t-shots">
+    <h2 class="tape" id="t-shots" data-i18n="shots.t">Capturas</h2>
+    <div class="wl-carousel" id="carousel" role="region" aria-roledescription="carrusel" aria-label="Capturas de la app" data-i18n-attr="aria-label:shots.alt" tabindex="0">
+      <button type="button" class="wl-arrow" id="shot-prev" aria-label="Captura anterior" data-i18n-attr="aria-label:shots.prev">◄</button>
+      <div class="wl-phone-sh"><div class="wl-phone wl-phone--shot">
+        <span class="wl-cam" aria-hidden="true"></span>
+        <div class="wl-screen wl-screen--shot">
+          <img id="shot" src="/assets/wololol/es/01_home.webp" width="540" height="960" alt="Menú de Wololol: el monje y las chorradas de la app">
+        </div>
+        <span class="wl-home" aria-hidden="true"></span>
+      </div></div>
+      <button type="button" class="wl-arrow" id="shot-next" aria-label="Captura siguiente" data-i18n-attr="aria-label:shots.next">►</button>
+    </div>
+    <p class="wl-shot-cap" id="shot-cap" aria-live="polite">1 / 7</p>
+    <div class="wl-dots" id="dots"></div>
+    <noscript><p class="wl-fine">Las siete capturas están en <code>/assets/wololol/es/</code>.</p></noscript>
+  </section>
+
+  <!-- 5 · El oráculo -->
+  <section class="wl-sec" id="oraculo" aria-labelledby="t-oracle">
+    <h2 class="tape" id="t-oracle" data-i18n="oracle.t">Pregúntale al oráculo</h2>
+    <div class="wl-oracle">
+      <form class="wl-oracle-form" id="oracle-form" autocomplete="off">
+        <label for="oracle-q" data-i18n="oracle.lbl">Hazle una pregunta de sí o no</label>
+        <input type="text" id="oracle-q" maxlength="120" placeholder="¿Debería comerme otra croqueta?" data-i18n-attr="placeholder:oracle.ph">
+        <button type="submit" class="fk-btn" data-i18n="oracle.btn">🔮 Preguntar</button>
+      </form>
+      <div class="wl-ball" id="ball" aria-hidden="true"><span class="wl-ball-glint"></span></div>
+      <p class="wl-ball-say" id="ball-say" aria-live="polite" data-i18n="oracle.wait">El oráculo espera. Y juzga.</p>
+    </div>
+    <p class="wl-fine" data-i18n="oracle.fine">Tu pregunta no sale de este navegador: no se envía ni se guarda en ningún sitio. El monje es discreto.</p>
+  </section>
+
+  <!-- 6 · La frase moralizadora (bordada en un cojín) -->
+  <section class="wl-sec" id="moral" aria-labelledby="t-moral">
+    <h2 class="tape" id="t-moral" data-i18n="moral.t">Frase moralizadora del día</h2>
+    <div class="wl-cushion" id="cushion">
+      <canvas class="wl-storm" id="storm" width="160" height="80" aria-hidden="true"></canvas>
+      <p class="wl-moral-a" id="moral-a">Sé tú mismo.</p>
+      <p class="wl-moral-b" id="moral-b" aria-live="polite">Bueno, pensándolo mejor, sé otro.</p>
+    </div>
+    <p class="wl-center"><button type="button" class="fk-btn" id="moral-btn" data-i18n="moral.btn">💖 Otra dosis de positividad</button></p>
+  </section>
+
+  <!-- 7 · Lo que pide la app y por qué -->
+  <section class="wl-sec" id="permisos" aria-labelledby="t-perm">
+    <h2 class="tape" id="t-perm" data-i18n="perm.t">Lo que pide la app y por qué</h2>
+    <div class="wl-smallprint">
+      <table class="wl-perm">
+        <thead><tr><th data-i18n="perm.h1">Permiso</th><th data-i18n="perm.h2">Para qué</th><th data-i18n="perm.h3">Si dices que no</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="perm.r1a">Internet</td><td data-i18n="perm.r1b">Aviones y «¿Cuánto falta?»</td><td data-i18n="perm.r1c">Esas dos no funcionan; el resto, sí</td></tr>
+          <tr><td data-i18n-html="perm.r2a">Ubicación <strong>aproximada</strong> (nunca la precisa)</td><td data-i18n="perm.r2b">Contar los aviones de tu zona</td><td data-i18n="perm.r2c">Usa Madrid</td></tr>
+          <tr><td data-i18n="perm.r3a">Vibración</td><td data-i18n="perm.r3b">Que el móvil tiemble cuando toca</td><td>—</td></tr>
+          <tr><td data-i18n="perm.r4a">Compras de Google Play</td><td data-i18n="perm.r4b">El Monje Clandestino (opcional, cuando exista)</td><td data-i18n="perm.r4c">Nada: la app es entera gratis</td></tr>
+        </tbody>
+      </table>
+      <div class="wl-stamps">
+        <a class="wl-stamp" href="/wololol/soporte/" data-i18n="perm.s1" data-i18n-href="/wololol/soporte/#en">Sin anuncios</a>
+        <a class="wl-stamp" href="/wololol/privacidad/" data-i18n="perm.s2" data-i18n-href="/wololol/privacy/">Sin cuentas</a>
+        <a class="wl-stamp" href="/wololol/privacidad/" data-i18n="perm.s3" data-i18n-href="/wololol/privacy/">Sin rastreo</a>
+      </div>
+      <p class="wl-legal-nav"><a href="/wololol/privacidad/" data-i18n="perm.priv" data-i18n-href="/wololol/privacy/">Política de privacidad</a> · <a href="/wololol/soporte/" data-i18n="perm.sup" data-i18n-href="/wololol/soporte/#en">Soporte</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="/wololol/privacidad/">Privacidad</a></li>
+      <li><a href="/wololol/privacy/" lang="en">Privacy</a></li>
+      <li><a href="/wololol/soporte/" data-i18n="foot.sup" data-i18n-href="/wololol/soporte/#en">Soporte</a></li>
+      <li><a href="/" data-back data-i18n="foot.back">Volver al cuarto</a></li>
+    </ul>
+    <p><span data-i18n="foot.by">Wololol es una app de Freakonia Estudio</span> · <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a></p>
+  </div>
+</footer>
+
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who" id="say-who">El monje</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="/js/fk2/page.js"></script>
+<script src="/js/wololol.js"></script>
+<script src="/js/analytics.js" defer></script>
+</body>
+</html>

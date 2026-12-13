@@ -104,6 +104,36 @@
     <priority>0.2</priority>
   </url>
 
+  <url>
+    <loc>https://freakonia.com/wololol/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://freakonia.com/wololol/privacidad/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://freakonia.com/wololol/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://freakonia.com/wololol/soporte/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  
+
   <!-- ARTICLES -->
   <url>
     <loc>https://freakonia.com/articles/noticia-old-world-armies-of-infamy-gratis-battle-march-dic-2026.html</loc>
@@ -142,25 +172,31 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://freakonia.com/articles/noticia-knight-seven-kingdoms-t2-trailer-estreno-febrero-2027.html</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://freakonia.com/articles/noticia-godot-consolas-gratis-w4-games-dona-porting.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://freakonia.com/articles/noticia-wizards-of-the-coast-compra-hero-forge-dnd-beyond.html</loc>
+    <loc>https://freakonia.com/articles/noticia-knight-seven-kingdoms-t2-trailer-estreno-febrero-2027.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://freakonia.com/articles/noticia-old-world-elfos-silvanos-clasicos-made-to-order-dic-2026.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://freakonia.com/articles/noticia-tow-gran-cathay-defenders-marzo-2026.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://freakonia.com/articles/noticia-wizards-of-the-coast-compra-hero-forge-dnd-beyond.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -178,6 +214,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://freakonia.com/articles/noticia-magic-sin-bans-standard-rotacion-2027-nauctis.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://freakonia.com/articles/noticia-nba-cup-spurs-remontan-lakers-eliminados-2026.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -185,12 +227,6 @@
   </url>
   <url>
     <loc>https://freakonia.com/articles/noticia-warhammer-dawn-of-war-iv-acceso-anticipado-dic-2026.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://freakonia.com/articles/noticia-magic-sin-bans-standard-rotacion-2027-nauctis.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1366,6 +1402,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://freakonia.com/articles/noticia-tow-gran-cathay-defenders-2026.html</loc>
+    <lastmod>2026-03-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://freakonia.com/articles/noticia-gta6-fecha-definitiva-2026.html</loc>
     <lastmod>2026-03-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1433,12 +1475,6 @@
   </url>
   <url>
     <loc>https://freakonia.com/articles/noticia-fatal-frame-2-remake-2026.html</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://freakonia.com/articles/noticia-tow-gran-cathay-defenders-2026.html</loc>
     <lastmod>2026-03-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

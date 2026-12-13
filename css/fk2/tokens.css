@@ -241,3 +241,40 @@
   --toast-title: var(--c-red-72); /* de noche el aviso es claro: título en rojo oscuro */
   /* Prohibido como color de texto de noche: --c-red, --c-steel, --c-wood, --c-blue (< 3,2:1) */
 }
+
+/* ── «Wololol»: el móvil de Karlete olvidado encima de la cama (wololol/) ──
+   La app es morada y dorada: su pantalla (--wl-sky) es igual de día y de noche.
+   Texto sobre --wl-sky: --wl-gold 9,3:1 · --wl-screen-ink 14,7:1 · --wl-soft 8,7:1.
+   Equipos: el color es decoración (colcha, ovejas, túnica del monje); su texto va siempre encima con --wl-*-on
+   (azul 5,3 · rojo 4,7 · verde 5,2 · amarillo 9,4 · cian 6,6 · morado 5,5 · gris 4,6 · naranja 5,2).
+   Pergaminos (--wl-parch): --clip-ink 12:1, --clip-soft 5,6:1. Cojín pastel: --clip-ink ≥ 11,7:1. Tormenta: --wl-screen-ink 11,8:1.
+   Sellos de goma: --wl-stamp-ink sobre --clip-paper 7,6:1 (de noche 5,9:1). La colcha y el prado son decoración (sin texto encima). */
+:root {
+  --wl-sky: #2a1a4a; --wl-sky-hi: #3d2768; --wl-sky-lo: #1a1030; --wl-ray: #34205a;
+  --wl-gold: #f2c14e; --wl-gold-lo: #b8862a; --wl-screen-ink: #fff8e6; --wl-soft: #c9bce0;
+  --wl-phone: #1e1d23; --wl-phone-hi: #3a3942; --wl-phone-lo: #0e0d11;
+  --wl-skin: #f3d2b3; --wl-skin-lo: #e0b48c; --wl-beard: #fff8e6; --wl-beard-lo: #c9c0ae; --wl-staff: #6b4528; --wl-line: #14121a;
+  --wl-wool: #fff8e6; --wl-wool-lo: #d8ccb2; --wl-face: #2b211c;
+  --wl-blue: #3563c8;   --wl-blue-lo: #26478f;   --wl-blue-on: #fff8e6;
+  --wl-red: #c43f2d;    --wl-red-lo: #8d2d20;    --wl-red-on: #fff8e6;
+  --wl-green: #3c7530;  --wl-green-lo: #2b5422;  --wl-green-on: #fff8e6;
+  --wl-yellow: #f2c14e; --wl-yellow-lo: #b8862a; --wl-yellow-on: #2b211c;
+  --wl-cyan: #3fb8c0;   --wl-cyan-lo: #2d848a;   --wl-cyan-on: #2b211c;
+  --wl-purple: #7a4fb8; --wl-purple-lo: #573884; --wl-purple-on: #fff8e6;
+  --wl-grey: #8f8a80;   --wl-grey-lo: #67635c;   --wl-grey-on: #2b211c;
+  --wl-orange: #e07a1f; --wl-orange-lo: #a15816; --wl-orange-on: #2b211c;
+  --wl-parch: #efe0bc; --wl-parch-lo: #d9c38f; --wl-rod: #6b4528; --wl-rod-hi: #8a5a3b;
+  --wl-pastel: #f6d6e4; --wl-pastel-2: #d6e8f6; --wl-pastel-3: #e2f2d6; --wl-thread: #c8412f;
+  --wl-storm: #2e3440; --wl-storm-hi: #4a5262; --wl-rain: #9ec7d8; --wl-bolt: #f2e04e;
+  --wl-ball: #5b3c8f; --wl-ball-hi: #9a7ad0; --wl-ball-lo: #2e1f4a; --wl-ball-glint: #fff8e6;
+  --wl-stamp-ink: #902f22;
+}
+[data-time="day"] {
+  --wl-quilt: #efe4cc; --wl-stitch: #c9bfab;
+  --wl-sky-day: #9ec7d8; --wl-hill: #86bf5a; --wl-grass: #6fa84a; --wl-grass-hi: #86bf5a; --wl-grass-lo: #4f7a3a; --wl-fence: #8a5a3b; --wl-flower: #f2c14e; --wl-star: #fff8e6;
+}
+[data-time="night"] {
+  --wl-quilt: #1c1a24; --wl-stitch: #2a2430;
+  --wl-sky-day: #1c1d2a; --wl-hill: #2a4a34; --wl-grass: #2f5a3e; --wl-grass-hi: #3e6b50; --wl-grass-lo: #213f2c; --wl-fence: #4a3322; --wl-flower: #c9a13c; --wl-star: #eadfc8;
+  --wl-stamp-ink: #80291f;
+}
