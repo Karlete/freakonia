@@ -30,6 +30,7 @@
 - `nostalgia.html` + `css/nostalgia-tv.css` + `js/nostalgia-tv.js`: la tele de madera del salón con antena de cuernos. Parrilla en directo por la hora real (`js/nostalgia-data.js`, 41 series y pelis de la lista de Karlete, datos comprobados en la Wikipedia): 1 La merienda, 2 Ya no soy un crío, 3 Cine de sábado tarde, 4 Dos rombos (de 22:00 a 3:00; antes, convencer a tu madre). Carta de ajuste de 3 a 7, anuncios inventados, Pesadilla antes de Navidad las tardes de diciembre, Los Simpson hasta la T11 (Carlos Revilla).
 - Pantalla 160×120 con paleta propia (`--nt-p0…15`) y tramado Bayer: estampa pixel por programa o el GIF de `assets/nostalgia/gif/`. Antena que se arrastra, golpe, nieve, vídeo VHS (Rec, cintas comidas, rebobinar), mi videoteca (canal AV), revista Telefriki con parrilla de hoy y 41 fichas (las genera `node _gen_nostalgia.js`). 13 logros. Guardado en `fk_nostalgia`.
 - Cuarto: la tele culona modelada en Blender (`Retro*`, grupo 23 en `fk_build.py`), arte regenerado (`ART_V` 6). `SPOTS[23]` con «ahora en el 1» + inglés. Inventario en todas las páginas (251), pista 12 del CD rayado, tarjeta OG, sitemap y privacidad.
+- Recolocada: la planta grande se va y la tele culona ocupa su sitio, pegada a la pared izquierda como la consola y la minicadena. Su pantalla se mueve en el cuarto (región 29: lo que echan ahora en el canal 1, en miniatura; zapping y carta de ajuste). ART_V 7 y tarjetas OG regeneradas.
 
 ## Sesión 90 — 2026-12-12
 
