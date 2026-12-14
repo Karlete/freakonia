@@ -11,6 +11,8 @@
 - README nuevo: capturas del cuarto (día y noche) y de cada página en `.github/readme/`, inventario con galería, cómo está hecha, privacidad, desarrollo con Claude Code y cómo probarla en local.
 - README con modo noche (`<picture>` + `prefers-color-scheme`: con GitHub en oscuro salen las capturas de noche), comparativa día/noche y capturas nuevas de Esports y de un recorte. Fuera ChatGPT y Grok: todo se hace con Claude Code y Claude Desktop (también en `CLAUDE.md`).
 - Calendario de noticias en `CLAUDE.md`: martes y sábado, 5 por tanda (mínimo 3, nunca se salta el día). README sin La Taberna del Boxscore (canal abandonado).
+- **news: 5 noticias** (primera tanda del calendario, adelantada del martes): Armies of Infamy gratis para Battle March en The Old World, Star Wars llega a Magic en 2027, Wembanyama 46 puntos y remontada a los Clippers, Riot prohíbe los mercados de predicción a sus pros (Código de Conducta 2027), película de acción real de Exandria de Critical Role con Fox. Imágenes genéricas del topic (the_old_world.jpg en Warhammer). Índice: 239. Sitemap al día.
+- Tarea programada en la nube (martes y sábado 9:00) para proponer candidatas en un Claude Doc: la prueba falló (el entorno «Default» no deja salir a freakonia.com ni a webs de noticias, y no le llegó el conector de Claude Docs). Pendiente de que Karlete abra la red del entorno.
 
 ---
 
