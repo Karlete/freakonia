@@ -25,7 +25,7 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 - **Si el prompt menciona `task.md` o noticias:** ir directo al FLUJO DE NOTICIAS (no leer nada más).
 - **Si la tarea toca HTML/CSS/JS:** leer el código existente equivalente antes de escribir. No inferir, no inventar: copiar el patrón existente y aplicar los datos nuevos.
 - **Al cerrar:** `node _gen_presence.js` (el aviso «conectado / ha ido a por pizza» de la portada), entrada nueva arriba en `commit.md` (`## Sesión N — YYYY-MM-DD`), commit y push a `main`.
-- Al final de cada sesión el código lo revisan ChatGPT y Grok.
+- Todo el proyecto se hace con Claude Code y Claude Desktop.
 
 ---
 
