@@ -163,6 +163,7 @@ body.rec-on .vhs-lcd { color: var(--ttx-r); }
 .grid td.h { font-family: var(--font-title); font-size: var(--fs-label); white-space: nowrap; width: 64px; }
 .grid td.now { background: var(--note); color: var(--on-note); }
 .grid td.off { color: var(--clip-soft); }
+.grid td.now.off { color: var(--on-note); }   /* sobre el amarillo, --clip-soft no llega a AA */
 .grid a { color: inherit; }
 .mag-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; }
 .mag-index a { font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; color: var(--clip-ink); border: 2px solid var(--clip-ink); padding: 4px 8px; text-decoration: none; }

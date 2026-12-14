@@ -132,7 +132,8 @@ body.boot, body.boot * { transition: none !important; }   /* sin fundido día→
 .inventory .txt { min-width: 0; line-height: 1.1; }
 .inventory .inv-item:hover .ico canvas, .inventory .inv-item:focus-visible .ico canvas { filter: drop-shadow(1px 0 0 var(--bg)) drop-shadow(-1px 0 0 var(--bg)) drop-shadow(0 1px 0 var(--bg)) drop-shadow(0 -1px 0 var(--bg)); }
 .inventory .inv-item:hover, .inventory .inv-item:focus-visible { background: var(--ink); color: var(--bg); outline: none; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent); }
-.inventory .inv-item .k { font-family: var(--font-title); font-size: 11px; display: block; opacity: .7; text-transform: uppercase; margin-bottom: 2px; }
+.inventory .inv-item .k { font-family: var(--font-title); font-size: 11px; display: block; color: var(--ink-soft); text-transform: uppercase; margin-bottom: 2px; }   /* sin opacity: el «¡NUEVO!» de dentro tiene que llegar a AA */
+.inventory .inv-item:hover .k, .inventory .inv-item:focus-visible .k { color: inherit; }
 .inventory .new-tag { display: none; margin-left: 6px; color: var(--accent-ink); }
 .inventory .inv-item:hover .new-tag, .inventory .inv-item:focus-visible .new-tag { color: var(--note); }
 .inventory .inv-item.is-new .new-tag { display: inline; }

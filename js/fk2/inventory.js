@@ -62,7 +62,7 @@
   function paint() {
     var t = window.FK ? FK.time() : 'day', data = art[t];
     if (!mask) return;
-    if (!data) { load(BASE + 'assets/room/room_' + t + '_x1.png?v=' + ART_V, function (im) { art[t] = pixels(im); paint(); }); return; }
+    if (!data) { load(BASE + 'assets/room/room_' + t + '_x1.webp?v=' + ART_V, function (im) { art[t] = pixels(im); paint(); }); return; }
     items.forEach(function (a) {
       var id = +a.dataset.spot, box = a.querySelector('.fk-inv__ico'), b = mainPiece(id); if (!b || !box) return;
       var w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, k = Math.max(1, Math.ceil(Math.max(w, h) / 48));

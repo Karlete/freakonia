@@ -124,7 +124,12 @@ def gen_icons():
 W, H = 1200, 630
 ROOM = Image.open(P('assets', 'room', 'room_day_x1.png')).convert('RGBA')
 MASK = Image.open(P('assets', 'room', 'mask.png')).convert('RGBA')
-PARENT = {24: 1, 25: 18, 26: 12, 27: 9, 28: 20}   # trozos que pertenecen a otro objeto (como en room.js)
+PARENT = {24: 1, 25: 18, 26: 12, 27: 9, 28: 20, 29: 23}   # trozos que pertenecen a otro objeto (como en room.js)
+
+# El arte del cuarto también en WebP sin pérdida (lo que carga la web: ~4 veces menos que el PNG, píxel a píxel igual)
+for _t in ('day', 'night'):
+    Image.open(P('assets', 'room', 'room_%s_x1.png' % _t)).save(P('assets', 'room', 'room_%s_x1.webp' % _t), 'WEBP', lossless=True, method=6)
+print('arte del cuarto en webp: ok')
 
 def spot_mask(spot):
     mw, mh = MASK.size; m = MASK.load(); on = set()

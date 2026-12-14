@@ -246,8 +246,7 @@
     var list = gifList(id), src = list.length ? list[Math.floor(Date.now() / 20000) % list.length] : null;
     if (gifFor === src) return; gifFor = src; gifOk = !!src;
     gifPlayer = src && window.NTGif ? NTGif.get(src) : null;
-    if (src) { gifImg.src = src; gifImg.hidden = false; }
-    else { gifImg.removeAttribute('src'); gifImg.hidden = true; }
+    if (!gifPlayer && src) { gifImg.src = src; }   // sin NTGif (no debería pasar), el <img> de siempre; con NTGif no hace falta descargarlo dos veces
   }
   function drawGif(c) {
     var fr = gifPlayer ? gifPlayer.frame() : null; if (!fr) return false;

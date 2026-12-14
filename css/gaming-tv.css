@@ -47,6 +47,7 @@ img.px[hidden] { display: none; }
     12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
 }
 body.tv-fluid .tv-screen { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+@media (max-width: 480px) { .tv-screen { width: 100%; height: auto; aspect-ratio: 4 / 3; } }   /* en móvil, ya fluida antes del JS (si no, la página salta: CLS) */
 .tv-screen::after {   /* líneas de barrido: una por cada fila de píxel del juego */
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6;
   background: repeating-linear-gradient(transparent 0 calc(var(--tvs) * 1px - 1px), rgba(0, 0, 0, .13) calc(var(--tvs) * 1px - 1px) calc(var(--tvs) * 1px));
@@ -171,6 +172,7 @@ body.tv-ready .tv-led { background: var(--ttx-g); }
 .map-nodes .n { font-size: 20px; color: var(--ttx-y); }
 .map-nodes .y { color: var(--ttx-c); font-size: var(--fs-label); }
 .map-nodes a:hover, .map-nodes a:focus-visible, .map-nodes a.here { background: var(--ttx-b); outline: none; }
+.map-nodes a:hover .y, .map-nodes a:focus-visible .y, .map-nodes a.here .y { color: var(--ttx-fg); }   /* el cian sobre --ttx-b no llega a AA */
 .map-nodes a.seen .n::after { content: " ✓"; color: var(--ttx-g); font-size: 12px; }
 
 /* ── Fases (cada consola con la pantalla de su época) ── */
@@ -346,7 +348,7 @@ a.vhs-cover:hover .vhs-play, .yt:hover .vhs-play, .yt:focus-visible .vhs-play { 
 .sidemap ol a { display: flex; flex-direction: column; gap: 2px; width: 118px; padding: 4px 6px; font-size: var(--fs-label); line-height: 1.2; color: var(--ttx-fg); text-decoration: none; }
 .sidemap ol a .n { font-size: 14px; color: var(--ttx-y); }
 .sidemap ol a:hover, .sidemap ol a:focus-visible, .sidemap ol a.here { background: var(--ttx-b); outline: none; }
-.sidemap ol a.here::after { content: "◄ Aquí"; color: var(--ttx-g); }
+.sidemap ol a.here::after { content: "◄ Aquí"; color: var(--ttx-y); }   /* amarillo sobre --ttx-b: 5:1 */
 .sidemap.slim ol { display: none; }
 .sm-up { align-self: center; font-size: var(--fs-label); color: var(--ttx-c); text-decoration: none; padding: 2px 6px; }
 .sm-up:hover, .sm-up:focus-visible { background: var(--ttx-b); outline: none; }

@@ -81,8 +81,8 @@ canvas { image-rendering: pixelated; }
 .photo { margin: 0 0 var(--sp-4); border: 3px solid var(--clip-ink); background: var(--tc); line-height: 0; position: relative; }
 .photo img, .photo canvas { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; }
 .photo canvas { image-rendering: pixelated; }
-.photo.generic { aspect-ratio: 16 / 6; display: grid; place-items: center; }
-.photo.generic img { display: none; }
+.photo.generic, .photo:has(img[src*="_generic."]) { aspect-ratio: 16 / 6; display: grid; place-items: center; }   /* :has = ya desde el CSS, sin esperar al JS (CLS) */
+.photo.generic img, .photo img[src*="_generic."] { display: none; }
 .photo.generic::after { content: attr(data-emoji); font-size: 72px; line-height: 1; }
 .lead { font-size: var(--fs-lead); line-height: 1.35; border-left: 6px solid var(--tc); padding-left: var(--sp-3); }
 /* El texto: UNA columna estrecha (se lee de arriba abajo sin volver a subir), letra grande y aire */

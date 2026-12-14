@@ -98,6 +98,7 @@
   <link rel="stylesheet" href="css/room.css">
 </head>
 <body data-time="day" class="boot">
+<script src="js/room-fit.js"></script>
 <noscript><p class="noscript" data-i18n="noscript">El cuarto necesita JavaScript para cobrar vida, pero todo está en el inventario y en los enlaces de abajo.</p></noscript>
 
 <header class="hud">
@@ -122,8 +123,8 @@
 <p class="pan-hint" id="pan-hint" data-i18n="hint">⟷ Desliza para recorrer el cuarto · toca cualquier cosa para mirarla</p>
 <div class="stage-wrap" id="stage-wrap">
 <div class="stage" id="stage" role="img" aria-label="El cuarto de Karlete: una habitación en pixel art con tele y consola, mesa de pintar miniaturas, estantería, minicadena, pósters, calendario, ventana, planta, acuario, papelera, una carpeta de cartas, un corcho de noticias, un PC antiguo y Kinder, un perrete negro dormido. Usa el inventario para navegar con el teclado.">
-  <img class="room-day" alt="">
-  <img class="room-night" alt="">
+  <img class="room-day" alt="" src="assets/room/room_day_x1.webp?v=8" fetchpriority="high" width="448" height="264">
+  <img class="room-night" alt="" width="448" height="264">
   <canvas id="glow" width="448" height="264"></canvas>
   <canvas id="anim" width="448" height="264"></canvas>
   <canvas id="hl" width="448" height="264"></canvas>
