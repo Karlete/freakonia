@@ -9,6 +9,8 @@
    Requiere js/fk2/page.js y js/articles-index.js. Sin JS el recorte se lee entero igual. */
 (function () {
   'use strict';
+  // La noticia se queda en español aunque la web esté en inglés (js/fk2/i18n.js no toca lo que lleva data-noi18n)
+  Array.prototype.forEach.call(document.querySelectorAll('.big-clip .hl, .big-clip .lead, .big-clip .cl-body, .big-clip .tags, .big-clip .photo'), function (e) { e.setAttribute('data-noi18n', ''); });
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var TOPICS = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1 };
@@ -280,7 +282,8 @@
     var cb = el('span', 'cb'), k = el('span', 'kick');
     k.appendChild(el('span', 'band', (a.emoji ? a.emoji + ' ' : '') + (a.badgeLabel || a.pageLabel || ''))); k.appendChild(el('span', 'when', date(a)));
     if (who) cb.appendChild(el('span', 'who', who));
-    cb.appendChild(k); cb.appendChild(el('span', 'hl', a.title)); c.appendChild(cb);
+    var hl = el('span', 'hl', a.title); hl.setAttribute('data-noi18n', '');
+    cb.appendChild(k); cb.appendChild(hl); c.appendChild(cb);
     if (store.read.indexOf(a.id) >= 0) c.appendChild(el('span', 'read', '✓ leído'));
     li.appendChild(c); return li;
   }

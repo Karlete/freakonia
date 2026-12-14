@@ -159,8 +159,9 @@
     if (n.d) { when.dateTime = n.d.getFullYear() + '-' + ('0' + (n.d.getMonth() + 1)).slice(-2) + '-' + ('0' + n.d.getDate()).slice(-2); when.title = fmtDate(n.d); }
     kick.appendChild(when);
     cb.appendChild(kick);
-    cb.appendChild(el('span', 'hl', a.title));
-    cb.appendChild(el('span', 'sum', a.summary || ''));
+    var hl = el('span', 'hl', a.title), sum = el('span', 'sum', a.summary || '');
+    hl.setAttribute('data-noi18n', ''); sum.setAttribute('data-noi18n', '');   // los titulares se quedan en español (js/fk2/i18n.js)
+    cb.appendChild(hl); cb.appendChild(sum);
     if (a.source) cb.appendChild(el('span', 'via', 'Vía ' + a.source));
     c.appendChild(cb);
     if (isNew(n)) c.appendChild(el('span', 'stamp', '¡nuevo!'));

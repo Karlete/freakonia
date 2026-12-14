@@ -4,7 +4,8 @@
      (<body data-spot="20">) y el cuarto se aleja desde ese objeto al cargar.
    · toggleGameEmbed(): juegos de itch.io que se cargan solo al darle a jugar.
    · FK.sound: sonido compartido con el cuarto (apagado por defecto).
-   · Carga js/fk2/extras.js (pausa con ESC, vitrina de logros, manual al imprimir, mensaje en la consola).
+   · Carga js/fk2/extras.js (pausa con ESC, vitrina de logros, manual al imprimir, mensaje en la consola)
+     y js/fk2/i18n.js (el botón EN/ES y el inglés de la página).
    Uso: <script src="js/fk2/page.js"></script> al final del <body>. */
 (function () {
   'use strict';
@@ -68,5 +69,8 @@
   };
 
   // Los secretos comunes (misma carpeta que este fichero)
-  var me = document.currentScript; if (me) { var x = document.createElement('script'); x.src = me.src.replace(/page\.js(\?.*)?$/, 'extras.js'); x.defer = true; document.body.appendChild(x); }
+  var me = document.currentScript; if (me) {
+    var x = document.createElement('script'); x.src = me.src.replace(/page\.js(\?.*)?$/, 'extras.js'); x.defer = true; document.body.appendChild(x);
+    var y = document.createElement('script'); y.src = me.src.replace(/page\.js(\?.*)?$/, 'i18n.js'); document.body.appendChild(y);   // inglés (sp-lang)
+  }
 })();

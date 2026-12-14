@@ -27,11 +27,15 @@
 
   // ── Logros: lo desbloqueado sale de lo que guarda cada página ──
   function unlocked(key) { try { var s = JSON.parse(localStorage.getItem(key) || '{}'); return (s && s.ach) || []; } catch (e) { return []; } }
+  function loadOne(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = function () { cb(); }; s.onerror = function () { cb(true); }; document.head.appendChild(s); }
   function loadLogros(cb) {
-    if (window.FK_LOGROS) return cb();
-    var s = document.createElement('script'); s.src = base + 'js/fk2/logros-data.js'; s.onload = cb; s.onerror = function () { cb(true); };
-    document.head.appendChild(s);
+    // en inglés, también los nombres traducidos (js/i18n/en/logros.js; en las páginas ya lo carga js/fk2/i18n.js)
+    function en(err) { if (err || !EN || window.FK_LOGROS_EN) return cb(err); loadOne(base + 'js/i18n/en/logros.js', function () { cb(); }); }
+    if (window.FK_LOGROS) return en();
+    loadOne(base + 'js/fk2/logros-data.js', en);
   }
+  function L(s) { return (EN && window.FK_LOGROS_EN && FK_LOGROS_EN[s]) || s; }
+  function placeName(p) { if (!EN) return p.name; for (var i = 0; i < OBJ.length; i++) if (OBJ[i][2] === p.page) return OBJ[i][1]; return p.page === 'index.html' ? 'My room' : p.name; }
   function tally() {
     var n = 0, all = 0; (window.FK_LOGROS || []).forEach(function (p) { var u = unlocked(p.key); all += p.ach.length; p.ach.forEach(function (a) { if (u.indexOf(a[0]) >= 0) n++; }); });
     return { n: n, all: all };
@@ -126,12 +130,12 @@
         FK_LOGROS.forEach(function (p) {
           var u = unlocked(p.key), got = p.ach.filter(function (a) { return u.indexOf(a[0]) >= 0; }).length;
           var sec = el('section', 'fk-vit__place');
-          var h = el('h4'); var a = el('a', null, p.name); a.href = base + p.page; h.appendChild(a); h.appendChild(el('span', null, ' ' + got + '/' + p.ach.length)); sec.appendChild(h);
+          var h = el('h4'); var a = el('a', null, placeName(p)); a.href = base + p.page; h.appendChild(a); h.appendChild(el('span', null, ' ' + got + '/' + p.ach.length)); sec.appendChild(h);
           var ul = el('ul');
           p.ach.forEach(function (x) {
             var on = u.indexOf(x[0]) >= 0, li = el('li', on ? 'on' : 'off');
-            li.appendChild(el('b', null, (on ? '🏆 ' : '🔒 ') + (on ? x[1] : '???')));
-            li.appendChild(el('span', null, on ? x[2] : t('Sigue tocando cosas por aquí.', 'Keep poking around here.')));
+            li.appendChild(el('b', null, (on ? '🏆 ' : '🔒 ') + (on ? L(x[1]) : '???')));
+            li.appendChild(el('span', null, on ? L(x[2]) : t('Sigue tocando cosas por aquí.', 'Keep poking around here.')));
             ul.appendChild(li);
           });
           sec.appendChild(ul); list.appendChild(sec);
