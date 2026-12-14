@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var W = 448, H = 264, ROOT = '';   // la portada vive en la raíz
-  var ART_V = 5;
+  var ART_V = 6;
   // Idioma: el mismo que el resto de la web (localStorage 'sp-lang'). El español es la base.
   var LANG = 'es'; try { LANG = localStorage.getItem('sp-lang') === 'en' ? 'en' : 'es'; } catch (e) {}
   var I18N = (LANG === 'en' && window.ROOM_I18N && ROOM_I18N.en) || null;
@@ -115,8 +115,19 @@
                  'Ese sobre está sin abrir. Lo guardo para un día especial. O para el viernes.'] },
     22: { name: 'el corcho', key: 'News', use: 'Leer los recortes', href: 'news.html', live: function () { return headline(null, tr('🗞️ Recorte más reciente:')); }, topic: '*',
          looks: ['Mi corcho de noticias. Si sale algo gordo en el mundo friki, acaba aquí con chincheta roja.',
-                 'Las chinchetas rojas son lo nuevo. Las que no tienen chincheta son de cuando aún no había chinchetas.'] }
+                 'Las chinchetas rojas son lo nuevo. Las que no tienen chincheta son de cuando aún no había chinchetas.'] },
+    23: { name: 'la tele culona', key: 'Nostalgia TV', use: 'Ver la tele', href: 'nostalgia.html', live: function () { return nostalgiaNow(); },
+         looks: ['La tele del salón de mis padres. Culona, de madera y con antena de cuernos. Si no se ve, un golpe.',
+                 'Ahí echan los dibujos de la merienda. En directo. Si llegas tarde, te lo has perdido.',
+                 'El vídeo de abajo se come las cintas. Es parte de su encanto.'] }
   };
+  // Lo que echan ahora en el canal 1 de Nostalgia TV (misma cuenta que programAt() de js/nostalgia-tv.js: bloques de 30 min)
+  function nostalgiaNow() {
+    if (typeof NT_PROGRAMAS === 'undefined') return '';
+    var d = new Date(), h = d.getHours(); if (h >= 3 && h < 7) return tr('📺 Ahora: carta de ajuste. Vete a la cama.');
+    var list = NT_PROGRAMAS.filter(function (p) { return p.ch === 1; }), m = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 60000), slot = Math.floor(m / 30);
+    return tr('📺 Ahora en el 1:') + ' ' + list[slot % list.length].t;
+  }
   if (I18N) Object.keys(I18N.spots).forEach(function (k) { if (SPOTS[k]) Object.keys(I18N.spots[k]).forEach(function (f) { SPOTS[k][f] = I18N.spots[k][f]; }); });
   // Topic de cada objeto (para las marcas «!» de novedades)
   var TOPIC_SPOT = { gaming: 1, warhammer: 2, rol: 6, got: 5, nba: 8, esports: 16, gamedev: 20, magic: 21 };

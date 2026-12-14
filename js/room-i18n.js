@@ -21,6 +21,8 @@ window.ROOM_I18N = {
       '¡Copiado!': 'Copied!',
       // Datos en vivo
       '📺 Ahora en la tele:': '📺 Now on TV:',
+      '📺 Ahora en el 1:': '📺 Now on channel 1:',
+      '📺 Ahora: carta de ajuste. Vete a la cama.': '📺 Now: test card. Go to bed.',
       '⚔️ Última del Viejo Mundo:': '⚔️ Latest from the Old World:',
       '🎲 En la mesa de rol:': '🎲 At the RPG table:',
       '🐉 Desde Poniente:': '🐉 From Westeros:',
@@ -102,6 +104,7 @@ window.ROOM_I18N = {
       19: { name: 'Karlete', key: 'The owner', use: 'Ask what is new', looks: ['Hey! I am giving the Grand Master the final coat. Don’t shake the desk.'] },
       20: { name: 'the PC', key: 'GameDev', use: 'Open Unity', looks: ['My PC. Beige case, CRT monitor and a fan that sounds like an asthmatic dragon.', 'This is where Fallen Valkyrie is born. The green LED means “compiling”. Most of the time.', 'Don’t look at the desktop. It has 400 folders called “new folder”.'] },
       21: { name: 'the Magic binder', key: 'Magic', use: 'Open a booster', looks: ['My card binder. Sorted by colour, as it should be. Rares in double sleeves.', 'That booster is still sealed. I am saving it for a special day. Or for Friday.'] },
+      23: { name: 'the old TV', key: 'Nostalgia TV', use: 'Watch TV', looks: ['My parents\' living room TV. Chunky, wooden, with rabbit ears. If it doesn\'t work, hit it.', 'It shows the cartoons we watched after school. Live. If you\'re late, you missed it.', 'The VCR underneath eats tapes. It\'s part of its charm.'] },
       22: { name: 'the cork board', key: 'News', use: 'Read the clippings', looks: ['My news cork board. If something big happens in the geek world, it ends up here with a red pin.', 'Red pins are the new stuff. The ones without a pin are from before I had pins.'] }
     },
     any: ['Again? You are wearing it out.', 'If you keep looking at it you will polish it.', 'You really like clicking. Have you tried entering?',

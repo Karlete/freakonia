@@ -274,6 +274,7 @@ PAGES = [
     ('gamedev', 20, 'Freakonia OS', 'GameDev', 'El PC por dentro: Fallen Valkyrie, el devlog y mis juegos de itch.io.', 'No apagues el PC: está compilando.'),
     ('magic', 21, 'La carpeta', 'Magic', 'Abre sobres de la era clásica, gira cartas para sacar maná y llena tu archivador.', 'Nunca juegues contra azul.'),
     ('news', 22, 'El corcho', 'Noticias', 'Todas las noticias clavadas en el corcho: filtra con las chinchetas y tira del hilo rojo.', 'Hilo rojo incluido. La conspiración, también.'),
+    ('nostalgia', 23, 'La tele culona', 'Nostalgia TV', 'Los dibujos de la merienda, en directo: antena de cuernos, carta de ajuste, dos rombos y vídeo VHS.', 'Si no se ve, dale un golpe.'),
 ]
 
 def gen_cards():

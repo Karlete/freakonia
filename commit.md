@@ -25,6 +25,12 @@
 - Privacidad: las respuestas y quinielas se guardan solo en el navegador (`fk_room`, `fk_gaming`).
 - Nostalgia TV apuntada en Pendientes (plan en `docs/PLAN_NOSTALGIA_TV.md`, privado).
 
+### feat: Nostalgia TV, la tele culona (objeto 23)
+
+- `nostalgia.html` + `css/nostalgia-tv.css` + `js/nostalgia-tv.js`: la tele de madera del salón con antena de cuernos. Parrilla en directo por la hora real (`js/nostalgia-data.js`, 41 series y pelis de la lista de Karlete, datos comprobados en la Wikipedia): 1 La merienda, 2 Ya no soy un crío, 3 Cine de sábado tarde, 4 Dos rombos (de 22:00 a 3:00; antes, convencer a tu madre). Carta de ajuste de 3 a 7, anuncios inventados, Pesadilla antes de Navidad las tardes de diciembre, Los Simpson hasta la T11 (Carlos Revilla).
+- Pantalla 160×120 con paleta propia (`--nt-p0…15`) y tramado Bayer: estampa pixel por programa o el GIF de `assets/nostalgia/gif/`. Antena que se arrastra, golpe, nieve, vídeo VHS (Rec, cintas comidas, rebobinar), mi videoteca (canal AV), revista Telefriki con parrilla de hoy y 41 fichas (las genera `node _gen_nostalgia.js`). 13 logros. Guardado en `fk_nostalgia`.
+- Cuarto: la tele culona modelada en Blender (`Retro*`, grupo 23 en `fk_build.py`), arte regenerado (`ART_V` 6). `SPOTS[23]` con «ahora en el 1» + inglés. Inventario en todas las páginas (251), pista 12 del CD rayado, tarjeta OG, sitemap y privacidad.
+
 ## Sesión 90 — 2026-12-12
 
 ### news: 5 noticias para estrenar el 2.0 (gaming, got, gamedev, rol, warhammer)
