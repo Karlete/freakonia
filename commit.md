@@ -8,6 +8,7 @@
 
 - El `.hud` de `components.css` pone el texto en crema (`--ttx-fg`) y los botones del cuarto lo heredaban sobre `--panel` (crema de día). Ahora `.hud button` usa `--ink` (día ~15:1, noche ~12:1).
 - Wololol sale de `main` a la rama `feat/wololol`: sin publicar hasta probarla y tener la app lista para enviar a revisión en Google Play.
+- README nuevo: capturas del cuarto (día y noche) y de cada página en `.github/readme/`, inventario con galería, cómo está hecha, privacidad, desarrollo con Claude Code y cómo probarla en local.
 
 ---
 
