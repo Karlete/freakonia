@@ -215,6 +215,17 @@ Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Luego
 > ⚠️ `js/news-data.js`, `NEWS_DATA`, `// ── NOTICIA N ──`, `article.html?id=` y el `NEWS_TRACKER` de `estado.md` **ya no existen**.
 > Si un prompt los menciona está desactualizado: aplicar este flujo y avisar, sin preguntar.
 
+### Calendario (desde el 14/12/2026)
+| Día | Qué recoge | Topics preferentes |
+|---|---|---|
+| **Martes** | El fin de semana: ligas de esports, NBA, avances de Warhammer del domingo | esports · nba · warhammer · magic |
+| **Sábado** | La semana: Directs/State of Play, estudios, series | gaming · gamedev · got · rol |
+
+- **5 noticias por tanda** (10 a la semana). Si no hay 5 buenas, **mínimo 3: nunca se salta el día**.
+- Los topics preferentes son orientativos: manda la rotación (que ningún topic pase más de una semana sin salir).
+- Las freakochapas van aparte, fuera del calendario (como mucho una al mes).
+- Una tarea programada en la nube propone candidatas esos dos días por la mañana; **Karlete elige** y se publican con este flujo. La tarea nunca publica sola.
+
 ### Comprobaciones previas
 - **Duplicados y rotación:** `grep -o "id:'[^']*'" js/articles-index.js | head -30` — ids recientes; evitar repetir tema y priorizar los topics que no salieron en el último batch.
 - **Imagen:** `ls assets/img/news/ | grep generic` — si el `img` de `task.md` no existe, usar el fallback del topic (tabla de abajo).

@@ -145,7 +145,6 @@ freakonia/
 - **[JavaDev Bible](https://karlete.github.io/javadevbible/)**: base de conocimiento de Java open source, de junior a senior, con servidor MCP para agentes de IA.
 - **Fallen Valkyrie**: mi metroidvania 2D en Unity, inspirado en *Ghouls 'n Ghosts*. Se sigue en el [devlog](https://freakonia.com/gamedev.html#devlog).
 - **[Samurai Kitchen](https://sanprieto.itch.io/samurai-kitchen)** y **[Stars Lander](https://sanprieto.itch.io/starslander)**, en itch.io.
-- **[La Taberna del Boxscore](https://www.youtube.com/@Latabernadelboxscore)**: mi canal de YouTube sobre NBA.
 
 ## 📡 Sintoniza
 

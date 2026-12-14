@@ -10,6 +10,7 @@
 - Wololol sale de `main` a la rama `feat/wololol`: sin publicar hasta probarla y tener la app lista para enviar a revisión en Google Play.
 - README nuevo: capturas del cuarto (día y noche) y de cada página en `.github/readme/`, inventario con galería, cómo está hecha, privacidad, desarrollo con Claude Code y cómo probarla en local.
 - README con modo noche (`<picture>` + `prefers-color-scheme`: con GitHub en oscuro salen las capturas de noche), comparativa día/noche y capturas nuevas de Esports y de un recorte. Fuera ChatGPT y Grok: todo se hace con Claude Code y Claude Desktop (también en `CLAUDE.md`).
+- Calendario de noticias en `CLAUDE.md`: martes y sábado, 5 por tanda (mínimo 3, nunca se salta el día). README sin La Taberna del Boxscore (canal abandonado).
 
 ---
 
