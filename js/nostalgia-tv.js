@@ -541,9 +541,15 @@
     tb.innerHTML = html + '</tbody>';
     var m = new Date(now); m.setDate(now.getDate() - ((now.getDay() + 6) % 7)); $('mag-week').textContent = pad(m.getDate()) + '/' + pad(m.getMonth() + 1);
   }
-  // Miniaturas: la estampa de cada ficha (se pintan al acercarse)
+  // Miniaturas: un fotograma real de la serie (data-still, sacado de sus GIFs) o, si no hay, su estampa.
+  // Se pintan al acercarse y pasan por la paleta de la tele, como en pantalla.
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('canvas[data-est]'));
-  function paintThumb(cv) { var it = BY[cv.dataset.est]; if (!it) return; var c = cv.getContext('2d', { willReadFrequently: true }); drawEst(c, it, 12); quantize(c, 34); cv.dataset.done = '1'; }
+  function paintThumb(cv) {
+    var it = BY[cv.dataset.est]; if (!it) return; var c = cv.getContext('2d', { willReadFrequently: true }); cv.dataset.done = '1';
+    function est() { drawEst(c, it, 12); quantize(c, 34); }
+    if (!cv.dataset.still) return est();
+    var im = new Image(); im.onload = function () { c.drawImage(im, 0, 0, W, H); quantize(c, 16); }; im.onerror = est; im.src = cv.dataset.still;
+  }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.dataset.done) paintThumb(e.target); }); }, { rootMargin: '300px 0px' }); thumbs.forEach(function (t) { io.observe(t); }); }
   else thumbs.forEach(paintThumb);
 

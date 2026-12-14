@@ -1,7 +1,8 @@
 /* Nostalgia TV — genera lo estático de nostalgia.html a partir de js/nostalgia-data.js:
    · las fichas de la revista (entre <!-- FICHAS:START --> y <!-- FICHAS:END -->), para que se lean sin JS y en buscadores;
    · js/nostalgia-gifs.js con los GIFs que haya en assets/nostalgia/gif/: [id].gif, [id]-2.gif, [id]-3.gif… (id de la serie o peli;
-     varios por serie = la tele va cambiando de escena).
+     varios por serie = la tele va cambiando de escena);
+   · en cada ficha, data-still con el fotograma fijo de assets/nostalgia/still/[id].webp si existe (lo saca _gen_nostalgia_stills.py).
    Uso: node _gen_nostalgia.js   (cada vez que cambie la parrilla o añadas un GIF) */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -39,7 +40,8 @@ for (let c = 1; c <= 4; c++) {
   list.forEach((p) => {
     const unit = p.unit || (p.kind === 'peli' ? 'min' : 'capítulos');
     html += '      <article class="ficha" id="f-' + p.id + '" data-id="' + p.id + '">\n';
-    html += '        <canvas class="f-thumb" width="160" height="120" data-est="' + p.id + '" aria-hidden="true"></canvas>\n';
+    html += '        <canvas class="f-thumb" width="160" height="120" data-est="' + p.id + '"' +
+      (fs.existsSync(path.join(ROOT, 'assets/nostalgia/still', p.id + '.webp')) ? ' data-still="assets/nostalgia/still/' + p.id + '.webp"' : '') + ' aria-hidden="true"></canvas>\n';
     html += '        <div class="f-body">\n';
     html += '          <h4 class="f-t">' + esc(p.t) + '</h4>\n';
     html += '          <p class="f-meta">' + (p.kind === 'peli' ? 'Peli' : 'Serie') + ' · ' + esc(p.y) + ' · ' + esc(p.o) + ' · ' + p.n + ' ' + unit + '</p>\n';
