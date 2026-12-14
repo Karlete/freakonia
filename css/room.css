@@ -103,6 +103,15 @@ body.boot, body.boot * { transition: none !important; }   /* sin fundido día→
 }
 .dialog .actions button.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .dialog .actions button:hover, .dialog .actions button:focus-visible { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--accent); outline: none; }
+/* Karlete pregunta (js/preguntas-data.js): una tecla por respuesta */
+.dialog .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.dialog .opts:empty { display: none; }
+.dialog .opts button {
+  font-family: var(--font-title); font-size: 13px; text-transform: uppercase;
+  background: var(--note); color: var(--on-note); border: 2px solid var(--ink); padding: 6px 10px; box-shadow: 3px 3px 0 var(--ink);
+}
+.dialog .opts button:hover, .dialog .opts button:focus-visible { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--accent); outline: 2px dashed var(--accent); outline-offset: 2px; }
+.dialog .opts button:active { transform: translate(3px,3px); box-shadow: none; }
 .dialog .caret { display: inline-block; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 

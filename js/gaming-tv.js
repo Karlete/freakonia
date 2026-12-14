@@ -402,7 +402,7 @@
       gamingNews().forEach(function (a, i) {
         html += '<a class="row" href="articles/' + esc(a.id) + '.html"><span class="y">' + (101 + i) + '</span><span class="t">' + esc(a.title) + '</span></a>';
       });
-      html += '<p class="g">Pág. 150: historia · Corcho: todo</p>';
+      html += '<p class="g">Pág. 150: historia · 300: ¿te has enterado?</p>';
     } else if (p === 150) {
       var H = weekHistory();
       html += '<p class="bar dh mosaic">▀▄ ESTA SEMANA ▄▀</p><p class="c">Hoy en la historia del gaming</p>';
@@ -413,6 +413,8 @@
         html += '<p class="hist">' + esc(it.ev.emoji + ' ' + it.ev.text) + '</p>';
         if (H.length > 1) html += '<div class="nav"><button type="button" data-hist="-1">◄</button><span class="c">' + (histIdx + 1) + '/' + H.length + '</span><button type="button" data-hist="1">►</button></div>';
       }
+    } else if (p === 300) {
+      html += quizPage();
     } else if (p === 888) {
       html += '<p class="bar dh">SUBTÍTULOS</p><p class="wrap hist">[Kinder ladra a la tele]<br>[Karlete: «¡Que no es otro perro!»]<br>[Kinder sigue ladrando]</p>';
     } else if (p === 404) {
@@ -422,8 +424,44 @@
     }
     html += FAST; ttx.innerHTML = html;
   }
+  // ── Pág. 300: «¿Te has enterado?» — test de la última tanda del corcho (js/preguntas-data.js) ──
+  // Cada pregunta se contesta una vez; cada acierto da 1 crédito para Kinder Run.
+  save.quiz = save.quiz || {};
+  function quizSet() {
+    var Q = (typeof FK_PREGUNTAS !== 'undefined' ? FK_PREGUNTAS : []).filter(function (q) { return q.tipo === 'quiz'; });
+    return Q.length ? Q.filter(function (q) { return q.fecha === Q[0].fecha; }) : [];
+  }
+  function quizPage() {
+    var Q = quizSet(), h = '<p class="bar dh mosaic">¿TE HAS ENTERADO?</p>';
+    if (!Q.length) return h + '<p class="wrap hist">Esta semana no hay test. Karlete está pintando y no ha preparado preguntas.</p>';
+    var right = Q.filter(function (q) { return save.quiz[q.id] === q.ok; }).length, cur = null;
+    for (var i = 0; i < Q.length; i++) if (save.quiz[Q[i].id] == null) { cur = i; break; }
+    h += '<p class="c">Corcho del ' + Q[0].fecha.slice(0, 5) + ' · aciertos ' + right + '/' + Q.length + '</p>';
+    if (cur !== null) {
+      var q = Q[cur];
+      h += '<p class="wrap hist"><span class="y">' + (301 + cur) + '</span> ' + esc(q.ask) + '</p>';
+      q.opts.forEach(function (o, k) { h += '<button type="button" class="qopt" data-quiz="' + esc(q.id) + '" data-opt="' + k + '"><span class="' + ['r', 'g', 'y'][k % 3] + '">' + 'ABC'[k] + '</span> ' + esc(o) + '</button>'; });
+      h += '<p class="g">Cada acierto = 1 crédito</p>';
+    } else {
+      h += '<p class="wrap hist">' + (right === Q.length ? '¡Pleno! Te lo has leído todo. Kinder te mira con respeto.' : right ? 'Has acertado ' + right + ' de ' + Q.length + '. Algo has leído. Algo.' : 'Cero. ¿Seguro que has pasado por el corcho?') + '</p>';
+      Q.forEach(function (q) { var ok = save.quiz[q.id] === q.ok;
+        h += '<a class="row" href="articles/' + esc(q.art || '') + '.html"><span class="' + (ok ? 'g">✔' : 'r">✘') + '</span><span class="t">' + esc(q.opts[q.ok]) + '</span></a>'; });
+    }
+    return h;
+  }
+  function answerQuiz(id, k) {
+    var q = quizSet().filter(function (x) { return x.id === id; })[0]; if (!q || save.quiz[id] != null) return;
+    save.quiz[id] = k;
+    if (k === q.ok) { save.credits = Math.min(99, save.credits + 1); paintCredits(); sfx('coin'); say('¡Correcto! +1 crédito. Se nota que lees el corcho.'); }
+    else { sfx('hit'); say('Nope. Era «' + q.opts[q.ok] + '». Está en el corcho, por si quieres repasar.'); }
+    persist();
+    var Q = quizSet();
+    if (Q.every(function (x) { return save.quiz[x.id] != null; }) && Q.every(function (x) { return save.quiz[x.id] === x.ok; })) achieve('enterado', 'Te has enterado', 'Pleno en el test del teletexto. Te has leído la tanda entera.');
+    showPage(300);
+  }
   ttx.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.quiz) { answerQuiz(b.dataset.quiz, +b.dataset.opt); return; }
     sfx('blip');
     if (b.dataset.hist) { histIdx += +b.dataset.hist; showPage(150); return; }
     var go = b.dataset.go;

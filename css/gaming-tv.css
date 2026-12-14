@@ -96,6 +96,10 @@ body.tv-on .poweron::after { animation: pwr-line .8s steps(6) forwards; }
 .ttx .fast button:hover, .ttx .fast button:focus-visible { background: var(--ttx-b); outline: none; }
 .ttx .hist { white-space: normal; font-family: var(--font-body); text-transform: none; font-size: calc(10 * var(--tf)); line-height: 1.25; margin-top: calc(4 * var(--tf)); }
 .ttx .nav { display: flex; gap: calc(8 * var(--tf)); margin-top: calc(6 * var(--tf)); }
+.ttx .qopt { display: block; width: 100%; margin-top: calc(2 * var(--tf)); padding: 0 calc(2 * var(--tf)); background: none; border: 0; text-align: left; cursor: pointer;
+  color: var(--ttx-fg); font-family: var(--font-body); text-transform: none; font-size: calc(10 * var(--tf)); line-height: 1.25; }
+.ttx .qopt span { font-family: var(--font-title); }
+.ttx .qopt:hover, .ttx .qopt:focus-visible { background: var(--ttx-b); outline: none; }
 .ttx .nav button { background: var(--ttx-b); border: 0; color: var(--ttx-y); font-family: var(--font-title); font-size: inherit; padding: 0 calc(4 * var(--tf)); }
 
 .tv-panel { display: flex; align-items: center; gap: var(--sp-4); padding: 10px 4px 12px; color: var(--tv-plastic); font-family: var(--font-title); font-size: 12px; text-transform: uppercase; }

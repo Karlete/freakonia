@@ -188,7 +188,7 @@ var Anim = (function () {
   var BIRD = [['X...X', '.X.X.'], ['.....', 'XX.XX']];
   function drawSky() {
     var b = bb(26); if (!b) return;
-    var w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1;
+    var w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, season = window.FK_SEASON, halloween = season === 'halloween';
     skyFill(b, night() ? SKY_NIGHT : SKY_DAY);
     if (!night()) {
       // ☀️ sol en el cristal de arriba a la izquierda, con rayos que laten
@@ -214,7 +214,7 @@ var Anim = (function () {
       var mx = moonAt[0], my = moonAt[1];
       for (var yy = -9; yy <= 9; yy++) for (var xx = -9; xx <= 9; xx++) {
         var rr = xx * xx + yy * yy;
-        if (rr <= 20) P(lx, mx + xx, my + yy, MOON[(yy + 4) * 9 + xx + 4] === 'c' ? '#a8a090' : '#eadfc8');
+        if (rr <= 20) P(lx, mx + xx, my + yy, MOON[(yy + 4) * 9 + xx + 4] === 'c' ? (halloween ? '#902f22' : '#a8a090') : (halloween ? '#f0a04b' : '#eadfc8'));
         else if (rr <= 42 && (xx + yy) % 2 === 0) P(lx, mx + xx, my + yy, '#34507a');
         else if (rr <= 72 && (xx + yy + 1) % 4 === 0) P(lx, mx + xx, my + yy, '#2e3a4a');
       }
@@ -222,10 +222,18 @@ var Anim = (function () {
       var cx = b.x0 - 14 + ((f * 0.12) % (w + 28));
       sprite(lx, CLOUD, cx, my - 1, '#2e3a4a'); sprite(lx, ['XXXXXXX'], cx + 1, my + 2, '#2a2430');
       // 🦇 murciélago cruzando
-      var bt = f % 230;
+      var bt = f % (halloween ? 70 : 230);
       if (bt < 40) { var bx = b.x0 + bt * (w / 40), by = b.y0 + 12 + Math.sin(bt * 0.7) * 3;
         sprite(lx, (f % 2) ? ['X.X.X', '.XXX.'] : ['.XXX.', 'X.X.X'], bx, by, '#14121a'); }
       var sp = f % 140; if (sp < 7) for (var t = 0; t < 4; t++) P(lx, b.x0 + 6 + sp * 4 - t, b.y0 + 2 + sp * 2 - t * 0.5, t ? '#c9a13c' : '#eadfc8');
+    }
+    // ❄ / 🎉 Temporadas (room.js → window.FK_SEASON): nieve en Navidad, confeti el Día del Orgullo Friki
+    if (season === 'navidad' || season === 'orgullo') {
+      var CONF = ['#c8412f', '#f2c14e', '#6fc3c9', '#5a8f5e'];
+      for (var n = 0; n < 24; n++) {
+        var sp2 = 0.35 + (n % 3) * 0.15, yy2 = b.y0 + ((n * 23 + f * sp2) % h), xx2 = b.x0 + ((n * 37) % w) + Math.round(Math.sin((f + n * 5) * 0.15));
+        P(lx, xx2, yy2, season === 'navidad' ? (night() ? '#eadfc8' : '#fff8e6') : CONF[n % 4]);
+      }
     }
     // 🐉 lo que pasa cuando te asomas (Anim.flyby): un dragón, una nave o una estrella fugaz gorda
     var ft = f - flyFrom;

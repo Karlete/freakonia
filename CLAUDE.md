@@ -180,10 +180,10 @@ La web de antes (fondo negro, verde matrix, Press Start 2P + VT323, `css/main.cs
 
 | Página | Notas |
 |---|---|
-| `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares y novedades en los objetos), `GAMING_HISTORY` (el calendario) y `presence.json` (Karlete conectado o «ha ido a por pizza»). Objetos con acción: flexo, calendario, ventana, papelera, Kinder, plantas, acuario, Karlete y los dados (d20). Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
+| `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares y novedades en los objetos), `GAMING_HISTORY` (el calendario) y `presence.json` (Karlete conectado o «ha ido a por pizza»). Objetos con acción: flexo, calendario, ventana, papelera, Kinder, plantas, acuario, Karlete y los dados (d20). **La web viva**: al entrar, Karlete pregunta por lo último del corcho o una quiniela (`js/preguntas-data.js`, respuestas en `fk_room`), se acuerda de lo que contestaste, de lo que te queda por leer y de cuántos días has venido; avisa los martes y sábados («día de corcho»); temporadas (`window.FK_SEASON`: nieve en Navidad, Halloween, confeti el 25 de mayo; `?temporada=` para probar) y frases de fechas señaladas. Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
 | `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
 | `gamedev.html` | **Freakonia OS** (2.0, el PC del cuarto, objeto 20; `css/gamedev.css` + `js/gamedev-os.js`): el PC por dentro. Arranque de BIOS (una vez por sesión) y escritorio con ventanas: `FALLEN_VALKYRIE.EXE` (partida en curso + registro de hitos), `C:\FREAKONIA\DEVLOG` (el devlog «save points»; los post-its del cuarto, objeto 11, llevan a `#devlog`), `C:\JUEGOS` (demos de itch.io) y `MI_HISTORIA.TXT`. Sin JS se lee igual (ventanas una debajo de otra) |
-| `gaming.html` | **La tele y la consola** (2.0, `css/gaming-tv.css` + `js/gaming-tv.js`): marcador arcade (puntos, récord, créditos), tele con canales (1 = minijuego *Kinder Run*, 2 = teletexto con las últimas de gaming de `ARTICLES_INDEX`, 3 = efemérides de `GAMING_HISTORY`; teclear 100/150/888…), mapa del mundo y una fase por consola con la pantalla de su época (Master System, Game Boy, SNES, PlayStation, MS-DOS) + videoclub (YouTube con fachada, nocookie). Fotos pixeladas al vuelo (`img.px`). Partida en localStorage `fk_gaming` |
+| `gaming.html` | **La tele y la consola** (2.0, `css/gaming-tv.css` + `js/gaming-tv.js`): marcador arcade (puntos, récord, créditos), tele con canales (1 = minijuego *Kinder Run*, 2 = teletexto con las últimas de gaming de `ARTICLES_INDEX`, 3 = efemérides de `GAMING_HISTORY`; teclear 100/150/300/888…; la **pág. 300 «¿Te has enterado?»** es el test de la última tanda, de `js/preguntas-data.js`, y cada acierto da 1 crédito), mapa del mundo y una fase por consola con la pantalla de su época (Master System, Game Boy, SNES, PlayStation, MS-DOS) + videoclub (YouTube con fachada, nocookie). Fotos pixeladas al vuelo (`img.px`). Partida en localStorage `fk_gaming` |
 | `esports.html` | **La partida** (2.0, `css/esports-rift.css` + `js/esports-rift.js`): pantalla de carga 5 contra 5, perfil del invocador, notas del parche, el Tribunal (jugable), el chat de Twitch y la Grieta: cada temporada (S1–S16) es una torre que cae al bajar, minimapa en pantallas anchas, ¡Victoria! en la última. Logros en localStorage `fk_esports` |
 | `nba.html` | **La pista** (2.0, `css/nba-court.css` + `js/nba-court.js`): parqué de fondo, marcador del pabellón Karlete contra Babylon (siempre va uno por delante), cada parte es un cuarto (1º, 2º, descanso, 3º, 4º, prórroga). Tiros libres de 24 s con física (aro y tablero), mates de 2016 pixelados en directo en el videomarcador, jueces, madrugada del All-Star, máquina de trades, álbum de cromos. Récord y logros en localStorage `fk_nba` |
 | `magic.html` | **La carpeta** (2.0, `css/magic-binder.css` + `js/magic-binder.js`): el archivador de cartas. Reserva de maná en el marcador (se gana girando cartas, eligiendo color y «jugando una tierra» en cada hoja), sobres de 8 cartas (nombres reales de la era clásica, arte pixel generado; el primero gratis, luego 3 de maná), el ciber de Cánovas animado, ediciones como páginas de fundas con línea del tiempo, y «tu archivador» con lo que te sale. Guardado en localStorage `fk_magic` |
@@ -210,7 +210,7 @@ Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`
 ## FLUJO DE NOTICIAS
 
 **Las noticias llegan escritas en `task.md`. No leer artículos existentes ni `js/articles-index.js` entero.**
-Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Luego, registro en `commit.md`.
+Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Cada tanda, además, la **operación 4** (lo que pregunta la web). Luego, registro en `commit.md`.
 
 > ⚠️ `js/news-data.js`, `NEWS_DATA`, `// ── NOTICIA N ──`, `article.html?id=` y el `NEWS_TRACKER` de `estado.md` **ya no existen**.
 > Si un prompt los menciona está desactualizado: aplicar este flujo y avisar, sin preguntar.
@@ -262,6 +262,13 @@ Justo debajo de `<!-- ARTICLES -->` (el fichero usa CRLF):
     <priority>0.6</priority>
   </url>
 ```
+
+### OPERACIÓN 4 — Lo que pregunta la web (`js/preguntas-data.js`)
+Arriba del todo de `FK_PREGUNTAS`, con la `fecha` de la tanda (el formato está explicado en la cabecera del fichero):
+- **1 o 2 `opinion`**: Karlete pregunta por una noticia de la tanda al entrar en el cuarto; 2-3 respuestas, cada una con su réplica troll. `tema` corto («Star Wars en Magic»): Karlete lo usa para acordarse luego.
+- **3 o 4 `quiz`** con su `ok`: el test «¿Te has enterado?» del teletexto (gaming.html, pág. 300). Datos comprobados en la fuente, nada inventado.
+- **Quinielas**: de vez en cuando una nueva (algo que se sepa en 1-3 semanas). En cada tanda, revisar las abiertas: si ya se sabe, poner `resultado` (índice de la opción ganadora) y el cuarto se lo cuenta a quien votó.
+- Verificar: `node -e "new Function(require('fs').readFileSync('js/preguntas-data.js','utf8'))"`.
 
 ### Al terminar
 Vaciar `task.md`, entrada en `commit.md`, commit y push.
@@ -317,6 +324,7 @@ El socio paga 5 € por PayPal con su nick en el concepto → añadir un objeto 
 
 ## Pendientes
 - **Rediseño «El Cuarto» (Freakonia 2.0) terminado** (12/12/2026): todas las páginas migradas. Qué cambió y cómo funciona cada página: `REDISENO.md`. El plan y el registro de sesiones del rediseño siguen en `docs/PLAN_REDISENO.md` (privado, gitignored).
+- **Nostalgia TV** (después de «la web viva»): página aparte con una tele culona con antena como objeto nuevo del cuarto; canales de series de anime/dibujos de los 80-2000 (la lista la pone Karlete) y de pelis de animación. Plan en `docs/PLAN_NOSTALGIA_TV.md` (privado).
 - i18n ES/EN en el resto de páginas (hoy solo la portada está completa).
 - Probar el layout en móviles reales.
 - La rama `feat/fallen-valkyrie-landing` mueve el devlog a `fallen-valkyrie/devlog/`: adaptarla antes de mergear (el devlog se queda en `gamedev.html`). No pushearla antes de la demo.

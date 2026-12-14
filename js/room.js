@@ -129,7 +129,8 @@
   var line = document.getElementById('action-line');
   var dlg = document.getElementById('dialog'), dlgWho = document.getElementById('dlg-who'),
       dlgText = document.getElementById('dlg-text'), dlgLive = document.getElementById('dlg-live'),
-      dlgUse = document.getElementById('dlg-use'), dlgClose = document.getElementById('dlg-close');
+      dlgUse = document.getElementById('dlg-use'), dlgClose = document.getElementById('dlg-close'),
+      dlgOpts = document.getElementById('dlg-opts');
   var toastEl = document.getElementById('toast');
 
   // ── Estado guardado (localStorage, sin cookies) ──────────────────────
@@ -137,8 +138,22 @@
   try { save = JSON.parse(localStorage.getItem('fk_room') || '{}'); } catch (e) {}
   save.visits = (save.visits || 0) + 1; save.seen = save.seen || []; save.looks = save.looks || {}; save.ach = save.ach || [];
   var lastVisit = save.last ? new Date(save.last) : null; save.last = Date.now();
+  // Días distintos en los que has venido (para las rachas), los últimos 30
+  var todayKey = (function (d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })(new Date());
+  save.days = (save.days || []).filter(function (k) { return k !== todayKey; }).concat(todayKey).slice(-30);
+  save.q = save.q || {}; save.qr = save.qr || {}; save.qAsked = save.qAsked || {};
   function persist() { try { localStorage.setItem('fk_room', JSON.stringify(save)); } catch (e) {} }
   persist();
+
+  // ── Temporadas: el cuarto cambia con el calendario real (?temporada=navidad|halloween|orgullo para probar) ──
+  window.FK_SEASON = (function (d) {
+    var q = new URLSearchParams(location.search).get('temporada'); if (q) return q === 'no' ? null : q;
+    var m = d.getMonth() + 1, day = d.getDate();
+    if (m === 12 || (m === 1 && day <= 6)) return 'navidad';
+    if ((m === 10 && day >= 25) || (m === 11 && day === 1)) return 'halloween';
+    if (m === 5 && day === 25) return 'orgullo';
+    return null;
+  })(new Date());
 
   // ── Día / noche según la hora real ───────────────────────────────────
   var forced = new URLSearchParams(location.search).get('t');
@@ -447,6 +462,7 @@
   var typing = null, openSpot = 0;
   function say(who, text, live, useLabel, onUse) {
     clearInterval(typing);
+    if (dlgOpts) dlgOpts.innerHTML = '';
     dlgWho.textContent = who; dlgLive.textContent = ''; dlg.classList.add('open');
     dlgUse.style.display = useLabel ? '' : 'none'; dlgUse.textContent = useLabel || '';
     dlgUse.onclick = onUse || null;
@@ -984,16 +1000,103 @@
       achieve('konami', 'Hacker de la vieja escuela', '↑↑↓↓←→←→BA. Aquí irá el zoom infinito.'); }
   });
 
+  // ── La web viva: Karlete pregunta por lo último del corcho (js/preguntas-data.js) ──
+  // Solo en español. Una pregunta por visita: primero el resultado de una quiniela que votaste,
+  // luego la opinión más reciente sin contestar, luego una quiniela abierta. Cada una se pregunta 2 veces como mucho.
+  var QS = (LANG === 'es' && typeof FK_PREGUNTAS !== 'undefined') ? FK_PREGUNTAS : [];
+  function pendingQ() {
+    var i, q, now = Date.now();
+    for (i = 0; i < QS.length; i++) { q = QS[i];
+      if (q.tipo === 'quiniela' && q.resultado != null && save.q[q.id] != null && !save.qr[q.id]) return { q: q, reveal: true }; }
+    for (i = 0; i < QS.length; i++) { q = QS[i];
+      if (q.tipo === 'opinion' && save.q[q.id] == null && (save.qAsked[q.id] || 0) < 2 && daysSince(parseDate(q.fecha)) <= 21) return { q: q }; }
+    for (i = 0; i < QS.length; i++) { q = QS[i]; var c = parseDate(q.cierra);
+      if (q.tipo === 'quiniela' && q.resultado == null && save.q[q.id] == null && (save.qAsked[q.id] || 0) < 2 && (!c || c.getTime() + 864e5 > now)) return { q: q }; }
+    return null;
+  }
+  function askQ(q, prefix) {
+    save.qAsked[q.id] = (save.qAsked[q.id] || 0) + 1; persist();
+    say('Karlete', (prefix ? prefix + ' ' : '') + q.ask, '', null);
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = o.t;
+      b.addEventListener('click', function () {
+        save.q[q.id] = i; persist(); blip(740, .05);
+        var answered = QS.filter(function (x) { return x.tipo === 'opinion' && save.q[x.id] != null; }).length;
+        if (answered >= 3) achieve('opinador', 'Opinador profesional', 'Le has contestado a Karlete tres preguntas. Ya tiene con quién discutir.');
+        if (q.tipo === 'quiniela') achieve('quiniela', 'Quinielista', 'Has votado tu primera quiniela friki. Cuando se sepa el resultado, te lo cuento al entrar.');
+        say('Karlete', o.r, q.art ? '→ ' + tr('Lo tienes en el corcho.') : '', q.art ? tr('Leer el recorte ▸') : null, q.art ? function () { go(22, 'articles/' + q.art + '.html'); } : null);
+      });
+      dlgOpts.appendChild(b);
+    });
+  }
+  function revealQ(q, prefix) {
+    save.qr[q.id] = 1; var mine = save.q[q.id], hit = mine === q.resultado;
+    save.vid = save.vid || { ok: 0, n: 0 }; save.vid.n++; if (hit) save.vid.ok++; persist();
+    if (hit) achieve('vidente', 'Friki vidente', 'Has acertado una quiniela del cuarto. Karlete empieza a sospechar.');
+    var res = q.opts[q.resultado].t;
+    say('Karlete', (prefix ? prefix + ' ' : '') + (hit
+      ? '¡Acertaste la quiniela de ' + q.tema + '! Salió «' + res + '». Llevas ' + save.vid.ok + ' de ' + save.vid.n + '. ¿Tienes una bola de cristal o lees los rumores?'
+      : 'La quiniela de ' + q.tema + ': salió «' + res + '» y tú dijiste «' + q.opts[mine].t + '». Llevas ' + save.vid.ok + ' de ' + save.vid.n + '. La bola de cristal necesita pilas.'), '', null);
+  }
+  // Lo que te queda por leer de la última tanda del corcho (lo que marca news.html / los recortes en 'fk_news')
+  function unreadLast() {
+    if (!ARTS.length) return null;
+    var read = []; try { read = (JSON.parse(localStorage.getItem('fk_news') || '{}').read) || []; } catch (e) {}
+    var batch = ARTS.filter(function (a) { return a.date === ARTS[0].date; });
+    return { total: batch.length, left: batch.filter(function (a) { return read.indexOf(a.id) < 0; }).length };
+  }
+  // Frases que solo salen en fechas concretas
+  function seasonLine() {
+    var d = new Date(), m = d.getMonth() + 1, day = d.getDate(), k = day + '/' + m;
+    var DAY = { '24/12': 'Es Nochebuena. Kinder vigila debajo de la mesa por si cae algo de turrón.',
+      '25/12': '¡Feliz Navidad! Si te han regalado un juego, cuéntamelo. Si te han regalado calcetines, también, que te consuelo.',
+      '31/12': 'Última noche del año. Las uvas, a la vez que las campanadas. No como los parches, que llegan siempre tarde.',
+      '1/1': 'Feliz año nuevo. Propósito: acabar el regimiento de Bretonia. Lo pongo cada año. Cada año.',
+      '5/1': 'Esta noche vienen los Reyes. He dejado el mando rojo a la vista, por si quieren jugar.',
+      '6/1': 'Han venido los Reyes. A mí me han traído carbón… de azúcar, que conste.',
+      '23/4': 'Hoy es el Día del Libro. Ya sabes cuál me falta en la estantería.',
+      '4/5': 'Que la Fuerza te acompañe. Hoy es 4 de mayo: May the 4th be with you.',
+      '25/5': '¡Feliz Día del Orgullo Friki! Hoy el cuarto está de fiesta. Mira por la ventana.' };
+    if (DAY[k]) return DAY[k];
+    if (window.FK_SEASON === 'navidad') return 'Está nevando en la ventana. En Freakonia, en diciembre, siempre nieva. Lo pone en el código.';
+    if (window.FK_SEASON === 'halloween') return 'Semana de Halloween: hay más murciélagos de lo normal y la luna se ha puesto naranja. No es culpa mía.';
+    return '';
+  }
+  if (window.FK_SEASON === 'navidad') achieve('navidad', 'Navidad en el cuarto', 'Has visto nevar por la ventana del cuarto.');
+  if (window.FK_SEASON === 'halloween') achieve('halloween', 'Truco o trato', 'Has visitado el cuarto en la semana de Halloween.');
+
   // ── Saludo: el cuarto se acuerda de ti ───────────────────────────────
   setTimeout(function () {
-    var msg;
+    var msg, extra = [], es = LANG === 'es';
     if (save.visits === 1) msg = tr('¡Hombre, una visita! Pasa, pasa… y no pises las miniaturas. Esto es mi cuarto: haz clic en lo que quieras para MIRARLO, y si te gusta, ENTRA.');
     else {
       var nuevas = lastVisit ? ARTS.filter(function (a) { var d = parseDate(a.date); return d && d > lastVisit; }).length : 0;
-      msg = tr('Otra vez por aquí (visita nº {n}). ', { n: save.visits }) + (nuevas ? tr(nuevas === 1 ? 'Desde la última vez he subido {n} noticia.' : 'Desde la última vez he subido {n} noticias.', { n: nuevas }) : tr('No he subido nada nuevo desde tu última visita… estaba pintando.'));
+      var away = lastVisit ? daysSince(lastVisit) : 0;
+      msg = (es && away >= 30 ? '¡Cuánto tiempo! Pensaba que te había comido un dragón. ' : tr('Otra vez por aquí (visita nº {n}). ', { n: save.visits }))
+        + (nuevas ? tr(nuevas === 1 ? 'Desde la última vez he subido {n} noticia.' : 'Desde la última vez he subido {n} noticias.', { n: nuevas }) : tr('No he subido nada nuevo desde tu última visita… estaba pintando.'));
+      if (es) {
+        var u = unreadLast();
+        if (u && u.total && nuevas) extra.push(u.left === u.total ? 'De la última tanda no has leído ninguna. Ninguna. Te estoy mirando.' : u.left ? 'De la última tanda te quedan ' + u.left + ' de ' + u.total + ' por leer.' : 'Te has leído la última tanda entera. Respeto.');
+        var week = save.days.filter(function (k) { var p = k.split('-'); return daysSince(new Date(+p[0], +p[1] - 1, +p[2])) < 7; }).length;
+        if (week >= 3) extra.push(week >= 6 ? 'Has venido ' + week + ' días esta semana. ¿Quieres que te haga una copia de la llave?' : 'Ya van ' + week + ' días esta semana por aquí. Eres de la casa.');
+      }
     }
+    if (es) {
+      var now = new Date(), wd = now.getDay(), fresh = ARTS[0] && daysSince(parseDate(ARTS[0].date)) < 1;
+      if (wd === 2 || wd === 6) extra.push(fresh ? 'Hoy es día de corcho y los recortes ya están clavados.' : now.getHours() < 21 ? 'Hoy es día de corcho: a lo largo del día clavo los recortes nuevos.' : '');
+      var sl = seasonLine(); if (sl) extra.push(sl);
+    }
+    extra = extra.filter(Boolean);
     if (!karlOnline) msg += tr(' (Nota en la puerta: «He ido a por pizza, vuelvo en 5 min». La nota es de hace {n} días.)', { n: daysAway });
-    say('Karlete', msg, '', null);
+    // Una pregunta por visita (desde la segunda: en la primera bastante tienes con el cuarto)
+    var pq = save.visits > 1 ? pendingQ() : null;
+    if (pq) { if (pq.reveal) revealQ(pq.q, msg); else askQ(pq.q, msg); return; }
+    if (es && save.visits > 1 && Math.random() < 0.35) {   // a veces se acuerda de lo que le contestaste
+      var past = QS.filter(function (x) { return x.tipo === 'opinion' && save.q[x.id] != null; });
+      if (past.length) { var pq2 = past[Math.floor(Math.random() * past.length)];
+        extra.push('Por cierto, sobre ' + pq2.tema + ' me dijiste «' + pq2.opts[save.q[pq2.id]].t + '». Lo tengo apuntado en un post-it.'); }
+    }
+    say('Karlete', msg + (extra.length ? ' ' + extra.slice(0, 2).join(' ') : ''), '', null);
   }, 700);
 
   renderClips();
