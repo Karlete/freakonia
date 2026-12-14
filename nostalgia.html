@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="description" content="Nostalgia TV: la tele culona del salón con los dibujos de los 80, 90 y 2000. Caballeros del Zodiaco, Bola de Dragón, Oliver y Benji, Ranma, Ghibli, Disney clásico, Akira… en directo, con antena, carta de ajuste y vídeo VHS." />
+  <title>Nostalgia TV — Freakonia | Los dibujos de la merienda, en directo</title>
+
+  <!-- CSS -->
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/nostalgia-tv.css" />
+  <link rel="canonical" href="https://freakonia.com/nostalgia.html">
+
+  <!-- Open Graph / WhatsApp / Telegram -->
+  <meta property="og:type"         content="website">
+  <meta property="og:site_name"    content="Freakonia">
+  <meta property="og:url"          content="https://freakonia.com/nostalgia.html">
+  <meta property="og:title"        content="Nostalgia TV — Freakonia">
+  <meta property="og:description"  content="La tele culona del salón: dibujos de los 80, 90 y 2000 en directo, con antena, carta de ajuste y vídeo VHS.">
+  <meta property="og:image"        content="https://freakonia.com/assets/img/og/nostalgia.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale"       content="es_ES">
+
+  <!-- Twitter/X Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        content="@SanprietoG">
+  <meta name="twitter:title"       content="Nostalgia TV — Freakonia">
+  <meta name="twitter:description" content="La tele culona del salón: dibujos de los 80, 90 y 2000 en directo, con antena, carta de ajuste y vídeo VHS.">
+  <meta name="twitter:image"       content="https://freakonia.com/assets/img/og/nostalgia.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Nostalgia TV — Freakonia",
+  "url": "https://freakonia.com/nostalgia.html",
+  "description": "La tele culona del salón: series de dibujos y pelis de animación de los 80, 90 y 2000, con parrilla en directo, antena, carta de ajuste y vídeo VHS.",
+  "author": { "@type": "Person", "name": "sanprieto", "url": "https://freakonia.com" },
+  "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
+}
+</script>
+</head>
+<!-- NOSTALGIA TV = «LA TELE CULONA»: la tele del salón de casa, con antena de cuernos.
+     · Se emite en directo según la hora real (js/nostalgia-data.js): 1 La merienda · 2 Ya no soy un crío
+       · 3 Cine de sábado tarde · 4 Dos rombos (de noche). De 3:00 a 7:00, carta de ajuste.
+     · La antena se mueve (señal), a la tele se le da un golpe, el vídeo graba cintas (tu videoteca) y se rebobinan.
+     · En pantalla, el GIF de la serie si lo hay (assets/nostalgia/gif/) o su estampa en pixel art, pixelados con la paleta de la tele.
+     · Debajo, la revista de programación con la ficha de cada serie (la genera _gen_nostalgia.js). -->
+<body data-time="day" data-spot="23" class="boot">
+
+<header class="hud" aria-label="Marcador">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell"><span class="lbl">Canal</span> <span class="val" id="h-ch">01</span></p>
+  <p class="hud-cell"><span class="lbl">Hora</span> <span class="val" id="h-clock">--:--</span></p>
+  <p class="hud-cell hide-s"><span class="lbl">Señal</span> <span class="val" id="h-sig">▮▮▮▯</span></p>
+  <p class="hud-cell hide-s"><span class="lbl">Visto</span> <span class="val" id="h-seen">00</span></p>
+  <p class="hud-cell hide-s"><span class="lbl">Cintas</span> <span class="val" id="h-tapes">00</span></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido. Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
+</header>
+
+<main>
+
+<!-- ═══ EL SALÓN ═════════════════════════════════════════════════════════ -->
+<section class="salon" aria-labelledby="t-nt">
+  <div class="set">
+    <div class="ant" id="ant">
+      <canvas class="ant-c" id="ant-c" width="96" height="40" aria-hidden="true"></canvas>
+      <div class="ant-ctl">
+        <button type="button" class="fk-btn fk-btn--ghost" data-ant="-1" aria-label="Girar la antena a la izquierda">◄</button>
+        <span class="ant-lbl">Antena</span>
+        <button type="button" class="fk-btn fk-btn--ghost" data-ant="1" aria-label="Girar la antena a la derecha">►</button>
+      </div>
+    </div>
+    <div class="tv" id="tv">
+      <div class="screen" id="screen">
+        <canvas id="scr" width="160" height="120" aria-hidden="true"></canvas>
+        <p class="bug" id="bug" aria-hidden="true"></p>
+        <p class="rombos" id="rombos" hidden aria-hidden="true">◆◆</p>
+        <div class="card" id="card" hidden></div>
+        <div class="lower" id="lower" hidden></div>
+        <div class="msg" id="msg" hidden></div>
+        <p class="vcr" id="vcr" hidden aria-hidden="true"></p>
+        <div class="gif-box" aria-hidden="true"><img id="gif" alt="" hidden></div>
+      </div>
+      <div class="tv-front">
+        <p class="brand">Freakovisión <span>Color</span></p>
+        <div class="dial" role="group" aria-label="Canales">
+          <button type="button" data-ch="1" aria-pressed="true">1</button>
+          <button type="button" data-ch="2" aria-pressed="false">2</button>
+          <button type="button" data-ch="3" aria-pressed="false">3</button>
+          <button type="button" data-ch="4" aria-pressed="false">4</button>
+          <button type="button" data-ch="AV" aria-pressed="false">AV</button>
+        </div>
+        <button type="button" class="punch" id="punch" title="Darle un golpe a la tele (tecla G)">👊 Golpe</button>
+        <span class="led" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="mueble">
+      <div class="vhs" id="vhs">
+        <p class="vhs-brand">Vídeo VHS · Freakovisión</p>
+        <p class="vhs-lcd" id="vhs-lcd" aria-live="polite">--:--</p>
+        <div class="vhs-keys">
+          <button type="button" class="rec" id="rec" title="Grabar lo que se emite">● Rec</button>
+          <button type="button" id="play" title="Ver la cinta que hay dentro (canal AV)">▶ Play</button>
+          <button type="button" id="rew" title="Rebobinar">◄◄</button>
+          <button type="button" id="eject" title="Sacar la cinta">⏏</button>
+        </div>
+        <p class="vhs-slot" id="vhs-slot">Sin cinta</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side">
+    <h1 class="nt-title" id="t-nt">Nostalgia <span>TV</span></h1>
+    <p class="nt-lead">La tele del salón. Lo que sale es lo que se está emitiendo ahora mismo, para todo el que la ponga. Si llegas tarde, te lo has perdido, como entonces.</p>
+    <div class="now fk-panel" id="now" aria-live="polite">
+      <p class="now-lbl">Ahora en el <span id="now-ch">1</span> · <span id="now-chname">La merienda</span></p>
+      <p class="now-t" id="now-t">Sintonizando…</p>
+      <p class="now-ep" id="now-ep"></p>
+      <div class="now-bar" aria-hidden="true"><span id="now-bar"></span></div>
+      <p class="now-next">A continuación: <span id="now-next">—</span></p>
+      <div class="now-act">
+        <a class="fk-btn fk-btn--ghost" id="now-ficha" href="#revista">Ficha en la revista</a>
+      </div>
+    </div>
+    <div class="remote" aria-label="El mando">
+      <p class="remote-brand">Mando</p>
+      <div class="remote-keys">
+        <button type="button" data-ch="1">1</button><button type="button" data-ch="2">2</button>
+        <button type="button" data-ch="3">3</button><button type="button" data-ch="4">4</button>
+        <button type="button" data-ch="AV">AV</button><button type="button" data-zap="-1" aria-label="Canal anterior">CH▼</button>
+        <button type="button" data-zap="1" aria-label="Canal siguiente">CH▲</button><button type="button" class="red" data-guide aria-label="Ir a la revista de programación">Guía</button>
+      </div>
+      <p class="remote-help">Teclas 1–4 para cambiar · G, golpe · R, grabar</p>
+    </div>
+  </aside>
+</section>
+
+<!-- ═══ LA VIDEOTECA ═════════════════════════════════════════════════════ -->
+<section class="videoteca" id="videoteca" aria-labelledby="t-vt">
+  <h2 class="tape" id="t-vt">Mi videoteca</h2>
+  <p class="vt-sub">Lo que grabas con el vídeo se queda aquí, con su etiqueta escrita a boli. Mete una cinta y la ves en el canal AV cuando quieras. Sé amable: rebobina.</p>
+  <ul class="shelf" id="shelf"><li class="shelf-empty">Aún no has grabado nada. Dale a <b>● Rec</b> mientras se emite algo.</li></ul>
+</section>
+
+<!-- ═══ LA REVISTA ═══════════════════════════════════════════════════════ -->
+<section class="revista" id="revista" aria-labelledby="t-rv">
+  <header class="mag-head">
+    <p class="mag-kicker">Nº 1 · Semana del <span id="mag-week">—</span> · 125 pesetas</p>
+    <h2 class="mag-title" id="t-rv">Telefriki</h2>
+    <p class="mag-sub">La revista de la programación de Nostalgia TV. Con las fichas de todas las series y pelis, el capítulo de hoy y lo que recuerda Karlete.</p>
+  </header>
+
+  <div class="parrilla" id="parrilla" aria-live="off">
+    <h3 class="mag-band">Hoy en Nostalgia TV</h3>
+    <div class="grid-wrap"><table class="grid" id="grid"><caption class="sr-only">La parrilla de hoy por canal</caption></table></div>
+  </div>
+
+  <nav class="mag-index" aria-label="Canales de la revista">
+    <a href="#c1">1 · La merienda</a><a href="#c2">2 · Ya no soy un crío</a><a href="#c3">3 · Cine de sábado tarde</a><a href="#c4">4 · Dos rombos</a>
+  </nav>
+
+<!-- FICHAS:START -->
+  <section class="mag-ch" id="c1" aria-labelledby="t-c1">
+    <h3 class="mag-band" id="t-c1">1 · La merienda</h3>
+    <p class="mag-ch-sub">Dibujos al salir del cole. Bocata en una mano, mando en la otra.</p>
+    <div class="fichas">
+      <article class="ficha" id="f-caballeros-zodiaco" data-id="caballeros-zodiaco">
+        <canvas class="f-thumb" width="160" height="120" data-est="caballeros-zodiaco" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Los Caballeros del Zodiaco</h4>
+          <p class="f-meta">Serie · 1986–1989 · Japón · Toei Animation · 114 capítulos</p>
+          <p class="f-es"><b>En España:</b> TVE, sábado 7 de julio de 1990 a las 13:30 (26 capítulos); luego Telecinco, con los 114</p>
+          <p class="f-sin">Unos chavales con armaduras de constelación queman su cosmos para defender a la diosa Atenea. Doce casas, doce caballeros de oro y un Seiya que se levanta siempre.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Cuando Seiya viste la armadura de Pegaso</li><li>Los Meteoros de Pegaso</li><li>El caballero de los hielos</li><li>El caballero del Dragón</li><li>La resurrección del Dragón</li><li>El guerrero que venía del infierno</li><li>El robo de la armadura de oro</li><li>La búsqueda de la armadura</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="caballeros-zodiaco" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="caballeros-zodiaco">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-bola-de-dragon" data-id="bola-de-dragon">
+        <canvas class="f-thumb" width="160" height="120" data-est="bola-de-dragon" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Bola de Dragón</h4>
+          <p class="f-meta">Serie · 1986–1989 · Japón · Toei Animation · 153 capítulos</p>
+          <p class="f-es"><b>En España:</b> Canal Sur, desde el 2 de marzo de 1989; después, en las autonómicas</p>
+          <p class="f-sin">Un niño con cola, una chica con un radar y siete bolas que conceden un deseo. El principio de todo, cuando Goku aún se subía a la nube Kinton.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Bulma y Son Goku</li><li>La primera parte del viaje</li><li>Las nubes de Tortuga Duende</li><li>Oolong el secuestrador</li><li>El terrible y solitario Yamcha</li><li>¡Vigilad las bolas de dragón!</li><li>Ox-Satán en el Monte Frypan</li><li>La ola Kame Hame de Tortuga Duende</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="bola-de-dragon" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="bola-de-dragon">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-dragon-ball-z" data-id="dragon-ball-z">
+        <canvas class="f-thumb" width="160" height="120" data-est="dragon-ball-z" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Bola de Dragón Z</h4>
+          <p class="f-meta">Serie · 1989–1996 · Japón · Toei Animation · 291 capítulos</p>
+          <p class="f-sin">Goku ya es padre y de su planeta llegan cosas peores que Ox-Satán. Gritos de cinco capítulos, transformaciones y un planeta que explota en «cinco minutos».</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Un misterioso guerrero</li><li>El pasado de Gokū</li><li>La unión de los dos adversarios</li><li>El plan de Piccolo</li><li>El sacrificio de Gokū</li><li>Por una victoria definitiva</li><li>El entrenamiento de Son Gohanda</li><li>La metamorfosis de Son Gohanda</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="dragon-ball-z" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="dragon-ball-z">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-oliver-benji" data-id="oliver-benji">
+        <canvas class="f-thumb" width="160" height="120" data-est="oliver-benji" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Campeones: Oliver y Benji</h4>
+          <p class="f-meta">Serie · 1983–1986 · Japón · Tsuchida Production · 128 capítulos</p>
+          <p class="f-es"><b>En España:</b> Telecinco, Antena 3 y otras</p>
+          <p class="f-sin">Oliver Atom sueña con ganar el Mundial con Japón. Campos que miden kilómetros, chuts que rompen redes y un balón que es su mejor amigo.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>El gran desafío</li><li>Dos equipos rivales</li><li>El nuevo equipo</li><li>Mi mejor amigo</li><li>La cosecha de los auditores</li><li>El regreso de papá</li><li>Lucha sin fin</li><li>La copia perfecta</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="oliver-benji" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="oliver-benji">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-erase-una-vez-la-vida" data-id="erase-una-vez-la-vida">
+        <canvas class="f-thumb" width="160" height="120" data-est="erase-una-vez-la-vida" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Érase una vez… la vida</h4>
+          <p class="f-meta">Serie · 1987 · Francia · Albert Barillé (Procidis) · 26 capítulos</p>
+          <p class="f-es"><b>En España:</b> TVE-1, desde el 3 de octubre de 1987</p>
+          <p class="f-sin">El cuerpo humano por dentro: glóbulos rojos que reparten oxígeno, glóbulos blancos que patrullan y el Maestro de barba blanca. Aprendías biología sin darte cuenta.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>El gran planeta celular</li><li>El nacimiento</li><li>Los centinelas del cuerpo</li><li>La médula ósea</li><li>Irrigación sanguínea</li><li>Las plaquetas</li><li>El corazón</li><li>La respiración</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="erase-una-vez-la-vida" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="erase-una-vez-la-vida">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-ranma" data-id="ranma">
+        <canvas class="f-thumb" width="160" height="120" data-est="ranma" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Ranma ½</h4>
+          <p class="f-meta">Serie · 1989–1992 · Japón · Studio DEEN · 161 capítulos</p>
+          <p class="f-es"><b>En España:</b> Antena 3</p>
+          <p class="f-sin">Ranma cayó en una fuente maldita de China: con agua fría se convierte en chica; con agua caliente, vuelve a ser chico. Y su padre, en panda.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Un extraño chico de China</li><li>La escuela no es un parque de atracciones</li><li>De repente la tormenta del amor</li><li>Ranma y Ranma. Sigue el amor</li><li>¡Todos me quieren! El amor de Akane conlleva fracturas</li><li>El amor imposible de Akane</li><li>Ryoga, el que siempre se pierde</li><li>La escuela es el campo de batalla. Ranma contra Ryoga</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="ranma" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="ranma">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-chicho-terremoto" data-id="chicho-terremoto">
+        <canvas class="f-thumb" width="160" height="120" data-est="chicho-terremoto" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Chicho Terremoto</h4>
+          <p class="f-meta">Serie · 1981–1982 · Japón · Tatsunoko Production · 65 capítulos</p>
+          <p class="f-es"><b>En España:</b> Antena 3, dentro de «La merienda», desde el 30 de julio de 1991</p>
+          <p class="f-sin">El chaval más bajito del instituto es la estrella del equipo de baloncesto. Salta como nadie, se enamora de Rosa y compite con su perro Bobby.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>La estrella del baloncesto</li><li>La señorita Rosa</li><li>Chicho y Bobby</li><li>Un sistema para vencer</li><li>Chicho es el más fuerte</li><li>Baloncesto en el aire</li><li>¿Cómo conquistar tu amor?</li><li>La maratón</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="chicho-terremoto" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="chicho-terremoto">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-gatos-samurai" data-id="gatos-samurai">
+        <canvas class="f-thumb" width="160" height="120" data-est="gatos-samurai" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Los Gatos Samurái</h4>
+          <p class="f-meta">Serie · 1990–1991 · Japón · Tatsunoko Production · 54 capítulos</p>
+          <p class="f-es"><b>En España:</b> Telecinco y Canal+ (con el doblaje latinoamericano)</p>
+          <p class="f-sin">Tres gatos ninja reparten pizzas en Pequeña Tokio y, entre pedido y pedido, salvan la ciudad de los planes del Gran Quesote.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>El dragón destructor</li><li>Juanito, el Monstruo Sushi</li><li>El gran problema subterráneo</li><li>El gran pollo dorado</li><li>El sótano descompuesto</li><li>El gran cantante</li><li>La patata nuclear</li><li>El traje extraño</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="gatos-samurai" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="gatos-samurai">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-spiderman" data-id="spiderman">
+        <canvas class="f-thumb" width="160" height="120" data-est="spiderman" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Spider-Man: la serie animada</h4>
+          <p class="f-meta">Serie · 1994–1998 · Estados Unidos · Marvel Films Animation · 65 capítulos</p>
+          <p class="f-sin">Peter Parker estudia, hace fotos para el Bugle y le falta dinero. Por las noches, se columpia entre rascacielos contra el Lagarto, el Doctor Octopus o Kraven.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>La noche del Lagarto</li><li>El Mata Arañas</li><li>El regreso del Mata Arañas</li><li>El Doctor Octopus</li><li>Las travesuras de Mysterio</li><li>El aguijón del Escorpión</li><li>Kraven, el cazador</li><li>El disfraz del alienígena, 1ª parte</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="spiderman" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="spiderman">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-tortugas-ninja" data-id="tortugas-ninja">
+        <canvas class="f-thumb" width="160" height="120" data-est="tortugas-ninja" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Las Tortugas Ninja</h4>
+          <p class="f-meta">Serie · 1987–1996 · Estados Unidos · Fred Wolf Films / Mirage · 193 capítulos</p>
+          <p class="f-sin">Cuatro tortugas mutantes con nombre de pintor del Renacimiento viven en las alcantarillas de Nueva York con su maestro, la rata Splinter. Y comen pizza. Mucha.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>El encuentro</li><li>La maldad de Destructor</li><li>Hablemos de roedores</li><li>Los adolescentes de la Dimensión X</li><li>Destructor y el maestro</li><li>El regreso de Destructor</li><li>El ojo de Sarnot</li><li>La planta extraterrestre</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="tortugas-ninja" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="tortugas-ninja">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-lupin" data-id="lupin">
+        <canvas class="f-thumb" width="160" height="120" data-est="lupin" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Lupin III</h4>
+          <p class="f-meta">Serie · 1971 · 1977–1980 · 1984–1985 · Japón · TMS Entertainment · 155 capítulos</p>
+          <p class="f-es"><b>En España:</b> Telecinco, Canal Sur, Nou 2, K30, Animax y AXN</p>
+          <p class="f-sin">El nieto de Arsène Lupin roba lo imposible con Jigen, Goemon y Fujiko, mientras el inspector Zenigata le persigue por medio mundo. Desde 1971.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Carrera mortal</li><li>Chacal el mago</li><li>Adiós, mi bella flor</li><li>La ejecución</li><li>El samurái</li><li>Lluvia maldita</li><li>Experto en artes marciales</li><li>Las cartas de la buena suerte</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="lupin" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="lupin">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-sailor-moon" data-id="sailor-moon">
+        <canvas class="f-thumb" width="160" height="120" data-est="sailor-moon" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Sailor Moon</h4>
+          <p class="f-meta">Serie · 1992–1997 · Japón · Toei Animation · 200 capítulos</p>
+          <p class="f-es"><b>En España:</b> Antena 3 y otras</p>
+          <p class="f-sin">Bunny, una chica llorona, conoce a una gata que habla y se transforma en Sailor Moon. En el nombre de la Luna, te castigaré.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>La niña llorona se convierte en guerrero</li><li>La casa de la buenaventura</li><li>Salvad a las chicas enamoradas</li><li>¿Queréis adelgazar?</li><li>Pérfido aroma</li><li>Nunca renunciéis al amor</li><li>Camino hacia el estrellato</li><li>Genios y superdotados</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="sailor-moon" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="sailor-moon">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-gargolas" data-id="gargolas">
+        <canvas class="f-thumb" width="160" height="120" data-est="gargolas" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Gárgolas</h4>
+          <p class="f-meta">Serie · 1994–1997 · Estados Unidos · Walt Disney Television Animation · 78 capítulos</p>
+          <p class="f-es"><b>En España:</b> En España, «Gargoyles, héroes mitológicos»</p>
+          <p class="f-sin">Un clan de gárgolas escocesas despierta mil años después en lo alto de un rascacielos de Nueva York. De día son piedra; de noche, protegen la ciudad.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>El despertar, 1ª parte</li><li>El despertar, 2ª parte</li><li>El despertar, 3ª parte</li><li>El despertar, 4ª parte</li><li>El despertar, 5ª parte</li><li>La emoción de la caza</li><li>Tentación</li><li>Fuerza mortal</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="gargolas" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="gargolas">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-fruittis" data-id="fruittis">
+        <canvas class="f-thumb" width="160" height="120" data-est="fruittis" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Los Fruittis</h4>
+          <p class="f-meta">Serie · 1990–1992 · España · D'Ocon Films (Antoni D'Ocon) · 91 capítulos</p>
+          <p class="f-es"><b>En España:</b> TVE, desde el 30 de septiembre de 1990</p>
+          <p class="f-sin">Una aldea de frutas en una isla con volcán. Cuando el volcán se pone serio, Mochilo, Gazpacho y Pincho salen a buscar un hogar nuevo. Hecha en España.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>El volcán de Los Fruittis</li><li>El enigma de los gigantes</li><li>La botella flotante</li><li>El pantano de las tortugas</li><li>La rebelión de las flores</li><li>Viaje a Canadá</li><li>La montaña del terror</li><li>Fiebre de primavera</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="fruittis" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="fruittis">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="mag-ch" id="c2" aria-labelledby="t-c2">
+    <h3 class="mag-band" id="t-c2">2 · Ya no soy un crío</h3>
+    <p class="mag-ch-sub">Lo que veías cuando ya no te mandaban a la cama. Series de adolescente y de adulto que no ha madurado.</p>
+    <div class="fichas">
+      <article class="ficha" id="f-simpson" data-id="simpson">
+        <canvas class="f-thumb" width="160" height="120" data-est="simpson" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Los Simpson (temporadas 1 a 11)</h4>
+          <p class="f-meta">Serie · 1989–2000 · Estados Unidos · Matt Groening / Gracie Films · 11 temporadas</p>
+          <p class="f-es"><b>En España:</b> La 2, desde enero de 1991</p>
+          <p class="f-sin">Una familia amarilla de Springfield. Aquí solo se emiten hasta la temporada 11: la última en la que Carlos Revilla puso la voz de Homer.</p>
+          <p class="f-nota">Carlos Revilla dobló a Homer de 1990 a 2000, hasta la temporada 11. Murió el 27 de septiembre de 2000; desde la 12 le puso voz Carlos Ysbert. En esta tele, Homer sigue siendo él.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Simpsons Roasting on an Open Fire</li><li>Bart the Genius</li><li>Homer's Odyssey</li><li>There's No Disgrace Like Home</li><li>Bart the General</li><li>Moaning Lisa</li><li>The Call of the Simpsons</li><li>The Telltale Head</li><li>Life on the Fast Lane</li><li>Homer's Night Out</li><li>The Crepes of Wrath</li><li>Krusty Gets Busted</li><li>Some Enchanted Evening</li></ol><p class="f-small">Títulos originales: no he encontrado los de España comprobados.</p></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="simpson" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="simpson">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-south-park" data-id="south-park">
+        <canvas class="f-thumb" width="160" height="120" data-est="south-park" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">South Park</h4>
+          <p class="f-meta">Serie · desde 1997 · Estados Unidos · Trey Parker y Matt Stone · 358 capítulos</p>
+          <p class="f-sin">Cuatro críos malhablados en un pueblo nevado de Colorado. Sátira de todo y de todos, hecha con recortes de cartulina. A Kenny lo matan. Mucho.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Cartman Gets an Anal Probe</li><li>Volcano</li><li>Weight Gain 4000</li><li>Big Gay Al's Big Gay Boat Ride</li><li>An Elephant Makes Love to a Pig</li><li>Death</li><li>Pinkeye</li><li>Starvin' Marvin</li></ol><p class="f-small">Títulos originales: no he encontrado los de España comprobados.</p></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="south-park" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="south-park">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-death-note" data-id="death-note">
+        <canvas class="f-thumb" width="160" height="120" data-est="death-note" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Death Note</h4>
+          <p class="f-meta">Serie · 2006–2007 · Japón · Madhouse · 37 capítulos</p>
+          <p class="f-es"><b>En España:</b> Animax</p>
+          <p class="f-sin">Light Yagami encuentra un cuaderno: si escribes un nombre, esa persona muere. Decide limpiar el mundo de criminales y el detective L va a por él.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Renacimiento</li><li>Confrontación</li><li>El trato</li><li>Persecución</li><li>Tácticas</li><li>Desvelando</li><li>Nublado</li><li>Deslumbramiento</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="death-note" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="death-note">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-ataque-titanes" data-id="ataque-titanes">
+        <canvas class="f-thumb" width="160" height="120" data-est="ataque-titanes" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Ataque a los titanes</h4>
+          <p class="f-meta">Serie · 2013–2023 · Japón · Wit Studio y MAPPA · 4 temporadas</p>
+          <p class="f-es"><b>En España:</b> Netflix, Prime Video y Movistar; en DVD, Selecta Visión</p>
+          <p class="f-sin">La humanidad vive encerrada tras murallas gigantes por miedo a los titanes. Un día, uno asoma la cabeza por encima. Eren jura que los exterminará a todos.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>A ti, 2000 años en el futuro</li><li>Ese día</li><li>Una luz brilla torpemente en medio de la desesperación</li><li>La noche de la ceremonia de graduación</li><li>Primera batalla</li><li>El mundo a los ojos de la chica</li><li>Una pequeña hoja</li><li>Oigo sus latidos</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="ataque-titanes" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="ataque-titanes">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-arcane" data-id="arcane">
+        <canvas class="f-thumb" width="160" height="120" data-est="arcane" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Arcane</h4>
+          <p class="f-meta">Serie · 2021–2024 · Francia y EE. UU. · Fortiche / Riot Games · 18 capítulos</p>
+          <p class="f-es"><b>En España:</b> Netflix</p>
+          <p class="f-sin">Dos hermanas separadas entre Piltover, la ciudad del progreso, y Zaun, la de debajo. Los orígenes de Vi y Jinx, de League of Legends. Animación que parece pintada.</p>
+          <details class="f-eps"><summary>Los primeros capítulos</summary><ol><li>Bienvenidos al terreno de juego</li><li>Algunos misterios es mejor no resolverlos</li><li>La violencia mínima necesaria para el cambio</li><li>¡Feliz Día del Progreso!</li><li>Todos quieren ser mis enemigos</li><li>Cuando estas paredes se derrumben</li><li>El pequeño salvador</li><li>Aceite y agua</li></ol></details>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="arcane" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="arcane">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="mag-ch" id="c3" aria-labelledby="t-c3">
+    <h3 class="mag-band" id="t-c3">3 · Cine de sábado tarde</h3>
+    <p class="mag-ch-sub">Pelis de animación con manta y siesta. La peli del sábado. Si te duermes, la ves el año que viene.</p>
+    <div class="fichas">
+      <article class="ficha" id="f-totoro" data-id="totoro">
+        <canvas class="f-thumb" width="160" height="120" data-est="totoro" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Mi vecino Totoro</h4>
+          <p class="f-meta">Peli · 1988 · Japón · Hayao Miyazaki (Studio Ghibli) · 86 min</p>
+          <p class="f-sin">Dos hermanas se mudan al campo y descubren que en el bosque vive un espíritu enorme y peludo. La parada del autobús bajo la lluvia es historia del cine.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="totoro" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="totoro">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-nausicaa" data-id="nausicaa">
+        <canvas class="f-thumb" width="160" height="120" data-est="nausicaa" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Nausicaä del Valle del Viento</h4>
+          <p class="f-meta">Peli · 1984 · Japón · Hayao Miyazaki · 117 min</p>
+          <p class="f-sin">Mil años después del fin de la civilización, una princesa que vuela en planeador intenta que los humanos y el bosque tóxico dejen de matarse.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="nausicaa" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="nausicaa">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-mononoke" data-id="mononoke">
+        <canvas class="f-thumb" width="160" height="120" data-est="mononoke" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">La princesa Mononoke</h4>
+          <p class="f-meta">Peli · 1997 · Japón · Hayao Miyazaki (Studio Ghibli) · 134 min</p>
+          <p class="f-sin">Un príncipe maldito busca la cura en un bosque donde los dioses animales están en guerra con los humanos de la Ciudad del Hierro. Y una chica criada por lobos.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="mononoke" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="mononoke">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-chihiro" data-id="chihiro">
+        <canvas class="f-thumb" width="160" height="120" data-est="chihiro" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">El viaje de Chihiro</h4>
+          <p class="f-meta">Peli · 2001 · Japón · Hayao Miyazaki (Studio Ghibli) · 125 min</p>
+          <p class="f-sin">Chihiro se mete en un mundo de espíritus y tiene que trabajar en una casa de baños para salvar a sus padres, convertidos en cerdos. Oscar de animación.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="chihiro" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="chihiro">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-castillo-ambulante" data-id="castillo-ambulante">
+        <canvas class="f-thumb" width="160" height="120" data-est="castillo-ambulante" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">El castillo ambulante</h4>
+          <p class="f-meta">Peli · 2004 · Japón · Hayao Miyazaki (Studio Ghibli) · 119 min</p>
+          <p class="f-sin">Una bruja convierte a Sophie en anciana y ella acaba limpiando el castillo con patas del mago Howl, que funciona con un demonio de fuego.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="castillo-ambulante" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="castillo-ambulante">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-your-name" data-id="your-name">
+        <canvas class="f-thumb" width="160" height="120" data-est="your-name" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Your Name</h4>
+          <p class="f-meta">Peli · 2016 · Japón · Makoto Shinkai · 106 min</p>
+          <p class="f-sin">Una chica de pueblo y un chico de Tokio se despiertan, sin saber por qué, en el cuerpo del otro. Y un cometa a punto de pasar.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="your-name" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="your-name">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-libro-selva" data-id="libro-selva">
+        <canvas class="f-thumb" width="160" height="120" data-est="libro-selva" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">El libro de la selva</h4>
+          <p class="f-meta">Peli · 1967 · EE. UU. · Wolfgang Reitherman (Disney) · 78 min</p>
+          <p class="f-sin">Mowgli, criado por lobos, tiene que dejar la selva porque vuelve el tigre Shere Khan. Por el camino, un oso que le enseña lo necesario. Lo más fundamental.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="libro-selva" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="libro-selva">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-merlin" data-id="merlin">
+        <canvas class="f-thumb" width="160" height="120" data-est="merlin" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Merlín el encantador</h4>
+          <p class="f-meta">Peli · 1963 · EE. UU. · Wolfgang Reitherman (Disney) · 79 min</p>
+          <p class="f-sin">Un chaval llamado Grillo saca una espada de una piedra con la ayuda de un mago despistado y su búho. La mejor batalla de magos de Disney.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="merlin" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="merlin">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-alicia" data-id="alicia">
+        <canvas class="f-thumb" width="160" height="120" data-est="alicia" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Alicia en el país de las maravillas</h4>
+          <p class="f-meta">Peli · 1951 · EE. UU. · Geronimi, Jackson y Luske (Disney) · 75 min</p>
+          <p class="f-sin">Alicia persigue a un conejo con prisa y cae a un mundo donde nada tiene sentido: un sombrerero loco, un gato que sonríe y una reina que corta cabezas.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="alicia" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="alicia">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-sirenita" data-id="sirenita">
+        <canvas class="f-thumb" width="160" height="120" data-est="sirenita" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">La sirenita</h4>
+          <p class="f-meta">Peli · 1989 · EE. UU. · Ron Clements y John Musker (Disney) · 83 min</p>
+          <p class="f-sin">Ariel quiere vivir fuera del agua y cambia su voz por unas piernas en un trato con la bruja Úrsula. Bajo del mar, un cangrejo canta que se está mejor.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="sirenita" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="sirenita">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-bella-bestia" data-id="bella-bestia">
+        <canvas class="f-thumb" width="160" height="120" data-est="bella-bestia" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">La bella y la bestia</h4>
+          <p class="f-meta">Peli · 1991 · EE. UU. · Gary Trousdale y Kirk Wise (Disney) · 84 min</p>
+          <p class="f-sin">Bella se queda en el castillo de una bestia hechizada a cambio de la libertad de su padre. La rosa pierde pétalos y los muebles hablan.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="bella-bestia" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="bella-bestia">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-aladdin" data-id="aladdin">
+        <canvas class="f-thumb" width="160" height="120" data-est="aladdin" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Aladdín</h4>
+          <p class="f-meta">Peli · 1992 · EE. UU. · Ron Clements y John Musker (Disney) · 90 min</p>
+          <p class="f-sin">Un ladronzuelo de Agrabah encuentra una lámpara con un genio dentro y tres deseos. Alfombra mágica incluida.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="aladdin" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="aladdin">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-rey-leon" data-id="rey-leon">
+        <canvas class="f-thumb" width="160" height="120" data-est="rey-leon" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">El rey león</h4>
+          <p class="f-meta">Peli · 1994 · EE. UU. · Roger Allers y Rob Minkoff (Disney) · 88 min</p>
+          <p class="f-sin">Simba, el heredero de la sabana, huye tras la muerte de su padre y crece con un suricato y un jabalí. Hakuna matata hasta que toca volver.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="rey-leon" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="rey-leon">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-toy-story" data-id="toy-story">
+        <canvas class="f-thumb" width="160" height="120" data-est="toy-story" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Toy Story</h4>
+          <p class="f-meta">Peli · 1995 · EE. UU. · John Lasseter (Pixar) · 81 min</p>
+          <p class="f-sin">Los juguetes de Andy viven cuando nadie mira. El vaquero Woody tiene celos del nuevo: un astronauta que cree que puede volar. La primera peli hecha entera por ordenador.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="toy-story" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="toy-story">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-pesadilla" data-id="pesadilla">
+        <canvas class="f-thumb" width="160" height="120" data-est="pesadilla" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Pesadilla antes de Navidad</h4>
+          <p class="f-meta">Peli · 1993 · EE. UU. · Henry Selick (idea de Tim Burton) · 76 min</p>
+          <p class="f-sin">Jack Skellington, el rey de Halloween, descubre la Navidad y decide organizarla él. En stop-motion, fotograma a fotograma. De las favoritas de Karlete.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="pesadilla" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="pesadilla">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-wall-e" data-id="wall-e">
+        <canvas class="f-thumb" width="160" height="120" data-est="wall-e" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">WALL·E</h4>
+          <p class="f-meta">Peli · 2008 · EE. UU. · Andrew Stanton (Pixar) · 98 min</p>
+          <p class="f-sin">El último robot de la Tierra compacta basura solo desde hace siglos. Hasta que aterriza EVE y él encuentra una planta dentro de una bota.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="wall-e" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="wall-e">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-coco" data-id="coco">
+        <canvas class="f-thumb" width="160" height="120" data-est="coco" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Coco</h4>
+          <p class="f-meta">Peli · 2017 · EE. UU. · Lee Unkrich (Pixar) · 105 min</p>
+          <p class="f-sin">Miguel quiere ser músico, en una familia que lo prohíbe. El Día de Muertos acaba en la Tierra de los Muertos, buscando a su tatarabuelo.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="coco" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="coco">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="mag-ch" id="c4" aria-labelledby="t-c4">
+    <h3 class="mag-band" id="t-c4">4 · Dos rombos</h3>
+    <p class="mag-ch-sub">De noche y sin que se entere tu madre. No apta para menores. Ni para mayores con sueño. Se emite de 22:00 a 3:00.</p>
+    <div class="fichas">
+      <article class="ficha" id="f-akira" data-id="akira">
+        <canvas class="f-thumb" width="160" height="120" data-est="akira" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Akira</h4>
+          <p class="f-meta">Peli · 1988 · Japón · Katsuhiro Ōtomo · 124 min</p>
+          <p class="f-sin">Neo-Tokio, 2019. Una banda de moteros, un experimento militar y Tetsuo, que despierta un poder que no puede controlar. Cambió el anime en Occidente.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="akira" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="akira">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-ghost-in-the-shell" data-id="ghost-in-the-shell">
+        <canvas class="f-thumb" width="160" height="120" data-est="ghost-in-the-shell" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Ghost in the Shell</h4>
+          <p class="f-meta">Peli · 1995 · Japón · Mamoru Oshii (Production I.G) · 82 min</p>
+          <p class="f-sin">La mayor Kusanagi, casi toda máquina, persigue a un hacker que se mete en cerebros ajenos. ¿Qué queda de humano si todo el cuerpo es prótesis?</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="ghost-in-the-shell" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="ghost-in-the-shell">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-hokuto" data-id="hokuto">
+        <canvas class="f-thumb" width="160" height="120" data-est="hokuto" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">El puño de la estrella del Norte</h4>
+          <p class="f-meta">Peli · 1986 · Japón · Toyoo Ashida (Toei) · 110 min</p>
+          <p class="f-sin">Tras la guerra nuclear, Kenshiro y sus siete cicatrices recorren el desierto. Sabe en qué punto tocar para que explotes. «Ya estás muerto».</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="hokuto" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="hokuto">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-ninja-scroll" data-id="ninja-scroll">
+        <canvas class="f-thumb" width="160" height="120" data-est="ninja-scroll" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Ninja Scroll</h4>
+          <p class="f-meta">Peli · 1993 · Japón · Yoshiaki Kawajiri (Madhouse) · 94 min</p>
+          <p class="f-sin">Jubei, un espadachín errante del Japón feudal, contra los Ocho Demonios de Kimon, cada uno con un poder más bestia que el anterior.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="ninja-scroll" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="ninja-scroll">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+      <article class="ficha" id="f-animatrix" data-id="animatrix">
+        <canvas class="f-thumb" width="160" height="120" data-est="animatrix" aria-hidden="true"></canvas>
+        <div class="f-body">
+          <h4 class="f-t">Animatrix</h4>
+          <p class="f-meta">Peli · 2003 · Japón y EE. UU. · nueve cortos (producción de los Wachowski) · 102 min</p>
+          <p class="f-sin">Nueve cortos de animación sobre el mundo de Matrix: cómo empezó la guerra contra las máquinas y qué pasaba en los rincones de la simulación.</p>
+          <div class="fk-postit f-rec is-pending"><b>Karlete se acuerda:</b> lo estoy escribiendo. Llevo así desde 1993.</div>
+          <div class="f-act"><button type="button" class="fk-btn fk-btn--ghost" data-yo="animatrix" aria-pressed="false">Yo la veía</button><button type="button" class="fk-btn fk-btn--ghost" data-when="animatrix">¿Cuándo la echan?</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+<!-- FICHAS:END -->
+</section>
+
+</main>
+
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="nostalgia.html" data-spot="23"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Nostalgia TV</span>La tele culona</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="6"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>Los dados</span></a></li>
+    <li><a class="fk-inv" href="java.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Java</span>El tocho de Java</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Ficha friki</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+  </ul>
+</nav>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
+      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+    </p>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
+  </div>
+</footer>
+
+
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/nostalgia-data.js"></script>
+<script src="js/nostalgia-gifs.js"></script>
+<script src="js/nostalgia-tv.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
+</body>
+</html>

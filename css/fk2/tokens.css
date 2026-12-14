@@ -162,6 +162,19 @@
   --bezel: #4a453c; --bezel-hi: #5e584d; --bezel-lo: #2b2822; --led: #3fbf4f;
 }
 
+/* ── «Nostalgia TV»: la tele culona del salón (nostalgia.html) ──
+   La pantalla es una tele encendida: su paleta (--nt-p0…15, 16 colores de la paleta del cuarto) es igual de día y de noche.
+   Texto en pantalla solo con --ttx-* sobre --screen. Texto del mueble: --clip-ink sobre --nt-face (10,1:1).
+   La revista: --clip-ink sobre --clip-paper (12,4:1) y titulares --nt-mag (7,6:1; de noche 5:1) y --nt-mag-band-on sobre --nt-mag-band (4,7:1). Papel pintado y madera: solo decoración. */
+:root {
+  --nt-p0: #0b0a10; --nt-p1: #2b211c; --nt-p2: #5a5550; --nt-p3: #a8a294; --nt-p4: #fff8e6; --nt-p5: #c8412f; --nt-p6: #902f22; --nt-p7: #e07a1f;
+  --nt-p8: #f2c14e; --nt-p9: #3e6b50; --nt-p10: #7fd07f; --nt-p11: #34507a; --nt-p12: #6fc3c9; --nt-p13: #9ec7d8; --nt-p14: #6b4c8f; --nt-p15: #e8b4a0;
+  --nt-face: #d9cfb8; --nt-face-lo: #a89d86; --nt-face-hi: #f1e9d6; --nt-chrome: #c9c4b8; --nt-chrome-lo: #6e6a60; --nt-knob: #2b211c; --nt-led: #e0604c;
+  --nt-mag: #902f22; --nt-mag-band: #c8412f; --nt-mag-band-on: #fff8e6; --nt-tape: #2b211c; --nt-tape-label: #fff8e6;
+}
+[data-time="day"] { --nt-wall: #e9d9b4; --nt-wall-dot: #d8c398; --nt-wall-flower: #c9a66b; --nt-cab: #7a4f2e; --nt-cab-hi: #9a6a42; --nt-cab-lo: #4f3220; --nt-floor: #8a5a3b; }
+[data-time="night"] { --nt-wall: #1d1a24; --nt-wall-dot: #262230; --nt-wall-flower: #332d3e; --nt-cab: #4a3322; --nt-cab-hi: #5e4330; --nt-cab-lo: #2a1d13; --nt-floor: #3a2a1c; }
+
 /* ── «La tele»: pantallas de cada época (gaming.html) ──
    Son pantallas encendidas: iguales de día y de noche. Contrastes del texto ≥ 4,5:1.
    Teletexto (sobre --ttx-bg): blanco 17:1 · amarillo 11,7:1 · cian 9,7:1 · verde 10,5:1 · rojo 5,6:1 · magenta 6,3:1.
