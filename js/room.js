@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var W = 448, H = 264, ROOT = '';   // la portada vive en la raíz
-  var ART_V = 6;
+  var ART_V = 7;
   // Idioma: el mismo que el resto de la web (localStorage 'sp-lang'). El español es la base.
   var LANG = 'es'; try { LANG = localStorage.getItem('sp-lang') === 'en' ? 'en' : 'es'; } catch (e) {}
   var I18N = (LANG === 'en' && window.ROOM_I18N && ROOM_I18N.en) || null;
@@ -344,7 +344,7 @@
   // mask.png: gris = id × 8. Ids 1-18 = objetos clicables; 24-27 = regiones animadas
   // (pantalla de la tele, agua del acuario, cielo de la ventana, display de la minicadena),
   // que pertenecen a un objeto «padre» para el ratón.
-  var PARENT = { 24: 1, 25: 18, 26: 12, 27: 9, 28: 20 };
+  var PARENT = { 24: 1, 25: 18, 26: 12, 27: 9, 28: 20, 29: 23 };
   var mask = null, raw = null, bbox = {}, regionCanvas = {};
   var mimg = new Image();
   mimg.onload = function () {

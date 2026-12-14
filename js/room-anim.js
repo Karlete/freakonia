@@ -16,6 +16,8 @@ var Anim = (function () {
   var pcCanvas = document.createElement('canvas'); pcCanvas.width = PW; pcCanvas.height = PH; var pcx = pcCanvas.getContext('2d');
   var TWEETERS = [[121.14, 112], [155.93, 94.5]], DOG = [181.82, 196], TAIL = [154.64, 179.45], KARL = [241.89, 113.0], LAMP = [226.52, 72], WIN = [307.96, 46.83];
   var BOOSTER = [252.48, 244.2];   // sobre de Magic (anim.json → booster)
+  var RETRO = { tl: [186.93, 91.66], tr: [203.8, 83.12], bl: [186.93, 111.14] }, RW = 17, RH = 19;   // la tele culona (anim.json → retro)
+  var retroC = document.createElement('canvas'); retroC.width = RW; retroC.height = RH; var rcx = retroC.getContext('2d');
   var wagUntil = -1, hoverDog = false;
 
   var game = document.createElement('canvas'); game.width = GW; game.height = GH;
@@ -82,6 +84,42 @@ var Anim = (function () {
     lx.imageSmoothingEnabled = false;
     lx.setTransform(a, b, c, d, TV.tl[0], TV.tl[1]); lx.drawImage(game, 0, 0);
     commit(24);
+  }
+
+  // ── 📺 La tele culona: lo que echan ahora en el canal 1 de Nostalgia TV, en miniatura ──
+  // Misma parrilla que js/nostalgia-tv.js (bloques de 30 min; de 3:00 a 7:00, carta de ajuste).
+  var NTP = ['#0b0a10', '#2b211c', '#5a5550', '#a8a294', '#fff8e6', '#c8412f', '#902f22', '#e07a1f', '#f2c14e', '#3e6b50', '#7fd07f', '#34507a', '#6fc3c9', '#9ec7d8', '#6b4c8f', '#e8b4a0'];
+  var RETRO_INK = { bola: 7, nube: 8, caja: 8, balon: 4, globulo: 5, tetera: 3, canasta: 7, pizza: 8, telarana: 3, alcantarilla: 10, coche: 8, luna: 8, gargola: 3, volcan: 7, donut: 15, montana: 4, libreta: 0, muralla: 3, cristal: 12 };
+  function retroNow() {
+    if (typeof NT_PROGRAMAS === 'undefined') return null;
+    var d = new Date(), h = d.getHours(); if (h >= 3 && h < 7) return 'carta';
+    var list = NT_PROGRAMAS.filter(function (p) { return p.ch === 1; }), m = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 60000);
+    return list[Math.floor(m / 30) % list.length];
+  }
+  function drawRetro() {
+    var g = rcx, it = retroNow(), k, x, y;
+    if (it === 'carta' || !it) {   // carta de ajuste
+      [4, 8, 12, 10, 14, 5, 11].forEach(function (c, i) { g.fillStyle = NTP[c]; g.fillRect(Math.round(i * RW / 7), 0, Math.ceil(RW / 7), 13); });
+      g.fillStyle = NTP[0]; g.fillRect(0, 13, RW, 6); g.fillStyle = NTP[4]; for (x = 1; x < RW; x += 4) g.fillRect(x, 15, 2, 2);
+    } else if (!reduced && (f % 80) < 4) {   // zapping: nieve
+      for (y = 0; y < RH; y++) for (x = 0; x < RW; x++) { g.fillStyle = NTP[[0, 2, 3, 4][(Math.random() * 4) | 0]]; g.fillRect(x, y, 1, 1); }
+    } else {
+      var e = it.est || { bg: [0, 11] };
+      for (y = 0; y < RH; y++) { g.fillStyle = NTP[y < 9 ? e.bg[0] : e.bg[1]]; g.fillRect(0, y, RW, 1); }
+      if (e.gr != null) { g.fillStyle = NTP[e.gr]; g.fillRect(0, 14, RW, 5); }
+      // el objeto de la serie: una mancha que bota (y parpadea a ratos, como un dibujo animado)
+      var ink = NTP[RETRO_INK[e.s] != null ? RETRO_INK[e.s] : 8], by = 7 - [0, 1, 2, 2, 1, 0][(f >> 1) % 6];
+      g.fillStyle = ink; g.fillRect(6, by, 5, 5); g.fillRect(7, by - 1, 3, 7); g.fillRect(5, by + 1, 7, 3);
+      g.fillStyle = NTP[4]; g.fillRect(7, by + 1, 1, 1);
+      // el rótulo de abajo (sale y se va)
+      if ((f % 120) > 30 && (f % 120) < 100) { g.fillStyle = NTP[11]; g.fillRect(1, 15, RW - 2, 3); g.fillStyle = NTP[8]; g.fillRect(1, 15, 1, 3); g.fillStyle = NTP[4]; for (k = 3; k < RW - 3; k += 2) g.fillRect(k, 16, 1, 1); }
+    }
+    g.fillStyle = 'rgba(0,0,0,.16)'; for (k = 0; k < RH; k += 2) g.fillRect(0, k, RW, 1);
+    var a = (RETRO.tr[0] - RETRO.tl[0]) / RW, b = (RETRO.tr[1] - RETRO.tl[1]) / RW,
+        c = (RETRO.bl[0] - RETRO.tl[0]) / RH, d = (RETRO.bl[1] - RETRO.tl[1]) / RH;
+    lx.imageSmoothingEnabled = false;
+    lx.setTransform(a, b, c, d, RETRO.tl[0], RETRO.tl[1]); lx.drawImage(retroC, 0, 0);
+    commit(29);
   }
 
   // ── 🖥️ El PC: editor de código con scroll y compilación ───────────
@@ -449,7 +487,7 @@ var Anim = (function () {
 
   function render() {
     ctx.clearRect(0, 0, W, H); drawGlow();
-    drawGame(); drawPC(); drawWater(); drawSky(); drawEq(); drawBreath(); drawStates(); drawFree(); drawBangs(); drawFlicker();
+    drawGame(); drawRetro(); drawPC(); drawWater(); drawSky(); drawEq(); drawBreath(); drawStates(); drawFree(); drawBangs(); drawFlicker();
   }
   function tick(ts) {
     if (ts - last >= 100) { last = ts; f++; render(); }
