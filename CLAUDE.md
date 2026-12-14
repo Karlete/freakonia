@@ -325,6 +325,7 @@ El socio paga 5 € por PayPal con su nick en el concepto → añadir un objeto 
 ---
 
 ## Pendientes
+- **Plan de acción** con todo lo pendiente (qué hace Karlete, qué hace Claude, ideas vivas, bloqueado): `docs/PLAN_ACCION.md` (privado). Manda sobre `freakonia_plan_actuacion.md` (abril 2026, histórico).
 - **Rediseño «El Cuarto» (Freakonia 2.0) terminado** (12/12/2026): todas las páginas migradas. Qué cambió y cómo funciona cada página: `REDISENO.md`. El plan y el registro de sesiones del rediseño siguen en `docs/PLAN_REDISENO.md` (privado, gitignored).
 - **Nostalgia TV**: hecha (14/12/2026). GIFs de las 44 fichas y recuerdos de Karlete (campo `rec` en `js/nostalgia-data.js`; los escribió él en cuatro y el resto, a petición suya, se redactó con su estilo) hechos el 14/12/2026. Plan en `docs/PLAN_NOSTALGIA_TV.md` (privado).
 - i18n ES/EN en el resto de páginas (hoy solo la portada está completa).
