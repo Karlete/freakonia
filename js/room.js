@@ -1019,7 +1019,8 @@
     say('Karlete', (prefix ? prefix + ' ' : '') + q.ask, '', null);
     q.opts.forEach(function (o, i) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = o.t;
-      b.addEventListener('click', function () {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
         save.q[q.id] = i; persist(); blip(740, .05);
         var answered = QS.filter(function (x) { return x.tipo === 'opinion' && save.q[x.id] != null; }).length;
         if (answered >= 3) achieve('opinador', 'Opinador profesional', 'Le has contestado a Karlete tres preguntas. Ya tiene con quién discutir.');

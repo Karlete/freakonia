@@ -233,6 +233,7 @@ var Anim = (function () {
       for (var n = 0; n < 24; n++) {
         var sp2 = 0.35 + (n % 3) * 0.15, yy2 = b.y0 + ((n * 23 + f * sp2) % h), xx2 = b.x0 + ((n * 37) % w) + Math.round(Math.sin((f + n * 5) * 0.15));
         P(lx, xx2, yy2, season === 'navidad' ? (night() ? '#eadfc8' : '#fff8e6') : CONF[n % 4]);
+        if (season === 'navidad' && !night() && n % 2) { P(lx, xx2 + 1, yy2, '#fff8e6'); P(lx, xx2, yy2 + 1, '#fff8e6'); P(lx, xx2 + 1, yy2 + 1, '#d8e8ee'); }
       }
     }
     // 🐉 lo que pasa cuando te asomas (Anim.flyby): un dragón, una nave o una estrella fugaz gorda

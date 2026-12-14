@@ -16,6 +16,15 @@
 
 ---
 
+### feat: la web viva
+
+- `js/preguntas-data.js` (`FK_PREGUNTAS`): opiniones, quinielas y test de cada tanda. Se rellena en el flujo de noticias (operación 4 nueva en `CLAUDE.md`).
+- Cuarto: desde la segunda visita Karlete pregunta por lo último del corcho (botones con réplica troll), te cuenta el resultado de las quinielas que votaste (friki vidente), se acuerda de lo que contestaste, de lo que te queda por leer de la última tanda (`fk_news`) y de los días que vienes; avisa los martes y sábados del día de corcho. Logros: opinador, quinielista, vidente, Navidad, Halloween.
+- Temporadas (`window.FK_SEASON`, `?temporada=` para probar): nieve en la ventana en Navidad, luna naranja y más murciélagos en Halloween, confeti el 25 de mayo; frases de fechas señaladas (Nochebuena, Reyes, 4 de mayo, Día del Libro…).
+- Tele de Gaming: pág. 300 del teletexto «¿Te has enterado?», el test de la última tanda; cada acierto, 1 crédito, y logro con pleno.
+- Privacidad: las respuestas y quinielas se guardan solo en el navegador (`fk_room`, `fk_gaming`).
+- Nostalgia TV apuntada en Pendientes (plan en `docs/PLAN_NOSTALGIA_TV.md`, privado).
+
 ## Sesión 90 — 2026-12-12
 
 ### news: 5 noticias para estrenar el 2.0 (gaming, got, gamedev, rol, warhammer)
