@@ -291,7 +291,7 @@
     clearTimeout(qTimer);
     qTimer = setTimeout(function () { state.q = qEl.value.trim(); state.layer = 0; render(false); }, 140);
   });
-  qEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { qEl.value = ''; state.q = ''; render(false); qEl.blur(); } });
+  qEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); qEl.value = ''; state.q = ''; render(false); qEl.blur(); } });
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== qEl && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) {
       e.preventDefault(); qEl.focus(); sayOnce('slash', 'Atajo de teclado. Como en las webs serias. Que no se diga.');

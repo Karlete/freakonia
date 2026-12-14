@@ -16,6 +16,7 @@
 - **Nostalgia TV, todos los GIFs**: 119 nuevos (151 en total, 24 MB) de 43 de las 44 fichas (falta Toy Story). Los 17 «disney_clasico» repartidos a ojo entre sus pelis. Series nuevas en el canal 1: **Dr. Slump (¡Arale!)** y **Batman: la serie animada**; peli nueva en el 3: **Hércules**. Datos de la Wikipedia en español y estampas nuevas (la caca con palo, la batseñal y el templo griego).
 - Telefriki: la miniatura de cada ficha es ahora un fotograma real de la serie (sacado de sus GIFs con `_gen_nostalgia_stills.py`, 13 elegidos a mano; 280 KB en `assets/nostalgia/still/`), pasado por la paleta de la tele. Toy Story, sin GIF, sigue con su estampa.
 - Nostalgia TV completa: GIF de Toy Story (152 GIFs, las 44 fichas con fotograma) y el post-it «Karlete se acuerda» en todas: cuatro frases suyas (Caballeros, Death Note, Érase una vez la vida, Oliver y Benji) y el resto con su estilo.
+- **Secretos** (`js/fk2/extras.js`, en todas las páginas): **ESC = pausa** con la **vitrina de logros** (los 145 de la web, catálogo generado por `_gen_logros.js` a partir de los `achieve()` de cada página), **manual de instrucciones** al imprimir (portada, controles, objetos, logros, garantía troll; no en los recortes ni en Rol), mensaje en la consola con `kinder()` y una **carta** en el código fuente del cuarto. Los ESC que ya cerraban algo (diálogo del cuarto, ventanas de Freakonia OS, buscador del corcho) no abren la pausa.
 
 ---
 

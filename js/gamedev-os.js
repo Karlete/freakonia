@@ -46,7 +46,7 @@
   }
   function dismiss() { clearInterval(typing); clearTimeout(autoT); current = null; next(); }
   $('#msg-ok').addEventListener('click', dismiss); $('#msg-x').addEventListener('click', dismiss);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) dismiss(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); dismiss(); } });
 
   // ── Ventanas ──
   var wins = $$('.win'), tasks = $('#tasks');
@@ -134,13 +134,13 @@
   function menuOpen(v) { menu.hidden = !v; start.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { var f = menu.querySelector('a,button'); if (f) f.focus(); } }
   start.addEventListener('click', function (e) { e.stopPropagation(); menuOpen(menu.hidden); });
   document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) menuOpen(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { menuOpen(false); start.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); menuOpen(false); start.focus(); } });
 
   // ── Apagar el equipo → pantallazo azul → de vuelta al cuarto ──
   var bsod = $('#bsod');
   function goRoom() { try { sessionStorage.setItem('fk_from', body.dataset.spot); } catch (e) {} location.href = './'; }
   $('#shutdown').addEventListener('click', function () { menuOpen(false); bsod.hidden = false; setTimeout(function () { document.addEventListener('keydown', bsodKey); bsod.addEventListener('click', goRoom); }, 300); });
-  function bsodKey(e) { document.removeEventListener('keydown', bsodKey); if (e.key === 'Escape') { bsod.hidden = true; say('Uf, qué susto. Pensaba que te ibas de verdad.'); } else goRoom(); }
+  function bsodKey(e) { document.removeEventListener('keydown', bsodKey); if (e.key === 'Escape') { e.preventDefault(); bsod.hidden = true; say('Uf, qué susto. Pensaba que te ibas de verdad.'); } else goRoom(); }
 
   // ── Bandeja: día / noche y reloj ──
   var tb = $('#os-time');

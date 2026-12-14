@@ -489,7 +489,7 @@
   }
   function closeDialog() { clearInterval(typing); dlg.classList.remove('open'); openSpot = 0; }
   dlgClose.addEventListener('click', closeDialog);
-  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDialog(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && dlg.classList.contains('open')) { e.preventDefault(); closeDialog(); } });   // preventDefault: así no abre la pausa
 
   // ── Mensajes troll: cuando ya has leído los de un objeto, salen estos al azar ──
   var TROLLS = {

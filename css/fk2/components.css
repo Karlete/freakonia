@@ -274,3 +274,50 @@
 .trophy { position: fixed; top: 64px; right: 16px; z-index: var(--z-toast); }
 .trophy[hidden] { display: none; }
 
+
+/* ── Pausa (ESC) y vitrina de logros · js/fk2/extras.js ──────────── */
+.fk-pause { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: var(--sp-4);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .55) 0 2px, rgba(0, 0, 0, .4) 2px 4px); }
+.fk-pause[hidden] { display: none; }
+.fk-pause__box { width: min(420px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: var(--sp-3); text-align: center; }
+.fk-pause__box.is-vit { width: min(860px, 100%); text-align: left; }
+.fk-pause__t { font-family: var(--font-title); font-size: var(--fs-h1); font-weight: 400; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-ink); }
+.fk-pause__line { font-size: var(--fs-small); color: var(--ink-soft); }
+.fk-pause__menu { display: flex; flex-direction: column; gap: var(--sp-3); }
+.fk-pause__menu[hidden] { display: none; }
+.fk-pause__menu .fk-btn { justify-content: center; text-decoration: none; }
+.fk-pause__foot { color: var(--ink-soft); }
+.fk-vit { display: flex; flex-direction: column; gap: var(--sp-3); min-height: 0; }
+.fk-vit[hidden] { display: none; }
+.fk-vit__t { font-family: var(--font-title); font-size: var(--fs-h2); font-weight: 400; text-transform: uppercase; }
+.fk-vit__sum { font-family: var(--font-title); font-size: var(--fs-ui); color: var(--accent-ink); }
+.fk-vit__bar { height: 12px; border: var(--bd) solid var(--ink); margin: var(--sp-1) 0; background: var(--bg); }
+.fk-vit__bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--note) 0 8px, var(--accent) 8px 10px); }
+.fk-vit__say { font-size: var(--fs-small); color: var(--ink-soft); }
+.fk-vit__list { overflow-y: auto; min-height: 0; max-height: 52vh; padding-right: var(--sp-2); display: grid; gap: var(--sp-4); }
+.fk-vit__place h4 { font-family: var(--font-title); font-size: var(--fs-ui); font-weight: 400; text-transform: uppercase; border-bottom: var(--bd) solid var(--ink); padding-bottom: var(--sp-1); margin-bottom: var(--sp-2); }
+.fk-vit__place h4 a { color: var(--link); }
+.fk-vit__place h4 span { color: var(--ink-soft); }
+.fk-vit__place ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-2); }
+.fk-vit__place li { padding: var(--sp-2); border: var(--bd) solid var(--ink); font-size: var(--fs-small); line-height: 1.35; }
+.fk-vit__place li b { display: block; font-family: var(--font-title); font-size: var(--fs-ui); font-weight: 400; text-transform: uppercase; margin-bottom: 2px; }
+.fk-vit__place li.on { background: var(--note); color: var(--on-note); box-shadow: 3px 3px 0 var(--ink); }
+.fk-vit__place li.off { border-style: dashed; color: var(--ink-soft); }
+.fk-vit > .fk-btn { align-self: flex-start; }
+
+/* ── Manual de instrucciones: solo existe al imprimir ─────────────── */
+.fk-manual { display: none; }
+@media print {
+  body.fk-has-manual > *:not(.fk-manual) { display: none !important; }
+  body.fk-has-manual { background: none !important; }
+  .fk-manual { display: block; color: var(--c-ink); font-family: var(--font-body); font-size: 12pt; line-height: 1.5; max-width: 17cm; margin: 0 auto; }
+  .fk-manual h1, .fk-manual h2, .fk-manual__brand { font-family: var(--font-title); font-weight: 400; text-transform: uppercase; }
+  .fk-manual__cover { text-align: center; border: 4px solid var(--c-ink); padding: 1.2cm .8cm; margin-bottom: .8cm; box-shadow: 6px 6px 0 var(--c-ink); }
+  .fk-manual__brand { font-size: 40pt; letter-spacing: .08em; }
+  .fk-manual h1 { font-size: 20pt; margin: .2cm 0 .4cm; }
+  .fk-manual__here { margin-top: .4cm; font-size: 10pt; }
+  .fk-manual h2 { font-size: 13pt; border-bottom: 2px solid var(--c-ink); margin: .6cm 0 .2cm; break-after: avoid; }
+  .fk-manual ul { padding-left: .6cm; }
+  .fk-manual__obj { columns: 2; }
+  .fk-manual__foot { margin-top: 1cm; text-align: center; font-size: 10pt; border-top: 2px dashed var(--c-ink); padding-top: .3cm; }
+}
