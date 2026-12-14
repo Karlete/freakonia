@@ -2,6 +2,15 @@
 
 ---
 
+## Sesión 91 — 2026-12-14
+
+### fix: portada, botones de sonido e idioma invisibles de día
+
+- El `.hud` de `components.css` pone el texto en crema (`--ttx-fg`) y los botones del cuarto lo heredaban sobre `--panel` (crema de día). Ahora `.hud button` usa `--ink` (día ~15:1, noche ~12:1).
+- Wololol sale de `main` a la rama `feat/wololol`: sin publicar hasta probarla y tener la app lista para enviar a revisión en Google Play.
+
+---
+
 ## Sesión 90 — 2026-12-12
 
 ### news: 5 noticias para estrenar el 2.0 (gaming, got, gamedev, rol, warhammer)
