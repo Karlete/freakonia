@@ -16,6 +16,7 @@ var Anim = (function () {
   var pcCanvas = document.createElement('canvas'); pcCanvas.width = PW; pcCanvas.height = PH; var pcx = pcCanvas.getContext('2d');
   var TWEETERS = [[121.14, 112], [155.93, 94.5]], DOG = [181.82, 196], TAIL = [154.64, 179.45], KARL = [241.89, 113.0], LAMP = [226.52, 72], WIN = [307.96, 46.83];
   var BOOSTER = [252.48, 244.2];   // sobre de Magic (anim.json → booster)
+  var PLANTS = [[330, 88], [272, 60], [305, 74], [141, 22]];   // encima de cada maceta (SillPot, B, C y D: tres en la ventana y una en la estantería)
   var RETRO = { tl: [186.93, 91.66], tr: [203.8, 83.12], bl: [186.93, 111.14] }, RW = 17, RH = 19;   // la tele culona (anim.json → retro)
   var retroC = document.createElement('canvas'); retroC.width = RW; retroC.height = RH; var rcx = retroC.getContext('2d');
   var wagUntil = -1, hoverDog = false;
@@ -369,7 +370,7 @@ var Anim = (function () {
       P(ctx, bx + 1, by + 6, fg); P(ctx, bx, by + 7, fg);
     }
     // riego
-    if (f < waterUntil) { var pb = bb(17); if (pb) for (var k = 0; k < 3; k++) P(ctx, pb.x0 + 1 + k * Math.max(1, ((pb.x1 - pb.x0) / 3) | 0), pb.y0 - 8 + ((f * 3 + k * 4) % 10), '#6fc3c9'); }
+    if (f < waterUntil) PLANTS.forEach(function (p, j) { for (var k = 0; k < 2; k++) P(ctx, p[0] - 1 + k * 2, p[1] - 6 + ((f * 3 + k * 4 + j * 3) % 8), '#6fc3c9'); });
   }
 
   // ── 🐕 Kinder respira: el lomo sube un píxel al inspirar ─────────────

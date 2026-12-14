@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var BASE = (document.currentScript && document.currentScript.dataset.base) || '';
-  var ART_V = 7;               // = ART_V de js/room.js (súbelo a la vez al regenerar el arte)
+  var ART_V = 8;               // = ART_V de js/room.js (súbelo a la vez al regenerar el arte)
   var W = 448, H = 264;
   var PARENT = { 24: 1, 25: 18, 26: 12, 27: 9, 28: 20, 29: 23 };   // regiones animadas → su objeto (como en room.js)
   var root = document.querySelector('.pocket'); if (!root) return;

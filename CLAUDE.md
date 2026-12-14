@@ -67,7 +67,7 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 | 14 | Kinder | acariciarlo |
 | 15 | la silla | `#sobre-mi` |
 | 16 | la consola portátil | `esports.html` |
-| 17 | la planta (la de la ventana) | regar |
+| 17 | las plantas (tres en la ventana, una en la estantería) | regar |
 | 18 | el acuario | dar de comer |
 | 19 | Karlete | hablar (qué hay de nuevo) |
 | 20 | el PC | `gamedev.html` |

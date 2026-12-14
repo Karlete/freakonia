@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var W = 448, H = 264, ROOT = '';   // la portada vive en la raíz
-  var ART_V = 7;
+  var ART_V = 8;
   // Idioma: el mismo que el resto de la web (localStorage 'sp-lang'). El español es la base.
   var LANG = 'es'; try { LANG = localStorage.getItem('sp-lang') === 'en' ? 'en' : 'es'; } catch (e) {}
   var I18N = (LANG === 'en' && window.ROOM_I18N && ROOM_I18N.en) || null;
@@ -95,9 +95,10 @@
     16: { name: 'la consola portátil', key: 'Esports', use: 'Echar una partida', href: 'esports.html', live: function () { return headline('esports', tr('🏆 Última de esports:')); },
          looks: ['Una portátil con las pilas a medias. El modo competitivo de los 90.',
                  'Con esto entrenaba para unos esports que aún no existían.'] },
-    17: { name: 'la planta', key: 'Regar', use: 'Regar', action: 'water',
-         looks: ['Mi planta de la ventana. La grande de la esquina la jubilé para meter la tele culona. Esta lo sabe y me vigila.',
-                 'Le hablo mientras pinto. Sabe más de Warhammer que muchos foros.'] },
+    17: { name: 'las plantas', key: 'Regar', use: 'Regar', action: 'water',
+         looks: ['Mis plantas. Jubilé la grande de la esquina para meter la tele culona y, por remordimiento, compré cuatro pequeñas.',
+                 'Les hablo mientras pinto. Saben más de Warhammer que muchos foros.',
+                 'La de la estantería está ahí para vigilar los libros. Lleva años esperando The Winds of Winter, como yo.'] },
     19: { name: 'Karlete', key: 'El dueño', use: 'Preguntarle qué hay de nuevo', action: 'talk',
          looks: ['¡Ey! Estoy dando la última capa al Gran Maestre. No me tiembles la mesa.',
                  'Si buscas algo, pregúntame. Si buscas el mando rojo, no está. (Está.)',
@@ -550,7 +551,7 @@
     16: ['Las pilas están al 1 %. Desde 1998.',
          'Si la soplas, carga más rápido. Eso no es verdad, pero sienta bien.',
          'Tiene una partida guardada de hace 20 años. Si la borras, te borro yo.'],
-    17: ['La planta me escucha. A veces demasiado. Se ha aprendido el reglamento de baloncesto.',
+    17: ['Las plantas me escuchan. A veces demasiado. Una se ha aprendido el reglamento de baloncesto.',
          'Esa planta ha sobrevivido a mí. Eso es más de lo que pueden decir muchos tamagotchis.',
          'Les pongo música para que crezcan. La de la izquierda prefiere el chiptune.'],
     18: ['Bug acaba de nadar hacia atrás. Es un bug, pero no lo arreglo: es una feature.',
@@ -645,7 +646,7 @@
       return;
     }
     if (s.action === 'water') {
-      Anim.water(); sfx('pour'); achieve('jardinero', 'Jardinero friki', 'Has regado la planta de un desconocido. Te lo agradece.');
+      Anim.water(); sfx('pour'); achieve('jardinero', 'Jardinero friki', 'Has regado las plantas de un desconocido. Te lo agradecen.');
       say('Karlete', tr('Glu, glu, glu… La de la esquina ha estirado una hoja. Creo que te ha saludado.'), '', null); return;
     }
     if (s.action === 'feed') {
@@ -755,7 +756,7 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'); x.drawImage(im, 0, 0);
     return (roomPix[mode] = x.getImageData(0, 0, W, H).data);
   }
-  // La pieza más grande de un objeto (las plantas son dos macetas: el icono enseña la grande)
+  // La pieza más grande de un objeto (las plantas son varias macetas: el icono enseña la grande)
   var pieces = {};
   function mainPiece(id) {
     if (pieces[id]) return pieces[id];
