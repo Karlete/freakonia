@@ -1,6 +1,7 @@
 /* Nostalgia TV — genera lo estático de nostalgia.html a partir de js/nostalgia-data.js:
    · las fichas de la revista (entre <!-- FICHAS:START --> y <!-- FICHAS:END -->), para que se lean sin JS y en buscadores;
-   · js/nostalgia-gifs.js con los GIFs que haya en assets/nostalgia/gif/ ([id].gif, el id de la serie o peli).
+   · js/nostalgia-gifs.js con los GIFs que haya en assets/nostalgia/gif/: [id].gif, [id]-2.gif, [id]-3.gif… (id de la serie o peli;
+     varios por serie = la tele va cambiando de escena).
    Uso: node _gen_nostalgia.js   (cada vez que cambie la parrilla o añadas un GIF) */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -15,13 +16,16 @@ const gdir = path.join(ROOT, 'assets/nostalgia/gif');
 const gifs = {};
 if (fs.existsSync(gdir)) fs.readdirSync(gdir).forEach((f) => {
   const m = f.match(/^(.+)\.(gif|webp)$/i); if (!m) return;
-  if (!NT.P.some((p) => p.id === m[1])) { console.warn('  ! GIF sin programa en la parrilla:', f); return; }
+  const isId = (x) => NT.P.some((p) => p.id === x);
+  let id = m[1]; if (!isId(id)) id = id.replace(/-\d+$/, '');
+  if (!isId(id)) { console.warn('  ! GIF sin programa en la parrilla:', f); return; }
   const kb = Math.round(fs.statSync(path.join(gdir, f)).size / 1024);
   if (kb > 600) console.warn('  ! ' + f + ' pesa ' + kb + ' KB (mejor por debajo de 400)');
-  gifs[m[1]] = 'assets/nostalgia/gif/' + f;
+  (gifs[id] = gifs[id] || []).push('assets/nostalgia/gif/' + f);
 });
+Object.keys(gifs).forEach((k) => gifs[k].sort((a, b) => (+((a.match(/-(\d+)\.\w+$/) || [])[1]) || 1) - (+((b.match(/-(\d+)\.\w+$/) || [])[1]) || 1)));
 fs.writeFileSync(path.join(ROOT, 'js/nostalgia-gifs.js'),
-  '/* Generado por _gen_nostalgia.js: los GIFs de assets/nostalgia/gif/ (id → ruta). No editar a mano. */\n' +
+  '/* Generado por _gen_nostalgia.js: los GIFs de assets/nostalgia/gif/ (id → lista de rutas). No editar a mano. */\n' +
   'var NT_GIFS = ' + JSON.stringify(gifs, null, 1).replace(/\n\s*/g, ' ') + ';\n');
 
 // ── Fichas ──
@@ -62,4 +66,4 @@ const a = page.indexOf('<!-- FICHAS:START -->'), b = page.indexOf('<!-- FICHAS:E
 if (a < 0 || b < 0) throw new Error('Faltan los marcadores FICHAS en nostalgia.html');
 page = page.slice(0, a + '<!-- FICHAS:START -->'.length) + html + page.slice(b);
 fs.writeFileSync(pagePath, page);
-console.log('Nostalgia TV: ' + NT.P.length + ' fichas · ' + Object.keys(gifs).length + ' GIFs');
+console.log('Nostalgia TV: ' + NT.P.length + ' fichas · ' + Object.values(gifs).reduce((n, l) => n + l.length, 0) + ' GIFs de ' + Object.keys(gifs).length + ' series');

@@ -236,11 +236,13 @@
     R(40, 54, 80, 10, 0);
   }
 
-  // ── El GIF (si lo hay) se dibuja recortado a 4:3 ──
+  // ── El GIF (si lo hay) se dibuja recortado a 4:3. Con varios por serie, cambia de escena cada 20 s ──
   var gifImg = $('gif'), gifFor = null, gifOk = false;
+  function gifList(id) { var g = id && GIFS[id]; return !g ? [] : typeof g === 'string' ? [g] : g; }
   function setGif(id) {
-    if (gifFor === id) return; gifFor = id; gifOk = false;
-    if (id && GIFS[id]) { gifImg.onload = function () { gifOk = true; }; gifImg.onerror = function () { gifOk = false; }; gifImg.src = GIFS[id]; gifImg.hidden = false; }
+    var list = gifList(id), src = list.length ? list[Math.floor(Date.now() / 20000) % list.length] : null;
+    if (gifFor === src) return; gifFor = src; gifOk = false;
+    if (src) { gifImg.onload = function () { gifOk = true; }; gifImg.onerror = function () { gifOk = false; }; gifImg.src = src; gifImg.hidden = false; }
     else { gifImg.removeAttribute('src'); gifImg.hidden = true; }
   }
   function drawGif(c) {
