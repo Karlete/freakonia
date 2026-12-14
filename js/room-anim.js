@@ -98,12 +98,12 @@ var Anim = (function () {
     return list[Math.floor(m / 30) % list.length];
   }
   // GIFs de js/nostalgia-gifs.js: se carga solo el de lo que se emite (cambia de escena cada 20 s, como en la página)
-  var rgImg = new Image(), rgSrc = null, rgOk = false;
+  var rgImg = null;
   function retroGif(it) {
-    var g = typeof NT_GIFS !== 'undefined' && NT_GIFS[it.id]; if (!g) return false;
-    var list = typeof g === 'string' ? [g] : g, src = list[Math.floor(Date.now() / 20000) % list.length];
-    if (src !== rgSrc) { rgSrc = src; rgOk = false; rgImg.onload = function () { rgOk = true; }; rgImg.src = src; }
-    return rgOk && rgImg.naturalWidth > 0;
+    var g = typeof NT_GIFS !== 'undefined' && window.NTGif && NT_GIFS[it.id]; if (!g) return false;
+    var list = typeof g === 'string' ? [g] : g;
+    rgImg = NTGif.get(list[Math.floor(Date.now() / 20000) % list.length]).frame();
+    return !!rgImg;
   }
   function drawRetro() {
     var g = rcx, it = retroNow(), k, x, y;
@@ -111,7 +111,7 @@ var Anim = (function () {
       [4, 8, 12, 10, 14, 5, 11].forEach(function (c, i) { g.fillStyle = NTP[c]; g.fillRect(Math.round(i * RW / 7), 0, Math.ceil(RW / 7), 13); });
       g.fillStyle = NTP[0]; g.fillRect(0, 13, RW, 6); g.fillStyle = NTP[4]; for (x = 1; x < RW; x += 4) g.fillRect(x, 15, 2, 2);
     } else if (retroGif(it)) {   // el GIF de la serie (si lo hay), recortado a la pantallita
-      var iw = rgImg.naturalWidth, ih = rgImg.naturalHeight, sc = Math.max(RW / iw, RH / ih);
+      var iw = rgImg.naturalWidth || rgImg.width, ih = rgImg.naturalHeight || rgImg.height, sc = Math.max(RW / iw, RH / ih);
       g.imageSmoothingEnabled = true; g.drawImage(rgImg, (RW - iw * sc) / 2, (RH - ih * sc) / 2, iw * sc, ih * sc);
     } else if (!reduced && (f % 80) < 4) {   // zapping: nieve
       for (y = 0; y < RH; y++) for (x = 0; x < RW; x++) { g.fillStyle = NTP[[0, 2, 3, 4][(Math.random() * 4) | 0]]; g.fillRect(x, y, 1, 1); }

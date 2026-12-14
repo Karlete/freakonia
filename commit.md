@@ -33,6 +33,7 @@
 - Recolocada: la planta grande se va y la tele culona ocupa su sitio, pegada a la pared izquierda como la consola y la minicadena. Su pantalla se mueve en el cuarto (región 29: lo que echan ahora en el canal 1, en miniatura; zapping y carta de ajuste). ART_V 7 y tarjetas OG regeneradas.
 - GIFs de Nostalgia TV: los primeros 32 (8 series × 4: Bola de Dragón, Dragon Ball Z, Caballeros del Zodiaco, Chicho Terremoto, Death Note, Érase una vez la vida, Oliver y Benji, Ranma), reducidos a 160×120 y 48 colores (11-511 KB). Varios por serie: cambian de escena cada 20 s, también en la tele culona del cuarto.
 - Plantas: tres macetas pequeñas en el alféizar y una en la estantería (objeto 17, más fácil de pinchar); riego encima de cada maceta, textos ES/EN, ART_V 8, tarjetas OG regeneradas.
+- Tele más limpia: zona buena de antena amplia (±20), nieve con tope, tracking solo con muy mala señal, menos tramado en los GIFs; «Antenista» solo si mueves la antena. Los GIFs ya se mueven: `js/nostalgia-gif.js` decodifica los fotogramas (ImageDecoder) porque Chrome no anima un <img> invisible.
 
 ## Sesión 90 — 2026-12-12
 

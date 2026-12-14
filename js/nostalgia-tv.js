@@ -237,18 +237,20 @@
   }
 
   // ── El GIF (si lo hay) se dibuja recortado a 4:3. Con varios por serie, cambia de escena cada 20 s ──
-  var gifImg = $('gif'), gifFor = null, gifOk = false;
+  var gifImg = $('gif'), gifFor = null, gifOk = false, gifPlayer = null;
   function gifList(id) { var g = id && GIFS[id]; return !g ? [] : typeof g === 'string' ? [g] : g; }
   function setGif(id) {
     var list = gifList(id), src = list.length ? list[Math.floor(Date.now() / 20000) % list.length] : null;
-    if (gifFor === src) return; gifFor = src; gifOk = false;
-    if (src) { gifImg.onload = function () { gifOk = true; }; gifImg.onerror = function () { gifOk = false; }; gifImg.src = src; gifImg.hidden = false; }
+    if (gifFor === src) return; gifFor = src; gifOk = !!src;
+    gifPlayer = src && window.NTGif ? NTGif.get(src) : null;
+    if (src) { gifImg.src = src; gifImg.hidden = false; }
     else { gifImg.removeAttribute('src'); gifImg.hidden = true; }
   }
   function drawGif(c) {
-    var iw = gifImg.naturalWidth, ih = gifImg.naturalHeight; if (!iw) return false;
+    var fr = gifPlayer ? gifPlayer.frame() : null; if (!fr) return false;
+    var iw = fr.naturalWidth || fr.width, ih = fr.naturalHeight || fr.height; if (!iw) return false;
     var s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
-    c.imageSmoothingEnabled = true; c.drawImage(gifImg, (W - w) / 2, (H - h) / 2, w, h); return true;
+    c.imageSmoothingEnabled = true; c.drawImage(fr, (W - w) / 2, (H - h) / 2, w, h); return true;
   }
 
   // ════════════════════════════════════════════════════════════════════
@@ -256,18 +258,19 @@
   // ════════════════════════════════════════════════════════════════════
   var ch = +(save.lastCh || 1); if (!(ch >= 1 && ch <= 4)) ch = 1;
   var av = false, tapeIn = null, tapeT0 = 0, tapeEnd = false;
-  var ant = save.ant != null ? save.ant : -12, IDEAL = [0, -25, 15, 35, -10], drift = 0, golpeUntil = 0, perfectShown = false;
+  var ant = save.ant != null ? save.ant : -12, IDEAL = [0, -10, 5, 15, -5], drift = 0, golpeUntil = 0, perfectShown = false, antMoved = false;
   var convinced = false, cur = null, curKey = '', watchT0 = 0, cardUntil = 0, frame = 0, zapUntil = 0;
   try { convinced = sessionStorage.getItem('fk_nt_mama') === '1'; } catch (e) {}
 
   function signal() {
     if (Date.now() < golpeUntil) return 1;
     if (av) return 1;
+    // Zona buena amplia (±20): imagen limpia. Fuera, empeora poco a poco y nunca se pierde del todo
     var d = Math.abs(ant - (IDEAL[ch] + drift));
-    return Math.max(.08, Math.min(1, 1 - d / 55));
+    return d <= 20 ? 1 : Math.max(.2, 1 - (d - 20) / 70);
   }
   // De vez en cuando pasa un camión y la antena se descoloca un poco
-  setInterval(function () { drift = Math.round((Math.random() - .5) * 24); }, 45000);
+  setInterval(function () { drift = Math.round((Math.random() - .5) * 12); }, 45000);
 
   // ── Lo que hay que enseñar ahora ──
   function state() {
@@ -376,12 +379,12 @@
     var s = state(); onChange(s); frame++;
     var t = reduced ? 12 : frame;
     og.setTransform(1, 0, 0, 1, 0, 0); og.globalAlpha = 1;
-    var dith = 34;
+    var dith = 22;
     if (s.kind === 'carta') drawCarta(og, t);
     else if (s.kind === 'blue') { C = og; R(0, 0, W, H, 11); }
     else if (s.kind === 'mama') { C = og; R(0, 0, W, H, 0); for (var i = 0; i < 40; i++) P(rnd(i) * W, rnd(i + 3) * H, 2); }
     else if (s.kind === 'ad') { C = og; var gr = og.createLinearGradient(0, 0, W, H); gr.addColorStop(0, col(8)); gr.addColorStop(1, col(7)); og.fillStyle = gr; og.fillRect(0, 0, W, H); for (var k = 0; k < 6; k++) Star(rnd(k) * W, rnd(k + 2) * 50 + 6, 4, 4, 4); var sp = SPR[s.ad.s]; if (sp) sp(80, 50, t); }
-    else { var it = s.item; setGif(it.id); if (!(gifOk && drawGif(og))) drawEst(og, it, t); else dith = 60; }
+    else { var it = s.item; setGif(it.id); if (!(gifOk && drawGif(og))) drawEst(og, it, t); else dith = 16; }
     if (s.kind !== 'show' && s.kind !== 'tape') setGif(null);
     quantize(og, dith);
     // nieve según la señal + líneas de tracking del VHS
@@ -389,8 +392,8 @@
     var im = og.getImageData(0, 0, W, H), d = im.data;
     if (snow > .02 || Date.now() < zapUntil) {
       var zap = Date.now() < zapUntil, amt = zap ? 1 : snow;
-      for (var p2 = 0; p2 < W * H; p2++) if (Math.random() < amt * .85) { var v = PALS[[0, 2, 3, 4][(Math.random() * 4) | 0]], o = p2 * 4; d[o] = v[0]; d[o + 1] = v[1]; d[o + 2] = v[2]; }
-      if (!zap && sig < .45 && !reduced) { var ty = (frame * 7) % H, sh = Math.round((Math.random() - .5) * 8); for (var y = ty; y < Math.min(H, ty + 6); y++) shiftRow(d, y, sh); }
+      for (var p2 = 0; p2 < W * H; p2++) if (Math.random() < amt * .45) { var v = PALS[[0, 2, 3, 4][(Math.random() * 4) | 0]], o = p2 * 4; d[o] = v[0]; d[o + 1] = v[1]; d[o + 2] = v[2]; }
+      if (!zap && sig < .3 && !reduced) { var ty = (frame * 7) % H, sh = Math.round((Math.random() - .5) * 8); for (var y = ty; y < Math.min(H, ty + 6); y++) shiftRow(d, y, sh); }
     }
     if ((s.kind === 'tape') && !reduced) { var ly = H - 10 + (frame % 6); for (var x = 0; x < W; x++) { var o2 = (Math.min(H - 1, ly) * W + x) * 4, w2 = PALS[(x + frame) % 3 ? 4 : 3]; d[o2] = w2[0]; d[o2 + 1] = w2[1]; d[o2 + 2] = w2[2]; } }
     g.putImageData(im, 0, 0);
@@ -403,7 +406,7 @@
     } else if (!(s.kind === 'show' || s.kind === 'tape')) lowerEl.hidden = true;
     // visto a los 15 s
     if (s.kind === 'show' && Date.now() - watchT0 > 15000) markSeen(s.item);
-    if (sig >= .95 && !perfectShown && !av && Date.now() > golpeUntil) { perfectShown = true; achieve('antena', 'Antenista', 'Señal perfecta moviendo la antena. Tu padre estaría orgulloso.'); }
+    if (antMoved && sig >= .95 && !perfectShown && !av && Date.now() > golpeUntil) { perfectShown = true; achieve('antena', 'Antenista', 'Señal perfecta moviendo la antena. Tu padre estaría orgulloso.'); }
   }
   function shiftRow(d, y, sh) { if (!sh) return; var row = d.slice(y * W * 4, (y + 1) * W * 4); for (var x = 0; x < W; x++) { var sx = Math.min(W - 1, Math.max(0, x - sh)); for (var k = 0; k < 4; k++) d[(y * W + x) * 4 + k] = row[sx * 4 + k]; } }
 
@@ -442,11 +445,11 @@
       var ex = Math.round(48 + side[0] * 2 + Math.cos(ang) * 33), ey = Math.round(33 + Math.sin(ang) * 33); ax.fillStyle = signal() > .9 ? led : ink; ax.fillRect(ex - 1, ey - 1, 3, 3);
     });
   }
-  function moveAnt(dv) { ant = Math.max(-60, Math.min(60, ant + dv)); save.ant = ant; persist(); drawAnt(); paintHud(); }
+  function moveAnt(dv) { antMoved = true; ant = Math.max(-60, Math.min(60, ant + dv)); save.ant = ant; persist(); drawAnt(); paintHud(); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-ant]'), function (b) { b.addEventListener('click', function () { sfx('click'); moveAnt(+b.dataset.ant * 6); }); });
   var drag = null;
   antC.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, a: ant }; antC.setPointerCapture(e.pointerId); });
-  antC.addEventListener('pointermove', function (e) { if (!drag) return; ant = Math.max(-60, Math.min(60, drag.a + (e.clientX - drag.x) / 3)); drawAnt(); paintHud(); });
+  antC.addEventListener('pointermove', function (e) { if (!drag) return; antMoved = true; ant = Math.max(-60, Math.min(60, drag.a + (e.clientX - drag.x) / 3)); drawAnt(); paintHud(); });
   antC.addEventListener('pointerup', function () { if (drag) { drag = null; save.ant = ant; persist(); } });
 
   var golpes = 0, golpeT = 0;
