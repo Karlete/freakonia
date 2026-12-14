@@ -63,8 +63,8 @@ const pages = [
   {
     file: 'nba.html',
     canonical: 'https://freakonia.com/nba.html',
-    title: 'NBA — Freakonia | Baloncesto y La Taberna del Boxscore',
-    desc: '25 años siguiendo la NBA de cerca. Lakers, análisis sin pretensiones, La Taberna del Boxscore y la pasión real de Karlete por el baloncesto.',
+    title: 'NBA — Freakonia | De Kobe a LeBron, 25 años de basket',
+    desc: '25 años siguiendo la NBA de cerca. Lakers, análisis sin pretensiones y la pasión real de Karlete por el baloncesto.',
     heroImg: null,
   },
   {
