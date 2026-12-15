@@ -12,10 +12,10 @@
 
 ## Sesión 96 — 2026-12-15
 
-**Los secretos del cuarto: el zoom infinito y el desván.**
+**Dos secretos nuevos en el cuarto.** (Sin spoilers: si quieres saber qué son, búscalos.)
 
-- **Zoom infinito** (`js/room-zoom.js`): con ↑↑↓↓←→←→BA en el cuarto (en el móvil, deslizando el dedo y dos toques) la cámara se aleja: el cuarto es un juego en la tele de otro cuarto, que está en la tele de otro… y al tercer salto, un navegador en pixel art con esta misma pestaña. Y vuelta a empezar. A 10 fps en píxeles del cuarto; clic o tecla para volver; con movimiento reducido, una estampa fija. El logro «Hacker de la vieja escuela» ya no dice «aquí irá el zoom infinito».
-- **El desván** (`desvan.html`, secreto y noindex): un cordón cuelga del techo del cuarto; el candado de la trampilla pide seis letras desperdigadas por la web (consola, código fuente, 404, manual impreso, calendario y BIOS del PC). Arriba: bombilla, seis cajas de mudanza que llevan a sus páginas y la viga del salón de la fama (iniciales, solo en el navegador). 7 logros nuevos (vitrina: 152), en inglés también. `fk_desvan` en privacidad.
+- **Un código de los de antes** (`js/room-zoom.js`) ya hace algo en el cuarto, y no solo con teclado: el móvil también se lo sabe. Pista: ¿quién está jugando a quién? El logro de ese código ya no dice «aquí irá…».
+- **Una habitación que no sale en ningún menú** (`js/room-desvan.js` + su página, noindex y fuera del sitemap). Se llega mirando hacia arriba; la llave está repartida por la web, letra a letra, en sitios donde solo mira un friki curioso. Arriba hay polvo, cajas y un salón de la fama (iniciales, solo en tu navegador). 7 logros nuevos (vitrina: 152), en inglés también. Su clave de guardado, en privacidad.
 - Plan: Wololol se integrará en el cuarto cuando la app esté publicada; La Casa (F5) queda como idea.
 
 ## Sesión 95 — 2026-12-15

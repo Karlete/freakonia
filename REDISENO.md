@@ -44,6 +44,7 @@ La portada: el cuarto de Karlete, con Kinder durmiendo.
 - **Mirar y usar** cada objeto: los textos de MIRAR cambian (y trollean más) cuando repites. USAR te lleva a su sección con un zoom.
 - **Objetos con acción**: el flexo (día/noche), el calendario (efemérides del día), la ventana (al asomarte pasa un dragón, un ovni o una estrella fugaz), la papelera (la web de antes), Kinder (acariciarlo), las plantas (regar), el acuario (dar de comer), Karlete (qué hay de nuevo) y los dados (un d20, críticos incluidos, y luego a la mesa de rol).
 - **Vivo**: los objetos enseñan la última noticia de su sección y marcan «¡nuevo!». Un aviso dice si Karlete está conectado o «ha ido a por pizza» (`presence.json`).
+- **Secretos** (sin spoilers): un código de los de antes hace algo que no te esperas, también en el móvil; y mirando hacia arriba hay una forma de subir a donde no llega ningún menú. Lleva papel y boli. Desde el 15/12/2026, el póster de la pared es de Godzilla.
 - Debajo: los últimos recortes, «sobre mí» y el pie. Inventario accesible con teclado. Español e inglés.
 
 ### Gaming · `gaming.html` — «La tele y la consola»
