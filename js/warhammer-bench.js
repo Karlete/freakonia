@@ -8,6 +8,7 @@
    Guardado en localStorage 'fk_wh'. Sonido: FK.sound (apagado por defecto). */
 (function () {
   'use strict';
+  function T(t) { return t && window.FK && FK.t ? FK.t(t) : t; }
   document.documentElement.classList.add('js');
   var $ = function (id) { return document.getElementById(id); };
   var reduced = window.FK ? FK.reduced : false, IO = 'IntersectionObserver' in window;
@@ -52,7 +53,7 @@
 
   // ── Karlete y los logros ─────────────────────────────────────────────
   var sayEl = $('say'), sayT;
-  function say(t) { $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4000 + t.length * 35); }
+  function say(t) { t = T(t); $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4000 + t.length * 35); }
   sayEl.addEventListener('click', function () { sayEl.hidden = true; });
   var toast = $('toast'), toastT;
   function achieve(k, title, text) {
@@ -117,14 +118,14 @@
   function paintUi() {
     $('mini-pct').textContent = pct() + '%';
     washBtn.disabled = pct() < 100 || washed;
-    $('pt-brush').textContent = goodBrush ? '· Pincel: el bueno (de adulto)' : '· Pincel: el de maquillaje de mi madre';
+    $('pt-brush').textContent = T(goodBrush ? '· Pincel: el bueno (de adulto)' : '· Pincel: el de maquillaje de mi madre');
     all('.part-b').forEach(function (b) { var r = +b.dataset.r; b.classList.toggle('done', !!painted[r]); var sw = -1; for (var i = 0; i < N * N; i++) if (region[i] === r) { sw = col[i]; break; } b.style.setProperty('--sw', ALLC[sw]); });
   }
   // botes y partes
   var potsUl = $('pots');
   POTS.forEach(function (p, k) {
     var li = el('li'), b = el('button', 'pot' + (k === 0 ? ' on' : '')); b.type = 'button'; b.style.setProperty('--pc', p[1]); b.title = p[0]; b.setAttribute('aria-label', 'Bote: ' + p[0]);
-    b.addEventListener('click', function () { pot = k; all('.pot').forEach(function (q) { q.classList.toggle('on', q === b); }); sfx('pot'); msgEl.textContent = 'Bote: ' + p[0] + '. Ahora elige qué pintar.'; });
+    b.addEventListener('click', function () { pot = k; all('.pot').forEach(function (q) { q.classList.toggle('on', q === b); }); sfx('pot'); msgEl.textContent = T('Bote:') + ' ' + T(p[0]) + '. ' + T('Ahora elige qué pintar.'); });
     li.appendChild(b); potsUl.appendChild(li);
   });
   var partsUl = $('parts');
@@ -147,7 +148,7 @@
     }
     washed = false; renderKnight(); storeKnight(); paintUi();
     sfx(spilled ? 'splat' : 'brush');
-    msgEl.textContent = spilled ? SPILL_SAY[spills % SPILL_SAY.length] + ' (' + NAMES[r] + ')' : NAMES[r] + ': ' + POTS[pot][0] + '. Capa plana, sin sombrear. Muy 1996.';
+    msgEl.textContent = spilled ? T(SPILL_SAY[spills % SPILL_SAY.length]) + ' (' + T(NAMES[r]) + ')' : T(NAMES[r]) + ': ' + T(POTS[pot][0]) + '. ' + T('Capa plana, sin sombrear. Muy 1996.');
     if (first && pct() === 100) { msgEl.textContent = '¡Todo pintado! Ahora sí: «Lavado y luces». Lo que yo no sabía hacer con doce años.'; say('Pintado entero. Capas planas, colores que a veces no pegan… perfecto. Es mi caballero.'); achieve('flat', 'Capa base', 'Caballero pintado entero. Plano, sin sombra, y precioso. Como los míos de 1996.'); }
   }
   kc.addEventListener('click', function (e) {
@@ -348,7 +349,7 @@
     var p = endP();
     drawMap(mapEnd, p, 'burn');
     endSec.style.setProperty('--dark', (p * .85).toFixed(2));
-    mapLbl.textContent = p < .2 ? 'El Viejo Mundo · 2014' : p < .9 ? 'El Viejo Mundo arde · ' + Math.round(p * 100) + '%' : 'Lo que queda · 2015';
+    mapLbl.textContent = p < .2 ? T('El Viejo Mundo · 2014') : p < .9 ? T('El Viejo Mundo arde') + ' · ' + Math.round(p * 100) + '%' : T('Lo que queda · 2015');
     if (p > .95 && lastP <= .95) { sfx('burn'); achieve('end', 'El Fin de los Tiempos', 'Has visto arder el Viejo Mundo entero. Treinta y dos años, cinco libros.'); }
     lastP = p;
   }
