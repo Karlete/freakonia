@@ -301,3 +301,6 @@ section { padding: var(--sp-6) 0; }
   .js .chat .msg { visibility: visible; }
   .victory .vic-banner { visibility: visible; }
 }
+
+/* El selector de fase (components.css) se aparta del minimapa */
+.minimap.on ~ .fk-jump { right: auto; left: 16px; }

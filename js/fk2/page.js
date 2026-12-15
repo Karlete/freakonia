@@ -60,6 +60,60 @@
     if (Math.abs(y - lastY) > 6 || y < hud.offsetHeight) { hud.classList.toggle('hud-away', away); lastY = y; }
   }, { passive: true });
 
+  // ── El selector de fase (esquina de abajo a la derecha, en todas las páginas interiores) ──
+  // «☰ 3/7 · NOMBRE» abre la lista de capítulos (estás aquí ◄) y «▲» vuelve arriba.
+  // Capítulos: las <section data-chapter="Nombre" id="…"> de la página; si no hay, los enlaces del
+  // carril propio de la página (<nav data-rail>: Rol, Java, la minicadena…). Mientras ese carril se
+  // ve, el selector no lo repite (y si el carril tiene su «arriba», tampoco el ▲). <body data-jump="off"> lo quita.
+  (function () {
+    if (body.dataset.jump === 'off') return;
+    var rails = [].slice.call(document.querySelectorAll('[data-rail]'));
+    var caps = [].slice.call(document.querySelectorAll('section[data-chapter][id]')).map(function (s) { return { id: s.id, t: s.dataset.chapter }; });
+    if (!caps.length) rails.forEach(function (r) {
+      [].forEach.call(r.querySelectorAll('ol a[href^="#"]'), function (a) {
+        var sp = a.querySelector('span'), t = (sp || a).textContent.replace(/\s+/g, ' ').trim(), id = a.getAttribute('href').slice(1);
+        if (t && document.getElementById(id)) caps.push({ id: id, t: t });
+      });
+    });
+    caps.forEach(function (c) { c.el = document.getElementById(c.id); });
+    var nav = document.createElement('nav'); nav.className = 'fk-jump'; nav.setAttribute('aria-label', 'Selector de fase');
+    nav.innerHTML = (caps.length ? '<div class="fk-jump__menu" id="fk-jump-menu" hidden><p class="fk-jump__t">Selecciona fase</p><ol>' +
+      caps.map(function (c, i) { return '<li><a href="#' + c.id + '"><b>' + (i < 9 ? '0' : '') + (i + 1) + '</b> <span>' + c.t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></a></li>'; }).join('') +
+      '</ol></div><button type="button" class="fk-jump__btn fk-jump__caps" aria-expanded="false" aria-controls="fk-jump-menu" title="Capítulos de esta página"><b aria-hidden="true">☰</b> <span class="fk-jump__n"></span> <span class="fk-jump__name"></span></button>' : '') +
+      '<a class="fk-jump__btn fk-jump__top" href="#" title="Al principio"><b aria-hidden="true">▲</b><span class="fk-sr">Al principio</span></a>';
+    body.appendChild(nav);
+    var menu = nav.querySelector('.fk-jump__menu'), btn = nav.querySelector('.fk-jump__caps'), top = nav.querySelector('.fk-jump__top');
+    var links = [].slice.call(nav.querySelectorAll('ol a')), nEl = nav.querySelector('.fk-jump__n'), nameEl = nav.querySelector('.fk-jump__name');
+    function seen(el) { return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; }
+    function open(on) { if (!menu) return; menu.hidden = !on; btn.setAttribute('aria-expanded', on); nav.classList.toggle('open', on); if (on) { var a = nav.querySelector('ol a.on') || links[0]; if (a) a.focus(); } }
+    if (btn) btn.addEventListener('click', function () { open(menu.hidden); });
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {   // sin cambiar el #: algunas páginas usan el hash para otras cosas
+        var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+        e.preventDefault(); open(false); t.scrollIntoView({ behavior: FK.reduced ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+    top.addEventListener('click', function (e) { e.preventDefault(); open(false); scrollTo({ top: 0, behavior: FK.reduced ? 'auto' : 'smooth' }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { e.preventDefault(); open(false); if (btn) btn.focus(); } });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) open(false); });
+    var pend = false;
+    function update() {
+      pend = false;
+      var ownCaps = rails.some(function (r) { var l = r.querySelector('ol'); return r.dataset.rail === 'always' || (l && seen(l)); });
+      var ownTop = rails.some(function (r) { var t = r.querySelector('.rail-top, .rb-top'); return t && seen(t); });
+      nav.classList.toggle('no-caps', !caps.length || ownCaps);
+      nav.classList.toggle('no-top', ownTop || scrollY < innerHeight * .8);
+      if (!caps.length) return;
+      var cur = 0, line = innerHeight * .35;
+      caps.forEach(function (c, i) { if (c.el && c.el.getBoundingClientRect().top <= line) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      nEl.textContent = (cur + 1) + '/' + caps.length; nameEl.textContent = caps[cur].t;
+    }
+    var settle = 0;   // y otra vez cuando para el scroll: el carril propio de la página cambia en su propio scroll
+    function soon() { if (!pend) { pend = true; requestAnimationFrame(update); } clearTimeout(settle); settle = setTimeout(update, 180); }
+    addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon); update();
+  })();
+
   // Juegos de itch.io dentro de la página (solo se cargan al pulsar «jugar»)
   window.toggleGameEmbed = function (btn) {
     var id = btn.dataset.gameId, box = document.getElementById('embed-' + id);

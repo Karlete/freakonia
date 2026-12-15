@@ -136,6 +136,7 @@ Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus deri
 | `.fk-tag` (`--new`, `--fill`) | Etiqueta | Topics y tags |
 | `.fk-inv` (`__ico`, `__key`) + `.pocket`/`.pocket-list` | El inventario al pie | En todas las páginas interiores: los objetos del cuarto como enlaces (`data-spot` = id del objeto) |
 | `.fk-bang` | «!» de misión | Novedad |
+| `.fk-jump` (lo crea `page.js`) | El selector de fase | En todas las páginas interiores, abajo a la derecha: «☰ 3/7 · NOMBRE» abre los capítulos (las `<section data-chapter="Nombre" id="…">`; si no hay, los enlaces del carril propio `<nav data-rail>`) y «▲» vuelve arriba. Si el carril propio se ve, no lo repite (`data-rail="always"`: nunca). `<body data-jump="off">` lo quita |
 | `.hud` (`.hud-logo`, `.hud-btn`, `.hud-cell` > `.lbl` + `.val`) + `.pts-layer`/`.pt` | Marcador arcade | Barra fija de arriba de cada página: lo que se cuenta en ella (puntos, maná, PV, cafés…), sonido y flexo |
 | `.site-foot` (`.foot-in`) | El pie | Igual en todas las páginas |
 | `.fk-label` · `.fk-soft` · `.fk-steps` | — | Utilidades |
@@ -171,7 +172,8 @@ El JS de la página: IIFE en `'use strict'`, sin librerías. Los logros, con `ac
 6. Inventario y pie copiados; «◄ Cuarto» con `data-back`.
 7. Nada de terceros con cookies; vídeos de YouTube con fachada (`youtube-nocookie`); nada se sube a ningún sitio.
 8. Tarjeta para compartir propia: añadirla a `PAGES` en `_gen_social.py` (objeto del cuarto perfilado + título + frase troll), `python _gen_social.py` y `og:image`/`twitter:image` → `https://freakonia.com/assets/img/og/[página].png`.
-9. Fila nueva en «Mapa del sitio» de este fichero + URL en `sitemap.xml`.
+9. Cada sección con `id` y `data-chapter="Nombre corto"` (el selector de fase); si la página tiene carril propio, `data-rail` en su `<nav>`.
+10. Fila nueva en «Mapa del sitio» de este fichero + URL en `sitemap.xml`.
 
 ### Textos
 Primera persona, en masculino, con humor y **trolleo** (Karlete es así). Los textos de MIRAR escalan al repetir. Ningún texto genérico: errores, botones y avisos hablan el idioma del cuarto. No inventar datos personales de Karlete ni de Kinder.

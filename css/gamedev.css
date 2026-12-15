@@ -337,3 +337,6 @@ a { color: var(--link); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* El selector de fase (components.css), encima de la barra de tareas */
+.fk-jump { bottom: calc(84px + env(safe-area-inset-bottom)); }

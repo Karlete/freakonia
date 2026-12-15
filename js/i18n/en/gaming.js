@@ -1,5 +1,7 @@
 /* Inglés: gaming.html (la tele y la consola). Titulares, efemérides y preguntas del test se quedan en español. */
 FK_I18N({
+  // Selector de fase
+  'La tele': 'The TV', 'El mapa del mundo': 'The world map', 'Master System II': 'Master System II', 'PC · MS-DOS': 'PC · MS-DOS', 'El videoclub': 'The video store',
   'Gaming — Freakonia | Historial Retro de Karlete desde 1993': 'Gaming — Freakonia | Karlete\'s Retro History since 1993',
   'Mundo': 'World', 'Sonido apagado': 'Sound off', 'Sonido encendido (chiptune)': 'Sound on (chiptune)',
   'Es de noche: encender la luz': 'It\'s night: turn the light on', 'Es de día: apagar la luz': 'It\'s daytime: turn the light off',

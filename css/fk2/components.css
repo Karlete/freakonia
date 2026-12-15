@@ -278,6 +278,51 @@
 }
 @media (max-width: 480px) { .hud .hud-logo { display: none; } .hud > :first-child { margin-right: auto; } }
 
+/* ════ El selector de fase (page.js): capítulos de la página + «arriba», abajo a la derecha ════
+   Una pantallita como el marcador (--screen + teletexto): igual de día y de noche.
+   Texto: --ttx-fg / --ttx-y / --ttx-c sobre --screen (como el .hud, ≥ 7:1); la fase actual, --screen sobre --ttx-y. */
+.fk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-chapter] { scroll-margin-top: 72px; }
+.fk-jump {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: var(--z-hud);
+  display: flex; align-items: flex-end; gap: 8px; font-family: var(--font-title); text-transform: uppercase;
+}
+.fk-jump.no-caps .fk-jump__caps, .fk-jump.no-caps .fk-jump__menu, .fk-jump.no-top .fk-jump__top { display: none; }
+.fk-jump.no-caps.no-top { display: none; }
+.fk-jump__btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px;
+  background: var(--screen); color: var(--ttx-fg); border: 2px solid var(--ttx-fg); box-shadow: 3px 3px 0 var(--tv-ink);
+  font-family: var(--font-title); font-size: 13px; text-transform: uppercase; text-decoration: none; cursor: pointer;
+}
+.fk-jump__btn b { font-weight: 400; color: var(--ttx-y); }
+.fk-jump__n { color: var(--ttx-c); }
+.fk-jump__name { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fk-jump__btn:hover, .fk-jump__btn:focus-visible, .fk-jump.open .fk-jump__caps { background: var(--ttx-y); color: var(--screen); border-color: var(--ttx-y); outline: none; }
+.fk-jump__btn:hover b, .fk-jump__btn:hover .fk-jump__n, .fk-jump__btn:focus-visible b, .fk-jump__btn:focus-visible .fk-jump__n,
+.fk-jump.open .fk-jump__caps b, .fk-jump.open .fk-jump__caps .fk-jump__n { color: inherit; }
+.fk-jump__btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.fk-jump__menu {
+  position: absolute; right: 0; bottom: calc(100% + 10px); width: max-content; min-width: 240px; max-width: min(340px, calc(100vw - 32px));
+  max-height: min(70vh, 520px); overflow-y: auto; overscroll-behavior: contain; padding: 10px;
+  background: var(--screen); color: var(--ttx-fg); border: 4px solid var(--tv-ink); box-shadow: 6px 6px 0 rgba(0, 0, 0, .35);
+}
+.fk-jump__menu[hidden] { display: none; }
+.fk-jump__t { margin: 0 0 8px; font-size: var(--fs-label); color: var(--ttx-c); }
+.fk-jump__menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.fk-jump__menu a { display: flex; gap: 10px; align-items: center; min-height: 36px; padding: 4px 8px; color: var(--ttx-fg); text-decoration: none; font-size: 13px; line-height: 1.25; }
+.fk-jump__menu a b { font-weight: 400; color: var(--ttx-y); flex: none; }
+.fk-jump__menu a:hover, .fk-jump__menu a:focus-visible { background: var(--ttx-fg); color: var(--screen); outline: none; }
+.fk-jump__menu a.on { background: var(--ttx-y); color: var(--screen); }
+.fk-jump__menu a:hover b, .fk-jump__menu a:focus-visible b, .fk-jump__menu a.on b { color: inherit; }
+.fk-jump__menu a.on::after { content: "◄"; margin-left: auto; padding-left: 8px; }
+@media (max-width: 720px) {
+  .fk-jump { right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .fk-jump__name { display: none; }
+  .fk-jump__btn { font-size: 11px; padding: 0 10px; }
+  .fk-jump__menu a { font-size: 12px; min-height: 40px; }
+}
+@media print { .fk-jump { display: none; } }
+
 /* ── Puntos flotantes y logros ── */
 .pts-layer { position: fixed; inset: 0; pointer-events: none; z-index: var(--z-toast); }
 .pt { position: absolute; font-family: var(--font-title); font-size: 16px; color: var(--ttx-y); text-shadow: 2px 2px 0 var(--screen), -1px -1px 0 var(--screen); animation: pt-up .9s steps(6) forwards; }

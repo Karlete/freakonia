@@ -19,6 +19,7 @@ FK_I18N({
   'Volver al cuarto': 'Back to my room', 'La web de antes': 'The old website', 'Privacidad': 'Privacy',
   // Logros, avisos y botones comunes
   '¡Logro!': 'Achievement!', 'Logro desbloqueado': 'Achievement unlocked', 'Cerrar': 'Close', 'Karlete:': 'Karlete:',
+  'Selecciona fase': 'Select stage', 'Al principio': 'Back to the top', 'Capítulos de esta página': 'Chapters on this page', 'Selector de fase': 'Stage select',
   'Estás aquí': 'You are here', 'hoy': 'today', 'ayer': 'yesterday', 'hoy mismo': 'earlier today', '¡nuevo!': 'new!', '¡NUEVO!': 'NEW!',
   '▶ JUGAR AQUÍ': '▶ PLAY HERE', '■ CERRAR JUEGO': '■ CLOSE GAME', 'Ver en YouTube': 'Watch on YouTube'
 }, [
