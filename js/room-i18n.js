@@ -44,8 +44,6 @@ window.ROOM_I18N = {
       'Lo último que he subido es esto. ¿Le echas un ojo?': 'This is the last thing I posted. Want a look?',
       'Ahora mismo no hay nada nuevo. Vuelve en un rato.': 'Nothing new right now. Come back later.',
       'Leerlo ▸': 'Read it ▸',
-      '¡He hecho una app para Android! Se llama Wololol: un puzle de ovejas y catorce chorradas más. Sin anuncios. Me he dejado el móvil encima de la cama, échale un ojo.': 'I made an Android app! It’s called Wololol: a sheep puzzle plus fourteen other silly things. No ads. I left my phone on the bed, have a look.',
-      'Ver Wololol ▸': 'See Wololol ▸',
       'Glu, glu, glu… La de la esquina ha estirado una hoja. Creo que te ha saludado.': 'Glug, glug, glug… The one in the corner just stretched a leaf. I think it waved at you.',
       'Echas una pizca de comida… y los tres suben como si fuera el día de lanzamiento de un juego.': 'You drop a pinch of food… and all three rush up like it is launch day for a new game.',
       'Encuentras: un boceto de la web antigua, un ticket de una pizza y un d6 que juraría que estaba trucado. El boceto aún funciona, por si te pica la nostalgia.': 'You find: a sketch of the old website, a pizza receipt and a d6 I swear was loaded. The sketch still works, if you feel nostalgic.',

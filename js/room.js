@@ -665,11 +665,6 @@
       say(tr('El calendario'), tr('Hoy es {d} de {m}. Arrancas la hoja y, por detrás, hay algo apuntado a boli…', { d: dd.getDate(), m: MESES[dd.getMonth()] }), ephemeris(), null); return;
     }
     if (s.action === 'talk') {
-      save.talks = (save.talks || 0) + 1; persist();
-      if (save.talks % 2 === 1) {   // una de cada dos veces (la primera, siempre): la app de Android
-        say('Karlete', tr('¡He hecho una app para Android! Se llama Wololol: un puzle de ovejas y catorce chorradas más. Sin anuncios. Me he dejado el móvil encima de la cama, échale un ojo.'), '', tr('Ver Wololol ▸'), function () { go(19, 'wololol/'); });
-        return;
-      }
       var nw = ARTS[0];
       say('Karlete', tr(nw ? 'Lo último que he subido es esto. ¿Le echas un ojo?' : 'Ahora mismo no hay nada nuevo. Vuelve en un rato.'), nw ? '→ «' + cut(nw.title, 90) + '»' : '', nw ? tr('Leerlo ▸') : null, nw ? function () { go(19, 'articles/' + nw.id + '.html'); } : null);
       return;

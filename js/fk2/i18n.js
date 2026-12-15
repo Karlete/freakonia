@@ -11,6 +11,9 @@
    Para ver qué falta: ?i18n=missing en la URL → lista en la consola (window.FK_I18N_MISSING). */
 (function () {
   'use strict';
+  // <body data-own-lang>: la página lleva su propio español e inglés (Wololol, con sus políticas legales,
+  // que no se pueden tocar): aquí no se traduce nada ni se pone el botón EN.
+  if (document.body.hasAttribute('data-own-lang')) { window.FK = window.FK || {}; FK.t = function (s) { return s; }; return; }
   var EN = false; try { EN = localStorage.getItem('sp-lang') === 'en'; } catch (e) {}
   var me = document.currentScript, base = me ? me.src.replace(/js\/fk2\/i18n\.js.*$/, '') : '';
   var html = document.documentElement, body = document.body;

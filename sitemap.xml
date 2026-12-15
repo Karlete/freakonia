@@ -104,30 +104,28 @@
     <priority>0.2</priority>
   </url>
 
+  <!-- WOLOLOL -->
   <url>
     <loc>https://freakonia.com/wololol/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
   <url>
     <loc>https://freakonia.com/wololol/privacidad/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
   <url>
     <loc>https://freakonia.com/wololol/privacy/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
   <url>
     <loc>https://freakonia.com/wololol/soporte/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -136,7 +134,7 @@
 
   <!-- ARTICLES -->
   <url>
-    <loc>https://freakonia.com/articles/noticia-old-world-armies-of-infamy-gratis-battle-march-dic-2026.html</loc>
+    <loc>https://freakonia.com/articles/noticia-critical-role-pelicula-accion-real-exandria-fox.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -154,13 +152,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://freakonia.com/articles/noticia-riot-prohibe-mercados-prediccion-codigo-conducta-2027.html</loc>
+    <loc>https://freakonia.com/articles/noticia-old-world-armies-of-infamy-gratis-battle-march-dic-2026.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://freakonia.com/articles/noticia-critical-role-pelicula-accion-real-exandria-fox.html</loc>
+    <loc>https://freakonia.com/articles/noticia-riot-prohibe-mercados-prediccion-codigo-conducta-2027.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

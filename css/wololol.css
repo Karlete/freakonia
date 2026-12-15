@@ -107,7 +107,7 @@ body[data-team="orange"] { --team: var(--wl-orange); --team-lo: var(--wl-orange-
 .wl-bed { flex: 1; width: 1000px; max-width: 100%; margin: 0 auto; padding: var(--sp-5) 12px var(--sp-7); }
 
 /* El móvil (marco en pixel art; la sombra va en el envoltorio porque el recorte se la comería) */
-.wl-phone-sh { filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, .35)); }
+.wl-phone-sh { filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, .35)); max-width: 100%; }   /* sin esto, el móvil de 400 px se salía a 360 */
 .wl-phone {
   position: relative; margin: 0 auto; background: var(--wl-phone); padding: 32px 12px 44px;
   box-shadow: inset 0 0 0 4px var(--wl-line), inset 4px 4px 0 4px var(--wl-phone-hi), inset -4px -4px 0 4px var(--wl-phone-lo);
