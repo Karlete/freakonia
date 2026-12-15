@@ -8,6 +8,7 @@
    Guardado en localStorage 'fk_got'. Sonido: FK.sound (apagado por defecto). */
 (function () {
   'use strict';
+  function TT(t) { return t && window.FK && FK.t ? FK.t(t) : t; }
   document.documentElement.classList.add('js');
   var $ = function (id) { return document.getElementById(id); };
   var reduced = window.FK ? FK.reduced : false, IO = 'IntersectionObserver' in window;
@@ -62,7 +63,7 @@
 
   // ── Karlete y los logros ─────────────────────────────────────────────
   var sayEl = $('say'), sayT;
-  function say(t) { $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4000 + t.length * 35); }
+  function say(t) { t = TT(t); $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4000 + t.length * 35); }
   sayEl.addEventListener('click', function () { sayEl.hidden = true; });
   var toast = $('toast'), toastT;
   function achieve(k, title, text) {
@@ -138,7 +139,7 @@
   gap.addEventListener('click', function () {
     save.checks++; persist(); sfx('dust'); jiggle();
     gap.classList.remove('puff'); void gap.offsetWidth; gap.classList.add('puff');
-    shMsg.textContent = '¿Ha salido ya The Winds of Winter? ' + GAP_SAY[(save.checks - 1) % GAP_SAY.length] + ' (Mirado ' + save.checks + (save.checks === 1 ? ' vez)' : ' veces)');
+    shMsg.textContent = TT('¿Ha salido ya The Winds of Winter?') + ' ' + TT(GAP_SAY[(save.checks - 1) % GAP_SAY.length]) + ' ' + TT('(Mirado ' + save.checks + (save.checks === 1 ? ' vez)' : ' veces)'));
     if (save.checks === 5) achieve('hope', 'Esperanza de lector', 'Has mirado cinco veces si ha salido TWoW. Bienvenido al club. Llevamos ' + years + ' años.');
   });
 
@@ -324,7 +325,7 @@
     var k = houses.findIndex ? houses.findIndex(function (a) { return a.dataset.h === h; }) : -1; if (k < 0) return;
     armI = k; houses.forEach(function (a, i) { a.classList.toggle('on', i === k); });
     all('.bn').forEach(function (b) { b.classList.toggle('view', b.dataset.h === h); });
-    blazon(armC, h); armC.setAttribute('aria-label', 'Blasón de la ' + houses[k].querySelector('h3').textContent.replace(/^\S+\s/, ''));
+    blazon(armC, h); armC.setAttribute('aria-label', TT('Blasón de la ' + houses[k].querySelector('h3').textContent.replace(/^\S+\s/, '')));
     if (!reduced) { armC.classList.remove('flip'); void armC.offsetWidth; armC.classList.add('flip'); }
     armWords.textContent = houses[k].querySelector('.hs-facts div:nth-child(3) dd').textContent; armN.textContent = (k + 1) + '/' + houses.length;
     if (save.folios.indexOf(h) < 0) { save.folios.push(h); persist(); if (save.folios.length === houses.length) achieve('armas', 'Heraldo de Poniente', 'Has leído los nueve folios del libro de armas. Ya puedes presentar justas.'); }
@@ -336,6 +337,7 @@
   $('armory').addEventListener('keydown', function (e) { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') { stepHouse(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { stepHouse(-1); e.preventDefault(); } });
   armC.addEventListener('click', function () { stepHouse(1); });
   showHouse(save.house || 'stark');
+  document.addEventListener('fk:i18n', function () { armC.setAttribute('aria-label', TT(armC.getAttribute('aria-label'))); });
 
   // El test del maestre: cuatro preguntas, cada respuesta suma a dos o tres casas
   var QZ = [
@@ -347,9 +349,9 @@
   var qQ = $('qz-q'), qO = $('qz-o'), qP = $('qz-p'), score = {};
   function quizStep(n) {
     if (n === QZ.length) return quizEnd();
-    qQ.textContent = (n + 1) + '. ' + QZ[n][0]; qO.textContent = ''; qP.textContent = 'Pregunta ' + (n + 1) + ' de ' + QZ.length;
+    qQ.textContent = (n + 1) + '. ' + TT(QZ[n][0]); qO.textContent = ''; qP.textContent = 'Pregunta ' + (n + 1) + ' de ' + QZ.length;
     QZ[n][1].forEach(function (o) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o[0];
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = TT(o[0]);
       b.addEventListener('click', function () { o[1].split(' ').forEach(function (h) { score[h] = (score[h] || 0) + 1; }); sfx('tap'); quizStep(n + 1); });
       qO.appendChild(b);
     });
@@ -647,7 +649,7 @@
   function select(id, quiet) {
     var p = places[id]; if (!p) return;
     all('.pin.on').forEach(function (q) { q.classList.remove('on'); }); if (p.el) p.el.classList.add('on');
-    $('ac-k').textContent = '📍 ' + p.r; $('ac-n').textContent = p.name; $('ac-h').textContent = p.h || 'Sin casa propia'; $('ac-d').textContent = p.d;
+    $('ac-k').textContent = '📍 ' + TT(p.r); $('ac-n').textContent = TT(p.name); $('ac-h').textContent = TT(p.h || 'Sin casa propia'); $('ac-d').textContent = TT(p.d);
     if (!quiet) sfx('flag');
     if (save.seen.indexOf(id) < 0) {
       save.seen.push(id); persist(); seenEl.textContent = save.seen.length;
@@ -661,8 +663,8 @@
   var q = $('at-q');
   function search() {
     var v = norm(q.value.trim()); if (!v) return;
-    var id = Object.keys(places).filter(function (k) { return norm(places[k].name).indexOf(v) >= 0; })[0];
-    if (id) { focusPlace(id); q.value = places[id].name; } else { $('ac-k').textContent = '🔍 Sin resultados'; $('ac-n').textContent = '¿' + q.value + '?'; $('ac-h').textContent = ''; $('ac-d').textContent = 'Eso no sale en mi mapa. Igual está en Essos. O en The Winds of Winter, que tampoco ha salido.'; sfx('tap'); }
+    var id = Object.keys(places).filter(function (k) { return norm(places[k].name).indexOf(v) >= 0 || norm(TT(places[k].name)).indexOf(v) >= 0; })[0];
+    if (id) { focusPlace(id); q.value = TT(places[id].name); } else { $('ac-k').textContent = '🔍 Sin resultados'; $('ac-n').textContent = (window.FK && FK.lang === 'en' ? '' : '¿') + q.value + '?'; $('ac-h').textContent = ''; $('ac-d').textContent = 'Eso no sale en mi mapa. Igual está en Essos. O en The Winds of Winter, que tampoco ha salido.'; sfx('tap'); }
   }
   q.addEventListener('change', search); q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search(); } });
   // los «📍 Dónde» de las temporadas llevan al mapa
@@ -683,7 +685,7 @@
     pts.forEach(function (p) { if (p.el) p.el.classList.add('trip-on'); });
     var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
     fitBox(Math.min.apply(0, xs), Math.min.apply(0, ys), Math.max.apply(0, xs), Math.max.apply(0, ys));
-    $('ac-k').textContent = '🧭 Gran viaje'; $('ac-n').textContent = btn.textContent; $('ac-h').textContent = T[0].map(function (id) { return places[id].name; }).join(' → '); $('ac-d').textContent = T[1];
+    $('ac-k').textContent = '🧭 Gran viaje'; $('ac-n').textContent = btn.textContent; $('ac-h').textContent = T[0].map(function (id) { return TT(places[id].name); }).join(' → '); $('ac-d').textContent = TT(T[1]);
     var segs = [], total = 0; for (var i = 1; i < pts.length; i++) { var L = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); segs.push(L); total += L; }
     var t0 = performance.now(), dur = reduced ? 1 : 2600 + total * 2; cancelAnimationFrame(tripRaf); sfx('caw');
     (function frame(now) {
@@ -734,7 +736,7 @@
     rtK.style.left = x + '%'; rtK.style.top = y + '%';
     rtKx.clearRect(0, 0, 9, 9); drawKnight(rtKx, 0, 0, 1, kFlip);
     stops.forEach(function (s, k) { s.li.classList.toggle('on', k === i); s.li.classList.toggle('done', k < i); });
-    $('rt-now').textContent = '📍 ' + a.cap;
+    $('rt-now').textContent = '📍 ' + TT(a.cap);
     drawRoute();
   }
   onTerrain(routeTick);
@@ -742,6 +744,7 @@
   rtTab.addEventListener('click', function () { var o = route.classList.toggle('open'); rtTab.setAttribute('aria-expanded', o ? 'true' : 'false'); sfx('tap'); });
   stops.forEach(function (s) { s.a.addEventListener('click', function () { sfx('book'); if (innerWidth < 1900) { route.classList.remove('open'); rtTab.setAttribute('aria-expanded', 'false'); } }); });
   routeTick();
+  document.addEventListener('fk:i18n', function () { all('#at-names option').forEach(function (o) { o.value = TT(o.value); }); routeTick(); });
 
   // ── Pestañas ─────────────────────────────────────────────────────────
   var tabs = all('.tabs a'), secs = tabs.map(function (a) { return document.querySelector(a.getAttribute('href')); }), tk = false;
@@ -763,7 +766,7 @@
 
   // ── Pestaña del navegador, sonido y flexo ────────────────────────────
   var TITLE = document.title;
-  document.addEventListener('visibilitychange', function () { document.title = document.hidden ? '❄ Se acerca el invierno… — Freakonia' : TITLE; });
+  document.addEventListener('visibilitychange', function () { document.title = document.hidden ? TT('❄ Se acerca el invierno… — Freakonia') : TT(TITLE); });
   var sndBtn = $('snd');
   function paintSnd() { var on = window.FK && FK.sound && FK.sound.on(); sndBtn.textContent = on ? '🔊 Sí' : '🔈 No'; sndBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   if (window.FK && FK.sound) sndBtn.addEventListener('click', function () { FK.sound.set(!FK.sound.on()); paintSnd(); setTimeout(function () { sfx('blip'); }, 60); });
