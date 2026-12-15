@@ -3,6 +3,7 @@
    Todo el contenido es HTML normal: sin JS se lee igual (ventanas abiertas, una debajo de otra). */
 (function () {
   'use strict';
+  function T(t) { return t && window.FK && FK.t ? FK.t(t) : t; }
   var body = document.body, reduced = FK.reduced;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -32,11 +33,11 @@
   function autoClose(ms) { clearTimeout(autoT); autoT = setTimeout(function () { if (hover || extra) autoClose(3000); else dismiss(); }, ms); }
   function say(text, act) { queue.push({ t: text, a: act }); if (!current) next(); }
   function next() {
-    var item = queue.shift(); current = item ? item.t : null;
+    var item = queue.shift(); current = item ? T(item.t) : null;
     if (extra) { extra.remove(); extra = null; }
     if (!item) { box.hidden = true; return; }
     if (item.a) {   // botón extra (p. ej. «Restaurar» en la papelera)
-      extra = document.createElement('a'); extra.className = 'fk-btn fk-btn--ghost'; extra.href = item.a.href; extra.textContent = item.a.label;
+      extra = document.createElement('a'); extra.className = 'fk-btn fk-btn--ghost'; extra.href = item.a.href; extra.textContent = T(item.a.label);
       $('.msg-actions', box).insertBefore(extra, $('#msg-ok'));
     }
     box.hidden = false; clearInterval(typing); autoClose(7000 + current.length * 30);
@@ -144,7 +145,8 @@
 
   // ── Bandeja: día / noche y reloj ──
   var tb = $('#os-time');
-  function paintTime() { tb.textContent = FK.time() === 'day' ? '☀' : '☾'; tb.setAttribute('aria-label', FK.time() === 'day' ? 'Es de día. Cambiar a noche' : 'Es de noche. Cambiar a día'); }
+  function paintTime() { tb.textContent = FK.time() === 'day' ? '☀' : '☾'; tb.setAttribute('aria-label', T(FK.time() === 'day' ? 'Es de día. Cambiar a noche' : 'Es de noche. Cambiar a día')); }
+  document.addEventListener('fk:i18n', paintTime);
   tb.addEventListener('click', function () { FK.toggleTime(); paintTime(); say(FK.time() === 'night' ? 'Modo madrugada. Las mejores sesiones de devlog salen a esta hora. Y los peores bugs.' : 'Buenos días. He apagado el flexo para ahorrar.'); });
   FK.onTime(paintTime); paintTime();
   function clock() { var d = new Date(); $('#os-clock').textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -178,7 +180,11 @@
     var bar = document.createElement('div'); bar.className = 'inst-bar'; bar.setAttribute('aria-hidden', 'true');
     qs.forEach(function (q) { var i = document.createElement('i'); if (q.classList.contains('done')) i.className = 'done'; else if (q === cur) i.className = 'cur'; bar.appendChild(i); });
     var step = document.createElement('p'); step.className = 'inst-step';
-    step.textContent = 'Paso ' + (done + 1) + ' de ' + qs.length + (cur ? ' · ' + cur.querySelector('.quest-name').textContent + ': ' + cur.querySelector('.quest-note').textContent.toLowerCase() + '…' : '');
+    step.setAttribute('data-noi18n', '');
+    var paintStep = function () {
+      step.textContent = T('Paso') + ' ' + (done + 1) + ' ' + T('de') + ' ' + qs.length + (cur ? ' · ' + T(cur.querySelector('.quest-name').textContent) + ': ' + T(cur.querySelector('.quest-note').textContent).toLowerCase() + '…' : '');
+    };
+    paintStep(); document.addEventListener('fk:i18n', paintStep);
     track.parentNode.insertBefore(bar, track); track.parentNode.insertBefore(step, track);
   }
 
@@ -237,7 +243,7 @@
     (function line() {
       if (ended) return;
       if (li >= POST.length) { setTimeout(endBoot, 700); return; }
-      pre.textContent += POST[li++] + '\n';
+      pre.textContent += T(POST[li++]) + '\n';
       setTimeout(line, li === 1 ? 300 : 170);
     })();
   } else setTimeout(welcome, 400);
@@ -266,7 +272,7 @@
   // ── La pestaña también habla ──
   var baseTitle = document.title;
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) document.title = '¡No apagues el PC! 💾';
-    else { document.title = 'Guardando partida…'; setTimeout(function () { document.title = baseTitle; }, 1800); }
+    if (document.hidden) document.title = T('¡No apagues el PC! 💾');
+    else { document.title = T('Guardando partida…'); setTimeout(function () { document.title = baseTitle; }, 1800); }
   });
 })();
