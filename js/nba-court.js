@@ -7,6 +7,10 @@
    Récord y logros en localStorage 'fk_nba'. Sonido: FK.sound (apagado por defecto). */
 (function () {
   'use strict';
+  // El inglés (js/fk2/i18n.js): lo que se repinta a cada fotograma se traduce aquí (el marcador de tiros libres y el cuarto)
+  function T(t) { return window.FK && FK.t ? FK.t(t) : t; }
+  var EN = false; try { EN = localStorage.getItem('sp-lang') === 'en'; } catch (e) {}
+  function Q(q) { return EN ? ({ '1º': 'Q1', '2º': 'Q2', '3º': 'Q3', '4º': 'Q4', DES: 'HT', PR: 'OT', FIN: 'END' })[q] || q : q; }
   document.documentElement.classList.add('js');
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body, reduced = window.FK ? FK.reduced : false, IO = 'IntersectionObserver' in window;
@@ -82,9 +86,9 @@
   function onScroll() {
     var mid = innerHeight * .45, cur = null;
     qtrs.forEach(function (q) { var r = q.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cur = q; });
-    if (!cur) { qEl.textContent = qtrs[0].getBoundingClientRect().top > mid ? '1º' : 'FIN'; clockEl.textContent = qtrs[0].getBoundingClientRect().top > mid ? '12:00' : '00:00'; return; }
+    if (!cur) { qEl.textContent = Q(qtrs[0].getBoundingClientRect().top > mid ? '1º' : 'FIN'); clockEl.textContent = qtrs[0].getBoundingClientRect().top > mid ? '12:00' : '00:00'; return; }
     if (cur !== curQ) {
-      curQ = cur; qEl.textContent = cur.dataset.q; shot = 24; shotEl.textContent = '24';
+      curQ = cur; qEl.textContent = Q(cur.dataset.q); shot = 24; shotEl.textContent = '24';
       if (!seenQ[cur.id]) { seenQ[cur.id] = 1; var h = cur.querySelector('.q-head').getBoundingClientRect(); score(2, h.left + 40, h.top + 10); sfx('bounce'); }
     }
     var r = cur.getBoundingClientRect(), p = Math.min(1, Math.max(0, (mid - r.top) / r.height)), s = Math.round((1 - p) * 720);
@@ -146,9 +150,9 @@
   var ui = $('ft-ui'), powEl = $('ft-pow'), bestEl = $('ft-best'); bestEl.textContent = save.best;
   function paintUi() {
     var h = '';
-    if (ft.state === 'idle') h = '<span class="mid"><span class="big">24 segundos</span><span class="sm">Mantén para cargar · suelta para tirar</span><span class="blink">Pulsa para jugar</span></span>';
-    else if (ft.state === 'play') h = '<span class="tl">Puntos ' + pad(ft.pts, 2) + '</span><span class="tr">' + pad(Math.ceil(ft.left), 2) + '</span>' + (ft.streak >= 3 ? '<span class="fire">¡En llamas!</span>' : '');
-    else if (ft.state === 'over') h = '<span class="mid"><span class="big">¡Bocina!</span><span class="sm">' + ft.pts + ' puntos · ' + ft.made + ' canastas</span><span class="blink">Pulsa para otra</span></span>';
+    if (ft.state === 'idle') h = '<span class="mid"><span class="big">' + T('24 segundos') + '</span><span class="sm">' + T('Mantén para cargar · suelta para tirar') + '</span><span class="blink">' + T('Pulsa para jugar') + '</span></span>';
+    else if (ft.state === 'play') h = '<span class="tl">' + T('Puntos') + ' ' + pad(ft.pts, 2) + '</span><span class="tr">' + pad(Math.ceil(ft.left), 2) + '</span>' + (ft.streak >= 3 ? '<span class="fire">' + T('¡En llamas!') + '</span>' : '');
+    else if (ft.state === 'over') h = '<span class="mid"><span class="big">' + T('¡Bocina!') + '</span><span class="sm">' + ft.pts + ' ' + T('puntos') + ' · ' + ft.made + ' ' + T('canastas') + '</span><span class="blink">' + T('Pulsa para otra') + '</span></span>';
     if (ui.innerHTML !== h) ui.innerHTML = h;
   }
   function drawBall(x, y, fire) {
