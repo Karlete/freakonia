@@ -243,7 +243,10 @@
 .say { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: 560px; max-width: calc(100% - 32px); z-index: var(--z-toast); cursor: pointer; }
 .say[hidden] { display: none; }
 .say .fk-say { min-height: 0; margin: 0; }
-@media (max-width: 720px) { .say { bottom: 10px; } }
+@media (max-width: 720px) {
+  .say { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); }
+  .say .fk-say { max-height: 34vh; max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; font-size: 18px; }
+}
 
 /* ════ Marcador arcade de las páginas-juego (gaming, esports…): siempre «pantalla» ════ */
 .hud {
@@ -267,6 +270,13 @@
 @keyframes clink { 50% { transform: translateY(-3px); } }
 .hud .val.roll { animation: roll .25s steps(2); }
 @keyframes roll { 50% { color: var(--ttx-fg); } }
+/* Móvil: marcador apretado (el logo sobra: el «◄ Cuarto» ya dice dónde estás) y se esconde al bajar (page.js) */
+@media (max-width: 720px) {
+  .hud { gap: 6px 10px; padding: 6px 10px; font-size: 11px; letter-spacing: 0; transition: transform var(--t-fast); }
+  .hud-btn { font-size: 11px; padding: 3px 6px; min-height: 28px; }
+  .hud.hud-away { transform: translateY(calc(-100% - 8px)); }
+}
+@media (max-width: 480px) { .hud .hud-logo { display: none; } .hud > :first-child { margin-right: auto; } }
 
 /* ── Puntos flotantes y logros ── */
 .pts-layer { position: fixed; inset: 0; pointer-events: none; z-index: var(--z-toast); }

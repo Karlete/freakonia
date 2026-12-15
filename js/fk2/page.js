@@ -52,6 +52,14 @@
     if (a && body.dataset.spot) try { sessionStorage.setItem('fk_from', body.dataset.spot); } catch (er) {}
   });
 
+  // En el móvil el marcador se esconde al bajar y vuelve al subir (como la barra del navegador):
+  // fijo ocupaba un cuarto de la pantalla de un iPhone.
+  var hud = document.querySelector('.hud'), narrow = matchMedia('(max-width: 720px)'), lastY = scrollY;
+  if (hud) addEventListener('scroll', function () {
+    var y = scrollY, away = narrow.matches && y > lastY && y > hud.offsetHeight * 2 && !hud.contains(document.activeElement);
+    if (Math.abs(y - lastY) > 6 || y < hud.offsetHeight) { hud.classList.toggle('hud-away', away); lastY = y; }
+  }, { passive: true });
+
   // Juegos de itch.io dentro de la página (solo se cargan al pulsar «jugar»)
   window.toggleGameEmbed = function (btn) {
     var id = btn.dataset.gameId, box = document.getElementById('embed-' + id);

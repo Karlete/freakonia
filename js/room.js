@@ -445,23 +445,73 @@
   }
 
   // ── Diálogo con máquina de escribir ──────────────────────────────────
-  var typing = null, openSpot = 0;
+  // En el móvil (y en ventanas estrechas) el diálogo sale del escenario y es un bocadillo fijo abajo
+  // (.sheet): dentro del escenario, Safari de iPhone lo recortaba con el cuarto y tapaba la pantalla.
+  // Ahí el texto va por páginas que caben (como un RPG de portátil): ▼ o tocar el texto = sigue.
+  var typing = null, openSpot = 0, pages = [''], pageI = 0, pageLive = '', finishPage = null;
+  var dlgPage = document.getElementById('dlg-page'), dlgNext = document.getElementById('dlg-next');
+  document.getElementById('dlg-next-t').textContent = tr('Sigue');
+  function placeDialog() {
+    var sheet = !body.classList.contains('wide') && !body.classList.contains('mid');
+    dlg.classList.toggle('sheet', sheet);
+    if (sheet && dlg.parentNode === stage) body.appendChild(dlg);
+    else if (!sheet && dlg.parentNode !== stage) stage.appendChild(dlg);
+  }
+  placeDialog();
+  addEventListener('resize', placeDialog);
+  function splitPages(text) {
+    if (!dlg.classList.contains('sheet') || !dlgText.clientWidth) return [text];
+    var lh = parseFloat(getComputedStyle(dlgText).lineHeight) || 24;
+    var max = lh * (body.classList.contains('land') ? 3 : 4) + 2;
+    var m = dlgText.cloneNode(false); m.removeAttribute('id');
+    m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;height:auto;max-height:none;overflow:visible;width:' + dlgText.clientWidth + 'px';
+    dlg.appendChild(m);
+    var fits = function (t) { m.textContent = t + ' ▌'; return m.offsetHeight <= max; };
+    var out = [], cur = '';
+    if (fits(text)) { dlg.removeChild(m); return [text]; }
+    text.replace(/([.!?…:]+[»")\]]*\s+)/g, '$1\u0001').split('\u0001').forEach(function (u) {
+      if (fits((cur + u).trim())) { cur += u; return; }
+      if (cur.trim()) out.push(cur.trim());
+      cur = '';
+      if (fits(u.trim())) { cur = u; return; }
+      u.split(/(\s+)/).forEach(function (w) {   // una frase que no cabe sola: por palabras
+        if (!cur.trim() || fits((cur + w).trim())) cur += w; else { out.push(cur.trim()); cur = w.replace(/^\s+/, ''); }
+      });
+    });
+    if (cur.trim()) out.push(cur.trim());
+    dlg.removeChild(m);
+    return out.length ? out : [text];
+  }
   function say(who, text, live, useLabel, onUse) {
-    clearInterval(typing);
+    clearInterval(typing); typing = null;
     if (dlgOpts) dlgOpts.innerHTML = '';
     dlgWho.textContent = who; dlgLive.textContent = ''; dlg.classList.add('open');
     dlgUse.style.display = useLabel ? '' : 'none'; dlgUse.textContent = useLabel || '';
     dlgUse.onclick = onUse || null;
-    if (reduced) { dlgText.textContent = text; dlgLive.textContent = live || ''; return; }
+    pages = splitPages(text); pageI = 0; pageLive = live || '';
+    showPage();
+  }
+  function showPage() {
+    var text = pages[pageI], last = pageI === pages.length - 1;
+    dlg.classList.toggle('paged', pages.length > 1); dlg.classList.toggle('more', !last);
+    dlgPage.textContent = pages.length > 1 ? (pageI + 1) + '/' + pages.length : '';
+    dlgText.scrollTop = 0;
+    finishPage = function () { clearInterval(typing); typing = null; dlgText.textContent = text; dlgLive.textContent = last ? pageLive : ''; };
+    if (reduced) { finishPage(); return; }
     var i = 0; dlgText.textContent = '';
     typing = setInterval(function () {
       i++; dlgText.innerHTML = text.slice(0, i).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '<span class="caret">▌</span>';
       if (i % 3 === 0) blip(320 + Math.random() * 80, .02);
-      if (i >= text.length) { clearInterval(typing); typing = null; dlgText.textContent = text; dlgLive.textContent = live || ''; }
+      if (i >= text.length) finishPage();
     }, 24);
-    dlgText.onclick = function () { if (typing) { clearInterval(typing); typing = null; dlgText.textContent = text; dlgLive.textContent = live || ''; } };
   }
-  function closeDialog() { clearInterval(typing); dlg.classList.remove('open'); openSpot = 0; }
+  function nextPage() {
+    if (typing) { finishPage(); return; }   // primer toque: termina de escribir; el siguiente, pasa de página
+    if (pageI < pages.length - 1) { pageI++; blip(540, .03); showPage(); }
+  }
+  dlgText.addEventListener('click', nextPage);
+  dlgNext.addEventListener('click', function (e) { e.stopPropagation(); nextPage(); });
+  function closeDialog() { clearInterval(typing); typing = null; dlg.classList.remove('open', 'paged', 'more'); openSpot = 0; }
   dlgClose.addEventListener('click', closeDialog);
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && dlg.classList.contains('open')) { e.preventDefault(); closeDialog(); } });   // preventDefault: así no abre la pausa
 

@@ -22,8 +22,13 @@
     body.classList.toggle('wide', wide); body.classList.toggle('mid', mid);
     if (wide || mid) { document.documentElement.style.setProperty('--s', Math.min(wide ? sw : sm, 4)); body.classList.remove('pannable'); return; }
     var s = Math.max(1, Math.floor(Math.min((innerWidth - 24) / W, (innerHeight - 100) / H)));
-    // Móvil en vertical: el cuarto más grande y se recorre deslizando (como un escenario de aventura)
-    if (touch && innerHeight > innerWidth) s = innerHeight >= 640 ? 2 : 1;
+    // Móvil en vertical: el cuarto lo más grande que quepa en alto (hasta ×2) y se recorre deslizando
+    // (como un escenario de aventura). La escala es entera en píxeles FÍSICOS: en un iPhone (×3) puede
+    // ser 4/3 o 5/3, y cada píxel del arte sigue siendo un bloque exacto de 4 o 5 píxeles de pantalla.
+    if (touch && innerHeight > innerWidth) {
+      var dpr = window.devicePixelRatio || 1, room = Math.min(2, (innerHeight - 150) / H);
+      s = Math.max(1, Math.floor(room * dpr + 1e-6) / dpr);
+    }
     s = Math.min(s, 4);
     document.documentElement.style.setProperty('--s', s);
     var pannable = W * s > innerWidth;

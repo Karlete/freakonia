@@ -246,10 +246,14 @@ body.wide .site-foot .foot-in { width: min(1100px, 100%); }
 /* ── Móvil ── */
 @media (max-width: 720px) {
   body { font-size: 18px; }
-  .hud { flex-wrap: wrap; gap: 8px; padding: 10px 12px 6px; width: 100%; }
-  .hud .logo { font-size: 18px; }
+  /* Barra en dos filas: logo + sonido + idioma / presencia + reloj */
+  .hud { flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px 6px; width: 100%; font-size: 11px; }
+  .hud .logo { font-size: 18px; flex: 1 0 auto; margin: 0; }
+  .hud button { padding: 4px 8px; box-shadow: 2px 2px 0 var(--ink); min-height: 28px; }
+  .hud .presence { order: 4; flex: 1 1 55%; }
+  .hud .clock { order: 5; min-width: 0; }
+  .pan-hint { font-size: 16px; margin-bottom: 4px; padding: 0 12px; }
   .action-line { display: none; }
-  .dialog.open { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 30; }
   body .inventory { padding: 0 12px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
   body .inventory .inv-item { font-size: 16px; padding: 4px 6px; gap: 6px; }
   body .inventory .ico { width: 40px; height: 40px; }
@@ -278,8 +282,37 @@ body.land .inventory { grid-column: 2; grid-row: 1; width: auto; height: 100%; o
 body.land .inventory h2 { margin-top: 0; }
 body.land .inventory .inv-item { font-size: 15px; padding: 4px 6px; }
 body.land .inventory .ico { width: 40px; height: 40px; }
-body.land .dialog.open { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 30; max-height: 70vh; overflow: auto; padding: 8px 12px; }
-body.land .dialog .text { font-size: 18px; min-height: 0; }
+body.land .dialog.sheet { max-height: 62vh; max-height: 62dvh; padding: 8px 12px; }
+body.land .dialog.sheet .text { font-size: 17px; }
+
+/* ── El diálogo en el móvil: bocadillo fijo abajo (room.js lo saca del escenario y le pone .sheet).
+   Como en un RPG de portátil: textos cortos por páginas (▼ = sigue), nunca tapa el cuarto entero ── */
+.dialog.sheet {
+  position: fixed; z-index: 30; top: auto;
+  left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  max-width: 640px; margin: 0 auto;
+  max-height: 46vh; max-height: 46dvh;
+  padding: 10px 14px 10px; flex-direction: column;
+  box-shadow: 0 0 0 4px var(--panel), 4px 4px 0 4px rgba(0,0,0,.35);
+}
+.dialog.sheet.open { display: flex; }
+.dialog.sheet .who { font-size: 11px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
+.dialog.sheet .text { font-size: 18px; line-height: 1.35; min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; }
+.dialog.sheet .live { font-size: 16px; }
+.dialog.sheet .opts { margin-top: 8px; gap: 6px; }
+.dialog.sheet .opts button { font-size: 11px; padding: 8px 10px; min-height: 36px; }
+.dialog.sheet .actions { margin-top: 8px; gap: 8px; flex: none; }
+.dialog.sheet .actions button { font-size: 11px; padding: 8px 12px; min-height: 36px; }
+/* Página x/n y la flecha que sigue: solo cuando el texto no cabe en una */
+.dialog .page { display: none; color: var(--ink-soft); }
+.dialog.paged .page { display: inline; }
+.dialog .next { display: none; }
+.dialog.paged.more .next { display: inline-block; }
+.dialog.paged.more .opts, .dialog.paged.more .live { display: none; }
+.dialog.paged.more .text { cursor: pointer; }
+.dialog .next .arr { display: inline-block; animation: bob 1s steps(2) infinite; }
+@keyframes bob { 50% { transform: translateY(3px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

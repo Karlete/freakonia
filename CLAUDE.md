@@ -116,7 +116,8 @@ Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus deri
 - Medidas en múltiplos de 4 px (`--sp-1` … `--sp-7`).
 - Movimiento siempre **a pasos** (`--t-fast`, `--t-med`, `--t-slow`, `steps()`); animaciones de canvas a 10 fps. `prefers-reduced-motion` las apaga todas (CSS y JS).
 - Foco de teclado visible: marco discontinuo en `--accent`.
-- Pixel art (cuarto, canvas, fotos pixeladas): escala **entera** con `image-rendering: pixelated`.
+- Pixel art (cuarto, canvas, fotos pixeladas): escala **entera** con `image-rendering: pixelated`. En el móvil vale entera en píxeles **físicos** (`k / devicePixelRatio`: 5/3 en un iPhone), como el cuarto en vertical (`js/room-fit.js`).
+- **Móvil:** nada fijo que ocupe más de un tercio de la pantalla. Los diálogos largos van por páginas (el del cuarto: `.dialog.sheet`, «Sigue ▼»); el marcador (`.hud`) se esconde al bajar (`page.js`). Probar en 390×634 (iPhone con barras de Safari), no solo en un Android grande.
 - **Rendimiento (PageSpeed):** nada de fotos pesadas (`python _opt_imgs.py`); lo que el JS rellena o redimensiona tiene que tener su hueco reservado desde el CSS (alto mínimo, `aspect-ratio`, tamaño por defecto en móvil), si no la página salta al cargar (CLS); zonas táctiles de 24 px como mínimo.
 - Responsive: probado a 1440, 1000 y 375 px. Los carriles y bandejas fijos de los lados pasan a cajón en pantallas estrechas.
 

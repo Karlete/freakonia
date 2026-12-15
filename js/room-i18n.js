@@ -16,6 +16,7 @@ window.ROOM_I18N = {
       '🔈 Sonido: no': '🔈 Sound: off',
       'Mirar': 'Look at',
       'Leer': 'Read',
+      'Sigue': 'Next',
       '¡nuevo!': 'new!',
       '¡Hay novedades! ': 'Something new! ',
       '¡Copiado!': 'Copied!',
