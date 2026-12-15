@@ -2,6 +2,19 @@
 
 ---
 
+## Sesión 94 — 2026-12-15
+
+### feat: inglés en las seis páginas que faltaban (Esports, GameDev, Nostalgia, Java, Warhammer y GoT)
+
+- **Diccionarios nuevos** en `js/i18n/en/`: `esports.js`, `gamedev.js`, `nostalgia.js`, `java.js`, `warhammer.js` y `got.js`. Con esto **toda la web tiene inglés** (botón EN/ES del marcador).
+- **Nombres oficiales en inglés**: ejércitos y unidades de Warhammer (Knights Errant, Grail Knights…), casas, lugares, regiones y mares de Poniente (Winterfell, King's Landing, the Reach…), lemas de las casas. Los recuerdos de Karlete (Nostalgia) y los textos largos (Warhammer, GoT, devlog) traducidos con su tono, sin añadir nada.
+- **Se quedan en español a propósito** (son datos): títulos, capítulos y sinopsis de las fichas de Nostalgia (`data-noi18n` desde `_gen_nostalgia.js`) y los títulos de los temas y la entrevista de la biblia de Java.
+- **Lo que se compone a trozos** se traduce en el JS de cada página con `FK.t`: el Tribunal y el chat de Esports, la BIOS y los mensajes de Karlete.exe, el panel de la tele de Nostalgia, el índice y la fe de erratas de Java, los botes y partes del caballero de Warhammer, y en GoT el mapa (fichas, buscador, que también encuentra los nombres en inglés, y viajes), el test del maestre, la ruta del caballero y el blasón. Lo que se pinta antes de que llegue el diccionario se repinta con el evento `fk:i18n`.
+- Probado con `?i18n=missing` (solo quedan nombres propios y datos) y en el navegador en inglés y en español, escritorio y móvil, sin errores.
+- Idea de Karlete apuntada en `docs/PLAN_ACCION.md`: récords con iniciales de 3 letras en los minijuegos (top 10, como las recreativas).
+
+---
+
 ## Sesión 93 — 2026-12-15
 
 ### feat: inglés en cinco páginas más (ficha, minicadena, NBA, Magic y Rol)
