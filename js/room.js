@@ -1030,11 +1030,24 @@
 
   // ── Código Konami ────────────────────────────────────────────────────
   var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], kpos = 0;
-  addEventListener('keydown', function (e) {
-    kpos = (e.key === KON[kpos]) ? kpos + 1 : (e.key === KON[0] ? 1 : 0);
-    if (kpos === KON.length) { kpos = 0; stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
-      achieve('konami', 'Hacker de la vieja escuela', '↑↑↓↓←→←→BA. Aquí irá el zoom infinito.'); }
-  });
+  function konami(key) {
+    kpos = (key === KON[kpos]) ? kpos + 1 : (key === KON[0] ? 1 : 0);
+    if (kpos === KON.length) { kpos = 0;
+      achieve('konami', 'Hacker de la vieja escuela', '↑↑↓↓←→←→BA. El cuarto estaba dentro de una tele. Y la tele, dentro de un navegador.');
+      // El zoom infinito (js/room-zoom.js): el cuarto es un juego en la tele de otro cuarto… y al final, un navegador
+      if (window.RoomZoom && !RoomZoom.running()) RoomZoom.start(function () { say('Karlete', tr('Espera… ¿eso es un navegador? ¿Con mi pestaña abierta? Entonces el que juega eres tú. O yo. O Kinder.'), '', null); });
+      else { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); } }
+  }
+  addEventListener('keydown', function (e) { konami(e.key); });
+  // En el móvil: ↑↑↓↓←→←→ deslizando el dedo y luego dos toques (B y A)
+  var tch = null;
+  addEventListener('touchstart', function (e) { var t = e.touches[0]; tch = t ? [t.clientX, t.clientY] : null; }, { passive: true });
+  addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0]; if (!tch || !t) return;
+    var dx = t.clientX - tch[0], dy = t.clientY - tch[1], ax = Math.abs(dx), ay = Math.abs(dy); tch = null;
+    if (Math.max(ax, ay) < 30) { if (kpos >= 8) konami(KON[kpos]); else kpos = 0; return; }   // toque: B y luego A
+    konami(ay > ax ? (dy < 0 ? 'ArrowUp' : 'ArrowDown') : (dx < 0 ? 'ArrowLeft' : 'ArrowRight'));
+  }, { passive: true });
 
   // ── La web viva: Karlete pregunta por lo último del corcho (js/preguntas-data.js) ──
   // Solo en español. Una pregunta por visita: primero el resultado de una quiniela que votaste,

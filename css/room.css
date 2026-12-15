@@ -66,6 +66,7 @@ body.boot, body.boot * { transition: none !important; }   /* sin fundido día→
 .stage.impact .flash { opacity: .9; }
 .stage.zoom { transition: transform .45s steps(6); }
 .stage.shake { animation: shake .4s steps(4); }
+.stage > canvas.zoom-inf { z-index: 5; pointer-events: auto; cursor: pointer; }   /* el zoom infinito (js/room-zoom.js), debajo del diálogo */
 @keyframes shake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px,-4px); } 75% { transform: translate(-3px, 2px); } }
 
 /* Cursor: mano pixelada que cambia según lo que hay debajo */

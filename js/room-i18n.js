@@ -71,7 +71,8 @@ window.ROOM_I18N = {
       'Rebuscador': 'Bin diver', 'Has rebuscado en la papelera de un desconocido.': 'You rummaged through a stranger’s bin.',
       '¡Crítico!': 'Critical!', 'Has sacado un 20 natural en el cuarto.': 'You rolled a natural 20 in the room.',
       'Noctámbulo': 'Night owl', 'Visitar el cuarto entre las 2 y las 5 de la mañana.': 'Visit the room between 2 and 5 a.m.',
-      'Hacker de la vieja escuela': 'Old-school hacker', '↑↑↓↓←→←→BA. Aquí irá el zoom infinito.': '↑↑↓↓←→←→BA. Infinite zoom coming soon.',
+      'Hacker de la vieja escuela': 'Old-school hacker', '↑↑↓↓←→←→BA. El cuarto estaba dentro de una tele. Y la tele, dentro de un navegador.': '↑↑↓↓←→←→BA. The room was inside a TV. And the TV, inside a browser.',
+      'Espera… ¿eso es un navegador? ¿Con mi pestaña abierta? Entonces el que juega eres tú. O yo. O Kinder.': 'Hang on… is that a browser? With my tab open? Then you\'re the one playing. Or me. Or Kinder.',
       // Pestaña, inactividad, saludo
       '¡Eh! ¿A dónde vas? 👀': 'Hey! Where are you going? 👀',
       'Sabía que volverías': 'I knew you would come back',

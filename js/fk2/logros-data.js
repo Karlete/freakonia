@@ -11,7 +11,7 @@ var FK_LOGROS = [
    ["basura", "Rebuscador", "Has rebuscado en la papelera de un desconocido." ],
    ["critico", "¡Crítico!", "Has sacado un 20 natural en el cuarto." ],
    ["noctambulo", "Noctámbulo", "Visitar el cuarto entre las 2 y las 5 de la mañana." ],
-   ["konami", "Hacker de la vieja escuela", "↑↑↓↓←→←→BA. Aquí irá el zoom infinito." ],
+   ["konami", "Hacker de la vieja escuela", "↑↑↓↓←→←→BA. El cuarto estaba dentro de una tele. Y la tele, dentro de un navegador." ],
    ["opinador", "Opinador profesional", "Le has contestado a Karlete tres preguntas. Ya tiene con quién discutir." ],
    ["quiniela", "Quinielista", "Has votado tu primera quiniela friki. Cuando se sepa el resultado, te lo cuento al entrar." ],
    ["vidente", "Friki vidente", "Has acertado una quiniela del cuarto. Karlete empieza a sospechar." ],

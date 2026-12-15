@@ -511,6 +511,7 @@ var Anim = (function () {
     water: function () { waterUntil = f + 25; },
     wag: function () { wagUntil = f + 30; },
     flyby: function (kind) { flyFrom = f; flyKind = kind || 'dragon'; if (reduced) render(); },
-    hoverDog: function (v) { hoverDog = v; }
+    hoverDog: function (v) { hoverDog = v; },
+    tv: TV   // la pantalla de la tele (la usa el zoom infinito, js/room-zoom.js)
   };
 })();

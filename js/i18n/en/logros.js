@@ -13,7 +13,7 @@
     'Rebuscador': 'Scavenger', 'Has rebuscado en la papelera de un desconocido.': 'You rummaged through a stranger\'s bin.',
     '¡Crítico!': 'Critical!', 'Has sacado un 20 natural en el cuarto.': 'You rolled a natural 20 in my room.',
     'Noctámbulo': 'Night owl', 'Visitar el cuarto entre las 2 y las 5 de la mañana.': 'Visit my room between 2 and 5 a.m.',
-    'Hacker de la vieja escuela': 'Old-school hacker', '↑↑↓↓←→←→BA. Aquí irá el zoom infinito.': '↑↑↓↓←→←→BA. The infinite zoom will go here.',
+    'Hacker de la vieja escuela': 'Old-school hacker', '↑↑↓↓←→←→BA. El cuarto estaba dentro de una tele. Y la tele, dentro de un navegador.': '↑↑↓↓←→←→BA. The room was inside a TV. And the TV, inside a browser.',
     'Opinador profesional': 'Professional pundit', 'Le has contestado a Karlete tres preguntas. Ya tiene con quién discutir.': 'You answered three of Karlete\'s questions. Now he has someone to argue with.',
     'Quinielista': 'Pundit-in-training', 'Has votado tu primera quiniela friki. Cuando se sepa el resultado, te lo cuento al entrar.': 'You voted in your first geek prediction. When the result is in, I\'ll tell you when you come in.',
     'Friki vidente': 'Geek oracle', 'Has acertado una quiniela del cuarto. Karlete empieza a sospechar.': 'You got a prediction right. Karlete is getting suspicious.',
