@@ -8,6 +8,8 @@
    Guardado en localStorage 'fk_rol'. Sonido: FK.sound (apagado por defecto). */
 (function () {
   'use strict';
+  // El inglés (js/fk2/i18n.js): lo que se compone a trozos (la hoja de personaje, el dado salvaje) se traduce trozo a trozo
+  function T(t) { return window.FK && FK.t ? FK.t(t) : t; }
   document.documentElement.classList.add('js');
   var $ = function (id) { return document.getElementById(id); };
   var reduced = window.FK ? FK.reduced : false, IO = 'IntersectionObserver' in window;
@@ -421,9 +423,9 @@
       var df = pick(DIFF), okk = total >= df[1];
       sfx('blaster'); xp(2);
       out.className = 'mg-out ' + (okk ? 'good' : 'bad');
-      out.textContent = skill.textContent.trim() + (useF ? ' ×2 (Fuerza)' : '') + ' → ' + total + ' contra dificultad ' + df[0] + ' (' + df[1] + '): ' +
-        (okk ? pick(['¡Hecho! El soldado imperial falla, como siempre.', '¡Lo consigues! Han Solo estaría casi orgulloso.', 'Éxito. Y sin que el droide se queje.']) : pick(['Fallas. El halcón hace un ruido raro.', 'No llega. El cazarrecompensas sonríe.', 'Fallo. El máster dice «tengo un mal presentimiento sobre esto».'])) +
-        (explode ? ' (El dado salvaje ha explotado ' + explode + ' ' + (explode > 1 ? 'veces' : 'vez') + '.)' : '') + (comp ? ' Complicación: el salvaje sacó 1, se van él y tu dado más alto.' : '');
+      out.textContent = skill.textContent.trim() + (useF ? ' ×2 (' + T('Fuerza') + ')' : '') + ' → ' + total + ' ' + T('contra dificultad') + ' ' + T(df[0]) + ' (' + df[1] + '): ' +
+        T(okk ? pick(['¡Hecho! El soldado imperial falla, como siempre.', '¡Lo consigues! Han Solo estaría casi orgulloso.', 'Éxito. Y sin que el droide se queje.']) : pick(['Fallas. El halcón hace un ruido raro.', 'No llega. El cazarrecompensas sonríe.', 'Fallo. El máster dice «tengo un mal presentimiento sobre esto».'])) +
+        (explode ? ' ' + T('(El dado salvaje ha explotado ' + explode + ' ' + (explode > 1 ? 'veces' : 'vez') + '.)') : '') + (comp ? ' ' + T('Complicación: el salvaje sacó 1, se van él y tu dado más alto.') : '');
       if (useF) { force.setAttribute('aria-pressed', 'false'); }
       if (explode >= 2) achieve('wild', 'El dado salvaje', 'Tu dado salvaje ha explotado dos veces seguidas. Esa es la Fuerza, o un dado trucado.');
     });
@@ -481,12 +483,12 @@
   function renderChar(c) {
     cs.innerHTML = ''; cs.className = 'cs w-' + c.w; void cs.offsetWidth; cs.classList.add('fresh');
     var wname = document.querySelector('.w-b[data-w="' + c.w + '"]').textContent;
-    var top = el('div', 'cs-top'), l = el('div'); l.appendChild(el('p', 'cs-world', wname)); l.appendChild(el('p', 'cs-name', c.name)); l.appendChild(el('p', 'cs-sub', c.sub)); top.appendChild(l);
+    var top = el('div', 'cs-top'), l = el('div'); l.appendChild(el('p', 'cs-world', wname)); l.appendChild(el('p', 'cs-name', c.name.replace(/ (de .+)$/, function (m, o) { return ' ' + T(o); }))); l.appendChild(el('p', 'cs-sub', c.sub.split(' · ').map(T).join(' · '))); top.appendChild(l);
     top.appendChild(el('p', 'cs-world', 'Jugador: tú · Máster: Karlete')); cs.appendChild(top);
     var ul = el('ul', 'cs-stats');
     c.st.forEach(function (s) { var v = s[1], n = typeof v === 'number' ? v : parseInt(v, 10), li = el('li'); var hi = c.w === 'merp' ? n >= 90 : c.w === 'sw' ? n >= 4 : n >= 16, lo = c.w === 'merp' ? n < 35 : c.w === 'sw' ? false : n <= 6; if (hi) li.className = 'hi'; else if (lo) li.className = 'lo'; var ab = el('abbr', null, s[0]); li.appendChild(ab); li.appendChild(el('b', null, String(v))); ul.appendChild(li); });
     cs.appendChild(ul);
-    var der = el('p', 'cs-der'); c.der.forEach(function (d) { var s = el('span', null, d[0] + ': '); s.appendChild(el('b', null, String(d[1]))); der.appendChild(s); }); cs.appendChild(der);
+    var der = el('p', 'cs-der'); c.der.forEach(function (d) { var s = el('span', null, T(d[0]) + ': '); s.appendChild(el('b', null, String(d[1]))); der.appendChild(s); }); cs.appendChild(der);
     var cols = el('div', 'cs-cols'), a = el('div'), b = el('div');
     a.appendChild(el('h4', null, '🎒 Equipo')); var gu = el('ul'); c.gear.forEach(function (g) { gu.appendChild(el('li', null, g)); }); a.appendChild(gu);
     b.appendChild(el('h4', null, '📝 Notas del máster')); var nu = el('ul'); nu.appendChild(el('li', null, 'Nivel de peligro: alto.')); nu.appendChild(el('li', null, c.w === 'storm' ? 'No tocar espadas negras.' : c.w === 'cthu' ? 'No leer libros raros. (Los leerá.)' : c.w === 'sw' ? 'No apostar en sabacc.' : 'No ponerse anillos encontrados.')); b.appendChild(nu);
