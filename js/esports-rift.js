@@ -7,6 +7,7 @@
    Cada visita es una partida nueva; los logros se guardan en localStorage 'fk_esports'. Sonido: FK.sound. */
 (function () {
   'use strict';
+  function T(t) { return window.FK && FK.t ? FK.t(t) : t; }
   document.documentElement.classList.add('js');
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body, reduced = window.FK ? FK.reduced : false;
@@ -191,10 +192,10 @@
     var c = CASES[caseI];
     $('trib-n').textContent = 'Caso ' + (caseI + 1) + ' de 20';
     caseBox.appendChild(el('p', 'c-k', 'Caso nº ' + (1001 + caseI) + ' · Acusado'));
-    caseBox.appendChild(el('p', 'c-name', c.name));
-    caseBox.appendChild(el('p', 'c-why', c.why));
+    caseBox.appendChild(el('p', 'c-name', T(c.name)));
+    caseBox.appendChild(el('p', 'c-why', T(c.why)));
     var ul = el('ul', 'c-log');
-    c.log.forEach(function (l) { var li = el('li', l[0]); if (l[1]) { li.appendChild(el('b', null, (l[0] === 'all' ? '[Todos] ' : '[Equipo] ') + l[1] + ': ')); } li.appendChild(document.createTextNode(l[2])); ul.appendChild(li); });
+    c.log.forEach(function (l) { var li = el('li', l[0]); if (l[1]) { li.appendChild(el('b', null, '[' + T(l[0] === 'all' ? 'Todos' : 'Equipo') + '] ' + T(l[1]) + ': ')); } li.appendChild(document.createTextNode(T(l[2]))); ul.appendChild(li); });
     caseBox.appendChild(ul);
     bP.disabled = bX.disabled = false; voting = false;
   }
@@ -214,6 +215,7 @@
   bP.addEventListener('click', function () { vote(false); });
   bX.addEventListener('click', function () { vote(true); });
   renderCase();
+  document.addEventListener('fk:i18n', function () { if (!voting) renderCase(); });
 
   // ════════════════════════════════════════════════════════════════════
   //  EL CHAT y la mesa de casters
