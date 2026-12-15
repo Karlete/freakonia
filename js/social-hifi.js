@@ -313,17 +313,17 @@
   function lyric(c) {
     var st = SING.st; if (!cur || cur !== st) return; var p = $('oa-p'), t = $('oa-t'); p.className = 'oa-p karaoke';
     function put(txt, markTxt, after) { p.textContent = txt; if (markTxt) p.appendChild(el('mark', null, markTxt)); if (after) p.appendChild(document.createTextNode(after)); }
-    if (c.ident) { t.textContent = st.name + ' · Cortinilla'; put('', '♪ LOS 40 FRIKIS ♪', ' (la canta el robot, que entona mejor que yo)'); }
-    else if (c.title) { t.textContent = st.name + ' · ♪ ' + c.title; marquee('♪ AHORA SUENA: ' + c.title.toUpperCase() + ' · ' + st.name.toUpperCase() + ' ' + fmt(st.f), true); put('♪ (intro de sintetizador que me he hecho yo)'); }
-    else if (c.dj) { t.textContent = st.name + ' · Habla el locutor'; put('🎙 «' + c.dj + '»'); }
+    if (c.ident) { t.textContent = T(st.name) + ' · ' + T('Cortinilla'); put('', '♪ LOS 40 FRIKIS ♪', ' (la canta el robot, que entona mejor que yo)'); }
+    else if (c.title) { t.textContent = st.name + ' · ♪ ' + T(c.title); marquee(T('♪ AHORA SUENA:') + ' ' + T(c.title).toUpperCase() + ' · ' + st.name.toUpperCase() + ' ' + fmt(st.f), true); put('♪ (intro de sintetizador que me he hecho yo)'); }
+    else if (c.dj) { t.textContent = T(st.name) + ' · ' + T('Habla el locutor'); put('🎙 «' + T(c.dj) + '»'); }
     else if (c.names) { put('🎙 «… ', c.names, ' …»'); }
-    else if (c.line) { put('', '♪ ' + c.line); }
-    else if (c.cue) { t.textContent = st.name + ' · ' + c.cue; put('📢 ', c.cue.toUpperCase()); marquee('· · · ' + c.cue.toUpperCase() + ' · · ·', true); }
-    else if (c.ad) { t.textContent = st.name + ' · Publicidad · ' + c.ad.b; put('📢 ', c.ad.b, ' · «' + c.ad.t + '»'); }
-    else if (c.time) { t.textContent = st.name + ' · Señal horaria'; put('🕐 Pip, pip, pip, pip, pip, piiii… ', 'Son las ' + c.hm, '. Una hora menos en Canarias.'); }
-    else if (c.ring) { t.textContent = st.name + ' · El contestador'; put('📞 Ring, ring… ', 'Llamada al contestador de Freakonia FM'); marquee('📞 LLAMADAS DE LOS OYENTES · ' + st.name.toUpperCase(), true); }
-    else if (c.bot) { put('🤖 «' + c.bot + '»'); }
-    else if (c.msg) { t.textContent = st.name + ' · Mensaje de ' + c.msg.from; put('📞 ', 'Mensaje de ' + c.msg.from, c.msg.title ? ' · «' + c.msg.title + '»' : ''); }
+    else if (c.line) { put('', '♪ ' + T(c.line)); }
+    else if (c.cue) { t.textContent = T(st.name) + ' · ' + T(c.cue); put('📢 ', T(c.cue).toUpperCase()); marquee('· · · ' + T(c.cue).toUpperCase() + ' · · ·', true); }
+    else if (c.ad) { t.textContent = T(st.name) + ' · ' + T('Publicidad') + ' · ' + c.ad.b; put('📢 ', c.ad.b, ' · «' + T(c.ad.t) + '»'); }
+    else if (c.time) { t.textContent = T(st.name) + ' · ' + T('Señal horaria'); put('🕐 Pip, pip, pip, pip, pip, piiii… ', 'Son las ' + c.hm, '. Una hora menos en Canarias.'); }
+    else if (c.ring) { t.textContent = T(st.name) + ' · ' + T('El contestador'); put('📞 Ring, ring… ', 'Llamada al contestador de Freakonia FM'); marquee(T('📞 LLAMADAS DE LOS OYENTES') + ' · ' + st.name.toUpperCase(), true); }
+    else if (c.bot) { put('🤖 «' + T(c.bot) + '»'); }
+    else if (c.msg) { t.textContent = T(st.name) + ' · ' + T('Mensaje de') + ' ' + c.msg.from; put('📞 ', 'Mensaje de ' + c.msg.from, c.msg.title ? ' · «' + c.msg.title + '»' : ''); }
   }
   function singStop() { SING.run = false; SING.talk = false; SING.song = false; SING.gen++; if (synth) synth.cancel(); }
   function singStart(mode) {
@@ -460,6 +460,9 @@
     }
   }, 60);
 
+  // El inglés (js/fk2/i18n.js): lo que se compone a trozos se traduce trozo a trozo al pintarlo
+  function T(t) { return window.FK && FK.t ? FK.t(t) : t; }
+  function TK(t) { return T(t.replace(/ · $/, '').replace(/^ · /, '')); }
   var NOISE = ['Ruido. Sigue girando el dial.', 'Shhhhhhh. (Es ruido, no te estoy mandando callar.)', 'Aquí antes había una radiofórmula. Mejor así.', 'Nada. Prueba a mover la antena. Es una percha: muévela con cariño.', 'Ruido blanco. Del de verdad, no del de X.'];
   var noiseLine = NOISE[0];
   function render() {
@@ -478,11 +481,11 @@
     } else if (cur && lock >= .5) {
       var pir = !cur.official && !cur.special;
       oa.style.setProperty('--c', cur.special ? cur.col : pir ? 'var(--st-pirate)' : 'var(--st-' + cur.id + ')');
-      k.textContent = (cur.special ? cur.kicker : pir ? '🏴 Emisora pirata · ' : '📻 En antena · ') + fmt(cur.f) + ' FM';
-      t.textContent = cur.name + (cur.official ? ' · ' + cur.slogan : cur.special ? cur.sub : '');
-      p.textContent = cur.text;
-      if (cur.href) { var a = el('a', null, cur.label); a.href = cur.href; if (cur.official && cur.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } if (cur.back) a.setAttribute('data-back', ''); l.appendChild(a); }
-      marquee(cur.name + ' · ' + (cur.official ? cur.slogan : cur.special ? cur.mq : 'EMISORA PIRATA') + ' · ' + fmt(cur.f) + ' FM');
+      k.textContent = TK(cur.special ? cur.kicker : pir ? '🏴 Emisora pirata' : '📻 En antena') + ' · ' + fmt(cur.f) + ' FM';
+      t.textContent = T(cur.name) + (cur.official ? ' · ' + T(cur.slogan) : cur.special ? ' · ' + TK(cur.sub) : '');
+      p.textContent = T(cur.text);
+      if (cur.href) { var a = el('a', null, cur.official ? T(cur.label.replace(/ ↗$/, '')) + (/ ↗$/.test(cur.label) ? ' ↗' : '') : T(cur.label)); a.href = cur.href; if (cur.official && cur.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } if (cur.back) a.setAttribute('data-back', ''); l.appendChild(a); }
+      marquee(T(cur.name) + ' · ' + T(cur.official ? cur.slogan : cur.special ? cur.mq : 'EMISORA PIRATA') + ' · ' + fmt(cur.f) + ' FM');
       heard(cur);
       if (SING.run && SING.st === cur && SING.last) lyric(SING.last);   // al afinar el dial no se pierde la letra
     } else if (cur) {
@@ -914,7 +917,8 @@
   mailHref();
   $('ded-form').addEventListener('submit', function (e) {
     e.preventDefault(); var d = dedText();
-    var txt = 'DEDICATORIA DE ' + d.from.toUpperCase() + ' PARA ' + d.to.toUpperCase() + (d.msg ? ': «' + d.msg + '»' : '') + ' · Y AHORA SUENA: ' + d.song.toUpperCase() + ' · FREAKONIA FM 104.6';
+    var from = dFrom.value.trim() ? d.from : T(d.from), song = dSong.selectedIndex >= 0 ? dSong.options[dSong.selectedIndex].text : d.song;
+    var txt = T('DEDICATORIA DE') + ' ' + from.toUpperCase() + ' ' + T('PARA') + ' ' + d.to.toUpperCase() + (d.msg ? ': «' + d.msg + '»' : '') + ' · ' + T('Y AHORA SUENA:') + ' ' + song.toUpperCase() + ' · FREAKONIA FM 104.6';
     var s = $('d-vfd'); s.textContent = txt; s.classList.toggle('run', !reduced); s.parentNode.style.setProperty('--mq', Math.max(8, txt.length * .22) + 's');
     sfx('jingle'); if (power) marquee(txt, true);
     say(pick(['Dedicatoria leída en antena. Aplausos enlatados incluidos.', 'Qué bonito. Se me ha caído una lágrima en el ecualizador.', 'Leída. Si quieres que me llegue de verdad, dale a «Mandármela de verdad».']));
