@@ -103,9 +103,9 @@ var FK_LOGROS = [
  },
  { "page": "quiz.html", "key": "fk_ficha", "spot": 7, "name": "La ficha de friki", "ach": [
    ["crisis", "Crisis de identidad", "Has tirado diez veces el dado de la cara. Ninguna te convence." ],
-   ["foto", "Sonría", "Te has hecho la foto en el fotomatón del caballero." ],
+   ["foto", "Sonría", "Te has hecho la foto en el fotomatón de Godzilla." ],
    ["mono", "Monotema", "Has puesto un stat al máximo. Sin término medio." ],
-   ["apto", "Apto para el frikismo", "El caballero del póster te ha sellado el carnet." ],
+   ["apto", "Apto para el frikismo", "Godzilla te ha sellado el carnet. Con la pata." ],
    ["full", "Ficha completa", "Foto, stats, tres sellos, plataforma, juego y lema. Ni en Hacienda." ],
    ["voz", "Corre la voz", "Has compartido tu ficha de friki." ] ]
  },

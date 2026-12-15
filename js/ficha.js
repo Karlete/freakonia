@@ -1,5 +1,5 @@
-/* Freakonia 2.0 · Quiz = «la ficha de friki» (quiz.html) — el póster del caballero (objeto 7 del cuarto)
-   · El caballero del póster (canvas) comenta lo que haces. Ya no hay test: la clase sale de tus stats.
+/* Freakonia 2.0 · Quiz = «la ficha de friki» (quiz.html) — el póster de Godzilla (objeto 7 del cuarto)
+   · Godzilla, el del póster (canvas), comenta lo que haces. Ya no hay test: la clase sale de tus stats.
    · Fotomatón: tu cara en pixel art de 32×32 (piel, pelo, color, cara, gafas, cabeza, ropa), al azar, foto con cuenta atrás.
    · Hoja de personaje: nick, el/la, 6 stats con 12 puntos libres → clase + apellido, hasta 3 sellos de fandom, plataforma, juego y lema.
    · Carnet (canvas 640×400 con los tokens --fi-*): se sella («APTO»), se descarga en PNG, se comparte (archivo o enlace #f=…).
@@ -39,7 +39,7 @@
     nba: 'NBA. Te desvelas a las 3 de la mañana por un partido de pretemporada. Respeto.',
     got: 'Tronos. Ánimo: algún día saldrá Vientos de Invierno. Yo llevo esperando colgado en esta pared.',
     warhammer: 'Warhammer. ¿Cuántas minis tienes sin pintar? No contestes, que te pones triste.',
-    magic: 'Magic. Tu carpeta vale más que mi armadura y lo sabes.',
+    magic: 'Magic. Tu carpeta vale más que todo Tokio después de una visita mía, y lo sabes.',
     rol: 'Rol. Tira 1d20 para ver si te dejo pasar. …Has sacado un 1. Pasa igual, hoy estoy de buenas.',
     gamedev: 'GameDev. Tienes 14 proyectos empezados y ninguno acabado. Como Karlete. Bienvenido al club.',
     java: 'Java. Seguro que alguna vez te ha saltado un NullPointerException en producción. Aquí no se juzga.'
@@ -91,7 +91,7 @@
   // ── Paleta (de los tokens) ────────────────────────────────────────────
   var P = {};
   function palette() {
-    var cs = getComputedStyle(document.body), names = ['fi-backdrop', 'fi-backdrop-lo', 'fi-eye', 'fi-white', 'fi-lens', 'fi-gold', 'fi-gold-lo', 'fi-steel', 'fi-steel-hi', 'fi-steel-lo', 'fi-plume',
+    var cs = getComputedStyle(document.body), names = ['fi-backdrop', 'fi-backdrop-lo', 'fi-eye', 'fi-white', 'fi-lens', 'fi-gold', 'fi-gold-lo', 'fi-steel', 'fi-steel-hi', 'fi-steel-lo', 'fi-plume', 'fi-kaiju', 'fi-kaiju-hi', 'fi-kaiju-lo', 'fi-atomic', 'fi-atomic-hi', 'fi-city',
       'fi-card', 'fi-card-lo', 'fi-ink', 'fi-soft', 'fi-stamp', 'fi-stamp-ink', 'fi-poster', 'fi-poster-lo', 'fi-poster-ink', 'jb-orange', 'clip-ink'];
     FACE.forEach(function (f) { if (f.sw) names = names.concat(f.sw); });
     FANDOMS.forEach(function (f) { if (f.k !== 'java') { names.push('t-' + f.k); names.push('t-' + f.k + '-on'); } });
@@ -131,7 +131,7 @@
   // El inglés (js/fk2/i18n.js): lo que se pinta en el canvas no lo ve el traductor, así que pasa por FK.t.
   function T(t) { return window.FK && FK.t ? FK.t(t) : t; }
 
-  // ── El caballero habla · logros ───────────────────────────────────────
+  // ── Godzilla habla · logros ───────────────────────────────────────
   var kSay = $('k-say'), lastSay = 0;
   function knight(t, force) { var now = Date.now(); if (!force && now - lastSay < 1600) return; lastSay = now; kSay.textContent = t; talkUntil = frame + 14; }
   var toast = $('toast'), toastT;
@@ -144,28 +144,35 @@
   // ── Pintar en pixel art ───────────────────────────────────────────────
   function R(x, c, X, Y, W, H) { x.fillStyle = c; x.fillRect(X, Y, W || 1, H || 1); }
 
-  // El caballero del póster (32×32): yelmo con visera, penacho y hombreras. Parpadea y «habla» con la visera.
+  // Godzilla, el del póster (32×32): de perfil sobre la ciudad de noche, con las aletas dorsales que se iluminan.
+  // Parpadea, y al «hablar» abre la mandíbula y se le ve el aliento atómico cargando.
   var kc = $('knight').getContext('2d'), frame = 0, talkUntil = 0;
   function drawKnight() {
-    var x = kc, st = P['fi-steel'], hi = P['fi-steel-hi'], lo = P['fi-steel-lo'], pl = P['fi-plume'], bg = P['fi-poster-lo'];
+    var x = kc, g = P['fi-kaiju'], hi = P['fi-kaiju-hi'], lo = P['fi-kaiju-lo'], bg = P['fi-poster-lo'];
+    var talk = frame < talkUntil, blink = frame % 40 === 0 || frame % 40 === 1, pulse = talk || frame % 20 < 4;
+    var glow = pulse ? P['fi-atomic-hi'] : P['fi-atomic'];
     R(x, bg, 0, 0, 32, 32);
-    for (var i = 0; i < 6; i++) R(x, P['fi-poster'], 0, 26 + i, 32, 1);
-    // penacho que ondea
-    var w = frame % 10 < 5 ? 0 : 1;
-    R(x, pl, 14, 1, 4, 3); R(x, pl, 17 + w, 2, 4, 3); R(x, pl, 20 + w, 4, 3, 3); R(x, pl, 22 + w, 7, 2, 3);
-    // yelmo
-    R(x, st, 10, 4, 12, 16); R(x, st, 9, 6, 14, 12); R(x, hi, 11, 5, 3, 12); R(x, lo, 20, 6, 2, 12);
-    R(x, lo, 15, 4, 2, 16); // la cresta del yelmo
-    // visera: rendija con los ojos (brillan y parpadean)
-    R(x, P['fi-eye'], 10, 11, 12, 3);
-    var blink = frame % 40 === 0 || frame % 40 === 1, talk = frame < talkUntil && frame % 2;
-    if (!blink) { R(x, P['fi-gold'], 12, 12, 2, 1); R(x, P['fi-gold'], 18, 12, 2, 1); }
-    // respiradero (se abre al hablar)
-    for (var k = 0; k < 3; k++) R(x, P['fi-eye'], 12 + k * 3, talk ? 16 : 17, 2, talk ? 2 : 1);
-    // gorjal y hombreras
-    R(x, lo, 11, 20, 10, 2); R(x, st, 6, 22, 20, 6); R(x, hi, 7, 22, 6, 2); R(x, hi, 19, 22, 6, 2); R(x, lo, 6, 27, 20, 1);
-    R(x, P['fi-gold'], 15, 23, 2, 4); R(x, P['fi-gold'], 14, 24, 4, 2); // la cruz del tabardo
-    R(x, P['fi-plume'], 4, 24, 2, 8); R(x, P['fi-plume'], 26, 24, 2, 8);
+    // la ciudad (con alguna ventana encendida)
+    [[0, 23, 4], [5, 20, 3], [9, 25, 4], [14, 22, 3]].forEach(function (b) { R(x, P['fi-city'], b[0], b[1], b[2], 32 - b[1]); });
+    R(x, P['fi-gold'], 1, 25, 1, 1); R(x, P['fi-gold'], 6, 23, 1, 1); R(x, P['fi-gold'], 10, 28, 1, 1); R(x, P['fi-gold'], 15, 26, 1, 1);
+    // aletas dorsales (detrás de la cabeza, en sierra)
+    [[22, 4], [24, 8], [25, 12], [26, 16], [27, 21]].forEach(function (a) {   // cada aleta: una punta en escalera
+      R(x, glow, a[0] + 2, a[1], 1, 1); R(x, glow, a[0] + 1, a[1] + 1, 3, 1); R(x, glow, a[0], a[1] + 2, 5, 1); R(x, P['fi-atomic'], a[0], a[1] + 3, 5, 1);
+    });
+    // cuello y lomo
+    R(x, g, 17, 15, 10, 17); R(x, lo, 24, 15, 3, 17); R(x, hi, 18, 20, 2, 12);
+    // cráneo, ceja y hocico (mira a la izquierda)
+    R(x, g, 9, 8, 15, 7); R(x, hi, 12, 7, 9, 1); R(x, lo, 12, 9, 8, 1);
+    R(x, g, 4, 10, 6, 4); R(x, lo, 4, 10, 1, 1);
+    // ojo (dorado; parpadea)
+    if (blink) R(x, lo, 16, 10, 3, 1); else { R(x, P['fi-gold'], 16, 10, 3, 1); R(x, P['fi-eye'], 16, 10, 1, 1); }
+    // mandíbula: cerrada o abierta con el aliento cargando
+    var drop = talk && frame % 4 < 2 ? 2 : 0;
+    R(x, g, 5, 14 + drop, 13, 3); R(x, lo, 5, 16 + drop, 13, 1);
+    if (drop) {   // boca abierta: dientes arriba y abajo y el aliento en medio
+      R(x, P['fi-atomic'], 5, 14, 12, 2);
+      for (var t = 0; t < 4; t++) { R(x, P['fi-white'], 6 + t * 3, 14, 1, 1); R(x, P['fi-white'], 7 + t * 3, 15, 1, 1); }
+    } else { R(x, lo, 5, 14, 12, 1); R(x, P['fi-white'], 6, 14, 1, 1); R(x, P['fi-white'], 9, 14, 1, 1); }   // boca cerrada: dos colmillos asoman
   }
 
   // Tu cara (32×32)
@@ -293,11 +300,11 @@
     R(x, P['fi-card-lo'], 6, 356, 628, 38);
     txt(T('EXPEDIDO') + ' ' + (S.date || hoy()) + ' · ' + T('CADUCA: NUNCA') + ' · ' + T('NIVEL') + ' ' + level(), 22, 380, '11px ' + TF, ink);
     var h = S.id; for (var b = 0; b < 46; b++) { h = (h * 1103515245 + 12345) % 2147483648; var w = 1 + (h % 3); R(x, ink, 470 + b * 3.3, 364, w > 2 ? 2 : 1, 22); }
-    // el sello del caballero
+    // el sello de Godzilla
     if (S.sealed) {
       x.save(); x.translate(168, 236); x.rotate(-.22); x.globalAlpha = .88;
       x.strokeStyle = P['fi-stamp']; x.lineWidth = 5; x.strokeRect(-66, -26, 132, 52); x.lineWidth = 2; x.strokeRect(-59, -19, 118, 38);
-      x.textAlign = 'center'; txt(T('APTO'), 0, 6, '26px ' + TF, P['fi-stamp-ink']); txt(T('EL CABALLERO'), 0, 16, '8px ' + TF, P['fi-stamp-ink']);
+      x.textAlign = 'center'; txt(T('APTO'), 0, 6, '26px ' + TF, P['fi-stamp-ink']); txt('GODZILLA', 0, 16, '8px ' + TF, P['fi-stamp-ink']);
       x.restore(); x.textAlign = 'left';
     }
   }
@@ -334,7 +341,7 @@
       cnt.textContent = ''; var fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); sfx('shot');
       S.photo = true; save.shots = (save.shots || 0) + 1; addStrip(); changed(); shooting = false;
       knight(pick(['Clic. Sales mejor que en el DNI, que tampoco es difícil.', 'Foto hecha. Ya tienes cara de carnet.', '¡Perfecta! Bueno, has parpadeado. Nadie se va a dar cuenta.']), true);
-      achieve('foto', 'Sonría', 'Te has hecho la foto en el fotomatón del caballero.');
+      achieve('foto', 'Sonría', 'Te has hecho la foto en el fotomatón de Godzilla.');
     };
     tick();
   });
@@ -439,7 +446,7 @@
       sfx('stamp'); wrap.classList.remove('thud'); void wrap.offsetWidth; wrap.classList.add('thud');
       S.sealed = true; if (!S.date) S.date = hoy(); render(); persist(); setTimeout(function () { sfx('seal'); }, 200);
       knight(pick(['¡APTO! Por la autoridad que me da estar colgado en esta pared, te declaro ' + clsOf().n.toLowerCase() + '.', 'Sellado. Llévalo siempre encima. No sirve para nada, pero mola.']), true);
-      achieve('apto', 'Apto para el frikismo', 'El caballero del póster te ha sellado el carnet.');
+      achieve('apto', 'Apto para el frikismo', 'Godzilla te ha sellado el carnet. Con la pata.');
       if (S.fan.length === 3 && S.plat >= 0 && S.game && lemaText()) achieve('full', 'Ficha completa', 'Foto, stats, tres sellos, plataforma, juego y lema. Ni en Hacienda.');
     }, REDUCED ? 0 : 260);
   });

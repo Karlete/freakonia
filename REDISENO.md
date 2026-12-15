@@ -115,11 +115,11 @@ La portada: el cuarto de Karlete, con Kinder durmiendo.
 - Al lado: el recorte anterior, el siguiente y lo último del corcho (con «✓ leído»).
 - **Freakochapas** (opinión de Karlete): página de revista con post-it de opinión. Las de listas de juegos llevan **la tabla de Freakcoins** (ordenable, con media, el mejor y la «cuchara de palo») y una ficha por juego con su carátula pixelada y su nota en monedas.
 
-### La ficha de friki · `quiz.html` (en el cuarto, el póster del caballero)
-- El caballero del póster ya no hace tests: «aquí la clase de friki te la curras tú», y comenta todo lo que haces.
+### La ficha de friki · `quiz.html` (en el cuarto, el póster de Godzilla)
+- Godzilla, el del póster (hasta el 15/12/2026 era un caballero), ya no hace tests: «aquí la clase de friki te la curras tú», y comenta todo lo que haces.
 - **El fotomatón**: tu cara en pixel art (piel, pelo, barba, gafas, cuernos vikingos, corona…), al azar si quieres, y la foto con cuenta atrás y flash.
 - **La hoja de personaje**: nick, el/la, seis stats con 12 puntos para repartir → tu clase sale de ahí («El RPG Addict de los que todo era mejor antes»), hasta tres sellos de fandom, plataforma, el juego de tu vida y tu lema.
-- **El carnet**: el caballero lo sella («APTO») y lo plastifica. Se descarga en PNG o se comparte (con el menú del móvil o con un enlace que abre tu ficha a quien lo reciba). No se sube nada.
+- **El carnet**: Godzilla lo sella («APTO», con la pata) y lo plastifica. Se descarga en PNG o se comparte (con el menú del móvil o con un enlace que abre tu ficha a quien lo reciba). No se sube nada.
 - Los enlaces del test antiguo siguen funcionando.
 
 ### Privacidad · `privacidad.html` y error · `404.html`

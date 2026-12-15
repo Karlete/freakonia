@@ -2,6 +2,14 @@
 
 ---
 
+## Sesión 97 — 2026-12-15
+
+**Godzilla sustituye al caballero del póster (objeto 7).**
+
+- Arte del cuarto: el póster es ahora Godzilla en pixel art propio (de pie, aliento atómico azul y la ciudad ardiendo a sus pies); de noche le brillan el aliento y las aletas dorsales (máscara de emisión en la escena de Blender). Regenerado con `build_all()` (solo cambian los píxeles del póster; la máscara es la misma), `ART_V` 9 y tarjetas para compartir.
+- La ficha de friki la presenta Godzilla: canvas nuevo de 32×32 (de perfil sobre la ciudad, parpadea, abre la mandíbula con el aliento cargando al hablar y se le encienden las aletas), sello «APTO · GODZILLA», botón «🦖 Que Godzilla lo selle», tokens `--fi-kaiju*`, `--fi-atomic*`, `--fi-city`.
+- Textos de MIRAR y frases del cuarto, inventario de todas las páginas, manual impreso, CD rayado, logros y tarjeta OG, en español e inglés.
+
 ## Sesión 96 — 2026-12-15
 
 **Los secretos del cuarto: el zoom infinito y el desván.**

@@ -14,7 +14,7 @@ FK_I18N({
   'Juego de Tronos': 'Game of Thrones', 'La estantería': 'The bookshelf', 'La mesa de pintar': 'The painting desk',
   'La carpeta de Magic': 'The Magic binder', 'Rol': 'RPGs', 'Los dados': 'The dice', 'El tocho de Java': 'The Java brick',
   'El PC': 'The PC', 'Los post-its': 'The post-its', 'Noticias': 'News', 'El corcho': 'The corkboard',
-  'Ficha friki': 'Geek ID card', 'El póster del caballero': 'The knight poster', 'La minicadena': 'The hi-fi',
+  'Ficha friki': 'Geek ID card', 'El póster de Godzilla': 'The Godzilla poster', 'La minicadena': 'The hi-fi',
   // Pie
   'Volver al cuarto': 'Back to my room', 'La web de antes': 'The old website', 'Privacidad': 'Privacy',
   // Logros, avisos y botones comunes

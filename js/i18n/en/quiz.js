@@ -1,6 +1,8 @@
-/* Inglés: quiz.html (la ficha de friki, el póster del caballero). Lo que el usuario escribe (nick, juego, lema propio) no se toca. */
+/* Inglés: quiz.html (la ficha de friki, el póster de Godzilla). Lo que el usuario escribe (nick, juego, lema propio) no se toca. */
 FK_I18N({
-  'La ficha de friki — El póster del caballero · Freakonia': 'The geek ID card — The knight poster · Freakonia',
+  'La ficha de friki — El póster de Godzilla · Freakonia': 'The geek ID card — The Godzilla poster · Freakonia',
+  'Godzilla, el del póster, en pixel art, mirándote fijamente con el aliento atómico cargando': 'Godzilla from the poster, in pixel art, staring at you while charging his atomic breath',
+  'El póster de Godzilla': 'The Godzilla poster',
   // Marcador
   'Marcador de la ficha': 'Card scoreboard', 'Puntos de stat que te quedan por repartir': 'Stat points you still have to spend', '✚ Libres': '✚ Free',
   'Sellos de fandom en tu carnet (máximo 3)': 'Fandom stamps on your card (3 max)', '◈ Sellos': '◈ Stamps',
@@ -12,8 +14,8 @@ FK_I18N({
   // Visita (#f=…)
   'Estás viendo la ficha de alguien.': 'You\'re looking at someone else\'s card.', 'Hacer la mía ▸': 'Make my own ▸',
   // El póster
-  'Se busca friki · Razón: aquí': 'Geek wanted · Enquire within', 'La ficha de friki': 'The geek ID card', 'El caballero del póster': 'The knight on the poster',
-  'Llevo años colgado en esta pared viendo pasar frikis. Antes os hacía un test. Se acabó: aquí la clase de friki te la curras tú. Foto, stats, sellos y te plastifico el carnet.': 'I\'ve been hanging on this wall for years watching geeks go by. I used to give you a quiz. Not any more: here you earn your geek class yourself. Photo, stats, stamps, and I laminate your card.',
+  'Se busca friki · Razón: aquí': 'Geek wanted · Enquire within', 'La ficha de friki': 'The geek ID card', 'Godzilla, el del póster': 'Godzilla, from the poster',
+  'Llevo años colgado en esta pared viendo pasar frikis. Antes aquí había un caballero que os hacía un test. Me lo comí. Se acabó: aquí la clase de friki te la curras tú. Foto, stats, sellos y te plastifico el carnet. Sin pisarlo. Casi.': 'I\'ve been hanging on this wall for years watching geeks go by. There used to be a knight here who gave you a quiz. I ate him. That\'s over: here you earn your geek class yourself. Photo, stats, stamps and I laminate your card. Without stepping on it. Almost.',
   '📸 El fotomatón': '📸 The photo booth', '📝 La hoja de personaje': '📝 The character sheet', '🛡 Plastificar y sellar': '🛡 Laminate and stamp',
   'Aceptar el reto ▼': 'Accept the challenge ▼',
   // 1 · Fotomatón
@@ -80,7 +82,7 @@ FK_I18N({
   'NBA. Te desvelas a las 3 de la mañana por un partido de pretemporada. Respeto.': 'NBA. You stay up till 3 a.m. for a preseason game. Respect.',
   'Tronos. Ánimo: algún día saldrá Vientos de Invierno. Yo llevo esperando colgado en esta pared.': 'Thrones. Hang in there: The Winds of Winter will come out one day. I\'ve been waiting on this wall.',
   'Warhammer. ¿Cuántas minis tienes sin pintar? No contestes, que te pones triste.': 'Warhammer. How many unpainted minis do you have? Don\'t answer, you\'ll only get sad.',
-  'Magic. Tu carpeta vale más que mi armadura y lo sabes.': 'Magic. Your binder is worth more than my armour and you know it.',
+  'Magic. Tu carpeta vale más que todo Tokio después de una visita mía, y lo sabes.': 'Magic. Your binder is worth more than all of Tokyo after one of my visits, and you know it.',
   'Rol. Tira 1d20 para ver si te dejo pasar. …Has sacado un 1. Pasa igual, hoy estoy de buenas.': 'RPGs. Roll 1d20 to see if I let you in. …You rolled a 1. Come in anyway, I\'m in a good mood today.',
   'GameDev. Tienes 14 proyectos empezados y ninguno acabado. Como Karlete. Bienvenido al club.': 'GameDev. You\'ve got 14 projects started and none finished. Just like Karlete. Welcome to the club.',
   'Java. Seguro que alguna vez te ha saltado un NullPointerException en producción. Aquí no se juzga.': 'Java. I bet you\'ve had a NullPointerException blow up in production. No judgement here.',
@@ -100,8 +102,8 @@ FK_I18N({
   'Si no tiene trucos, no es un juego.': 'If it has no cheat codes, it\'s not a game.', 'Ya lo dejo cuando me pase este jefe.': 'I\'ll stop once I beat this boss.',
   // 3 · Plastificar y sellar
   '3 · Plastificar y sellar': '3 · Laminate and stamp',
-  'Cuando lo tengas, el caballero lo revisa, le pone el sello y lo plastifica. Luego es tuyo: descárgalo o compártelo. No se sube nada a ningún sitio: el carnet se hace en tu navegador.': 'When you\'re done, the knight checks it, stamps it and laminates it. Then it\'s yours: download it or share it. Nothing gets uploaded anywhere: the card is made in your browser.',
-  '🛡 Que el caballero lo selle': '🛡 Have the knight stamp it', '💾 Descargar PNG': '💾 Download PNG', '📤 Compartir': '📤 Share', '🔗 Copiar enlace a mi ficha': '🔗 Copy link to my card',
+  'Cuando lo tengas, Godzilla lo revisa, le pone el sello (con la pata) y lo plastifica. Luego es tuyo: descárgalo o compártelo. No se sube nada a ningún sitio: el carnet se hace en tu navegador.': 'When you\'re done, Godzilla checks it, stamps it (with his foot) and laminates it. Then it\'s yours: download it or share it. Nothing gets uploaded anywhere: the card is made in your browser.',
+  '🦖 Que Godzilla lo selle': '🦖 Have Godzilla stamp it', '💾 Descargar PNG': '💾 Download PNG', '📤 Compartir': '📤 Share', '🔗 Copiar enlace a mi ficha': '🔗 Copy link to my card',
   'Tu carnet': 'Your card', 'Apto': 'Approved',
   'Se actualiza solo según rellenas. Sin sellar, no vale ni para entrar al videoclub.': 'It updates as you fill it in. Unstamped, it won\'t even get you into the video store.',
   'Sellado y plastificado. Ya puedes presumir.': 'Stamped and laminated. Go on, show off.',
@@ -117,7 +119,7 @@ FK_I18N({
   // El carnet (canvas)
   'CARNET DE FRIKI': 'GEEK ID CARD', 'SIN FOTO': 'NO PHOTO', 'pasa por el': 'visit the', 'fotomatón': 'photo booth', 'CLASE': 'CLASS',
   'PLATAFORMA': 'PLATFORM', 'EL JUEGO DE MI VIDA': 'GAME OF MY LIFE', 'EXPEDIDO': 'ISSUED', 'CADUCA: NUNCA': 'EXPIRES: NEVER', 'NIVEL': 'LEVEL',
-  'APTO': 'OK!', 'EL CABALLERO': 'THE KNIGHT'
+  'APTO': 'OK!'
 }, [
   [/^Piel (\d)$/, 'Skin $1'], [/^Color del pelo (\d)$/, 'Hair colour $1'], [/^Ropa (\d)$/, 'Clothes $1'],
   [/^(.+) al 10\. Monotema detectado\.$/, function (m, s) { return FK.t(s) + ' at 10. One-track mind detected.'; }],

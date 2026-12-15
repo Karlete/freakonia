@@ -272,7 +272,7 @@ PAGES = [
     ('java', 3, 'El tocho', 'Java · JavaDev Bible', 'Mi Biblia de Java: el tocho de programación de los 90, gratis y en la web.', 'Pesa más que el portátil.'),
     ('got', 5, 'La estantería', 'Juego de Tronos', 'Días sin The Winds of Winter, el libro de armas y Poniente en pixel art.', 'Winter is coming. El libro, no.'),
     ('rol', 6, 'La mesa de rol', 'Rol', 'Dados que ruedan, la pantalla del máster y cuatro mundos con minijuego. ¡Tirad iniciativa!', 'Un 1 natural. Otra vez.'),
-    ('quiz', 7, 'La ficha de friki', 'El póster del caballero', 'Hazte la cara en el fotomatón, reparte tus stats y llévate tu carnet sellado.', 'Sonríe al fotomatón. O no.'),
+    ('quiz', 7, 'La ficha de friki', 'El póster de Godzilla', 'Hazte la cara en el fotomatón, reparte tus stats y llévate tu carnet sellado.', 'Sonríe al fotomatón. O Godzilla te pisa.'),
     ('nba', 8, 'La pista', 'NBA', 'Tiros libres con física, mates pixelados y yo contra Babylon, que siempre va uno por delante.', 'Babylon gana por uno. Siempre.'),
     ('social', 9, 'La minicadena', 'Social', 'Gira el dial: cinco emisoras, ocho piratas y Los 40 Frikis en el 97.7.', 'Súbele. Hasta el 11.'),
     ('esports', 16, 'La partida', 'Esports', 'Dieciséis temporadas de League of Legends: una torre por temporada. ¡Victoria!', 'GG. Report jungla.'),

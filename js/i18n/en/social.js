@@ -170,7 +170,7 @@ FK_I18N({
   'De parte de': 'From', 'Tu nombre o tu nick': 'Your name or nick', 'Para': 'To', 'Que suene': 'Play this', 'La ventana': 'The window', 'El mensaje': 'The message',
   'Para el que me dejó el Final Fantasy VII y nunca se lo devolví…': 'To whoever lent me Final Fantasy VII that I never gave back…',
   'La tele y la consola': 'The TV and the console', 'La minicadena': 'The hi-fi', 'La estantería': 'The bookshelf', 'La mesa de pintar': 'The painting desk',
-  'El corcho': 'The corkboard', 'El póster del caballero': 'The knight poster',
+  'El corcho': 'The corkboard', 'El póster de Godzilla': 'The Godzilla poster',
   '📻 Leerla en antena': '📻 Read it on air', '✉ Mandármela de verdad': '✉ Really send it to me', 'FREAKONIA FM · DEDICATORIAS · 104.6': 'FREAKONIA FM · DEDICATIONS · 104.6',
   'DEDICATORIA DE': 'DEDICATION FROM', 'PARA': 'TO', 'Y AHORA SUENA:': 'AND NOW PLAYING:', 'un oyente anónimo': 'an anonymous listener',
   'Dedicatoria leída en antena. Aplausos enlatados incluidos.': 'Dedication read on air. Canned applause included.', 'Qué bonito. Se me ha caído una lágrima en el ecualizador.': 'How lovely. A tear just fell on the equaliser.',

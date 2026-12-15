@@ -21,7 +21,7 @@
     ['La estantería', 'The bookshelf', 'got.html'], ['La mesa de pintar', 'The painting desk', 'warhammer.html'],
     ['La carpeta de Magic', 'The Magic binder', 'magic.html'], ['Los dados', 'The dice', 'rol.html'],
     ['El tocho de Java', 'The Java brick', 'java.html'], ['El PC', 'The PC', 'gamedev.html'],
-    ['El corcho', 'The corkboard', 'news.html'], ['El póster del caballero', 'The knight poster', 'quiz.html'],
+    ['El corcho', 'The corkboard', 'news.html'], ['El póster de Godzilla', 'The Godzilla poster', 'quiz.html'],
     ['La minicadena', 'The hi-fi', 'social.html'], ['La papelera', 'The bin', 'clasico.html']
   ];
 

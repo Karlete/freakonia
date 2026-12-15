@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var W = 448, H = 264, ROOT = '';   // la portada vive en la raíz
-  var ART_V = 8;
+  var ART_V = 9;
   // Idioma: el mismo que el resto de la web (localStorage 'sp-lang'). El español es la base.
   var LANG = 'es'; try { LANG = localStorage.getItem('sp-lang') === 'en' ? 'en' : 'es'; } catch (e) {}
   var I18N = (LANG === 'en' && window.ROOM_I18N && ROOM_I18N.en) || null;
@@ -60,10 +60,10 @@
          looks: ['Mi tirada completa: d4, dos d6, d8 y el d20 rojo. El d20 está maldito: solo saca unos cuando juego yo.',
                  'El d4 lo dejo en el borde de la estantería a propósito. Si se cae, es una trampa para pies descalzos. La más letal del rol.',
                  'Tíralos y te llevan a la mesa de rol. Si sacas un crítico, con honores.'] },
-    7: { name: 'el póster del caballero', key: 'Ficha friki', use: 'Aceptar su reto', href: 'quiz.html',
-         looks: ['Un caballero pixelado. Me lo dibujé yo. Mentira: lo renderizó un ordenador.',
-                 'Antes te hacía un test. Ahora te hace la ficha de friki, con foto y todo. Ha ascendido.',
-                 '…¿lo ves? Te está mirando. Acepta el reto, cobarde.'] },
+    7: { name: 'el póster de Godzilla', key: 'Ficha friki', use: 'Aceptar su reto', href: 'quiz.html',
+         looks: ['Godzilla. El rey de los monstruos. Lleva ahí colgado desde que vi la primera peli y no ha pagado ni un mes de alquiler.',
+                 'Antes había un caballero en este póster. Godzilla se lo comió. Ahora es él quien te hace la ficha de friki, con foto y todo.',
+                 '…¿ves cómo le brillan las aletas? Está cargando el aliento atómico. Acepta el reto antes de que dispare.'] },
     8: { name: 'el póster del balón', key: 'NBA', use: 'Tirar a canasta', href: 'nba.html', live: function () { return headline('nba', tr('🏀 Última de la NBA:')); },
          looks: ['Mi póster de baloncesto. Cada noche de playoffs le enciendo una vela.',
                  'Tranqui, la vela es de mentira. El sufrimiento, no.'] },
@@ -542,9 +542,9 @@
         'El rojo saca críticos. El azul, pifias. El verde, vergüenza ajena.',
         '¿Contando los dados? Son más de los que parecen. Siempre son más.',
         'Ningún dado ha salido herido en la creación de esta web. Algunos jugadores, sí.'],
-    7: ['El caballero ha pestañeado. Lo juro.',
-        'Ese póster tiene más seguidores que yo. Y no ha publicado nada.',
-        'Dice que no te va a juzgar. Miente. Ya te ha juzgado.'],
+    7: ['Godzilla ha pestañeado. Lo juro. Y luego ha rugido un poquito.',
+        'Ese póster tiene más seguidores que yo. Y no ha publicado nada. Bueno, ha destruido Tokio unas treinta veces.',
+        'Dice que no te va a juzgar. Miente. Ya te ha juzgado. Y te ha pisado.'],
     8: ['El balón está firmado. Por mí. No vale nada.',
         'Mi récord de triples seguidos en el pasillo es once. Nadie lo vio. Cuenta igual.',
         'Si miras el póster durante un tiempo muerto, el tiempo muerto se alarga.'],

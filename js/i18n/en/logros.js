@@ -113,9 +113,9 @@
     'Mesa completa': 'Full table', 'Diez sillas, diez jugadores, un máster. Así eran los viernes en Colins.': 'Ten chairs, ten players, one GM. That\'s what Fridays at Colins were like.',
     // Ficha
     'Crisis de identidad': 'Identity crisis', 'Has tirado diez veces el dado de la cara. Ninguna te convence.': 'You rolled the face die ten times. None of them convince you.',
-    'Sonría': 'Say cheese', 'Te has hecho la foto en el fotomatón del caballero.': 'You had your photo taken in the knight\'s photo booth.',
+    'Sonría': 'Say cheese', 'Te has hecho la foto en el fotomatón de Godzilla.': 'You had your photo taken in Godzilla\'s photo booth.',
     'Monotema': 'One-trick pony', 'Has puesto un stat al máximo. Sin término medio.': 'You maxed out a stat. No middle ground.',
-    'Apto para el frikismo': 'Certified geek', 'El caballero del póster te ha sellado el carnet.': 'The knight from the poster stamped your card.',
+    'Apto para el frikismo': 'Certified geek', 'Godzilla te ha sellado el carnet. Con la pata.': 'Godzilla stamped your card. With his foot.',
     'Ficha completa': 'Complete card', 'Foto, stats, tres sellos, plataforma, juego y lema. Ni en Hacienda.': 'Photo, stats, three stamps, platform, game and motto. Not even the tax office asks for that much.',
     'Corre la voz': 'Spread the word', 'Has compartido tu ficha de friki.': 'You shared your geek card.',
     // NBA
