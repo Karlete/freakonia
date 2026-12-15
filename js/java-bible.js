@@ -9,6 +9,7 @@
    Guardado en localStorage 'fk_java' (cafés, temas abiertos, logros). Sonido: FK.sound, apagado por defecto. */
 (function () {
   'use strict';
+  function T(t) { return t && window.FK && FK.t ? FK.t(t) : t; }
   document.documentElement.classList.add('js');
   var $ = function (id) { return document.getElementById(id); };
   var reduced = window.FK ? FK.reduced : false;
@@ -72,7 +73,7 @@
 
   // ── Karlete, logros, cafés y rango ───────────────────────────────────
   var sayEl = $('say'), sayT;
-  function say(t) { $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4000 + t.length * 35); }
+  function say(t) { t = T(t); $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4000 + t.length * 35); }
   sayEl.addEventListener('click', function () { sayEl.hidden = true; });
   var toast = $('toast'), toastT;
   function achieve(k, title, text) {
@@ -88,7 +89,7 @@
     var hv = $('h-cof'); hv.classList.remove('roll'); void hv.offsetWidth; hv.classList.add('roll');
     if (at && !reduced) { var r = at.getBoundingClientRect(), p = el('span', 'pt', '+' + n + ' ☕'); p.style.left = (r.left + r.width / 2 - 16) + 'px'; p.style.top = (r.top - 8) + 'px'; $('pts').appendChild(p); setTimeout(function () { p.remove(); }, 1000); }
     var now = rank(save.cof);
-    if (now !== before) { say('¡Ascenso! Ahora eres ' + now + '. ' + (now === 'Gosling' ? 'Más arriba no se puede. Bueno, sí: escribir tu propio lenguaje.' : 'Mismo sueldo, eso sí.')); if (now === 'Senior') achieve('senior', 'Senior', 'Has llegado a senior a base de cafés. Como en la vida real.'); }
+    if (now !== before) { say(T('¡Ascenso! Ahora eres') + ' ' + T(now) + '. ' + T(now === 'Gosling' ? 'Más arriba no se puede. Bueno, sí: escribir tu propio lenguaje.' : 'Mismo sueldo, eso sí.')); if (now === 'Senior') achieve('senior', 'Senior', 'Has llegado a senior a base de cafés. Como en la vida real.'); }
   }
   function once(k, n, at) { if (save.seen.indexOf(k) >= 0) return false; save.seen.push(k); cafes(n, at); return true; }
   function paintHud() {
@@ -171,7 +172,7 @@
     D.cats.forEach(function (name, ci) {
       var ts = D.topics.filter(function (t) { return t.c === ci; }); if (!ts.length) return;
       var box = el('div', 'chap'), h = el('h3'); box.dataset.c = ci;
-      h.appendChild(el('em', null, 'Cap. ' + ROMAN[ci])); h.appendChild(document.createTextNode(' ' + name)); h.appendChild(el('small', null, ts.length + ' temas'));
+      h.appendChild(el('em', null, T('Cap.') + ' ' + ROMAN[ci])); h.appendChild(document.createTextNode(' ' + T(name))); h.appendChild(el('small', null, ts.length + ' ' + T('temas')));
       box.appendChild(h);
       var ol = el('ol');
       ts.forEach(function (t) {
@@ -180,7 +181,7 @@
         if (t.es) { a.appendChild(document.createTextNode(' ')); a.appendChild(el('span', 'es-flag', 'ES')); }
         if (t.r) { a.appendChild(document.createTextNode(' ')); a.appendChild(el('span', 'st-flag', '✔')); }
         a.appendChild(el('span', 'ld')); a.appendChild(el('span', 'no', '§' + (t.i + 1)));
-        a.setAttribute('aria-label', t.t + (t.es ? ' (en español)' : ' (en inglés)') + (t.r ? ', revisado' : '') + '. Se abre en otra pestaña');
+        a.setAttribute('aria-label', t.t + ' ' + T(t.es ? '(en español)' : '(en inglés)') + (t.r ? ', ' + T('revisado') : '') + '. ' + T('Se abre en otra pestaña'));
         li.appendChild(a); li.dataset.i = t.i; ol.appendChild(li);
       });
       box.appendChild(ol); toc.appendChild(box);
@@ -189,7 +190,7 @@
   }
   function note(t) {
     mnote.innerHTML = ''; mnote.appendChild(document.createTextNode('✎ '));
-    mnote.appendChild(el('b', null, t.t)); mnote.appendChild(document.createTextNode(' · Cap. ' + ROMAN[t.c] + ' · ' + t.d + (t.es ? '' : ' (el tema está en inglés)')));
+    mnote.appendChild(el('b', null, t.t)); mnote.appendChild(document.createTextNode(' · ' + T('Cap.') + ' ' + ROMAN[t.c] + ' · ' + t.d + (t.es ? '' : ' ' + T('(el tema está en inglés)'))));
   }
   toc.addEventListener('mouseover', function (e) { var a = e.target.closest('.tp'); if (a) note(D.topics[+a.parentNode.dataset.i]); });
   toc.addEventListener('focusin', function (e) { var a = e.target.closest('.tp'); if (a) note(D.topics[+a.parentNode.dataset.i]); });
@@ -216,6 +217,7 @@
     b.addEventListener('click', function () { var k = b.dataset.flt; flt[k] = !flt[k]; b.setAttribute('aria-pressed', flt[k]); sfx('blip'); filter(); });
   });
   if (D.topics.length) renderToc(); else toc.textContent = 'El índice no ha cargado. La biblia sigue estando aquí: karlete.github.io/javadevbible';
+  document.addEventListener('fk:i18n', function () { if (D.topics.length) renderToc(); });
 
   // Las preguntas de entrevista: se cargan la primera vez que hacen falta
   var qaWait = null;
@@ -242,20 +244,20 @@
     if (!pool.length) pool = D.topics; if (!pool.length) return;
     var t = pick(pool), box = $('torn'); sfx('page');
     box.innerHTML = ''; box.hidden = false; box.classList.remove('flip'); void box.offsetWidth; box.classList.add('flip');
-    box.appendChild(el('p', 'pg-k', 'Capítulo ' + ROMAN[t.c] + ' · ' + D.cats[t.c] + ' · §' + (t.i + 1)));
+    box.appendChild(el('p', 'pg-k', T('Capítulo') + ' ' + ROMAN[t.c] + ' · ' + T(D.cats[t.c]) + ' · §' + (t.i + 1)));
     box.appendChild(el('h3', null, t.t));
-    box.appendChild(el('p', null, t.d + (t.es ? '' : ' (en inglés)')));
+    box.appendChild(el('p', null, t.d + (t.es ? '' : ' ' + T('(en inglés)'))));
     var qp = el('p', 'q', 'Buscando una pregunta de examen en el margen…'); box.appendChild(qp);
     var go = el('p'); go.appendChild(topicLink(t, 'fk-btn', 'Leer este tema ▸')); box.appendChild(go);
     needQA(function () {
       var qa = JDB_QA[t.i] || [], one = qa[0] && qa[1] ? pick(qa) : qa[0] || qa[1];
       qp.innerHTML = ''; if (!one) { qp.textContent = 'Este tema no trae pregunta de examen. Suerte la tuya.'; return; }
-      qp.appendChild(el('b', null, 'Te la pueden preguntar en una entrevista: ')); rich(qp, one[0]);
+      qp.appendChild(el('b', null, T('Te la pueden preguntar en una entrevista:') + ' ')); rich(qp, one[0]);
     });
     randN++; cafes(1, this);
     if (randN === 3) achieve('azar', 'Bibliomancia', 'Has abierto la biblia al azar tres veces. Como hacían los antiguos. Los antiguos programadores, digo.');
     var all3 = D.topics.filter(function (x) { return x.c === t.c; });
-    if (all3.length && randN === 1) say('Esa página está en el capítulo ' + ROMAN[t.c] + '. Tiene ' + all3.length + ' temas más como este.');
+    if (all3.length && randN === 1) say(T('Esa página está en el capítulo') + ' ' + ROMAN[t.c] + '. ' + T('Tiene') + ' ' + all3.length + ' ' + T('temas más como este.'));
   });
 
   // ════════════════════════════════════════════════════════════════════
@@ -275,7 +277,7 @@
   ];
   CMD.forEach(function (c, i) {
     var t = byU[c[1]], li = el('li'), cm = rich(el('span', 'cm'), c[0]); li.appendChild(cm);
-    if (t) { var a = topicLink(t, null, '→ Cap. ' + ROMAN[t.c] + ', «' + t.t + '»'); li.appendChild(a); a.addEventListener('click', function () { li.classList.remove('hit'); void li.offsetWidth; li.classList.add('hit'); sfx('thud'); }); }
+    if (t) { var a = topicLink(t, null, '→ ' + T('Cap.') + ' ' + ROMAN[t.c] + ', «' + t.t + '»'); li.appendChild(a); a.addEventListener('click', function () { li.classList.remove('hit'); void li.offsetWidth; li.classList.add('hit'); sfx('thud'); }); }
     $(i < 5 ? 'tab-a' : 'tab-b').appendChild(li);
   });
   var SINS = [
@@ -331,7 +333,7 @@
   function ask() {
     if (!IV.deck.length) IV.deck = deck();
     IV.cur = IV.deck.pop(); var t = D.topics[IV.cur[0]], qa = JDB_QA[IV.cur[0]][IV.cur[1]];
-    ivQ.innerHTML = ''; ivQ.appendChild(el('span', 'meta', 'Pregunta ' + (IV.n + 1) + ' de 5 · ' + (IV.cur[1] ? '🔥 Senior' : '🎓 Junior') + ' · Cap. ' + ROMAN[t.c] + ' · ' + t.t)); rich(ivQ, qa[0]);
+    ivQ.innerHTML = ''; ivQ.appendChild(el('span', 'meta', T('Pregunta') + ' ' + (IV.n + 1) + ' ' + T('de') + ' 5 · ' + (IV.cur[1] ? '🔥 Senior' : '🎓 Junior') + ' · ' + T('Cap.') + ' ' + ROMAN[t.c] + ' · ' + t.t)); rich(ivQ, qa[0]);
     ivA.hidden = true; ivBtns(['iv-show']); IV.mood = 0; sfx('page');
   }
   $('iv-start').addEventListener('click', function () {
@@ -342,7 +344,7 @@
     var t = D.topics[IV.cur[0]], qa = JDB_QA[IV.cur[0]][IV.cur[1]];
     ivA.innerHTML = ''; ivA.appendChild(el('p', 'pg-k', t.es ? 'La respuesta, según la biblia' : 'La respuesta, según la biblia (en inglés, de momento)'));
     rich(ivA.appendChild(el('p')), qa[1]);
-    var src = el('p', 'src'); src.appendChild(topicLink(t, null, 'Léete el tema entero: «' + t.t + '» ▸')); ivA.appendChild(src);
+    var src = el('p', 'src'); src.appendChild(topicLink(t, null, T('Léete el tema entero:') + ' «' + t.t + '» ▸')); ivA.appendChild(src);
     ivA.hidden = false; ivBtns(['iv-yes', 'iv-no']); sfx('blip');
   });
   function answer(ok, btn) {
@@ -415,11 +417,11 @@
     var b = this, body = $('in-body'), fill = $('in-fill'), cd = $('cd');
     if (installed) { $('cd-steps').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); return; }
     b.disabled = true; cd.classList.add('spin'); sfx('cd'); body.innerHTML = '';
-    var STEPS = ['Leyendo el CD-ROM… (rrrrr-tic-tic)', 'Comprobando que tienes Java 17 o superior…', 'Descomprimiendo ' + D.n + ' temas y ' + (D.cats.length || 14) + ' capítulos…', 'Buscando el disquete 2 de 7… No hace falta: estamos en 2026.', 'Enseñándole la biblia a Claude…', 'Listo. Instalación completada al 100 %. Ahora de verdad: estos son los pasos.'];
+    var STEPS = ['Leyendo el CD-ROM… (rrrrr-tic-tic)', 'Comprobando que tienes Java 17 o superior…', T('Descomprimiendo') + ' ' + D.n + ' ' + T('temas y') + ' ' + (D.cats.length || 14) + ' ' + T('capítulos…'), 'Buscando el disquete 2 de 7… No hace falta: estamos en 2026.', 'Enseñándole la biblia a Claude…', 'Listo. Instalación completada al 100 %. Ahora de verdad: estos son los pasos.'];
     var i = 0;
     (function next() {
-      if (i > 0) body.lastChild.textContent = '✔ ' + STEPS[i - 1];
-      if (i < STEPS.length) { body.appendChild(el('p', i === STEPS.length - 1 ? 'ok' : null, STEPS[i])); fill.style.width = Math.round((i + 1) / STEPS.length * 100) + '%'; sfx('key'); i++; setTimeout(next, reduced ? 0 : 650); return; }
+      if (i > 0) body.lastChild.textContent = '✔ ' + T(STEPS[i - 1]);
+      if (i < STEPS.length) { body.appendChild(el('p', i === STEPS.length - 1 ? 'ok' : null, T(STEPS[i]))); fill.style.width = Math.round((i + 1) / STEPS.length * 100) + '%'; sfx('key'); i++; setTimeout(next, reduced ? 0 : 650); return; }
       cd.classList.remove('spin'); b.disabled = false; b.textContent = '💿 Ver los pasos'; installed = true;
       $('cd-steps').hidden = false; sfx('win');
       achieve('cdrom', 'Instalado desde CD', 'Has instalado el CD-ROM de la biblia. Bueno, has visto cómo se instala. Algo es algo.');
@@ -440,7 +442,7 @@
   // ════════════════════════════════════════════════════════════════════
   var CHECKS = [
     ['Internal links', 'todos los enlaces internos llevan a algún sitio'],
-    ['Search index', 'el índice y el disco coinciden (' + D.n + ' temas)'],
+    ['Search index', T('el índice y el disco coinciden') + ' (' + D.n + ' ' + T('temas') + ')'],
     ['UTF-8 BOM', 'ningún HTML con BOM (Windows, te estoy mirando)'],
     ['Debug leftovers', 'ni un console.log olvidado en js/'],
     ['Dead CSS class', 'ninguna clase que ya no pinta nada'],
@@ -454,18 +456,18 @@
     ['Sitemap', 'ni una página de más ni de menos'],
     ['Field injection', 'ni un @Autowired en un campo (mandamiento I)'],
     ['Interview questions', 'preguntas junior y senior en cada tema'],
-    ['Review stamp', D.reviewed + ' temas sellados, todos los sellos bien formados'],
+    ['Review stamp', D.reviewed + ' ' + T('temas sellados, todos los sellos bien formados')],
     ['Asset versions', 'cada CSS y JS con su checksum al día'],
-    ['Spanish mirror', D.es + ' temas en español, cada uno con su pareja en inglés']
+    ['Spanish mirror', D.es + ' ' + T('temas en español, cada uno con su pareja en inglés')]
   ];
   var verifying = false;
   $('verify').addEventListener('click', function () {
     if (verifying) return; verifying = true; var out = $('tm-out'), b = this; b.disabled = true; out.innerHTML = '';
-    function line(txt, cls) { var s = el('span', cls, txt); out.appendChild(s); out.appendChild(document.createTextNode('\n')); out.scrollTop = out.scrollHeight; }
+    function line(txt, cls) { var s = el('span', cls, T(txt)); out.appendChild(s); out.appendChild(document.createTextNode('\n')); out.scrollTop = out.scrollHeight; }
     line('$ bash tools/verify.sh'); line(''); line('JavaDev Bible — integrity check', 'c');
     var i = 0;
     (function next() {
-      if (i < CHECKS.length) { var c = CHECKS[i]; line((i + 1) + '. ' + c[0], 'y'); line('  ✓ ' + c[1], 'g'); sfx('key'); i++; setTimeout(next, reduced ? 0 : 160); return; }
+      if (i < CHECKS.length) { var c = CHECKS[i]; line((i + 1) + '. ' + c[0], 'y'); line('  ✓ ' + T(c[1]), 'g'); sfx('key'); i++; setTimeout(next, reduced ? 0 : 160); return; }
       line(''); line('✓ ' + CHECKS.length + '/' + CHECKS.length + ' checks passed.', 'g');
       var st = $('stamp'); st.classList.remove('thud'); void st.offsetWidth; st.classList.add('thud'); sfx('thud');
       b.disabled = false; verifying = false; b.textContent = '↻ Otra vez, que me gusta verlo';
@@ -521,7 +523,7 @@
   function showVG(i, silent) {
     var v = VG[i], code = $('vg-code').querySelector('code'); code.innerHTML = ''; code.appendChild(hl(v[2]));
     $('vg-code').setAttribute('aria-label', v[1] + ', ' + v[0]);
-    $('vg-note').textContent = v[1] + ' (' + v[0] + ') · ' + v[2].split('\n').length + ' líneas. ' + v[3];
+    $('vg-note').textContent = v[1] + ' (' + v[0] + ') · ' + v[2].split('\n').length + ' ' + T('líneas.') + ' ' + T(v[3]);
     all('#vg-tabs .chip-b').forEach(function (b, k) { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
     if (silent) return; sfx('page'); vgSeen[i] = 1;
     if (Object.keys(vgSeen).length === VG.length) achieve('vulgata', 'Arqueólogo', 'Has leído el mismo programa en las cinco épocas de Java. De 9 líneas con casts a un fichero sin clase.');
@@ -541,7 +543,7 @@
     var url = BASE + 'index.html', data = { title: 'JavaDev Bible', text: 'Una Biblia de Java gratis, de junior a senior. Me la ha pasado un amigo:', url: url };
     var done = function () { achieve('compartir', 'Buen compañero', 'Le has pasado la biblia a alguien. Así empezó el cristianismo. Y el open source.'); };
     if (navigator.share) { navigator.share(data).then(done).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { say('Enlace copiado: pégaselo a ese junior que pregunta todo en el chat.'); done(); }, function () { say('Cópialo a mano: ' + url); });
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { say('Enlace copiado: pégaselo a ese junior que pregunta todo en el chat.'); done(); }, function () { say(T('Cópialo a mano:') + ' ' + url); });
   });
 
   // ════════════════════════════════════════════════════════════════════
@@ -574,5 +576,5 @@
   if (!reduced) setInterval(function () { if (document.hidden) return; frame++; drawMug(); drawIntv(); }, 100);
   if (window.FK) FK.onTime(function () { setTimeout(function () { drawMug(); drawIntv(); }, 0); });
 
-  if (save.read.length) setTimeout(function () { say('Has vuelto. Llevas ' + save.read.filter(function (u) { return byU[u]; }).length + ' de ' + D.n + ' temas abiertos. Los de la esquina doblada ya los has visto.'); }, 1200);
+  if (save.read.length) setTimeout(function () { say(T('Has vuelto. Llevas') + ' ' + save.read.filter(function (u) { return byU[u]; }).length + ' ' + T('de') + ' ' + D.n + ' ' + T('temas abiertos. Los de la esquina doblada ya los has visto.')); }, 1200);
 })();
