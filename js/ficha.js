@@ -128,6 +128,9 @@
   };
   function sfx(n) { try { SFX[n](); } catch (e) {} }
 
+  // El inglés (js/fk2/i18n.js): lo que se pinta en el canvas no lo ve el traductor, así que pasa por FK.t.
+  function T(t) { return window.FK && FK.t ? FK.t(t) : t; }
+
   // ── El caballero habla · logros ───────────────────────────────────────
   var kSay = $('k-say'), lastSay = 0;
   function knight(t, force) { var now = Date.now(); if (!force && now - lastSay < 1600) return; lastSay = now; kSay.textContent = t; talkUntil = frame + 14; }
@@ -211,16 +214,16 @@
   function spent() { var t = 0; STATS.forEach(function (s) { t += S.st[s.k] - BASE; }); return t; }
   function free() { return FREE - spent(); }
   function clsOf() {
-    var f = S.trat === 'f' ? 1 : 0, art = f ? 'La ' : 'El ';
+    var f = S.trat === 'f' ? 1 : 0, art = window.FK && FK.lang === 'en' ? 'The ' : f ? 'La ' : 'El ';
     var sorted = STATS.slice().sort(function (a, b) { return S.st[b.k] - S.st[a.k]; });
     var top = S.st[sorted[0].k], second = S.st[sorted[1].k], third = S.st[sorted[2].k];
-    if (spent() === 0) return { n: 'Friki sin estrenar', d: 'Reparte los puntos y verás qué sale. Sin presión. (Con presión.)', s: null };
-    if (top === third) return { n: art + 'friki todoterreno', d: 'Un poco de todo y mucho de nada. Como una navaja suiza: no corta bien, pero tiene sacacorchos.', s: sorted[0] };
-    var n = art + sorted[0].c[f];
-    if (second >= top - 2 && second > BASE) n += ' ' + sorted[1].adj[f];
-    return { n: n, d: sorted[0].d, s: sorted[0] };
+    if (spent() === 0) return { n: T('Friki sin estrenar'), d: T('Reparte los puntos y verás qué sale. Sin presión. (Con presión.)'), s: null };
+    if (top === third) return { n: art + T('friki todoterreno'), d: T('Un poco de todo y mucho de nada. Como una navaja suiza: no corta bien, pero tiene sacacorchos.'), s: sorted[0] };
+    var n = art + T(sorted[0].c[f]);
+    if (second >= top - 2 && second > BASE) n += ' ' + T(sorted[1].adj[f]);
+    return { n: n, d: T(sorted[0].d), s: sorted[0] };
   }
-  function lemaText() { return S.lema === LEMAS.length ? S.lemaOwn : S.lema >= 0 ? LEMAS[S.lema] : ''; }
+  function lemaText() { return S.lema === LEMAS.length ? S.lemaOwn : S.lema >= 0 ? T(LEMAS[S.lema]) : ''; }
   function level() {
     var l = 1; if (S.photo) l++; if (S.nick) l++; if (free() === 0) l++; if (S.fan.length === 3) l++; if (S.plat >= 0) l++; if (S.game) l++; if (lemaText()) l++; if (S.sealed) l++;
     return l;
@@ -254,47 +257,47 @@
     // banda de arriba
     var band = c.s ? P[c.s.col] : P['fi-poster'];
     R(x, P['fi-poster'], 6, 6, 628, 52); R(x, band, 6, 54, 628, 6);
-    txt('CARNET DE FRIKI', 22, 42, '24px ' + TF, P['fi-poster-ink']);
+    txt(T('CARNET DE FRIKI'), 22, 42, '24px ' + TF, P['fi-poster-ink']);
     cx.textAlign = 'right'; txt('FREAKONIA', 618, 30, '16px ' + TF, P['fi-gold']); txt('Nº ' + socio(), 618, 48, '11px ' + TF, P['fi-poster-ink']); cx.textAlign = 'left';
     // la foto
     R(x, ink, 22, 76, 176, 176);
     if (S.photo || viewing) { var fx = faceBuf.getContext('2d'); drawFace(fx, S.face); x.drawImage(faceBuf, 0, 0, 32, 32, 26, 80, 168, 168); }
-    else { R(x, P['fi-card-lo'], 26, 80, 168, 168); x.textAlign = 'center'; txt('SIN FOTO', 110, 160, '14px ' + TF, soft); txt('pasa por el', 110, 182, '15px ' + BF, soft); txt('fotomatón', 110, 200, '15px ' + BF, soft); x.textAlign = 'left'; }
+    else { R(x, P['fi-card-lo'], 26, 80, 168, 168); x.textAlign = 'center'; txt(T('SIN FOTO'), 110, 160, '14px ' + TF, soft); txt(T('pasa por el'), 110, 182, '15px ' + BF, soft); txt(T('fotomatón'), 110, 200, '15px ' + BF, soft); x.textAlign = 'left'; }
     // datos
     txt('NICK', 220, 88, '11px ' + TF, soft);
     txt((S.nick || '¿?').toUpperCase(), 220, 116, '26px ' + TF, ink, 400);
-    txt('CLASE', 220, 140, '11px ' + TF, soft);
+    txt(T('CLASE'), 220, 140, '11px ' + TF, soft);
     var lines = wrap(c.n, 220, 160, '18px ' + BF, ink, 400, 19, 2);
     // stats: 3 columnas × 2 filas (nombre encima, barra debajo)
     var sy = 160 + lines * 19;
     STATS.forEach(function (s, i) {
       var col = i % 3, row = (i / 3) | 0, X = 220 + col * 136, Y = sy + row * 27;
-      txt(s.n.toUpperCase(), X, Y + 8, '8px ' + TF, ink);
+      txt(T(s.n).toUpperCase(), X, Y + 8, '8px ' + TF, ink);
       for (var k = 0; k < MAX; k++) R(x, k < S.st[s.k] ? P[s.col] : P['fi-card-lo'], X + k * 12, Y + 12, 10, 9);
     });
     // abajo: plataforma, juego, lema
     var by = 278;
     R(x, ink, 22, by - 12, 596, 2);
-    txt('PLATAFORMA', 22, by + 8, '10px ' + TF, soft); txt(S.plat >= 0 ? PLATS[S.plat] : '—', 22, by + 30, '18px ' + BF, ink, 180);
-    txt('EL JUEGO DE MI VIDA', 214, by + 8, '10px ' + TF, soft); txt(S.game || '—', 214, by + 30, '18px ' + BF, ink, 200);
+    txt(T('PLATAFORMA'), 22, by + 8, '10px ' + TF, soft); txt(S.plat >= 0 ? T(PLATS[S.plat]) : '—', 22, by + 30, '18px ' + BF, ink, 180);
+    txt(T('EL JUEGO DE MI VIDA'), 214, by + 8, '10px ' + TF, soft); txt(S.game || '—', 214, by + 30, '18px ' + BF, ink, 200);
     var lt = lemaText(); if (lt) wrap('«' + lt + '»', 22, by + 60, '17px ' + BF, P['fi-stamp-ink'], 380, 19, 2);
     // sellos de fandom
     S.fan.forEach(function (k, i) {
       var f = FANDOMS.filter(function (z) { return z.k === k; })[0], X = 420 + i * 66, Y = by - 2;
       x.save(); x.translate(X + 31, Y + 30); x.rotate((i - 1) * .12);
       R(x, P['t-' + k], -31, -24, 62, 48); R(x, P['t-' + k + '-on'], -28, -21, 56, 2); R(x, P['t-' + k + '-on'], -28, 19, 56, 2);
-      x.textAlign = 'center'; txt(f.n.toUpperCase(), 0, 3, '8px ' + TF, P['t-' + k + '-on'], 58); x.textAlign = 'left';
+      x.textAlign = 'center'; txt(T(f.n).toUpperCase(), 0, 3, '8px ' + TF, P['t-' + k + '-on'], 58); x.textAlign = 'left';
       x.restore();
     });
     // pie: expedido, nivel, código de barras
     R(x, P['fi-card-lo'], 6, 356, 628, 38);
-    txt('EXPEDIDO ' + (S.date || hoy()) + ' · CADUCA: NUNCA · NIVEL ' + level(), 22, 380, '11px ' + TF, ink);
+    txt(T('EXPEDIDO') + ' ' + (S.date || hoy()) + ' · ' + T('CADUCA: NUNCA') + ' · ' + T('NIVEL') + ' ' + level(), 22, 380, '11px ' + TF, ink);
     var h = S.id; for (var b = 0; b < 46; b++) { h = (h * 1103515245 + 12345) % 2147483648; var w = 1 + (h % 3); R(x, ink, 470 + b * 3.3, 364, w > 2 ? 2 : 1, 22); }
     // el sello del caballero
     if (S.sealed) {
       x.save(); x.translate(168, 236); x.rotate(-.22); x.globalAlpha = .88;
       x.strokeStyle = P['fi-stamp']; x.lineWidth = 5; x.strokeRect(-66, -26, 132, 52); x.lineWidth = 2; x.strokeRect(-59, -19, 118, 38);
-      x.textAlign = 'center'; txt('APTO', 0, 6, '26px ' + TF, P['fi-stamp-ink']); txt('EL CABALLERO', 0, 16, '8px ' + TF, P['fi-stamp-ink']);
+      x.textAlign = 'center'; txt(T('APTO'), 0, 6, '26px ' + TF, P['fi-stamp-ink']); txt(T('EL CABALLERO'), 0, 16, '8px ' + TF, P['fi-stamp-ink']);
       x.restore(); x.textAlign = 'left';
     }
   }
@@ -456,17 +459,17 @@
     return location.origin + location.pathname + '#f=' + enc(o);
   }
   function copy(t, ok) {
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(ok, function () { window.prompt('Cópialo a mano:', t); });
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(ok, function () { window.prompt(T('Cópialo a mano:'), t); });
   }
   $('link').addEventListener('click', function () { copy(shareUrl(), function () { knight('Enlace copiado. Quien lo abra verá tu ficha tal cual. Y se morirá de envidia.', true); achieve('voz', 'Corre la voz', 'Has compartido tu ficha de friki.'); }); });
   $('share').addEventListener('click', function () {
-    var text = 'Mi carnet de friki: ' + clsOf().n + '. ¿Y tú qué clase de friki eres?';
+    var text = T('Mi carnet de friki:') + ' ' + clsOf().n + '. ' + T('¿Y tú qué clase de friki eres?');
     blob(function (b) {
       var file = b && window.File ? new File([b], fileName(), { type: 'image/png' }) : null;
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: 'Mi carnet de friki', text: text + ' ' + shareUrl() }).then(function () { achieve('voz', 'Corre la voz', 'Has compartido tu ficha de friki.'); }, function () {});
+        navigator.share({ files: [file], title: T('Mi carnet de friki'), text: text + ' ' + shareUrl() }).then(function () { achieve('voz', 'Corre la voz', 'Has compartido tu ficha de friki.'); }, function () {});
       } else if (navigator.share) {
-        navigator.share({ title: 'Mi carnet de friki', text: text, url: shareUrl() }).then(function () { achieve('voz', 'Corre la voz', 'Has compartido tu ficha de friki.'); }, function () {});
+        navigator.share({ title: T('Mi carnet de friki'), text: text, url: shareUrl() }).then(function () { achieve('voz', 'Corre la voz', 'Has compartido tu ficha de friki.'); }, function () {});
       } else copy(text + ' ' + shareUrl(), function () { knight('Tu navegador no sabe compartir, así que te he copiado el texto con el enlace. Pégalo donde quieras.', true); achieve('voz', 'Corre la voz', 'Has compartido tu ficha de friki.'); });
     });
   });
@@ -506,6 +509,8 @@
 
   render(); drawKnight();
   if (save.card && !viewing && !q) setTimeout(function () { knight(S.sealed ? 'Otra vez por aquí, ' + (S.nick || 'friki') + '. Tu carnet sigue sellado. ¿Lo renuevas? (No caduca, pero me aburro.)' : 'Has vuelto. Tu ficha está a medias, donde la dejaste. Yo tampoco me he movido.', true); }, 600);
+  // el diccionario inglés llega después: repintar con él
+  document.addEventListener('fk:i18n', render);
   // la fuente pixel tarda: repintar el carnet cuando llegue
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("16px 'Silkscreen'"), document.fonts.load("16px 'Pixelify'")]).then(drawCard, drawCard);
   if (!REDUCED) setInterval(function () { frame++; drawKnight(); }, 100);

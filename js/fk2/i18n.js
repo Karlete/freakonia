@@ -111,6 +111,7 @@
   });
   function start() {
     run(body); clearTimeout(safety); reveal();
+    document.dispatchEvent(new Event('fk:i18n'));   // para lo que se pinta en canvas (FK.t ya tiene el diccionario)
     new MutationObserver(function (ms) {
       if (busy) return; busy = true;
       ms.forEach(function (m) {
