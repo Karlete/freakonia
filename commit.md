@@ -2,6 +2,17 @@
 
 ---
 
+## Sesión 93 — 2026-12-15
+
+### feat: inglés en cinco páginas más (ficha, minicadena, NBA, Magic y Rol)
+
+- **Diccionarios nuevos** en `js/i18n/en/`: `quiz.js` (la ficha de friki), `social.js` (la minicadena), `nba.js`, `magic.js` y `rol.js`. Los textos largos de Karlete (NBA, Magic, Rol) traducidos con su tono, sin añadir nada; nombres de cartas, ediciones, libros de JOC, jugadores y equipos del Fantasy, como están.
+- **Lo que no ve el traductor** se traduce en el JS de cada página con `FK.t`: el carnet de la ficha (canvas), el dial y Los 40 Frikis de la minicadena (emisora · eslogan · frecuencia, letras como subtítulos; las voces siguen en español), el marcador de tiros libres de la NBA (se repinta cada fotograma; cuartos Q1–Q4, HT, OT), la hoja de personaje y el dado salvaje de Rol.
+- **Motor** (`js/fk2/i18n.js`): lanza el evento `fk:i18n` cuando llega el diccionario, para que los canvas se repinten en inglés.
+- Probado con `?i18n=missing` (solo quedan nombres propios) y en el navegador en inglés, escritorio y móvil, sin errores. Faltan Esports, GameDev, Nostalgia, Java, Warhammer y GoT.
+
+---
+
 ## Sesión 92 — 2026-12-15
 
 ### fix: la web en el móvil (iPhone) y el selector de fase
