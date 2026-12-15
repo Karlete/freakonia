@@ -66,6 +66,26 @@ body.boot, body.boot * { transition: none !important; }   /* sin fundido día→
 .stage.impact .flash { opacity: .9; }
 .stage.zoom { transition: transform .45s steps(6); }
 .stage.shake { animation: shake .4s steps(4); }
+/* La trampilla del desván (js/room-desvan.js): el cordón y el candado de seis letras */
+.stage > .cord { position: absolute; top: 0; z-index: 4; padding: 0; border: 0; background: none; cursor: pointer; }
+.stage > .cord canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.stage > .cord:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.lock { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 2px, rgba(0,0,0,.4) 2px 4px); }
+.lock[hidden] { display: none; }
+.lock__box { width: min(440px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 16px; text-align: center;
+  background: var(--panel); color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.lock__box.nope { animation: shake .4s steps(4); }
+.lock__t { font-family: var(--font-title); font-weight: 400; font-size: 24px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-ink); }
+.lock__say, .lock__msg { font-size: 16px; line-height: 1.5; }
+.lock__msg { min-height: 1.5em; color: var(--accent-ink); }
+.lock__wheels { display: flex; gap: 6px; padding: 10px; background: var(--note); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.lock__w { display: flex; flex-direction: column; align-items: center; }
+.lock__arr, .lock__ch { font-family: var(--font-title); background: none; border: 0; color: var(--on-note); cursor: pointer; }
+.lock__arr { min-width: 36px; min-height: 28px; font-size: 13px; }
+.lock__ch { width: 40px; height: 44px; font-size: 24px; background: var(--clip-paper); color: var(--clip-ink); border: 2px solid var(--ink); }
+.lock__ch:focus-visible, .lock__arr:focus-visible { outline: 2px dashed var(--accent-ink); outline-offset: 2px; }
+.lock__act { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 400px) { .lock__ch { width: 34px; } .lock__wheels { gap: 3px; padding: 8px 6px; } }
 .stage > canvas.zoom-inf { z-index: 5; pointer-events: auto; cursor: pointer; }   /* el zoom infinito (js/room-zoom.js), debajo del diálogo */
 @keyframes shake { 25% { transform: translate(-6px, 3px); } 50% { transform: translate(5px,-4px); } 75% { transform: translate(-3px, 2px); } }
 

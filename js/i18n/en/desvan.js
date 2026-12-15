@@ -1,0 +1,43 @@
+/* Inglés: el desván (desvan.html). Ver js/fk2/i18n.js. */
+FK_I18N({
+  'Polvo': 'Dust', 'Cajas': 'Boxes',
+  'Tirar de la cadena': 'Pull the chain', 'El desván': 'The attic',
+  'Has subido por la trampilla. Huele a cartón, a polvo y a 1996. Hay una bombilla colgando de un cable.': 'You\'ve climbed through the trapdoor. It smells of cardboard, dust and 1996. A light bulb hangs from a cable.',
+  'Un momento… tú no has abierto el candado. Te has colado por la URL. Puedes mirar, pero en la viga solo firma quien trae la llave.': 'Hang on… you didn\'t open the lock. You sneaked in through the URL. You can look around, but only those who bring the key get to sign the beam.',
+  'Las cajas': 'The boxes', 'La trampilla': 'The trapdoor', 'El salón de la fama': 'The hall of fame',
+  'Seis cajas de mudanza que nadie ha abierto desde que se cerraron. Ábrelas. Estornuda. Repite.': 'Six moving boxes nobody has opened since they were taped shut. Open them. Sneeze. Repeat.',
+  'La viga del desván. Quien sube con la llave y abre las seis cajas firma con tres letras, como en las recreativas. Cuanto antes, más arriba. Se queda en tu navegador: aquí arriba no hay internet.': 'The attic beam. Whoever comes up with the key and opens all six boxes signs with three letters, like at the arcades. The faster, the higher. It stays in your browser: there\'s no internet up here.',
+  'Abre las seis cajas para poder firmar.': 'Open all six boxes to be able to sign.',
+  '✍ Firmar en la viga': '✍ Sign the beam', '🏆 Ver la viga': '🏆 See the beam',
+  // Las cajas
+  'CONSOLAS': 'CONSOLES', 'ROL · JOC': 'RPGS · JOC', 'MINIATURAS': 'MINIATURES', 'CARTAS · CÁNOVAS': 'CARDS · CÁNOVAS',
+  'CINTAS VHS': 'VHS TAPES', 'LA WEB DE ANTES': 'THE OLD WEBSITE',
+  'Un PC con MS-DOS': 'An MS-DOS PC', 'La caja de 5ª edición': 'The 5th edition box', 'Caballeros bretonianos': 'Bretonnian knights',
+  'Un bote de gris imprimación': 'A pot of grey primer', 'Cintas grabadas de la tele': 'Tapes recorded off the TV',
+  'Una etiqueta tachada tres veces': 'A label crossed out three times', 'Un boli para rebobinar': 'A biro for rewinding',
+  'Fondo negro': 'Black background', 'Verde matrix': 'Matrix green',
+  'El Señor de los Anillos (MERP)': 'Middle-earth Role Playing (MERP)', 'La Llamada de Cthulhu': 'Call of Cthulhu', 'La Guerra de las Galaxias (D6)': 'Star Wars (D6)',
+  'Todas las consolas por las que he pasado, cada una con un cable de corriente que no es el suyo. Los cartuchos huelen a soplido.': 'Every console I\'ve owned, each with a power cable that isn\'t its own. The cartridges smell of being blown into.',
+  'Los libros de JOC Internacional con las esquinas comidas y hojas de personaje con agujeros de tanto borrar los puntos de vida.': 'The JOC Internacional books with chewed corners, and character sheets with holes from rubbing out hit points so many times.',
+  'Mis caballeros bretonianos, en gris imprimación durante tres meses. Algunos siguen así. No los mires directamente.': 'My Bretonnian knights, grey primer for three months. Some still are. Don\'t look straight at them.',
+  'Cartas de mi época de Cánovas, con fundas o sin ellas según lo responsable que fuera yo ese año (casi nunca).': 'Cards from my Cánovas days, sleeved or not depending on how responsible I was that year (hardly ever).',
+  'Series y pelis grabadas de la tele, con los anuncios en medio y el final cortado porque se acabó la cinta.': 'Shows and films taped off the TV, ads in the middle and the ending cut off because the tape ran out.',
+  'La primera versión de Freakonia. La tiré a la papelera del cuarto, pero alguien la ha subido aquí arriba. Sospecho de Kinder.': 'The first version of Freakonia. I threw it in the room\'s bin, but someone brought it up here. I suspect Kinder.',
+  'Jugar en la tele ▸': 'Play on the TV ▸', 'Ir a la mesa de rol ▸': 'To the RPG table ▸', 'A la mesa de pintar ▸': 'To the painting desk ▸',
+  'Abrir la carpeta ▸': 'Open the binder ▸', 'Poner la tele culona ▸': 'Turn on the chunky TV ▸', 'Encenderla ▸': 'Switch it on ▸',
+  // Karlete
+  'Clic. Se hace la luz. Bueno, una luz amarilla de 40 vatios. Lo suficiente para ver el polvo.': 'Click. Let there be light. Well, a yellow 40-watt light. Enough to see the dust.',
+  'Clic. Oscuridad. Clic. Luz. Sí, funciona. No, no hay más bombillas.': 'Click. Darkness. Click. Light. Yes, it works. No, there are no more bulbs.',
+  'Como sigas tirando, te quedas con la cadena en la mano. Me pasó en 2003.': 'Keep pulling and you\'ll end up holding the chain. Happened to me in 2003.',
+  'Sigues sin luz. La bombilla está arriba del todo, la del cable.': 'Still no light. The bulb is right at the top, the one on the cable.',
+  'No veo nada. ¿Y si tiras de la cadena de la bombilla?': 'I can\'t see a thing. How about pulling the bulb\'s chain?',
+  '¡AAACHÍS! El polvo del desván tiene treinta años de solera. Salud.': 'AAACHOO! The attic dust is thirty years aged. Bless you.',
+  '¡Ya está todo revuelto! Ahora firma en la viga, que para eso has subido.': 'Everything\'s turned upside down! Now sign the beam, that\'s what you came up for.',
+  'Bienvenido al desván. Lo que hay aquí arriba no sale en ningún menú. Primero, la luz.': 'Welcome to the attic. What\'s up here isn\'t on any menu. First, the light.',
+  'Mira quién ha subido sin llave… Bueno, ya que estás: la luz es la cadena de la bombilla.': 'Look who came up without a key… Well, since you\'re here: the light is the bulb\'s chain.',
+  // La viga
+  'Sin llave no se firma. Baja al cuarto, busca el cordón y abre el candado como Dios manda.': 'No key, no signature. Go down to my room, find the cord and open the lock properly.',
+  'Las seis cajas abiertas. Saca el boli y firma en la viga.': 'All six boxes open. Get your biro out and sign the beam.',
+  'Firmado. Ya estás en la viga. Baja con cuidado, que el tercer peldaño cruje.': 'Signed. You\'re on the beam. Mind the third step on the way down, it creaks.',
+  'Has llegado tarde a la viga: ya no cabe más gente. Vuelve a intentarlo más rápido (cada visita cuenta desde que subes).': 'Too late for the beam: there\'s no room left. Try again faster (each visit counts from when you climb up).'
+});

@@ -18,7 +18,8 @@ const PAGES = [
   ['social-hifi', 'social.html', 'fk_social', 9, 'La minicadena'],
   ['esports-rift', 'esports.html', 'fk_esports', 16, 'La partida'],
   ['magic-binder', 'magic.html', 'fk_magic', 21, 'La carpeta de Magic'],
-  ['nostalgia-tv', 'nostalgia.html', 'fk_nostalgia', 23, 'La tele culona']
+  ['nostalgia-tv', 'nostalgia.html', 'fk_nostalgia', 23, 'La tele culona'],
+  ['desvan', 'desvan.html', 'fk_desvan', 0, 'El desván']
 ];
 
 // Lee los argumentos de una llamada a partir de la posición del «(»: respeta cadenas y paréntesis

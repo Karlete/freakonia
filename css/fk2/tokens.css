@@ -162,6 +162,16 @@
   --bezel: #4a453c; --bezel-hi: #5e584d; --bezel-lo: #2b2822; --led: #3fbf4f;
 }
 
+/* ── «El desván»: la habitación secreta encima del cuarto (desvan.html) ──
+   Un desván con una bombilla: igual de día y de noche. Texto solo sobre --dv-dark o --dv-wood-lo (con --dv-ink 13,8:1 / 11,7:1,
+   --dv-gold 10,9:1, --dv-soft 7:1), sobre las cajas --dv-box (con --clip-ink 6,2:1) o sobre --dv-paper (con --clip-ink 11,5:1, --nt-mag 5,9:1).
+   Las vigas y la bombilla son decoración. */
+:root {
+  --dv-dark: #1a1410; --dv-wood: #4a3322; --dv-wood-hi: #6b4a2e; --dv-wood-lo: #2e2219;
+  --dv-box: #c89a5b; --dv-box-lo: #9a7240; --dv-box-hi: #d4a96a; --dv-tape: #e0c48a;
+  --dv-ink: #eadfc8; --dv-gold: #f2c14e; --dv-soft: #a8a090; --dv-paper: #e8dcc0; --dv-bulb: #f2c14e; --dv-dust: #d8ccb2;
+}
+
 /* ── «Nostalgia TV»: la tele culona del salón (nostalgia.html) ──
    La pantalla es una tele encendida: su paleta (--nt-p0…15, 16 colores de la paleta del cuarto) es igual de día y de noche.
    Texto en pantalla solo con --ttx-* sobre --screen. Texto del mueble: --clip-ink sobre --nt-face (10,1:1).

@@ -177,7 +177,8 @@
           '<li><b>ESC</b>: ' + t('pausa, la vitrina de logros y este manual.', 'pause, the trophy cabinet and this manual.') + '</li>' +
           '<li><b>' + t('El flexo', 'The desk lamp') + '</b>: ' + t('día o noche (la web cambia de color según la hora real).', 'day or night (the site changes colour with the real time).') + '</li>' +
           '<li><b>🔈</b>: ' + t('sonido. Viene apagado de fábrica, como debe ser.', 'sound. Off by default, as it should be.') + '</li>' +
-          '<li><b>↑↑↓↓←→←→BA</b>: ' + t('no lo intentes en el cuarto. En serio.', 'don\'t try it in the room. Seriously.') + '</li></ul>') +
+          '<li><b>↑↑↓↓←→←→BA</b>: ' + t('no lo intentes en el cuarto. En serio.', 'don\'t try it in the room. Seriously.') + '</li>' +
+          '<li><b>🗝</b>: ' + t('la 4ª letra de la llave del desván es una D. Este manual no se autodestruirá: guárdalo.', 'the 4th letter of the attic key is a D. This manual won\'t self-destruct: keep it.') + '</li></ul>') +
         sec(t('3 · El cuarto', '3 · The room'), '<p>' + t('Cada objeto del cuarto es una sección. Si te pierdes, vuelve al cuarto: freakonia.com', 'Each object in the room is a section. If you get lost, go back to the room: freakonia.com') + '</p>' + objs) +
         sec(t('4 · Logros', '4 · Trophies'), '<p>' + (k.all ? t('Llevas ' + k.n + ' de ' + k.all + '. ', 'You have ' + k.n + ' of ' + k.all + '. ') : '') +
           t('Los que faltan no te los voy a contar: para eso está la vitrina (ESC).', 'I won\'t tell you the missing ones: that\'s what the cabinet is for (ESC).') + '</p>') +
@@ -204,10 +205,12 @@
     console.log('%c' + t(
       '¿Mirando la consola? Eso es de ser de los míos.\n' +
       'Aquí no hay nada roto (que yo sepa). Si encuentras un bug, es una feature: cuéntamelo en el contestador de la minicadena.\n\n' +
-      'Pistas para curiosos:\n · Pulsa ESC.\n · Escribe kinder() aquí abajo.\n · Mira el código fuente del cuarto (Ctrl+U): te he dejado una carta.',
+      'Pistas para curiosos:\n · Pulsa ESC.\n · Escribe kinder() aquí abajo.\n · Mira el código fuente del cuarto (Ctrl+U): te he dejado una carta.\n\n' +
+      '🗝 Y apunta esto en un papel: la 1ª letra de la llave del desván es una K.',
       'Peeking at the console? You\'re one of us.\n' +
       'Nothing is broken here (as far as I know). If you find a bug, it\'s a feature: tell me on the hi-fi\'s answering machine.\n\n' +
-      'Hints for the curious:\n · Press ESC.\n · Type kinder() down here.\n · View the room\'s source (Ctrl+U): I left you a letter.'),
+      'Hints for the curious:\n · Press ESC.\n · Type kinder() down here.\n · View the room\'s source (Ctrl+U): I left you a letter.\n\n' +
+      '🗝 And write this down on paper: the 1st letter of the attic key is a K.'),
       'font:13px/1.5 monospace');
   } catch (e) {}
 })();

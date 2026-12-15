@@ -662,7 +662,10 @@
       sfx('paper');
       var dd = new Date(), MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
       if (I18N) MESES = I18N.months;
-      say(tr('El calendario'), tr('Hoy es {d} de {m}. Arrancas la hoja y, por detrás, hay algo apuntado a boli…', { d: dd.getDate(), m: MESES[dd.getMonth()] }), ephemeris(), null); return;
+      // Una de cada tres hojas trae, por detrás, una letra de la llave del desván (js/room-desvan.js)
+      save.tears = (save.tears || 0) + 1; persist();
+      var back = save.tears % 3 === 0 ? tr('🗝 A boli, por detrás: «La 5ª letra de la llave del desván es una E».') : ephemeris();
+      say(tr('El calendario'), tr('Hoy es {d} de {m}. Arrancas la hoja y, por detrás, hay algo apuntado a boli…', { d: dd.getDate(), m: MESES[dd.getMonth()] }), back, null); return;
     }
     if (s.action === 'talk') {
       var nw = ARTS[0];
@@ -1179,6 +1182,12 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPanels);
   addEventListener('load', fitPanels);
   addEventListener('resize', function () { clearTimeout(fitPanels.t); fitPanels.t = setTimeout(fitPanels, 120); });
+  // Lo que usa la trampilla del desván (js/room-desvan.js)
+  window.Room = {
+    say: say, tr: tr, sfx: sfx,
+    desvan: function () { achieve('desvan', 'La llave del desván', 'Seis letras desperdigadas por la web y una trampilla abierta. Sube con cuidado: hay polvo.'); }
+  };
+
   ready = true; tickClock(); drawCursor(0);
   if (body.dataset.time === 'night' && hasHover) drawDark(-999, -999);
 })();

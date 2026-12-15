@@ -1,0 +1,86 @@
+/* ════════════════════════════════════════════════════════════════════
+   EL DESVÁN (desvan.html): vigas, una bombilla, cajas de mudanza y la viga de las firmas.
+   Solo tokens (--dv-* en tokens.css). Sin luz (body.dv-off) las cajas son siluetas.
+   ════════════════════════════════════════════════════════════════════ */
+html { scroll-padding-top: 84px; }
+body { margin: 0; background: var(--dv-dark); color: var(--dv-ink);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); }
+.dv-box__lbl, .dv-box__year { font-family: var(--font-title); }
+.dv { max-width: 1040px; margin: 0 auto; padding: var(--sp-6, 32px) var(--sp-4, 16px) var(--sp-7, 48px); }
+.dv-part { margin-bottom: 56px; scroll-margin-top: 72px; }
+.dv-part .tape { margin-bottom: 12px; }
+.dv-sub { max-width: 40em; margin-bottom: 20px; font-size: var(--fs-small); line-height: 1.6; color: var(--dv-ink); }
+
+/* La trampilla: vigas del tejado y la bombilla */
+.dv-hero { position: relative; min-height: 300px; padding: 160px 0 24px; text-align: center; overflow: hidden;
+  background: var(--dv-wood-lo); border: 4px solid var(--dv-wood); box-shadow: 4px 4px 0 var(--dv-wood); }
+.dv-beams { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(var(--dv-wood) 0 0) 0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 120px, var(--dv-wood) 120px 136px, var(--dv-wood-hi) 136px 140px, transparent 140px 160px); }
+.dv-title { position: relative; font-family: var(--font-title); font-weight: 400; font-size: var(--fs-h1); text-transform: uppercase; letter-spacing: .08em; color: var(--dv-gold); }
+.dv-lead, .dv-colado { position: relative; max-width: 34em; margin: 12px auto 0; padding: 0 12px; font-size: var(--fs-body); line-height: 1.6; color: var(--dv-ink); }
+.dv-colado { font-size: var(--fs-small); color: var(--dv-gold); }
+
+.dv-bulb { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  min-width: 120px; padding: 0 0 4px; border: 0; background: none; cursor: pointer; color: var(--dv-ink); }
+.dv-bulb::before { content: ''; width: 2px; height: 72px; background: var(--dv-ink); }   /* el cable */
+.dv-bulb__glass { width: 28px; height: 36px; background: var(--dv-soft); border: 2px solid var(--dv-ink);
+  clip-path: polygon(30% 0, 70% 0, 70% 20%, 100% 40%, 100% 80%, 70% 100%, 30% 100%, 0 80%, 0 40%, 30% 20%); }
+.dv-bulb__lbl { margin-top: 6px; font-family: var(--font-title); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; }
+.dv-bulb:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+body:not(.dv-off) .dv-bulb__glass { background: var(--dv-bulb); box-shadow: 0 0 0 6px var(--dv-wood-hi), 0 0 0 12px var(--dv-wood); }
+body:not(.dv-off) .dv-hero { background: var(--dv-wood); }
+body:not(.dv-off) .dv-beams { background:
+    linear-gradient(var(--dv-wood-lo) 0 0) 0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 120px, var(--dv-wood-lo) 120px 136px, var(--dv-wood-hi) 136px 140px, transparent 140px 160px); }
+
+/* Las cajas */
+.dv-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.dv-box { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 4 / 3; padding: 12px;
+  background: var(--dv-box); color: var(--clip-ink); border: 2px solid var(--clip-ink); box-shadow: 4px 4px 0 var(--dv-box-lo);
+  font-family: var(--font-title); text-transform: uppercase; text-align: left; cursor: pointer; transition: transform var(--t-fast) steps(2); }
+.dv-box__tape { position: absolute; left: 0; right: 0; top: 30%; height: 14px; background: var(--dv-tape); border-block: 2px solid var(--dv-box-lo); }
+.dv-box__lbl { position: relative; font-size: var(--fs-ui); line-height: 1.3; }
+.dv-box__year { position: relative; font-size: var(--fs-label); }
+.dv-box:hover { transform: translate(-2px, -2px); }
+.dv-box:active { transform: translate(2px, 2px); box-shadow: none; }
+.dv-box:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.dv-box.open { background: var(--dv-box-hi); }
+.dv-box.open .dv-box__tape { top: 0; height: 18px; background: var(--dv-box-lo); }   /* solapas abiertas */
+.dv-box.open::after { content: '✓'; position: absolute; top: 24px; right: 10px; font-size: var(--fs-h3); }
+body.dv-off .dv-box { background: var(--dv-wood-lo); color: var(--dv-wood-lo); border-color: var(--dv-wood); box-shadow: 4px 4px 0 var(--dv-wood); }
+body.dv-off .dv-box__tape { background: var(--dv-wood); border-color: var(--dv-wood); }
+body.dv-off .dv-box.open::after { content: ''; }
+
+/* La nube de polvo al abrir */
+.dv-puff { position: absolute; left: 50%; top: 20%; width: 48px; height: 48px; margin-left: -24px; pointer-events: none; background: var(--dv-dust);
+  clip-path: polygon(20% 40%, 35% 20%, 55% 25%, 70% 10%, 85% 35%, 80% 60%, 60% 70%, 40% 65%, 15% 70%);
+  animation: dv-puff .8s steps(4) forwards; }
+@keyframes dv-puff { from { transform: scale(.5); opacity: 1; } to { transform: translateY(-40px) scale(1.6); opacity: 0; } }
+body.dv-shake .dv { animation: shake .4s steps(4); }
+@keyframes shake { 25% { transform: translate(-4px, 2px); } 50% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, -2px); } }
+
+/* Lo que hay dentro */
+.dv-open { min-height: 40px; margin-top: 24px; }
+.dv-note { max-width: 40em; background: var(--dv-paper); color: var(--clip-ink); }
+.dv-note__t { margin-bottom: 8px; font-family: var(--font-title); font-weight: 400; font-size: var(--fs-h3); text-transform: uppercase; color: var(--nt-mag); }
+.dv-note p { font-size: var(--fs-small); line-height: 1.6; }
+.dv-items { margin: 10px 0 14px 20px; font-size: var(--fs-small); line-height: 1.5; list-style: square; }
+
+/* La viga de las firmas */
+.dv-beam { padding: 20px; background: var(--dv-wood-lo); border: 4px solid var(--dv-wood); box-shadow: 4px 4px 0 var(--dv-wood);
+  background-image: repeating-linear-gradient(0deg, transparent 0 10px, var(--dv-wood) 10px 12px); }
+.dv-beam__txt { margin-bottom: 14px; font-size: var(--fs-body); line-height: 1.5; color: var(--dv-gold); }
+.dv-beam__act { display: flex; flex-wrap: wrap; gap: 12px; }
+.dv-beam .fk-btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 600px) {
+  .dv-hero { padding-top: 140px; }
+  .dv-title { font-size: var(--fs-h2); }
+  .dv-boxes { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .dv-box, .dv-puff, body.dv-shake .dv { animation: none; transition: none; } }
+
+/* El inventario, sobre la oscuridad del desván */
+.pocket-sub { color: var(--dv-soft); }

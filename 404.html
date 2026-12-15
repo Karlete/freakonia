@@ -59,7 +59,7 @@
   if (/^\/articles\//.test(p)) why.textContent = 'Este recorte se ha caído del corcho. Puede que la noticia se haya movido o que el enlace estuviera mal escrito. En el corcho están todas.';
   var t = setInterval(function () {
     left--; n.textContent = left;
-    if (left <= 0) { clearInterval(t); n.textContent = '0'; document.querySelector('.cont').firstChild.textContent = 'Sin créditos. '; document.getElementById('coin').textContent = 'Es broma: los créditos aquí son infinitos. Pulsa una opción.'; }
+    if (left <= 0) { clearInterval(t); n.textContent = '0'; document.querySelector('.cont').firstChild.textContent = 'Sin créditos. '; document.getElementById('coin').textContent = 'Es broma: los créditos aquí son infinitos. Pulsa una opción.'; why.textContent = '🗝 Ya que has esperado sin pulsar nada, te lo cuento: la 3ª letra de la llave del desván es una N.'; }
   }, 1000);
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && document.activeElement === document.body) location.href = '/'; });
 })();

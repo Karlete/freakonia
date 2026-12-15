@@ -17,7 +17,9 @@
   // Las tablas de fábrica: se pueden batir, pero no se borran
   var GAMES = {
     'kinder-run': { title: 'KINDER RUN', cpu: [['KIN', 900], ['KRL', 640], ['DOG', 420], ['PIX', 250], ['AAA', 120]] },
-    'tiros-libres': { title: t('TIROS LIBRES · 24 S', 'FREE THROWS · 24 S'), cpu: [['BAB', 31], ['KRL', 30], ['MBA', 22], ['TOP', 15], ['AAA', 9]] }
+    'tiros-libres': { title: t('TIROS LIBRES · 24 S', 'FREE THROWS · 24 S'), cpu: [['BAB', 31], ['KRL', 30], ['MBA', 22], ['TOP', 15], ['AAA', 9]] },
+    // El salón de la fama del desván (desvan.html): 1000 menos los segundos que tardas en abrir las seis cajas
+    'desvan': { title: t('LA VIGA DEL DESVÁN', 'THE ATTIC BEAM'), cpu: [['KIN', 990], ['KRL', 800], ['???', 500], ['AAA', 150]] }
   };
 
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }

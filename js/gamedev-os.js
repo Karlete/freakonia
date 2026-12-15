@@ -216,6 +216,7 @@
     'Teclado ............................... OK (con migas)',
     'Mando ................................. OK',
     'Detectando visitante .................. 1 encontrado 👀',
+    'Llave del desván, 6ª letra ............ R',
     'Cargando Unity 2D ..................... OK',
     'Cargando FALLEN_VALKYRIE.EXE .......... OK',
     '',

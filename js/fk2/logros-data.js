@@ -16,7 +16,8 @@ var FK_LOGROS = [
    ["quiniela", "Quinielista", "Has votado tu primera quiniela friki. Cuando se sepa el resultado, te lo cuento al entrar." ],
    ["vidente", "Friki vidente", "Has acertado una quiniela del cuarto. Karlete empieza a sospechar." ],
    ["navidad", "Navidad en el cuarto", "Has visto nevar por la ventana del cuarto." ],
-   ["halloween", "Truco o trato", "Has visitado el cuarto en la semana de Halloween." ] ]
+   ["halloween", "Truco o trato", "Has visitado el cuarto en la semana de Halloween." ],
+   ["desvan", "La llave del desván", "Seis letras desperdigadas por la web y una trampilla abierta. Sube con cuidado: hay polvo." ] ]
  },
  { "page": "gaming.html", "key": "fk_gaming", "spot": 1, "name": "La tele y la consola", "ach": [
    ["run500", "Perro corredor", "500 puntos en Kinder Run. Kinder quiere su premio." ],
@@ -168,4 +169,12 @@ var FK_LOGROS = [
    ["rebobina", "Sé amable, rebobina", "Has rebobinado la cinta antes de devolverla. Ciudadano ejemplar." ],
    ["yo10", "Generación merienda", "Has marcado diez series o pelis que veías. Somos de la misma quinta." ],
    ["todas", "Lo has visto todo", "Marcaste toda la parrilla. Respect." ] ]
+ },
+ { "page": "desvan.html", "key": "fk_desvan", "spot": 0, "name": "El desván", "ach": [
+   ["subir", "Polizón del desván", "Has abierto la trampilla con la llave. Nadie sube aquí desde 1999." ],
+   ["colado", "Colado por la URL", "Has subido sin abrir el candado. Eso en mis tiempos se llamaba «pirata»." ],
+   ["luz", "Hágase la luz", "Has encendido la bombilla del desván. 40 vatios de pura emoción." ],
+   ["achis", "¡Aaachís!", "Has levantado el 100% del polvo del desván. Ahora todo está igual de sucio, pero en el aire." ],
+   ["cajas", "Rata de desván", "Has abierto las seis cajas del desván. Ya sabes más de mí que mi madre." ],
+   ["fama", "En la viga", "Has firmado en el salón de la fama del desván. Tus iniciales, al lado de las de Kinder." ] ]
  } ];

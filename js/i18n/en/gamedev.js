@@ -9,6 +9,7 @@ FK_I18N({
   'Teclado ............................... OK (con migas)': 'Keyboard .............................. OK (with crumbs)',
   'Mando ................................. OK': 'Gamepad ............................... OK',
   'Detectando visitante .................. 1 encontrado 👀': 'Detecting visitor ..................... 1 found 👀',
+  'Llave del desván, 6ª letra ............ R': 'Attic key, 6th letter ................. R',
   'Cargando Unity 2D ..................... OK': 'Loading Unity 2D ...................... OK',
   'Cargando FALLEN_VALKYRIE.EXE .......... OK': 'Loading FALLEN_VALKYRIE.EXE ........... OK',
   'Iniciando Freakonia OS...': 'Starting Freakonia OS...',

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="description" content="El desván de Freakonia. Si no sabes cómo has llegado, vuelve al cuarto y busca un cordón." />
+  <title>El desván — Freakonia</title>
+
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/desvan.css" />
+  <link rel="canonical" href="https://freakonia.com/desvan.html">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="Freakonia">
+  <meta property="og:title"       content="El desván — Freakonia">
+  <meta property="og:description" content="Aquí no se llega por el menú.">
+  <meta property="og:image"       content="https://freakonia.com/assets/img/og/freakonia.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://freakonia.com/assets/img/og/freakonia.png">
+</head>
+<body data-time="day" class="boot dv-off">
+
+<header class="hud" aria-label="Marcador">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell"><span class="lbl">Polvo</span> <b id="dust-n">0%</b></p>
+  <p class="hud-cell"><span class="lbl">Cajas</span> <b id="box-n">0/6</b></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
+</header>
+
+<!-- EL DESVÁN: la habitación secreta encima del cuarto. Se sube con la llave de seis letras que está desperdigada por la web
+     (ver js/room-desvan.js). Si has llegado leyendo el código: hola, colega. Aquí arriba solo hay cajas y polvo. -->
+<main class="dv" id="main">
+
+  <section class="dv-part dv-hero" id="trampilla" data-chapter="La trampilla">
+    <div class="dv-beams" aria-hidden="true"></div>
+    <button type="button" class="dv-bulb" id="bulb" aria-pressed="false"><span class="dv-bulb__glass" aria-hidden="true"></span><span class="dv-bulb__lbl">Tirar de la cadena</span></button>
+    <h1 class="dv-title">El desván</h1>
+    <p class="dv-lead" id="dv-lead">Has subido por la trampilla. Huele a cartón, a polvo y a 1996. Hay una bombilla colgando de un cable.</p>
+    <p class="dv-colado" id="dv-colado" hidden>Un momento… tú no has abierto el candado. Te has colado por la URL. Puedes mirar, pero en la viga solo firma quien trae la llave.</p>
+  </section>
+
+  <section class="dv-part" id="cajas" data-chapter="Las cajas">
+    <h2 class="tape">Las cajas</h2>
+    <p class="dv-sub">Seis cajas de mudanza que nadie ha abierto desde que se cerraron. Ábrelas. Estornuda. Repite.</p>
+    <div class="dv-boxes" id="boxes"></div>
+    <div class="dv-open" id="open" aria-live="polite"></div>
+  </section>
+
+  <section class="dv-part" id="fama" data-chapter="El salón de la fama">
+    <h2 class="tape">El salón de la fama</h2>
+    <p class="dv-sub">La viga del desván. Quien sube con la llave y abre las seis cajas firma con tres letras, como en las recreativas. Cuanto antes, más arriba. Se queda en tu navegador: aquí arriba no hay internet.</p>
+    <div class="dv-beam">
+      <p class="dv-beam__txt" id="beam-txt">Abre las seis cajas para poder firmar.</p>
+      <p class="dv-beam__act">
+        <button type="button" class="fk-btn" id="sign" disabled>✍ Firmar en la viga</button>
+        <button type="button" class="fk-btn" data-hiscore="desvan">🏆 Ver la viga</button>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="nostalgia.html" data-spot="23"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Nostalgia TV</span>La tele culona</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="6"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>Los dados</span></a></li>
+    <li><a class="fk-inv" href="java.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Java</span>El tocho de Java</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Ficha friki</span>El póster del caballero</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+  </ul>
+</nav>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
+      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+    </p>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
+  </div>
+</footer>
+
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/desvan.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
+</body>
+</html>
