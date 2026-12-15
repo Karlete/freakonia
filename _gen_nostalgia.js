@@ -43,13 +43,13 @@ for (let c = 1; c <= 4; c++) {
     html += '        <canvas class="f-thumb" width="160" height="120" data-est="' + p.id + '"' +
       (fs.existsSync(path.join(ROOT, 'assets/nostalgia/still', p.id + '.webp')) ? ' data-still="assets/nostalgia/still/' + p.id + '.webp"' : '') + ' aria-hidden="true"></canvas>\n';
     html += '        <div class="f-body">\n';
-    html += '          <h4 class="f-t">' + esc(p.t) + '</h4>\n';
+    html += '          <h4 class="f-t" data-noi18n>' + esc(p.t) + '</h4>\n';
     html += '          <p class="f-meta">' + (p.kind === 'peli' ? 'Peli' : 'Serie') + ' · ' + esc(p.y) + ' · ' + esc(p.o) + ' · ' + p.n + ' ' + unit + '</p>\n';
-    if (p.es) html += '          <p class="f-es"><b>En España:</b> ' + esc(p.es) + '</p>\n';
-    html += '          <p class="f-sin">' + esc(p.sin) + '</p>\n';
-    if (p.nota) html += '          <p class="f-nota">' + esc(p.nota) + '</p>\n';
+    if (p.es) html += '          <p class="f-es"><b>En España:</b> <span data-noi18n>' + esc(p.es) + '</span></p>\n';
+    html += '          <p class="f-sin" data-noi18n>' + esc(p.sin) + '</p>\n';
+    if (p.nota) html += '          <p class="f-nota" data-noi18n>' + esc(p.nota) + '</p>\n';
     if (p.eps && p.eps.length) {
-      html += '          <details class="f-eps"><summary>Los primeros capítulos</summary><ol>' + p.eps.map((e) => '<li>' + esc(e) + '</li>').join('') + '</ol>';
+      html += '          <details class="f-eps"><summary>Los primeros capítulos</summary><ol data-noi18n>' + p.eps.map((e) => '<li>' + esc(e) + '</li>').join('') + '</ol>';
       if (p.epsOrig) html += '<p class="f-small">Títulos originales: no he encontrado los de España comprobados.</p>';
       html += '</details>\n';
     }

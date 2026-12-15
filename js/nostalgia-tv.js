@@ -10,6 +10,7 @@
    ════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  function T(t) { return t && window.FK && FK.t ? FK.t(t) : t; }
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body, reduced = window.FK ? FK.reduced : matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PROG = typeof NT_PROGRAMAS !== 'undefined' ? NT_PROGRAMAS : [], CHS = typeof NT_CANALES !== 'undefined' ? NT_CANALES : [];
@@ -52,7 +53,7 @@
 
   // ── Karlete y los logros ──
   var sayEl = $('say'), sayT, toast = $('toast'), toastT;
-  function say(t) { $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4500 + t.length * 35); }
+  function say(t) { t = T(t); $('say-text').textContent = t; sayEl.hidden = false; clearTimeout(sayT); sayT = setTimeout(function () { sayEl.hidden = true; }, 4500 + t.length * 35); }
   sayEl.addEventListener('click', function () { sayEl.hidden = true; });
   function achieve(k, title, text) {
     if (save.ach.indexOf(k) >= 0) return; save.ach.push(k); persist();
@@ -95,7 +96,7 @@
     }
     return null;
   }
-  function epLabel(it, ep) { if (!it.eps || ep == null) return ''; return (it.epsOrig ? 'Cap. ' + (ep + 1) + ' · «' + it.eps[ep] + '» (título original)' : 'Cap. ' + (ep + 1) + ' · «' + it.eps[ep] + '»'); }
+  function epLabel(it, ep) { if (!it.eps || ep == null) return ''; return (it.epsOrig ? T('Cap.') + ' ' + (ep + 1) + ' · «' + it.eps[ep] + '» ' + T('(título original)') : T('Cap.') + ' ' + (ep + 1) + ' · «' + it.eps[ep] + '»'); }
 
   // ════════════════════════════════════════════════════════════════════
   //  LA PANTALLA: 160×120 con la paleta de la tele
@@ -262,6 +263,7 @@
   var av = false, tapeIn = null, tapeT0 = 0, tapeEnd = false;
   var ant = save.ant != null ? save.ant : -12, IDEAL = [0, -10, 5, 15, -5], drift = 0, golpeUntil = 0, perfectShown = false, antMoved = false;
   var convinced = false, cur = null, curKey = '', watchT0 = 0, cardUntil = 0, frame = 0, zapUntil = 0;
+  document.addEventListener('fk:i18n', function () { curKey = ''; });
   try { convinced = sessionStorage.getItem('fk_nt_mama') === '1'; } catch (e) {}
 
   function signal() {
@@ -292,12 +294,12 @@
   function onChange(s) {
     var key = s.kind + ':' + (s.item ? s.item.id : '') + ':' + (s.ad ? s.ad.t : '') + ':' + (s.p ? s.p.slot : '') + ':' + ch + ':' + av;
     if (key === curKey) return; curKey = key; cur = s; watchT0 = Date.now();
-    bugEl.textContent = av ? 'AV' : ch + ' · ' + CHS[ch].name;
+    bugEl.textContent = av ? 'AV' : ch + ' · ' + T(CHS[ch].name);
     rombosEl.hidden = !(ch === 4 && !av && (s.kind === 'show' || s.kind === 'ad'));
     lowerEl.hidden = true; cardEl.hidden = true; setMsg(null);
     if (s.kind === 'show' || s.kind === 'tape') {
       var it = s.item, ep = s.p ? s.p.ep : (tapeIn && tapeIn.ep);
-      cardEl.innerHTML = esc(it.t) + '<small>' + (it.kind === 'peli' ? 'La película de hoy' : 'Hoy: ' + esc(epLabel(it, ep) || 'un capítulo')) + '</small>';
+      cardEl.innerHTML = esc(it.t) + '<small>' + (it.kind === 'peli' ? T('La película de hoy') : T('Hoy:') + ' ' + esc(epLabel(it, ep) || T('un capítulo'))) + '</small>';
       cardEl.hidden = false; cardUntil = Date.now() + 4000;
       if (s.kind === 'show') achieveSeen(it);
     }
@@ -348,15 +350,15 @@
   }
 
   function paintNow(s) {
-    var chN = av ? 'AV' : String(ch), name = av ? 'Vídeo' : CHS[ch].name;
+    var chN = av ? 'AV' : String(ch), name = T(av ? 'Vídeo' : CHS[ch].name);
     $('now-ch').textContent = chN; $('now-chname').textContent = name;
     var t = '', ep = '', next = '—', fich = '#revista';
-    if (s.kind === 'show' || s.kind === 'mama') { t = s.item.t; ep = s.item.kind === 'peli' ? s.item.y + ' · ' + s.item.o : epLabel(s.item, s.p.ep); fich = '#f-' + s.item.id; if (s.kind === 'mama') ep = '◆◆ Para mayores. Se emite a partir de las 22:00.'; }
-    else if (s.kind === 'ad') { t = 'Publicidad'; ep = 'Ahora volvemos con ' + s.p.item.t + '.'; fich = '#f-' + s.p.item.id; }
-    else if (s.kind === 'carta') { t = 'Carta de ajuste'; ep = 'Cierre de emisión hasta las 7:00.'; }
-    else if (s.kind === 'tape') { t = s.item.t; ep = 'Tu cinta, grabada el ' + tapeIn.d + '.'; fich = '#f-' + s.item.id; }
-    else if (s.kind === 'blue') { t = 'Sin cinta'; ep = 'Mete una cinta de tu videoteca.'; }
-    if (!av && s.p) { var nx = nextOf(ch, new Date()); next = nx.carta ? hhmm(nx.start) + ' · Carta de ajuste' : hhmm(nx.start) + ' · ' + nx.item.t; }
+    if (s.kind === 'show' || s.kind === 'mama') { t = s.item.t; ep = s.item.kind === 'peli' ? s.item.y + ' · ' + s.item.o : epLabel(s.item, s.p.ep); fich = '#f-' + s.item.id; if (s.kind === 'mama') ep = T('◆◆ Para mayores. Se emite a partir de las 22:00.'); }
+    else if (s.kind === 'ad') { t = T('Publicidad'); ep = T('Ahora volvemos con') + ' ' + s.p.item.t + '.'; fich = '#f-' + s.p.item.id; }
+    else if (s.kind === 'carta') { t = T('Carta de ajuste'); ep = T('Cierre de emisión hasta las 7:00.'); }
+    else if (s.kind === 'tape') { t = s.item.t; ep = T('Tu cinta, grabada el') + ' ' + tapeIn.d + '.'; fich = '#f-' + s.item.id; }
+    else if (s.kind === 'blue') { t = T('Sin cinta'); ep = T('Mete una cinta de tu videoteca.'); }
+    if (!av && s.p) { var nx = nextOf(ch, new Date()); next = nx.carta ? hhmm(nx.start) + ' · ' + T('Carta de ajuste') : hhmm(nx.start) + ' · ' + nx.item.t; }
     $('now-t').textContent = t; $('now-ep').textContent = ep; $('now-next').textContent = next; $('now-ficha').setAttribute('href', fich);
   }
   function paintProgress() {
@@ -479,7 +481,7 @@
       save.tapes.push({ id: it.id, d: today(), ep: s.p.ep, chewed: chewed }); persist(); paintShelf(); paintHud();
       if (chewed) { sfx('chew'); say('¡Noooo! El vídeo se ha comido la cinta. Saca el boli y rebobínala a mano.'); achieve('comida', 'Cinta enganchada', 'El vídeo se ha comido una cinta. Un clásico.'); }
       else {
-        say('Grabado: «' + it.t + '». Ya está en tu videoteca, con su etiqueta a boli.');
+        say(T('Grabado:') + ' «' + it.t + '». ' + T('Ya está en tu videoteca, con su etiqueta a boli.'));
         achieve('rec', 'Grabando', 'Tu primera cinta. Ahora no la grabes encima.');
         if (save.tapes.filter(function (x) { return !x.chewed; }).length >= 10) achieve('videoteca', 'Videoclub en casa', 'Diez cintas grabadas. Ya puedes alquilarlas.');
       }
@@ -513,7 +515,7 @@
       var it = BY[tp.id]; if (!it) return;
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.className = 'cass' + (tp.chewed ? ' chewed' : '') + (tapeIn && tapeIn.i === i ? ' in' : '');
-      b.setAttribute('aria-label', 'Cinta: ' + it.t + ', grabada el ' + tp.d + (tp.chewed ? ' (enganchada)' : ''));
+      b.setAttribute('aria-label', T('Cinta:') + ' ' + it.t + ', ' + T('grabada el') + ' ' + tp.d + (tp.chewed ? ' ' + T('(enganchada)') : ''));
       b.innerHTML = '<span class="lab">' + esc(it.t) + ' <small>' + esc(tp.d) + '</small></span>';
       b.addEventListener('click', function () { insert(i); });
       li.appendChild(b); ul.appendChild(li);
@@ -561,16 +563,16 @@
     if (b.dataset.yo) {
       var id = b.dataset.yo; if (save.yo[id]) delete save.yo[id]; else save.yo[id] = 1; persist(); paintYo();
       var n = Object.keys(save.yo).length;
-      if (save.yo[id]) say(n === 1 ? '¡Tú también! Apuntado.' : n === 5 ? 'Cinco ya. Tú y yo merendábamos lo mismo.' : n === 10 ? 'Diez. Tenemos que hablar de cuál era mejor.' : 'Apuntado: ' + BY[id].t + '.');
+      if (save.yo[id]) say(n === 1 ? '¡Tú también! Apuntado.' : n === 5 ? 'Cinco ya. Tú y yo merendábamos lo mismo.' : n === 10 ? 'Diez. Tenemos que hablar de cuál era mejor.' : T('Apuntado:') + ' ' + BY[id].t + '.');
       if (n >= 10) achieve('yo10', 'Generación merienda', 'Has marcado diez series o pelis que veías. Somos de la misma quinta.');
       if (n >= PROG.length) achieve('todas', 'Lo has visto todo', 'Marcaste toda la parrilla. Respect.');
       return;
     }
     var w = whenIs(b.dataset.when), it = BY[b.dataset.when];
     if (!w) { say('Esta semana no la echan. Tendrás que tenerla grabada.'); return; }
-    if (w.now) { say('¡La están echando ahora mismo en el ' + w.ch + '! Te pongo el canal.'); setCh(w.ch); $('tv').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); return; }
-    var dd = w.at, td = new Date(), dayTxt = dd.toDateString() === td.toDateString() ? 'hoy' : (new Date(td.getTime() + 864e5).toDateString() === dd.toDateString() ? 'mañana' : 'el ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dd.getDay()]);
-    say('«' + it.t + '»: ' + dayTxt + ' a las ' + hhmm(dd) + ' en el ' + w.ch + ' (' + CHS[w.ch].name + '). Ponte una alarma. O grábala.');
+    if (w.now) { say(T('¡La están echando ahora mismo en el') + ' ' + w.ch + '! ' + T('Te pongo el canal.')); setCh(w.ch); $('tv').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); return; }
+    var dd = w.at, td = new Date(), dayTxt = T(dd.toDateString() === td.toDateString() ? 'hoy' : (new Date(td.getTime() + 864e5).toDateString() === dd.toDateString() ? 'mañana' : 'el ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dd.getDay()]));
+    say('«' + it.t + '»: ' + dayTxt + ' ' + T('a las') + ' ' + hhmm(dd) + ' ' + T('en el') + ' ' + w.ch + ' (' + T(CHS[w.ch].name) + '). ' + T('Ponte una alarma. O grábala.'));
   });
 
   // ── Teclado ──
