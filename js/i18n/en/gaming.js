@@ -14,7 +14,7 @@ FK_I18N({
   'Canal 3: esta semana en la historia': 'Channel 3: this week in history', 'Historia': 'History',
   'SELECT: cambiar de canal': 'SELECT: change channel', 'START: jugar (luego, espacio o toque para saltar)': 'START: play (then space or tap to jump)',
   'A: saltar': 'A: jump', 'Botón A: saltar': 'A button: jump',
-  '<html> Canal 1: <b>Start</b> para jugar · <b>espacio</b>, <b>↑</b> o toca la pantalla para saltar. Teclea <b>100</b> o <b>150</b> para ir al teletexto.': 'Channel 1: <b>Start</b> to play · <b>space</b>, <b>↑</b> or tap the screen to jump. Type <b>100</b> or <b>150</b> to go to teletext.',
+  '<html> Canal 1: <b>Start</b> para jugar · <b>espacio</b>, <b>↑</b> o toca la pantalla para saltar. Teclea <b>100</b> o <b>150</b> para ir al teletexto. <button type="button" class="fk-btn fk-btn--ghost hs-btn" data-hiscore="kinder-run">🏆 Top 10</button>': 'Channel 1: <b>Start</b> to play · <b>space</b>, <b>↑</b> or tap the screen to jump. Type <b>100</b> or <b>150</b> to go to teletext. <button type="button" class="fk-btn fk-btn--ghost hs-btn" data-hiscore="kinder-run">🏆 Top 10</button>',
   'Kinder no ha muerto: se ha tumbado. Es su especialidad.': 'Kinder isn\'t dead: he\'s lying down. It\'s his speciality.',
   'Ese dado estaba ahí desde 1993. Lo sabías.': 'That die has been there since 1993. You knew it.',
   'Tranquilo, a mí también me pasa. Sobre todo con el d20.': 'Relax, it happens to me too. Especially with the d20.',

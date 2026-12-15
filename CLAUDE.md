@@ -47,6 +47,7 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 | `js/fk2/inventory.js` | Pinta los iconos del inventario recortados del arte del cuarto (`data-base="../"` desde `articles/`). |
 | `js/fk2/i18n.js` + `js/i18n/en/` | El inglés de las páginas interiores (lo carga `page.js`): botón EN/ES en el marcador (`sp-lang`, el mismo que el cuarto) y un diccionario por página (`common.js`, `logros.js` y `[página].js`; los recortes usan `article.js`) con el texto español exacto → inglés, más patrones para lo que lleva números. Traduce también lo que el JS escribe después. Las noticias y lo que lleve `data-noi18n` se quedan en español. **Al cambiar un texto de una página, cambiar también su línea en el diccionario** (si no, sale en español); para ver qué falta: `?i18n=missing` con la web en inglés → lista en la consola. Al añadir logros, traducirlos en `logros.js`. |
 | `js/fk2/extras.js` | Los secretos comunes (lo carga `page.js`; el cuarto, con su `<script>`): **ESC = pausa** con la **vitrina de logros** de toda la web (`js/fk2/logros-data.js`, generado por `node _gen_logros.js`), el **manual de instrucciones** al imprimir (no en los recortes ni con `<body data-print="own">`, como Rol) y un mensaje en la consola (`kinder()`). Si otro script usa el ESC (cerrar un diálogo), hace `e.preventDefault()` y no hay pausa. |
+| `js/fk2/hiscore.js` | **La tabla de récords de las recreativas** (lo carga `page.js`): al acabar un minijuego con puntuación de top 10, tres iniciales (▲▼ o teclear, ENTER graba) y el TOP 10 con la fila nueva parpadeando. Cada juego trae su tabla «de fábrica» (`GAMES`: Kinder, Karlete, Babylon…). Uso: `FK.hiscore.enter('id', puntos, alCerrar)` y botones con `data-hiscore="id"`. Solo en el navegador (`fk_hiscores`, nombrada en `privacidad.html`). Juegos: `kinder-run` (Gaming) y `tiros-libres` (NBA); para uno nuevo, añadirlo a `GAMES`. |
 | `css/[página].css` + `js/[página].js` | Lo propio de cada página (nombre = el objeto: `gaming-tv`, `got-shelf`, `java-bible`, `ficha`…). |
 | `css/room.css` · `js/room*.js` | La portada (El Cuarto). Textos en inglés en `js/room-i18n.js`. |
 
@@ -128,6 +129,7 @@ Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus deri
 | `.fk-btn` (`--ghost`, `--hud`) | Tecla de consola | Botones y acciones |
 | `.fk-panel` + `.fk-dialog` (`.fk-who`, `.fk-say`, `.fk-live`, `.fk-actions`) | Cuadro de diálogo RPG | Textos de MIRAR, lo que dice Karlete (`.say`: bocadillo fijo abajo) |
 | `.fk-toast` + `.trophy` | Aviso de trofeo | Logros |
+| `.fk-hs` (lo crea `hiscore.js`) | Pantalla de récords de recreativa | Iniciales y TOP 10 de los minijuegos |
 | `.clip` (`.thumb`, `.kick`, `.band`, `.hl`) · `.cork` | Recorte con chincheta · corcho | Noticias (corcho, «más del corcho», portada) |
 | `.tape` | Cinta de carrocero | Títulos de bloque |
 | `.fk-postit` (`--blue`) | Post-it | Avisos cortos, devlog, «nuevo» |

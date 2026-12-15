@@ -253,6 +253,7 @@
     ft.state = 'over'; ft.charging = false; sfx('buzzer');
     var rec = ft.pts > save.best; if (rec) { save.best = ft.pts; persist(); bestEl.textContent = save.best; }
     if (ft.made >= 10) achieve('ten', 'Diez en 24 segundos', 'Esto ya no es un tiro libre, es una exhibición.');
+    if (window.FK && FK.hiscore) FK.hiscore.enter('tiros-libres', ft.pts);   // ¿top 10? iniciales (js/fk2/hiscore.js)
     say(rec && ft.pts > 0 ? '¡Récord: ' + ft.pts + ' puntos! Babylon dice que no cuenta porque no es Fantasy.' : ft.made === 0 ? 'Cero canastas. Tranquilo: llevo 14 años sin anillo y aquí sigo.' : ft.pts + ' puntos. Kobe tiraba 2000 al día. Tú llevas ' + ft.made + '.');
   }
   function down(e) {

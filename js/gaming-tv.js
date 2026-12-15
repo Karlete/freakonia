@@ -288,6 +288,8 @@
     if (game.pts >= 500) achieve('run500', 'Perro corredor', '500 puntos en Kinder Run. Kinder quiere su premio.');
     say(fresh && save.runHi > 50 ? '¡Récord nuevo: ' + game.pts + '! Lo apunto en la nevera.' : OVER_LINES[overCount++ % OVER_LINES.length]);
     game.cont = 9; clearInterval(contT);
+    // ¿Top 10? Iniciales como en la recreativa (js/fk2/hiscore.js); al cerrar la tabla, a la pantalla de título
+    if (window.FK && FK.hiscore && FK.hiscore.enter('kinder-run', game.pts, toTitle)) return;
     contT = setInterval(function () {
       if (game.state !== 'over') return clearInterval(contT);
       game.cont--; if (game.cont < 0) { clearInterval(contT); toTitle(); } else { paintUi(); sfx('move'); }

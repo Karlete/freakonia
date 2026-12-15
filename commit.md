@@ -2,6 +2,19 @@
 
 ---
 
+## Sesión 95 — 2026-12-15
+
+### feat: récords con iniciales, como en las recreativas
+
+- **`js/fk2/hiscore.js`** (lo carga `page.js`) + `.fk-hs` en `components.css`: al acabar Kinder Run (Gaming) o los tiros libres (NBA) con puntuación de top 10, sale la pantalla de la máquina: «¡Récord!» o «¡Top 10!», la puntuación y el puesto, y **tres letras** con ▲▼ (o tecleando; ENTER graba). Luego, el **TOP 10** con tu fila parpadeando. Recuerda tus últimas iniciales.
+- Cada juego trae su **tabla de fábrica** para batir: KIN (Kinder) 900 y KRL 640 en Kinder Run; BAB 31 y KRL 30 en los tiros libres (Babylon, siempre uno por delante).
+- Botón **«🏆 Top 10»** junto a cada juego. ESC o cerrar también graba (el récord es tuyo) y no abre la pausa; el juego de debajo no se entera de las teclas.
+- **Solo en el navegador** (decisión de Karlete: nada de tabla compartida, que necesitaría un servidor externo y la IP de quien juega): clave `fk_hiscores`, nombrada en `privacidad.html` (ES y EN). ES/EN según la web.
+- Contraste: texto del teletexto sobre `--screen`; la fila nueva, `--ttx-y` sobre `--ttx-b` (4,9:1). Animaciones a pasos y apagadas con `prefers-reduced-motion`.
+- Probado: partida real de Kinder Run hasta la pantalla de iniciales, teclear «KRL» y grabar en la NBA (en inglés), móvil y escritorio, sin errores.
+
+---
+
 ## Sesión 94 — 2026-12-15
 
 ### feat: inglés en las seis páginas que faltaban (Esports, GameDev, Nostalgia, Java, Warhammer y GoT)
