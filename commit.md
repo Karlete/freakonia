@@ -2,6 +2,18 @@
 
 ---
 
+## Sesión 92 — 2026-12-15
+
+### fix: la web en el móvil (iPhone) y el selector de fase
+
+- **Portada**: en un iPhone el diálogo de Karlete tapaba casi toda la pantalla y se cortaba (iOS lo recortaba con el escenario). Ahora en el móvil sale del escenario y es un **bocadillo fijo abajo** (`.dialog.sheet`, como mucho el 46 % del alto, con zona segura), y el texto va **por páginas que caben** (4 líneas; 3 en horizontal), como un RPG de portátil: «1/3», botón **Sigue ▼** o tocar el texto; las respuestas y el dato en vivo salen en la última página. En el ordenador no cambia nada.
+- **El cuarto, más grande en el iPhone**: con menos de 640 px de alto caía a ×1 (diminuto). La escala en móvil vertical es ahora entera en **píxeles físicos** (en un ×3 puede ser 4/3 o 5/3): hasta ×2, lo que quepa. Barra de la portada en dos filas.
+- **Páginas interiores**: el marcador fijo ocupaba tres filas (un cuarto de la pantalla). En el móvil es más compacto, sin el logo por debajo de 480 px, y **se esconde al bajar y vuelve al subir** (`page.js`, `.hud-away`). El bocadillo `.say` tiene alto máximo con scroll.
+- **El selector de fase** (`.fk-jump`, lo crea `page.js`): en todas las páginas interiores, abajo a la derecha, «☰ n/N · capítulo» abre la lista de secciones (la actual marcada) y «▲» vuelve arriba. Capítulos con `data-chapter` en Gaming, Esports, NBA, Magic, Warhammer, Nostalgia, la ficha y Freakonia OS; en Rol, la minicadena y Java salen de su propio carril (`data-rail`) cuando este se esconde (pantallas medianas y móvil); en GoT solo pone el ▲ (su mapa del caballero está siempre). El corcho, Privacidad y los recortes, solo ▲. Se aparta del minimapa de Esports y de la barra de tareas de Freakonia OS. En inglés: «Select stage».
+- Probado en Brave headless emulando un iPhone (390×634 ×3, táctil), un iPhone SE (375×548), en horizontal y en escritorio (1440 y 1600), de día y de noche; ninguna página tiene scroll lateral.
+
+---
+
 ## Sesión 91 — 2026-12-14
 
 ### fix: portada, botones de sonido e idioma invisibles de día
