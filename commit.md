@@ -2,6 +2,16 @@
 
 ---
 
+## Sesión 98 — 2026-12-21
+
+**Tanda de 5 noticias** (candidatas del Doc de la tarea en la nube).
+
+- gaming: EA se integra en Savvy Entertainment · gamedev: despidos en GameMaker · esports: plantillas de GIANTX, SK y Vitality · warhammer: *Wolves of Norsca* · nba: los Celtics ganan la NBA Cup.
+- Preguntas: 2 de opinión, 4 de test; quiniela de las Armies of Infamy resuelta (salieron el 17/12).
+- Sin noticia en got, rol y magic: toca cubrirlos en la siguiente.
+
+---
+
 ## Sesión 97 — 2026-12-15
 
 **Godzilla sustituye al caballero del póster (objeto 7).**
