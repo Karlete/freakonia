@@ -214,7 +214,11 @@
     var im = new Image();
     im.onload = function () {
       var w = big ? 128 : 80, h = big ? 72 : 45, c = document.createElement('canvas'); c.width = w; c.height = h;
-      var x = c.getContext('2d'), r = im.width / im.height, sw = im.width, sh = im.height, sx = 0, sy = 0;
+      var x = c.getContext('2d');
+      if (/\/news\/cuarto\//.test(src)) {   // dibujo del cuarto (_gen_news_art.py): ya es pixel art, va sin tramado
+        c.width = 160; c.height = 90; x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, 160, 90); box.innerHTML = ''; box.appendChild(c); return;
+      }
+      var r = im.width / im.height, sw = im.width, sh = im.height, sx = 0, sy = 0;
       if (r > w / h) { sw = im.height * w / h; sx = (im.width - sw) / 2; } else { sh = im.width * h / w; sy = (im.height - sh) / 2; }
       x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
       var d = x.getImageData(0, 0, w, h), p = d.data, lv = 6, step = 255 / (lv - 1);

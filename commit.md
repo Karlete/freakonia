@@ -2,6 +2,16 @@
 
 ---
 
+## Sesión 99 — 2026-12-21
+
+**Imágenes por defecto de las noticias, en pixel art del cuarto.**
+
+- `_gen_news_art.py` dibuja 16 escenas (dos por topic) con la paleta de los tokens: la tele con un plataformas, «PRESS START», el PC con código, el editor de sprites, la portátil con «VICTORIA», la final 5 contra 5, la canasta, el marcador Karlete 98 – Babylon 99, la estantería con el hueco de TWoW y el huevo de dragón, el cuervo en la ventana, el archivador y la mano de cartas, el caballero en la alfombrilla y el regimiento ante el castillo, el d20 y la pantalla del máster con sus ojos.
+- 122 noticias que usaban las genéricas viejas (o `the_old_world.jpg`) pasan a ellas, alternando variante. El corcho, el cuarto y los recortes las pintan sin tramado (`/news/cuarto/`).
+- CLAUDE.md: la tabla de topics y la comprobación de imagen del flujo de noticias.
+
+---
+
 ## Sesión 98 — 2026-12-21
 
 **Tanda de 5 noticias** (candidatas del Doc de la tarea en la nube).

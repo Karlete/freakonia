@@ -215,7 +215,7 @@ La web de antes (fondo negro, verde matrix, Press Start 2P + VT323, `css/main.cs
 JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js` · `room-zoom.js` (un secreto que se activa con un código de los de antes, también en el móvil; qué hace, en la cabecera del fichero; usa la tele de `Anim.tv`) · `room-desvan.js` (la entrada al desván; usa `window.Room`). Arte: `assets/room/` (se genera en Blender con `docs/lab/cuarto_prueba.blend` → `build_all()`). **Si cambia el cuarto, se cambia todo lo que depende de él:** subir `ART_V` en `room.js`, en `js/fk2/inventory.js` **y** en el `src` de `.room-day` de `index.html` (`?v=N`); comprobar las coordenadas de `docs/lab/anim.json` contra las constantes de `js/room-anim.js` (tele, PC, tele culona, altavoces…) y los `PARENT` de las regiones animadas; repasar los textos de MIRAR del objeto que cambie (ES y EN); `python _gen_social.py` (todas las tarjetas recortan el cuarto; además crea `room_day_x1.webp` y `room_night_x1.webp`, que es lo que carga la web); y la tabla de objetos de este fichero.
 Común a las páginas interiores 2.0: `js/fk2/page.js` (día/noche compartido, volver al cuarto, `FK.sound`: sonido apagado por defecto y compartido con el cuarto en la sesión; carga `js/fk2/extras.js`) · `js/fk2/inventory.js`. El código fuente de `index.html` empieza con una carta para quien haga Ctrl+U.
 JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `youtube.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `analytics.js`.
-Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_nostalgia.js` (fichas de la revista de `nostalgia.html` y lista de GIFs), `_gen_nostalgia_stills.py` (el fotograma de cada ficha), `_gen_logros.js` (catálogo de la vitrina de logros), `_opt_imgs.py` (copias WebP de 640 px en `assets/img/web/` de las fotos de más de 150 KB que usan las páginas 2.0, y cambia sus rutas; ejecutarlo al añadir fotos grandes), `_gen_social.py` (favicon «post-it con chincheta» y tarjetas para compartir de `assets/img/og/`; si cambia el icono, subir el `?v=N` de los enlaces de iconos en todas las páginas), `_seo_patch.js`, `_update_imgs2.js`.
+Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_nostalgia.js` (fichas de la revista de `nostalgia.html` y lista de GIFs), `_gen_nostalgia_stills.py` (el fotograma de cada ficha), `_gen_logros.js` (catálogo de la vitrina de logros), `_opt_imgs.py` (copias WebP de 640 px en `assets/img/web/` de las fotos de más de 150 KB que usan las páginas 2.0, y cambia sus rutas; ejecutarlo al añadir fotos grandes), `_gen_news_art.py` (las imágenes por defecto de las noticias: una escena pixel art por topic, dos variantes, en `assets/img/news/cuarto/`; la web las enseña sin tramado), `_gen_social.py` (favicon «post-it con chincheta» y tarjetas para compartir de `assets/img/og/`; si cambia el icono, subir el `?v=N` de los enlaces de iconos en todas las páginas), `_seo_patch.js`, `_update_imgs2.js`.
 
 ---
 
@@ -240,7 +240,7 @@ Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Cada 
 
 ### Comprobaciones previas
 - **Duplicados y rotación:** `grep -o "id:'[^']*'" js/articles-index.js | head -30` — ids recientes; evitar repetir tema y priorizar los topics que no salieron en el último batch.
-- **Imagen:** `ls assets/img/news/ | grep generic` — si el `img` de `task.md` no existe, usar el fallback del topic (tabla de abajo).
+- **Imagen:** si el `img` de `task.md` no existe en `assets/img/news/`, usar el dibujo del topic: `assets/img/news/cuarto/[topic]-1.webp` o `-2.webp`, **el que no lleve la noticia anterior de ese topic** (`grep -o "cuarto/[topic]-[12]" js/articles-index.js | head -1`). Las `*_generic.*` viejas ya no se usan.
 - **Accent:** si `task.md` trae uno distinto al de la tabla, manda la tabla.
 - **Warhammer:** solo Warhammer Fantasy / The Old World (y su rol, WFRP). **Nada de 40K ni Age of Sigmar**, tampoco sus videojuegos: descartar la noticia y avisar.
 
@@ -248,7 +248,7 @@ Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Cada 
 Copiar `article-template.html` y sustituir los marcadores:
 - `[ID]` → id del artículo (nombre de fichero y canonical).
 - `[TITLE]`, `[SUMMARY]`, `[TOPIC]`, `[ACCENT]`, `[EMOJI]`, `[BADGELABEL]`, `[PAGE]`, `[PAGELABEL]` → los mismos valores que en el índice.
-- `[IMG]` → el mismo valor que el campo `img` del índice, **ruta completa**: `assets/img/news/gaming_generic.webp` (la plantilla ya antepone `../`).
+- `[IMG]` → el mismo valor que el campo `img` del índice, **ruta completa**: `assets/img/news/cuarto/gaming-1.webp` (la plantilla ya antepone `../`).
 - `[DD · MES · YYYY]` → `26 · MAY · 2026` (ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC).
 - `[SUMMARY_155]` → primeros 155 caracteres del summary, corte tal cual, escapando `"` y `&`.
 - `[TAGS_HTML]` → cada tag como `<span class="tag">TAG</span>`.
@@ -292,16 +292,16 @@ Vaciar `task.md`, entrada en `commit.md`, commit y push.
 
 ### Topics
 
-| topic | accent | page | pageLabel | badgeLabel | emoji | img fallback |
+| topic | accent | page | pageLabel | badgeLabel | emoji | img por defecto (`cuarto/`) |
 |---|---|---|---|---|---|---|
-| got | #cc2200 | got.html | GoT | GOT | 🐉 | got_generic.webp |
-| esports | #C89B3C | esports.html | Esports | ESPORTS | 🏆 | esports_generic.webp |
-| gaming | #00bfff | gaming.html | Gaming | GAMING | 🕹️ | gaming_generic.webp |
-| gamedev | #00ff41 | gamedev.html | GameDev | GAMEDEV | 🎮 | gamedev_generic.webp |
-| magic | #9933ff | magic.html | MTG | MTG | ✨ | magic_generic.webp |
-| warhammer | #8B0000 | warhammer.html | Warhammer | WARHAMMER | ⚔️ | warhammer_generic.jpg / the_old_world.jpg |
-| rol | #cc9900 | rol.html | Rol | ROL | 🎲 | rol_generic.jpg |
-| nba | #FF8C00 | nba.html | NBA | NBA | 🏀 | nba_generic.png |
+| got | #cc2200 | got.html | GoT | GOT | 🐉 | got-1 / got-2 |
+| esports | #C89B3C | esports.html | Esports | ESPORTS | 🏆 | esports-1 / esports-2 |
+| gaming | #00bfff | gaming.html | Gaming | GAMING | 🕹️ | gaming-1 / gaming-2 |
+| gamedev | #00ff41 | gamedev.html | GameDev | GAMEDEV | 🎮 | gamedev-1 / gamedev-2 |
+| magic | #9933ff | magic.html | MTG | MTG | ✨ | magic-1 / magic-2 |
+| warhammer | #8B0000 | warhammer.html | Warhammer | WARHAMMER | ⚔️ | warhammer-1 / warhammer-2 |
+| rol | #cc9900 | rol.html | Rol | ROL | 🎲 | rol-1 / rol-2 |
+| nba | #FF8C00 | nba.html | NBA | NBA | 🏀 | nba-1 / nba-2 |
 
 ### Freakochapas (artículos de opinión de Karlete)
 Mismo flujo, con estos campos en el índice:

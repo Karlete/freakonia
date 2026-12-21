@@ -48,6 +48,7 @@
     if (img) {
       var generic = /_generic\./.test(img.getAttribute('src') || '');
       if (generic) fig.classList.add('generic');
+      else if (/\/news\/cuarto\//.test(img.getAttribute('src') || '')) fig.classList.add('art');   // dibujo del cuarto: va tal cual
       else {
         var go = function () { pixel(img, fig); };
         img.onerror = function () { fig.classList.add('generic'); };
@@ -261,6 +262,7 @@
     im.onload = function () {
       var w = 80, hh = 45, c = document.createElement('canvas'); c.width = w; c.height = hh;
       var x = c.getContext('2d'), r = im.width / im.height, sw = im.width, sh = im.height, sx = 0, sy = 0;
+      if (/\/news\/cuarto\//.test(a.img)) { c.width = 160; c.height = 90; x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, 160, 90); box.innerHTML = ''; box.appendChild(c); return; }
       if (r > w / hh) { sw = im.height * w / hh; sx = (im.width - sw) / 2; } else { sh = im.width * hh / w; sy = (im.height - sh) / 2; }
       x.drawImage(im, sx, sy, sw, sh, 0, 0, w, hh);
       try {
