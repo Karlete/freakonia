@@ -15,7 +15,7 @@ const pages = [
     file: 'gamedev.html',
     canonical: 'https://freakonia.com/gamedev.html',
     title: 'Game Dev — Freakonia | Proyectos Unity e Indie de Karlete',
-    desc: 'Juegos indie publicados en itch.io y proyectos en desarrollo. Fallen Valkyrie: Metroidvania 2D pixel art hecho en Unity por Karlete.',
+    desc: 'Juegos indie publicados en itch.io y proyectos en desarrollo. Fallen Valkyrie: Juego 2D de acción y plataformas en pixel art, hecho en Unity por Karlete.',
     heroImg: 'assets/img/unity.jpg',
   },
   {

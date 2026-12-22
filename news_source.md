@@ -126,4 +126,4 @@ sobre comunidades, y fuentes en español cuando el contenido vaya a publicarse e
 - **Idioma**: si el contenido va a la web en español, priorizar fuentes ES cuando existan
 - **Warhammer**: esta web cubre SOLO Warhammer Fantasy / The Old World — ignorar 40K y Age of Sigmar, incluidos sus videojuegos (p. ej. Dawn of War)
 - **GoT**: cubrir libros ASOIAF + HotD + spin-offs confirmados — ignorar rumores sin fuente oficial
-- **Topics y formato**: ver la tabla de topics y el FLUJO DE NOTICIAS en `CLAUDE.md`
+- **Topics y formato**: ver la tabla de topics y el flujo en `NOTICIAS.md`

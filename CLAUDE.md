@@ -3,7 +3,7 @@
 Web personal friki con estética pixel art CRT. Dueño: **Karlete** (hombre: los textos en primera persona, en masculino).
 Stack: HTML5 + CSS3 + Vanilla JS, sin frameworks ni build. Hosting: GitHub Pages (rama `main`, raíz `/`) → https://freakonia.com
 
-Este fichero es la **única fuente de reglas y estado** del proyecto (`estado.md` se eliminó el 06/12/2026; su historial queda en git).
+Este fichero tiene las reglas de siempre. Lo que solo hace falta a veces vive aparte: `NOTICIAS.md` y `REDISENO.md`.
 
 ## Ficheros de trabajo
 
@@ -12,9 +12,10 @@ Este fichero es la **única fuente de reglas y estado** del proyecto (`estado.md
 | `CLAUDE.md` | Reglas, convenciones y flujos (este fichero) | sí |
 | `commit.md` | Registro de sesiones (la más reciente arriba) | sí |
 | `task.md` | Tarea/noticias de la sesión; se vacía al terminar | no (gitignored) |
+| `NOTICIAS.md` | Flujo de noticias completo. Lo lee también la tarea programada en la nube | sí |
 | `news_source.md` | Fuentes recomendadas por topic | sí |
 | `article-template.html` | Plantilla de los artículos de noticias | sí |
-| `REDISENO.md` | El rediseño 2.0 «El Cuarto»: qué cambió y, página a página, qué se puede hacer y cómo funciona | sí |
+| `REDISENO.md` | El rediseño 2.0 «El Cuarto»: qué cambió y, página a página, qué se puede hacer, cómo funciona y su ficha técnica (§5) | sí |
 | `WEB_LANDING_FREAKONIA.md`, `freakonia_plan_actuacion.md`, `docs/` | Documentos privados de Fallen Valkyrie | no (gitignored) |
 
 **Privacidad:** el repo es público. Nunca subir datos personales ni documentos/info no publicada de Fallen Valkyrie.
@@ -22,10 +23,9 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 
 ## Inicio y cierre de sesión
 
-- **Si el prompt menciona `task.md` o noticias:** ir directo al FLUJO DE NOTICIAS (no leer nada más).
+- **Si el prompt menciona `task.md` o noticias:** seguir `NOTICIAS.md` (no hace falta leer nada más).
 - **Si la tarea toca HTML/CSS/JS:** leer el código existente equivalente antes de escribir. No inferir, no inventar: copiar el patrón existente y aplicar los datos nuevos.
-- **Al cerrar:** `node _gen_presence.js` (el aviso «conectado / ha ido a por pizza» de la portada), entrada nueva arriba en `commit.md` (`## Sesión N — YYYY-MM-DD`), commit y push a `main`.
-- Todo el proyecto se hace con Claude Code y Claude Desktop.
+- **Al cerrar:** `node _gen_presence.js` (el aviso «conectado / ha ido a por pizza» de la portada), entrada nueva arriba en `commit.md` (`## Sesión N — YYYY-MM-DD`), y resumen con lo que hay que probar en local. Commit y push a `main`, con el OK de Karlete: lo que se sube queda publicado.
 
 ---
 
@@ -145,37 +145,8 @@ Colores de la paleta base: `--c-*` (ver `tokens.css`). Solo se permiten sus deri
 
 Componentes propios de una página: en su CSS, usando solo tokens. Antes de crear uno, mirar los que ya hay (aquí y en las otras páginas).
 
-### Esqueleto de una página interior
-```html
-<head>  favicons · description · <title> · preload de los dos woff2 (fk2) · css/fk2/tokens.css + css/fk2/components.css + css/[página].css
-        · canonical · OG/Twitter (og:image absoluta) · JSON-LD </head>
-<body data-time="day" data-spot="[id del objeto]" class="boot">
-  <header class="hud">  ◄ Cuarto (data-back) · logo · .hud-cell con lo que cuente la página · 🔈 sonido (#snd) · ☀ flexo (#lamp) </header>
-  <main> las secciones de la página (con su riel/carril de capítulos si es larga) </main>
-  <nav class="pocket"> el inventario: copiar la lista de cualquier página 2.0 </nav>
-  <footer class="site-foot"> copiar de cualquier página 2.0 </footer>
-  .fk-toast.trophy (#toast) · .say (#say) · .pts-layer (#pts)
-  <script src="js/fk2/page.js"></script>  datos  <script src="js/[página].js"></script>
-  <script src="js/fk2/inventory.js"></script>  <script src="js/analytics.js" defer></script>
-</body>
-```
-El JS de la página: IIFE en `'use strict'`, sin librerías. Los logros, con `achieve('clave', 'Título', 'Texto')` guardados en `save.ach` de su `fk_[página]`; **al añadir o cambiar logros, `node _gen_logros.js`** (y si es una página nueva, añadirla a `PAGES` en ese script) para que salgan en la vitrina. Lee los colores de los tokens; el sonido es Web Audio sintetizado y **solo suena si `FK.sound` está encendido** (apagado por defecto, compartido con el cuarto); la partida se guarda en `localStorage` con una clave `fk_[página]` (y si es una clave nueva, se nombra en `privacidad.html`). Logros con `.fk-toast`, mensajes con `.say`. Al acabar: `new Function(fichero)` para la sintaxis, la página en el navegador **de día y de noche**, sin errores en consola.
-
-### Icono y tarjetas para compartir
-- **Favicon**: un post-it del cuarto (`--note`) con chincheta (`--accent`) y la F en tinta, en pixel art 32×32 (y uno propio a 16×16). Lo dibuja `_gen_social.py`: SVG, PNG 16/32/180/192/512 (el de 512 vale de *maskable*) y `favicon.ico`. Manifiesto con `theme_color` = `--ink` y fondo = `--bg`.
-- **Al compartir** (`og:image` 1200×630): la portada enseña el cuarto entero; cada página, su objeto del cuarto en grande y perfilado como al pasar el ratón, con título, sección, una línea y un post-it troll. Las noticias usan su foto. `clasico.html` conserva su banner viejo.
-
-### Checklist de una página nueva
-1. Es un objeto del cuarto (o va dentro de uno) y tiene su `data-spot`.
-2. Tiene marcador (HUD), cosas que tocar y logros; nada de «página folleto».
-3. Solo tokens (también en canvas); contraste AA comprobado de día y de noche.
-4. Silkscreen en mayúsculas para la UI, Pixelify ≥ 16 px para leer.
-5. Sin redondeos, sombras duras, animaciones a pasos y `prefers-reduced-motion`.
-6. Inventario y pie copiados; «◄ Cuarto» con `data-back`.
-7. Nada de terceros con cookies; vídeos de YouTube con fachada (`youtube-nocookie`); nada se sube a ningún sitio.
-8. Tarjeta para compartir propia: añadirla a `PAGES` en `_gen_social.py` (objeto del cuarto perfilado + título + frase troll), `python _gen_social.py` y `og:image`/`twitter:image` → `https://freakonia.com/assets/img/og/[página].png`.
-9. Cada sección con `id` y `data-chapter="Nombre corto"` (el selector de fase); si la página tiene carril propio, `data-rail` en su `<nav>`.
-10. Fila nueva en «Mapa del sitio» de este fichero + URL en `sitemap.xml`.
+### Página nueva
+El esqueleto HTML, el icono y las tarjetas para compartir, y el checklist completo están en `REDISENO.md` §6: leerlo antes de crear una. **Al añadir o cambiar logros de cualquier página:** `node _gen_logros.js`.
 
 ### Textos
 Primera persona, en masculino, con humor y **trolleo** (Karlete es así). Los textos de MIRAR escalan al repetir. Ningún texto genérico: errores, botones y avisos hablan el idioma del cuarto. No inventar datos personales de Karlete ni de Kinder.
@@ -187,132 +158,40 @@ La web de antes (fondo negro, verde matrix, Press Start 2P + VT323, `css/main.cs
 
 ## Mapa del sitio
 
-| Página | Notas |
-|---|---|
-| `index.html` | **El Cuarto** (2.0): point & click en pixel art; cada objeto es una sección. Lee `ARTICLES_INDEX` (titulares y novedades en los objetos), `GAMING_HISTORY` (el calendario) y `presence.json` (Karlete conectado o «ha ido a por pizza»). Objetos con acción: flexo, calendario, ventana, papelera, Kinder, plantas, acuario, Karlete y los dados (d20). **La web viva**: al entrar, Karlete pregunta por lo último del corcho o una quiniela (`js/preguntas-data.js`, respuestas en `fk_room`), se acuerda de lo que contestaste, de lo que te queda por leer y de cuántos días has venido; avisa los martes y sábados («día de corcho»); temporadas (`window.FK_SEASON`: nieve en Navidad, Halloween, confeti el 25 de mayo; `?temporada=` para probar) y frases de fechas señaladas. Debajo: últimos recortes, sobre mí (`#sobre-mi`) y pie. i18n ES/EN (`js/room-i18n.js`) |
-| `clasico.html` | La portada antigua (noindex), enlazada como «la web de antes» desde la papelera y el pie |
-| `gamedev.html` | **Freakonia OS** (2.0, el PC del cuarto, objeto 20; `css/gamedev.css` + `js/gamedev-os.js`): el PC por dentro. Arranque de BIOS (una vez por sesión) y escritorio con ventanas: `FALLEN_VALKYRIE.EXE` (partida en curso + registro de hitos), `C:\FREAKONIA\DEVLOG` (el devlog «save points»; los post-its del cuarto, objeto 11, llevan a `#devlog`), `C:\JUEGOS` (demos de itch.io) y `MI_HISTORIA.TXT`. Sin JS se lee igual (ventanas una debajo de otra) |
-| `gaming.html` | **La tele y la consola** (2.0, `css/gaming-tv.css` + `js/gaming-tv.js`): marcador arcade (puntos, récord, créditos), tele con canales (1 = minijuego *Kinder Run*, 2 = teletexto con las últimas de gaming de `ARTICLES_INDEX`, 3 = efemérides de `GAMING_HISTORY`; teclear 100/150/300/888…; la **pág. 300 «¿Te has enterado?»** es el test de la última tanda, de `js/preguntas-data.js`, y cada acierto da 1 crédito), mapa del mundo y una fase por consola con la pantalla de su época (Master System, Game Boy, SNES, PlayStation, MS-DOS) + videoclub (YouTube con fachada, nocookie). Fotos pixeladas al vuelo (`img.px`). Partida en localStorage `fk_gaming` |
-| `esports.html` | **La partida** (2.0, `css/esports-rift.css` + `js/esports-rift.js`): pantalla de carga 5 contra 5, perfil del invocador, notas del parche, el Tribunal (jugable), el chat de Twitch y la Grieta: cada temporada (S1–S16) es una torre que cae al bajar, minimapa en pantallas anchas, ¡Victoria! en la última. Logros en localStorage `fk_esports` |
-| `nba.html` | **La pista** (2.0, `css/nba-court.css` + `js/nba-court.js`): parqué de fondo, marcador del pabellón Karlete contra Babylon (siempre va uno por delante), cada parte es un cuarto (1º, 2º, descanso, 3º, 4º, prórroga). Tiros libres de 24 s con física (aro y tablero), mates de 2016 pixelados en directo en el videomarcador, jueces, madrugada del All-Star, máquina de trades, álbum de cromos. Récord y logros en localStorage `fk_nba` |
-| `magic.html` | **La carpeta** (2.0, `css/magic-binder.css` + `js/magic-binder.js`): el archivador de cartas. Reserva de maná en el marcador (se gana girando cartas, eligiendo color y «jugando una tierra» en cada hoja), sobres de 8 cartas (nombres reales de la era clásica, arte pixel generado; el primero gratis, luego 3 de maná), el ciber de Cánovas animado, ediciones como páginas de fundas con línea del tiempo, y «tu archivador» con lo que te sale. Guardado en localStorage `fk_magic` |
-| `warhammer.html` | **La mesa de pintar** (2.0, `css/warhammer-bench.css` + `js/warhammer-bench.js`): alfombrilla de corte de fondo; **pinta tu caballero** bretoniano (8 botes, 10 partes, pincel de maquillaje que se sale, lavado y luces); los 16 ejércitos en gris imprimación que se pintan; 2D6 en el marcador; el cambio de cajas de 1996; regla de medir con las ediciones; el Fin de los Tiempos quema el mapa del Viejo Mundo al bajar y The Old World lo levanta; «¡Por la Dama!» = carga con tu caballero. Solo Fantasy/The Old World. Guardado en localStorage `fk_wh` |
-| `got.html` | **La estantería** (2.0, `css/got-shelf.css` + `js/got-shelf.js`): tablones de madera de fondo; lomos de los cinco libros + el hueco con polvo de *The Winds of Winter* (pulsa: aún no ha salido) y la caja de DVD de las 8 temporadas. Marcador con los días sin TWoW (en vivo desde el 12/07/2011), bajas y cuervos a GRRM (con excusas). Libros abiertos con sello de lacre, estandartes de las casas que se juran, **libro de armas** (nueve blasones en pixel art dibujados por el JS, un folio por casa con origen, serie, final, miembros y estadísticas inventadas; jurar lealtad desde el folio) y el test «¿De qué casa eres?», tres huevos de dragón, R+L=?, «la lista» de bajas que se tacha sola por temporada (Jon se destacha), nieva más cuanto más bajas hasta la T8, escalera del caos de Meñique, «Dracarys». **Mapa de Poniente** propio en pixel art (`assets/img/got/poniente.png`, 320×398, solo clases de terreno; lo pinta el JS con nuestra paleta): zoom, arrastre, 38 lugares con ficha, buscador, cuatro grandes viajes animados e índice de lugares en HTML. **Ruta del caballero** fija en el borde izquierdo (cajón «🗺 Mapa» por debajo de 1900 px): una parada por sección, de norte a sur. Temporadas en cuatro frases + casas + «📍 Dónde» (lleva al mapa) y la versión larga plegada. Guardado en localStorage `fk_got` |
-| `rol.html` | **La mesa de rol** (2.0, en el cuarto son los dados, objeto 6; `css/rol-table.css` + `js/rol-table.js`): fieltro verde con la cuadrícula del mapa de batalla. Marcador = hoja de personaje (PV, Cordura, PX y nivel, tiradas). **Bandeja de dados** fija a la derecha (cajón por debajo de 1880 px): d4–d100 en pixel art que ruedan, críticos y pifias, tecla R = d20. Pantalla del máster con ojos (espiar detrás cuesta 1 PV), recorte de 1994 que se sella como bulo, JOC con sobres sin vender que entierran el logo, el cofre de la colección, los cuatro mundos con minijuego (críticos de MERP, Tormentosa Ley/Caos con las reglas de la casa, Cordura de Cthulhu, dado salvaje del D6), crea tu personaje (imprimible) y la mesa de Colins con sus diez sillas. Fotos ligeras en `assets/img/rol/` (webp). Guardado en localStorage `fk_rol` |
-| `social.html` | **La minicadena** (2.0, `css/social-hifi.css` + `js/social-hifi.js`): tela de altavoz de fondo y la minicadena de tres pisos. «Darle al play», dial de FM con ruido entre emisoras, Seek y volumen hasta el 11 (el vecino golpea la pared). Cinco emisoras oficiales (X, YouTube, itch.io, Twitch en pruebas con carta de ajuste, correo) y **ocho piratas** fuera de la guía, una por rincón del cuarto, que se quedan enlazadas al encontrarlas. Doble pletina (Rec en la A = Twitch, copia a alta velocidad a la B = YouTube, cinta que se engancha y se rebobina con boli), cargador de tres CD (Samurai Kitchen, Stars Lander y el CD rayado «Grandes éxitos» con todas las secciones, que salta a la pista 3 hasta que le das un golpe), dedicatorias (en antena y por `mailto:`; no se guarda nada) y contestador. **Los 40 Frikis** (97.7): un programa de radio (Karlete habla y canta con su voz sobre un colchón chiptune; el robot hace cortinillas, cuñas inventadas, señal horaria y el contestador). **Contestador** (`#contestador`): graba hasta 1 min en el navegador y se manda a mano. Salidas traseras = enlaces a las redes (conectores que se enchufan). **El disco de oro** (`#oro`): los socios de `PIXEL_DONORS`, cada uno con su emisora. Dial lateral = capítulos (la aguja sigue al scroll). Música de emisora generada y original. Guardado en localStorage `fk_social` |
-| `nostalgia.html` | **Nostalgia TV, la tele culona** (2.0, objeto 23; `css/nostalgia-tv.css` + `js/nostalgia-tv.js`): la tele de madera del salón con antena de cuernos (se arrastra; la señal depende de ella; «👊 Golpe» o tecla G = un minuto de señal perfecta). **Se emite en directo según la hora real** (`js/nostalgia-data.js`, la lista es de Karlete): 1 La merienda · 2 Ya no soy un crío (bloques de 30 min) · 3 Cine de sábado tarde · 4 Dos rombos (pelis de 2 h; el 4 solo de 22:00 a 3:00, antes hay que «convencer a tu madre»). De 3:00 a 7:00 carta de ajuste; anuncios inventados al final de cada bloque; en diciembre, Pesadilla antes de Navidad de 18 a 20 en el 3. Los Simpson solo hasta la T11 (Carlos Revilla). En pantalla (160×120, paleta `--nt-p0…15` con tramado Bayer): los GIFs de la serie si están en `assets/nostalgia/gif/` (`[id].gif`, `[id]-2.gif`…: cambia de escena cada 20 s; la tele culona del cuarto pone en miniatura lo que echan en el 1; los fotogramas los decodifica `js/nostalgia-gif.js` con `ImageDecoder`, porque un `<img>` invisible no se anima) o su **estampa pixel** (objeto icónico, dibujado por el JS). Vídeo VHS (Rec, se come cintas, rebobinar) y **mi videoteca** (canal AV). Revista **Telefriki**: parrilla de hoy + las fichas (años, cadena española si consta, sinopsis, primeros capítulos reales, el recuerdo de Karlete en un post-it, «yo la veía», «¿cuándo la echan?»). La miniatura de cada ficha es un fotograma real de sus GIFs (`assets/nostalgia/still/[id].webp`, lo saca `python _gen_nostalgia_stills.py`; si elige mal uno, se fija en su `PICK`) o, sin GIF, la estampa. Las fichas y `js/nostalgia-gifs.js` los **genera `node _gen_nostalgia.js`**: al añadir GIFs, primero los fotogramas y luego esto. Guardado en localStorage `fk_nostalgia` |
-| `java.html` | **El tocho** (2.0, `css/java-bible.css` + `js/java-bible.js`): la JavaDev Bible como libraco de programación de los 90 sobre la mesa de madera. Portada con taza de café (sorbos = cafés; demasiados y tiemblas), dedicatoria y prólogo, **índice** de los temas reales (buscador, filtros ES/revisados/sin leer, nota al margen, esquina doblada en los abiertos, «abrir por cualquier página»), los diez mandamientos + confesionario, **la entrevista** (preguntas junior/senior reales, 5 por ronda), el CD-ROM (= servidor MCP, con instalador), fe de erratas (`verify.sh` animado), Génesis + «la Vulgata» (el mismo programa de Java 1.2 a Java 25) y colofón. Datos: `js/javabible-data.js` + `js/javabible-qa.js` (se carga al usarla), **generados** con `node _gen_javabible.js` desde `../JavadevBible`: regenerar cuando cambie la biblia. Guardado en localStorage `fk_java`. En el cuarto es el libro abierto de la mesa (objeto 3); los dados (objeto 6) llevan a Rol |
-| `news.html` | **El corcho en grande** (2.0, `css/news-board.css` + `js/news-board.js`): lee `ARTICLES_INDEX`; caja de chinchetas = filtro por topic (`#gaming`), lupa = búsqueda, capas = paginación, «hilo rojo» une recortes con tags en común |
-| `articles/[id].html` | **El recorte en grande** (2.0, `css/article-clip.css` + `js/article-clip.js`): un HTML estático por noticia, sacado de `article-template.html`. El recorte despinchado del corcho: chincheta y banda del color de la sección, foto pixelada (o el emoji si es genérica), entradilla, columnas de periódico, fuente como sello; al lado, el recorte anterior/siguiente y lo último. Freakochapa = página de revista con post-it de opinión (y su Freakcoin si el índice lo trae). Lo marca como leído en el corcho (`fk_news`). Hay también stubs «Contenido movido» (noindex, fuera del index y del sitemap). `_migrate_articles.js` pasó las 230 al 2.0 (12/2026) |
-| `quiz.html` + `quiz-*.html` | **La ficha de friki** (2.0, el póster de Godzilla, objeto 7; `css/ficha.css` + `js/ficha.js`): ya no hay test. Godzilla, el del póster (canvas: abre la mandíbula al hablar y le brillan las aletas), comenta lo que haces; **fotomatón** con tu cara en pixel art 32×32 (piel, pelo, cara, gafas, cabeza, ropa, al azar, foto con cuenta atrás); **hoja de personaje**: nick, el/la, 6 stats con 12 puntos libres → clase + apellido, hasta 3 sellos de fandom, plataforma, juego de tu vida y lema; **carnet** en canvas (1280×800, tokens `--fi-*`) que Godzilla sella («APTO») y se descarga en PNG o se comparte (archivo o enlace `#f=…`, que abre la ficha de otro en modo visita). Los `quiz-*.html` son las redirecciones del test antiguo con su OG: `?resultado=…&gender=…` prepara los stats de esa clase. Guardado en localStorage `fk_ficha` |
-| `wololol/` (+ `privacidad/`, `privacy/`, `soporte/`) | **Wololol**, la app de Android de Freakonia Estudio (`com.freakonia.wololol`; `css/wololol.css` + `js/wololol.js`, tokens `--wl-*`, assets en `assets/wololol/`). No es un objeto del cuarto: es **el móvil de Karlete olvidado encima de la cama**; de momento **solo se llega por la URL** (decisión de Karlete, 15/12/2026: nada en el cuarto ni en otras páginas, salvo el enlace a su política en `privacidad.html`); `data-spot="19"` (el «◄ Cuarto» vuelve con zoom desde Karlete). Landing: el monje en canvas y ¡WOLOLO! (voz de Karlete `wololo.mp3`, solo con `FK.sound`) que cambia de equipo y tiñe toda la página (`body[data-team]`), prado con 12 ovejas que convertir, 15 pergaminos (el 🚫 no se deja), capturas en un móvil (sin pixelar: excepción aprobada), oráculo (nada sale del navegador), cojín moralizador con tormenta, tabla de permisos y sellos. ES/EN con el botón del marcador (`?lang=en`, `sp-lang`). Partida en localStorage `fk_wololol`. **Reglas del encargo:** ninguna referencia a videojuegos de terceros (ni en `alt`, metadatos ni comentarios), nada de donaciones, ni APK, ni valoraciones inventadas; sin inventario de secciones. El botón de Google Play sale desactivado hasta poner `PLAY_URL` en `js/wololol.js` (y guardar la insignia oficial en `assets/wololol/`). **Las políticas de privacidad son HTML estático que se lee sin JS (las revisa Google Play): el texto no se toca sin que lo pase Karlete.** Rutas absolutas (`/css/…`) |
-| `desvan.html` | **El desván** (secreto, noindex, fuera del sitemap y de los menús; `css/desvan.css` + `js/desvan.js`, tokens `--dv-*`): la habitación encima del cuarto. Se sube por una trampilla del cuarto (`js/room-desvan.js`) con un candado; la llave está repartida por la web, una letra en cada sitio. **Aquí no se escribe ni la llave ni dónde está cada pista** (este fichero es público): la lista completa está en la cabecera de `js/room-desvan.js`. **Si se mueve una pista, cambiar también esa cabecera y las pistas del candado.** Arriba: bombilla (sin luz no se ve nada), seis cajas de mudanza que llevan cada una a su página (solo cosas que ya están publicadas en la web) y la viga del salón de la fama (`FK.hiscore` `desvan`: cuanto antes, más puntos; solo firma quien trae la llave). Guardado en localStorage `fk_desvan` (también el candado) |
-| `universo.html` | Ya no existe: redirige al cuarto (noindex). La ventana del cuarto (objeto 12) es ahora una acción: al asomarte pasa un dragón, un ovni o una estrella fugaz |
-| `privacidad.html` · `404.html` | Legal / error |
-| `fallen-valkyrie.html` | Solo redirección → `gamedev.html#devlog` |
-| `article.html` | Solo redirección (noindex): los enlaces antiguos `article.html?id=X` → `articles/X.html` (sin id, al corcho). **No borrar**: hay enlaces viejos compartidos por ahí |
+La ficha técnica de cada página (qué guarda, de dónde salen sus datos, qué se genera) está en `REDISENO.md` §5. **Antes de tocar una página, leer su fila** (`grep -n '^| .gaming.html' REDISENO.md`), no el fichero entero.
 
-JS de la portada: `room.js` · `room-anim.js` · `room-i18n.js` · `room-zoom.js` (un secreto que se activa con un código de los de antes, también en el móvil; qué hace, en la cabecera del fichero; usa la tele de `Anim.tv`) · `room-desvan.js` (la entrada al desván; usa `window.Room`). Arte: `assets/room/` (se genera en Blender con `docs/lab/cuarto_prueba.blend` → `build_all()`). **Si cambia el cuarto, se cambia todo lo que depende de él:** subir `ART_V` en `room.js`, en `js/fk2/inventory.js` **y** en el `src` de `.room-day` de `index.html` (`?v=N`); comprobar las coordenadas de `docs/lab/anim.json` contra las constantes de `js/room-anim.js` (tele, PC, tele culona, altavoces…) y los `PARENT` de las regiones animadas; repasar los textos de MIRAR del objeto que cambie (ES y EN); `python _gen_social.py` (todas las tarjetas recortan el cuarto; además crea `room_day_x1.webp` y `room_night_x1.webp`, que es lo que carga la web); y la tabla de objetos de este fichero.
-Común a las páginas interiores 2.0: `js/fk2/page.js` (día/noche compartido, volver al cuarto, `FK.sound`: sonido apagado por defecto y compartido con el cuarto en la sesión; carga `js/fk2/extras.js`) · `js/fk2/inventory.js`. El código fuente de `index.html` empieza con una carta para quien haga Ctrl+U.
-JS del resto: `main.js` (nav, scroll-reveal, sonido de click, embeds itch.io `toggleGameEmbed`, scroll-to-top) · `articles-index.js` · `youtube.js` · `gaming-history.js` · `pixels-data.js` / `pixels-rain.js` · `analytics.js`.
-Scripts de mantenimiento en la raíz: `_gen_presence.js` (genera `presence.json`), `_gen_javabible.js` (datos de `java.html` desde el repo de JavaDev Bible), `_gen_sitemap.js`, `_gen_nostalgia.js` (fichas de la revista de `nostalgia.html` y lista de GIFs), `_gen_nostalgia_stills.py` (el fotograma de cada ficha), `_gen_logros.js` (catálogo de la vitrina de logros), `_opt_imgs.py` (copias WebP de 640 px en `assets/img/web/` de las fotos de más de 150 KB que usan las páginas 2.0, y cambia sus rutas; ejecutarlo al añadir fotos grandes), `_gen_news_art.py` (las imágenes por defecto de las noticias: una escena pixel art por topic, dos variantes, en `assets/img/news/cuarto/`; la web las enseña sin tramado), `_gen_social.py` (favicon «post-it con chincheta» y tarjetas para compartir de `assets/img/og/`; si cambia el icono, subir el `?v=N` de los enlaces de iconos en todas las páginas), `_seo_patch.js`, `_update_imgs2.js`.
+| Página | Qué es | Ficheros |
+|---|---|---|
+| `index.html` | El Cuarto | `css/room.css`, `js/room*.js`, `assets/room/` |
+| `gamedev.html` | Freakonia OS (el PC) y el devlog | `gamedev`, `gamedev-os` |
+| `gaming.html` | La tele y la consola | `gaming-tv` |
+| `esports.html` | La partida | `esports-rift` |
+| `nba.html` | La pista | `nba-court` |
+| `magic.html` | La carpeta | `magic-binder` |
+| `warhammer.html` | La mesa de pintar | `warhammer-bench` |
+| `got.html` | La estantería | `got-shelf` |
+| `rol.html` | La mesa de rol | `rol-table` |
+| `social.html` | La minicadena | `social-hifi` |
+| `nostalgia.html` | La tele culona | `nostalgia-tv`, `nostalgia-data`, `nostalgia-gif` |
+| `java.html` | El tocho | `java-bible` + datos generados |
+| `news.html` · `articles/` | El corcho y sus recortes | `news-board` · `article-clip` |
+| `quiz.html` | La ficha de friki | `ficha` |
+| `desvan.html` | Secreto (noindex) | `desvan`, `js/room-desvan.js` |
+| `wololol/` | La app Wololol | `wololol` |
+| `clasico.html` | La web de antes | no se toca |
+
+**Reglas de páginas concretas:**
+- **Wololol:** solo se llega por la URL; no enlazarla desde el cuarto ni otras páginas. Ninguna referencia a videojuegos de terceros. El texto de sus políticas de privacidad no se toca sin que lo pase Karlete (las revisa Google Play).
+- **Desván:** no escribir en ningún fichero de documentación la llave ni dónde están las pistas. Si se mueve una pista, cambiar también la cabecera de `js/room-desvan.js`.
+- **`article.html`, `fallen-valkyrie.html` y `quiz-*.html`** son redirecciones de enlaces antiguos: no borrar.
+- **Si cambia el arte del cuarto,** seguir la lista «Si cambia el cuarto, se cambia todo lo que depende de él» de `REDISENO.md` §5.
+- **Contenido generado:** los scripts `_gen_*` y qué produce cada uno, también en `REDISENO.md` §5. No editar a mano lo que generan.
 
 ---
 
-## FLUJO DE NOTICIAS
+## Noticias
 
-**Las noticias llegan escritas en `task.md`. No leer artículos existentes ni `js/articles-index.js` entero.**
-Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Cada tanda, además, la **operación 4** (lo que pregunta la web). Luego, registro en `commit.md`.
-
-> ⚠️ `js/news-data.js`, `NEWS_DATA`, `// ── NOTICIA N ──`, `article.html?id=` y el `NEWS_TRACKER` de `estado.md` **ya no existen**.
-> Si un prompt los menciona está desactualizado: aplicar este flujo y avisar, sin preguntar.
-
-### Calendario (desde el 14/12/2026)
-| Día | Qué recoge | Topics preferentes |
-|---|---|---|
-| **Martes** | El fin de semana: ligas de esports, NBA, avances de Warhammer del domingo | esports · nba · warhammer · magic |
-| **Sábado** | La semana: Directs/State of Play, estudios, series | gaming · gamedev · got · rol |
-
-- **5 noticias por tanda** (10 a la semana). Si no hay 5 buenas, **mínimo 3: nunca se salta el día**.
-- Los topics preferentes son orientativos: manda la rotación (que ningún topic pase más de una semana sin salir).
-- Las freakochapas van aparte, fuera del calendario (como mucho una al mes).
-- Una tarea programada en la nube propone candidatas esos dos días por la mañana; **Karlete elige** y se publican con este flujo. La tarea nunca publica sola.
-
-### Comprobaciones previas
-- **Duplicados y rotación:** `grep -o "id:'[^']*'" js/articles-index.js | head -30` — ids recientes; evitar repetir tema y priorizar los topics que no salieron en el último batch.
-- **Imagen:** si el `img` de `task.md` no existe en `assets/img/news/`, usar el dibujo del topic: `assets/img/news/cuarto/[topic]-1.webp` o `-2.webp`, **el que no lleve la noticia anterior de ese topic** (`grep -o "cuarto/[topic]-[12]" js/articles-index.js | head -1`). Las `*_generic.*` viejas ya no se usan.
-- **Accent:** si `task.md` trae uno distinto al de la tabla, manda la tabla.
-- **Warhammer:** solo Warhammer Fantasy / The Old World (y su rol, WFRP). **Nada de 40K ni Age of Sigmar**, tampoco sus videojuegos: descartar la noticia y avisar.
-
-### OPERACIÓN 1 — Crear `articles/[ID].html`
-Copiar `article-template.html` y sustituir los marcadores:
-- `[ID]` → id del artículo (nombre de fichero y canonical).
-- `[TITLE]`, `[SUMMARY]`, `[TOPIC]`, `[ACCENT]`, `[EMOJI]`, `[BADGELABEL]`, `[PAGE]`, `[PAGELABEL]` → los mismos valores que en el índice.
-- `[IMG]` → el mismo valor que el campo `img` del índice, **ruta completa**: `assets/img/news/cuarto/gaming-1.webp` (la plantilla ya antepone `../`).
-- `[DD · MES · YYYY]` → `26 · MAY · 2026` (ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC).
-- `[SUMMARY_155]` → primeros 155 caracteres del summary, corte tal cual, escapando `"` y `&`.
-- `[TAGS_HTML]` → cada tag como `<span class="tag">TAG</span>`.
-- `[SOURCE_BTN]` → con URL: `<a href="[URL]" target="_blank" rel="noopener" class="btn">&gt;&gt; FUENTE: [SOURCE]</a>`; sin URL, quitarlo.
-- Párrafos `[P1]`…`[P4]`: usar solo los que haya. Si `task.md` solo trae `summary` (lo habitual), quitar entero el `<div class="cl-body">`: la página muestra el summary como entradilla.
-- `[TITLE]` va también en atributos (`alt`, `og:title`): si lleva comillas dobles, escribirlas como `&quot;`. `[TOPIC]` pone el color del recorte (`data-topic`).
-- La plantilla es la 2.0 («el recorte en grande»): no añadir estilos en línea; el diseño sale de `css/article-clip.css`.
-
-### OPERACIÓN 2 — Una línea al TOP de `js/articles-index.js`
-Justo debajo de `var ARTICLES_INDEX = [`:
-```js
-{ id:'[ID]', topic:'[TOPIC]', category:'[TOPIC]', emoji:'[EMOJI]', badgeLabel:'[BADGELABEL]', title:'[TITLE]', summary:'[SUMMARY]', date:'[DD/MM/YYYY]', img:'assets/img/news/[FICHERO]', url:'[URL]', page:'[PAGE]', pageLabel:'[PAGELABEL]', accent:'[ACCENT]', source:'[SOURCE]', tags:['TAG1','TAG2'] },
-```
-Verificar: `node -e "eval(require('fs').readFileSync('js/articles-index.js','utf8')+';console.log(ARTICLES_INDEX.length)')"`
-
-### OPERACIÓN 3 — URL en `sitemap.xml`
-Justo debajo de `<!-- ARTICLES -->` (el fichero usa CRLF):
-```xml
-  <url>
-    <loc>https://freakonia.com/articles/[ID].html</loc>
-    <lastmod>[YYYY-MM-DD]</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-```
-
-### OPERACIÓN 4 — Lo que pregunta la web (`js/preguntas-data.js`)
-Arriba del todo de `FK_PREGUNTAS`, con la `fecha` de la tanda (el formato está explicado en la cabecera del fichero):
-- **1 o 2 `opinion`**: Karlete pregunta por una noticia de la tanda al entrar en el cuarto; 2-3 respuestas, cada una con su réplica troll. `tema` corto («Star Wars en Magic»): Karlete lo usa para acordarse luego.
-- **3 o 4 `quiz`** con su `ok`: el test «¿Te has enterado?» del teletexto (gaming.html, pág. 300). Datos comprobados en la fuente, nada inventado.
-- **Quinielas**: de vez en cuando una nueva (algo que se sepa en 1-3 semanas). En cada tanda, revisar las abiertas: si ya se sabe, poner `resultado` (índice de la opción ganadora) y el cuarto se lo cuenta a quien votó.
-- Verificar: `node -e "new Function(require('fs').readFileSync('js/preguntas-data.js','utf8'))"`.
-
-### Al terminar
-Vaciar `task.md`, entrada en `commit.md`, commit y push.
-
-### Prohibido
-- Leer artículos de `articles/` como plantilla, o leer `js/articles-index.js` entero.
-- Tocar `news.html`, `index.html`, `js/news-board.js` o cualquier `.css` durante un flujo de noticias.
-- Usar PowerShell para escribir ficheros (rompe la codificación): Node.js o escritura directa.
-
-### Topics
-
-| topic | accent | page | pageLabel | badgeLabel | emoji | img por defecto (`cuarto/`) |
-|---|---|---|---|---|---|---|
-| got | #cc2200 | got.html | GoT | GOT | 🐉 | got-1 / got-2 |
-| esports | #C89B3C | esports.html | Esports | ESPORTS | 🏆 | esports-1 / esports-2 |
-| gaming | #00bfff | gaming.html | Gaming | GAMING | 🕹️ | gaming-1 / gaming-2 |
-| gamedev | #00ff41 | gamedev.html | GameDev | GAMEDEV | 🎮 | gamedev-1 / gamedev-2 |
-| magic | #9933ff | magic.html | MTG | MTG | ✨ | magic-1 / magic-2 |
-| warhammer | #8B0000 | warhammer.html | Warhammer | WARHAMMER | ⚔️ | warhammer-1 / warhammer-2 |
-| rol | #cc9900 | rol.html | Rol | ROL | 🎲 | rol-1 / rol-2 |
-| nba | #FF8C00 | nba.html | NBA | NBA | 🏀 | nba-1 / nba-2 |
-
-### Freakochapas (artículos de opinión de Karlete)
-Mismo flujo, con estos campos en el índice:
-
-| Campo | Valor |
-|---|---|
-| `badgeLabel` | `'FREAKOCHAPA'` |
-| `isFreakochapa` | `true` |
-| `freakcoin` | `{ score: N, verdict: '...' }` |
-| `source` | `'freakonia.com'` |
-| `url` | `''` (sin botón de fuente) |
+El flujo completo (calendario, operaciones, topics, freakochapas) está en `NOTICIAS.md`.
 
 ---
 
@@ -324,7 +203,7 @@ Mismo flujo, con estos campos en el índice:
 3. Actualizar `.fv-save-time` y el botón «Última sesión» (`#save-NN`). La portada lo lee sola vía `presence.json` (post-it azul del cuarto).
 4. **La fecha nunca puede ser anterior a la de la última entrada.**
 
-Datos fijos de FV: **metroidvania 2D inspirado en Ghouls 'n Ghosts** (no «2D RPG»), protagonista Kirsa, en Unity. El progreso se muestra con el registro de hitos `.quest-track` (`.done` / `.current`), no con barras de porcentaje.
+Datos fijos de FV: **juego 2D de acción y plataformas inspirado en Ghouls 'n Ghosts** (ni «metroidvania» ni «RPG»: lo dice su GDD), protagonista Kirsa, en Unity. El progreso se muestra con el registro de hitos `.quest-track` (`.done` / `.current`), no con barras de porcentaje.
 
 ### El disco de oro (antes Pixel Patron; socios de Freakonia FM en `social.html#oro`)
 El socio paga 5 € por PayPal con su nick en el concepto → añadir un objeto a `PIXEL_DONORS` en `js/pixels-data.js` (arriba del todo) → push. Con eso ya sale en los créditos del disco, Los 40 Frikis (97.7) lo leen en antena y tiene **emisora propia en el dial** («Radio NICK», frecuencia fija sacada del nick). `clasico.html` sigue leyendo el mismo fichero.
@@ -336,9 +215,7 @@ El socio paga 5 € por PayPal con su nick en el concepto → añadir un objeto 
 
 ## Pendientes
 - **Plan de acción** con todo lo pendiente (qué hace Karlete, qué hace Claude, ideas vivas, bloqueado): `docs/PLAN_ACCION.md` (privado). Manda sobre `freakonia_plan_actuacion.md` (abril 2026, histórico).
-- **Rediseño «El Cuarto» (Freakonia 2.0) terminado** (12/12/2026): todas las páginas migradas. Qué cambió y cómo funciona cada página: `REDISENO.md`. El plan y el registro de sesiones del rediseño siguen en `docs/PLAN_REDISENO.md` (privado, gitignored).
-- **Nostalgia TV**: hecha (14/12/2026). GIFs de las 44 fichas y recuerdos de Karlete (campo `rec` en `js/nostalgia-data.js`; los escribió él en cuatro y el resto, a petición suya, se redactó con su estilo) hechos el 14/12/2026. Plan en `docs/PLAN_NOSTALGIA_TV.md` (privado).
-- i18n ES/EN: **hecho en toda la web** (15/12/2026): el cuarto, el corcho, los recortes, privacidad y todas las páginas interiores (+ todos los logros), con un diccionario por página en `js/i18n/en/`. Pendiente: que Karlete diga si el tono del inglés le gusta. Lo que se pinta en canvas o se compone a trozos se traduce en el JS de la página con `FK.t` (y el evento `fk:i18n` avisa cuando llega el diccionario, para repintar).
+- i18n ES/EN hecho en toda la web; falta que Karlete diga si le gusta el tono del inglés. Lo que se pinta en canvas o se compone a trozos se traduce en el JS de la página con `FK.t` (el evento `fk:i18n` avisa cuando llega el diccionario, para repintar).
 - Wololol: cuando salga en Google Play, `PLAY_URL` + insignia oficial; cuando exista el Monje Clandestino, páginas de condiciones (`/wololol/condiciones/`, `/wololol/terms/`) y aviso legal con los textos de Karlete. Fase 2 (`/wololol/beta/` y `/wololol/prensa/`), en otra rama.
 - Probar el layout en móviles reales.
 - La rama `feat/fallen-valkyrie-landing` mueve el devlog a `fallen-valkyrie/devlog/`: adaptarla antes de mergear (el devlog se queda en `gamedev.html`). No pushearla antes de la demo.

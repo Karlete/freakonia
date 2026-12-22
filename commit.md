@@ -2,6 +2,16 @@
 
 ---
 
+## Sesión 100 — 2026-12-22
+
+**Documentación más ligera para Claude y Fallen Valkyrie deja de llamarse «metroidvania».**
+
+- `CLAUDE.md` pasa de 47 a 21 KB: el flujo de noticias vive ahora en `NOTICIAS.md`, y las fichas técnicas de cada página y el checklist de página nueva, en `REDISENO.md` (§5 y §6).
+- Commit y push, siempre con el OK de Karlete.
+- `gamedev.html`, el cuarto, el README y sus textos en inglés: Fallen Valkyrie es un juego 2D de acción y plataformas inspirado en Ghouls 'n Ghosts. `clasico.html` se queda como estaba.
+
+---
+
 ## Sesión 99 — 2026-12-21
 
 **Imágenes por defecto de las noticias, en pixel art del cuarto.**

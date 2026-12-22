@@ -12,6 +12,7 @@ desktop.ini
 
 # Logs
 *.log
+*.log.*
 npm-debug.log*
 
 # Temp files

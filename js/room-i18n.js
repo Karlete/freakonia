@@ -137,7 +137,7 @@ window.ROOM_I18N = {
       'aboutTitle': 'About me',
       'polaroid': 'Kinder, head of room security',
       'aboutText': 'I am <strong>Karlete</strong>: Java developer by day, indie dev by night and a hardcore geek 24/7. This is <strong>Freakonia</strong>, my corner of the internet, where 90s and 2000s gaming nostalgia, fandom (GoT, Warhammer, Magic, tabletop RPGs), basketball and code all meet. No filters, no sponsors.',
-      'aboutGame': 'Right now I am making <a href="gamedev.html">Fallen Valkyrie</a>, a 2D metroidvania inspired by Ghouls ’n Ghosts.',
+      'aboutGame': 'Right now I am making <a href="gamedev.html">Fallen Valkyrie</a>, a 2D action platformer inspired by Ghouls ’n Ghosts.',
       'footerPrivacy': 'Privacy', 'footerOld': 'The old website', 'footerNews': 'News',
       'noscript': 'The room needs JavaScript to come alive, but everything is in the inventory and the links below.'
     }

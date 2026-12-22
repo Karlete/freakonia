@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
    LA WEB VIVA — lo que Karlete pregunta sobre lo último del corcho.
-   Se rellena en cada tanda de noticias (FLUJO DE NOTICIAS → operación 4 de CLAUDE.md).
+   Se rellena en cada tanda de noticias (FLUJO DE NOTICIAS → operación 4 de NOTICIAS.md).
    Lo más reciente, arriba. Las respuestas se guardan solo en el navegador del visitante.
 
    tipo 'opinion'  → Karlete lo pregunta al entrar en el cuarto (una por visita).
