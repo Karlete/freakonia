@@ -5,6 +5,7 @@
     // El cuarto
     'Explorador del vacío': 'Void explorer', 'Has clicado doce veces en la nada. La nada te lo agradece.': 'You clicked on nothing twelve times. Nothing thanks you.',
     'Explorador del cuarto': 'Room explorer', 'Lo has mirado todo. Hasta la papelera.': 'You looked at everything. Even the bin.',
+    'CALCULATE([Amor])': 'CALCULATE([Love])', 'Has visitado Kawaii BI. El resultado de la medida es infinito.': 'You visited Kawaii BI. The measure returns infinity.',
     'Mirón': 'Peeping Tom', 'Te has asomado a la ventana tres veces. Fuera hay de todo: dragones, ovnis y algún vecino.': 'You looked out of the window three times. There\'s all sorts out there: dragons, UFOs and the odd neighbour.',
     'Mejor amigo': 'Best friend', 'Has acariciado a Kinder. Ya eres de la familia.': 'You petted Kinder. You\'re family now.',
     'Pesado con Kinder': 'Kinder\'s stalker', 'Lo has acariciado {n} veces. Ahora te sigue a todas partes.': 'You petted him {n} times. Now he follows you everywhere.',

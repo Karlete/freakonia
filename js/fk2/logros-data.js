@@ -10,6 +10,7 @@ var FK_LOGROS = [
    ["acuario", "Hora de comer", "Píxel, Byte y Bug suben a por su comida." ],
    ["basura", "Rebuscador", "Has rebuscado en la papelera de un desconocido." ],
    ["critico", "¡Crítico!", "Has sacado un 20 natural en el cuarto." ],
+   ["kawaii", "CALCULATE([Amor])", "Has visitado Kawaii BI. El resultado de la medida es infinito." ],
    ["noctambulo", "Noctámbulo", "Visitar el cuarto entre las 2 y las 5 de la mañana." ],
    ["konami", "Hacker de la vieja escuela", "↑↑↓↓←→←→BA. El cuarto estaba dentro de una tele. Y la tele, dentro de un navegador." ],
    ["opinador", "Opinador profesional", "Le has contestado a Karlete tres preguntas. Ya tiene con quién discutir." ],

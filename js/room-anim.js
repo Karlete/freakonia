@@ -155,13 +155,45 @@ var Anim = (function () {
     if (f % 6 < 4) P(ctx, PCLED[0], PCLED[1], '#5a8f5e');                   // LED de actividad del disco
   }
 
+  // ── 🌸 El póster de Kawaii BI: al pasar el ratón o mirarlo, las barras crecen y salen florecillas ──
+  // El dibujo ya trae las barras enteras: aquí solo se tapan con el papel de su misma columna hasta que «crecen».
+  var KAWAII = { x: 363, y: 12.78, slope: 0.4559, paper: 30, base: 38, bars: [[4, 3], [7, 5], [10, 4], [13, 8]] };   // columna y alto de cada barra (anim del póster, 1 texel = 1 px)
+  var FLOWER = ['.P.', 'PYP', '.P.'], kwHover = false, kwFrom = -1, kwUntil = -1, kwArt = {}, flowers = [];
+  function kwY(col, row) { return Math.ceil(KAWAII.y + KAWAII.slope * col + row - 0.5); }
+  function kwPaper(m, x, y) {
+    if (!kwArt[m]) {
+      var im = document.querySelector('.room-' + m); if (!im || !im.complete || !im.naturalWidth) return null;
+      var c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d'); g.drawImage(im, 0, 0); kwArt[m] = g.getImageData(0, 0, W, H).data;
+    }
+    var o = (y * W + x) * 4, d = kwArt[m]; return 'rgb(' + d[o] + ',' + d[o + 1] + ',' + d[o + 2] + ')';
+  }
+  function drawKawaii() {
+    var on = kwHover || f < kwUntil, t = (f - kwFrom) % 40, m = night() ? 'night' : 'day';
+    if (on) {
+      KAWAII.bars.forEach(function (b, j) {
+        var h = Math.max(0, Math.min(b[1], t - j * 3));
+        for (var i = 0; i < 2; i++) for (var k = h; k < b[1]; k++) {
+          var x = KAWAII.x + b[0] + i, col = kwPaper(m, x, kwY(b[0] + i, KAWAII.paper));
+          if (col) P(ctx, x, kwY(b[0] + i, KAWAII.base - k), col);
+        }
+      });
+      if (t % 7 === 3) flowers.push({ x: KAWAII.x + 3 + (t * 11) % 24, y: kwY((t * 11) % 24, 2), a: 0 });
+    }
+    flowers = flowers.filter(function (w) { return w.a < 18; });
+    flowers.forEach(function (w) {
+      w.a++; w.y -= 0.7; w.x += Math.sin(w.a * 0.5) * 0.6; if (w.a > 13 && w.a % 2) return;
+      FLOWER.forEach(function (r, j) { for (var i = 0; i < 3; i++) if (r[i] !== '.') P(ctx, Math.round(w.x) + i, Math.round(w.y) + j, r[i] === 'Y' ? '#f2c14e' : (m === 'day' ? '#c8412f' : '#e8b4a0')); });
+    });
+  }
+
   // ── ❗ Marcas de novedades (como las misiones de un RPG) ──────────────
   var BANG = ['.XX.', '.XX.', '.XX.', '.XX.', '....', '.XX.'];
+  var BANG_AT = { 22: [400, 71] };   // el del corcho, a la derecha: encima tiene el póster de Kawaii BI
   function drawBangs() {
     if (!window.FK_NEWS || !window.FKMAP) return;
     Object.keys(FK_NEWS).forEach(function (k, i) {
       var b = FKMAP.bbox[k]; if (!b) return;
-      var x = Math.round((b.x0 + b.x1) / 2) - 2, y = Math.max(2, b.y0 - 10) + ((f + i * 3) % 8 < 4 ? 0 : -1);
+      var at = BANG_AT[k], x = at ? at[0] : Math.round((b.x0 + b.x1) / 2) - 2, y = (at ? at[1] : Math.max(2, b.y0 - 10)) + ((f + i * 3) % 8 < 4 ? 0 : -1);
       ctx.fillStyle = '#2b211c'; ctx.fillRect(x - 1, y - 1, 6, 8);
       sprite(ctx, BANG, x, y, '#f2c14e');
     });
@@ -499,7 +531,7 @@ var Anim = (function () {
 
   function render() {
     ctx.clearRect(0, 0, W, H); drawGlow();
-    drawGame(); drawRetro(); drawPC(); drawWater(); drawSky(); drawEq(); drawBreath(); drawStates(); drawFree(); drawBangs(); drawFlicker();
+    drawGame(); drawRetro(); drawPC(); drawWater(); drawSky(); drawEq(); drawBreath(); drawStates(); drawKawaii(); drawFree(); drawBangs(); drawFlicker();
   }
   function tick(ts) {
     if (ts - last >= 100) { last = ts; f++; render(); }
@@ -512,6 +544,8 @@ var Anim = (function () {
     wag: function () { wagUntil = f + 30; },
     flyby: function (kind) { flyFrom = f; flyKind = kind || 'dragon'; if (reduced) render(); },
     hoverDog: function (v) { hoverDog = v; },
+    hoverKawaii: function (v) { if (v && !kwHover && f >= kwUntil) kwFrom = f; kwHover = v; },
+    kawaii: function () { if (f >= kwUntil && !kwHover) kwFrom = f; kwUntil = f + 40; },
     tv: TV   // la pantalla de la tele (la usa el zoom infinito, js/room-zoom.js)
   };
 })();

@@ -224,10 +224,11 @@ body.mid .cork-col { grid-column: 1 / -1; grid-row: 2; width: 100%; padding: 0; 
 body.mid .below, body.mid .site-foot .foot-in { width: min(1100px, 100%); }
 
 /* Inventario que no cabe: room.js le pone .compact (nombre en una línea) y, si hace falta, .tiny */
-body .inventory.compact .inv-item { padding: 2px 6px; gap: 6px; }
-body .inventory.compact .ico { width: 30px; height: 30px; }
+body .inventory.compact .inv-item { padding: 1px 6px; gap: 6px; }
+body .inventory.compact .ico { width: 28px; height: 28px; }
 body .inventory.compact .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body .inventory.compact .inv-item .k { margin-bottom: 0; }
+body .inventory.compact .txt { line-height: 17px; }
+body .inventory.compact .inv-item .k { margin-bottom: 0; line-height: 11px; }
 body .inventory.tiny .inv-item .k { display: none; }
 body .inventory.tiny .ico { width: 26px; height: 26px; }
 body .inventory.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

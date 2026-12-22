@@ -26,7 +26,7 @@ La portada es mi cuarto en pixel art. Pulsa un objeto y entras en su sección.
 
 Freakonia es mi web personal: videojuegos, Juego de Tronos, Warhammer, rol, Magic, NBA, esports, Java y el desarrollo de mi propio juego. Pero en vez de un blog con un menú arriba, es **un point & click**:
 
-- 🏠 **La portada es mi cuarto.** Tiene 23 objetos que se pueden pulsar. La tele te lleva a Gaming, la estantería a Juego de Tronos, la mesa de pintar a Warhammer… Y algunos hacen cosas sin salir del cuarto: el flexo apaga la luz, los dados tiran un d20, a Kinder se le acaricia y al acuario se le echa de comer.
+- 🏠 **La portada es mi cuarto.** Tiene 24 objetos que se pueden pulsar. La tele te lleva a Gaming, la estantería a Juego de Tronos, la mesa de pintar a Warhammer… Y algunos hacen cosas sin salir del cuarto: el flexo apaga la luz, los dados tiran un d20, a Kinder se le acaricia y al acuario se le echa de comer.
 - 🎮 **Cada sección es un juego pequeño.** Todas tienen su marcador, sus logros, cosas que tocar y textos que te trollean si insistes demasiado.
 - ☀️☾ **Cambia con la hora real.** De 8:00 a 20:00 es «sábado por la mañana». El resto del día son «las 3 de la madrugada»: el flexo encendido y la luna en la ventana. Y si no quieres esperar, le das al flexo.
 - 🧱 **Sin frameworks, sin dependencias y sin build.** Está hecha solo con HTML, CSS y JavaScript a mano y se sirve tal cual desde GitHub Pages.

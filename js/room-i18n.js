@@ -22,6 +22,7 @@ window.ROOM_I18N = {
       '¡Copiado!': 'Copied!',
       // Datos en vivo
       '📺 Ahora en la tele:': '📺 Now on TV:',
+      '🌸 kawaiibi.es · se abre en otra pestaña': '🌸 kawaiibi.es · opens in a new tab (in Spanish)',
       '📺 Ahora en el 1:': '📺 Now on channel 1:',
       '📺 Ahora: carta de ajuste. Vete a la cama.': '📺 Now: test card. Go to bed.',
       '⚔️ Última del Viejo Mundo:': '⚔️ Latest from the Old World:',
@@ -97,6 +98,7 @@ window.ROOM_I18N = {
       ' (Nota en la puerta: «He ido a por pizza, vuelvo en 5 min». La nota es de hace {n} días.)': ' (Note on the door: “Went out for pizza, back in 5 min”. The note is {n} days old.)'
     },
     spots: {
+      30: { name: 'the Kawaii BI poster', key: 'Power BI', use: 'See how a pro does it', looks: ['The Kawaii BI poster: the website of my partner in life and my greatest support. She\'s a Microsoft MVP. I\'m an MVP at leaving miniatures half-painted.', 'She works magic with Power BI. I asked her for a report on my gaming hours and now I have some explaining to do.', 'The dog on the poster is Kinder. He charges me in treats; he models for her for free.', 'It\'s the only thing in this room that is up to date, documented and working.'] },
       1: { name: 'the TV and the console', key: 'Gaming', use: 'Turn on the console', looks: ['My CRT TV. Weighs as much as a dwarf from Khazad-dûm and still works better than many flat screens.', 'The red cartridge has been blown into more times than my grandma has had birthday candles.', 'No, you can’t have the controller. Well… maybe. But the red one is mine.'] },
       2: { name: 'the painting desk', key: 'Warhammer', use: 'Sit down and paint', looks: ['My painting desk. The Bretonnian regiment has looked like this since 2019.', 'The red one is the Grand Master. Don’t touch it, the paint is still wet.', 'I said no.', '…OK, fine, it has been wet since 2019 too.'] },
       3: { name: 'the Java brick', key: 'Java', use: 'Open the brick', looks: ['The Java Bible. A thousand hardcover pages… well, actually it is a website. It still takes up the whole desk.', 'It is open at the Optional chapter, with a coffee ring right over the NullPointerException. Most consulted page in the book.', 'I wrote it. It is free. Really: no sign-up, no ads.'] },

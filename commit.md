@@ -2,6 +2,17 @@
 
 ---
 
+## Sesión 101 — 2026-12-22
+
+**Póster nuevo en el cuarto: Kawaii BI (objeto 30), encima del corcho.**
+
+- Arte: póster propio en pixel art (su avatar, las barras de un informe y Kinder asomando), añadido a la escena de Blender y regenerado con `build_all()`; `ART_V` 10, máscara y tarjetas para compartir.
+- Lleva a kawaiibi.es en otra pestaña: es el primer objeto que sale de la web (`ext: true` en `SPOTS`). Al pasar el ratón o mirarlo, las barras crecen y salen florecillas.
+- Textos de MIRAR, frases y logro nuevo, en español e inglés; enlace en el inventario de todas las páginas y en la plantilla de noticias.
+- El «!» del corcho se aparta para no tapar el póster, y el inventario compacto de la portada conserva las etiquetas con una fila más. Capturas del cuarto del README rehechas.
+
+---
+
 ## Sesión 100 — 2026-12-22
 
 **Documentación más ligera para Claude y Fallen Valkyrie deja de llamarse «metroidvania».**

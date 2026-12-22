@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var W = 448, H = 264, ROOT = '';   // la portada vive en la raíz
-  var ART_V = 9;
+  var ART_V = 10;
   // Idioma: el mismo que el resto de la web (localStorage 'sp-lang'). El español es la base.
   var LANG = 'es'; try { LANG = localStorage.getItem('sp-lang') === 'en' ? 'en' : 'es'; } catch (e) {}
   var I18N = (LANG === 'en' && window.ROOM_I18N && ROOM_I18N.en) || null;
@@ -120,7 +120,12 @@
     23: { name: 'la tele culona', key: 'Nostalgia TV', use: 'Ver la tele', href: 'nostalgia.html', live: function () { return nostalgiaNow(); },
          looks: ['La tele del salón de mis padres. Culona, de madera y con antena de cuernos. Si no se ve, un golpe.',
                  'Ahí echan los dibujos de la merienda. En directo. Si llegas tarde, te lo has perdido.',
-                 'El vídeo de abajo se come las cintas. Es parte de su encanto.'] }
+                 'El vídeo de abajo se come las cintas. Es parte de su encanto.'] },
+    30: { name: 'el póster de Kawaii BI', key: 'Power BI', use: 'Ver cómo lo hace una profesional', href: 'https://kawaiibi.es/', ext: true, live: function () { return tr('🌸 kawaiibi.es · se abre en otra pestaña'); },
+         looks: ['El póster de Kawaii BI, la web de mi compañera de vida y mi súper apoyo. Es MVP de Microsoft. Yo soy MVP de dejar miniaturas a medias.',
+                 'Hace magia con Power BI. Le pedí un informe de mis horas de juego y ahora tengo que dar explicaciones.',
+                 'El perrete del póster es Kinder. A mí me cobra en chuches; a ella le hace de modelo gratis.',
+                 'Es lo único de este cuarto que está actualizado, documentado y funciona.'] }
   };
   // Lo que echan ahora en el canal 1 de Nostalgia TV (misma cuenta que programAt() de js/nostalgia-tv.js: bloques de 30 min)
   function nostalgiaNow() {
@@ -320,7 +325,7 @@
   addEventListener('resize', function () { var was = body.classList.contains('land'); fit(); if (was !== body.classList.contains('land')) buildIcons(); }); fit();
 
   // ── Mapa de zonas ────────────────────────────────────────────────────
-  // mask.png: gris = id × 8. Ids 1-18 = objetos clicables; 24-27 = regiones animadas
+  // mask.png: gris = id × 8. Ids 1-23 y 30 = objetos clicables; 24-29 = regiones animadas
   // (pantalla de la tele, agua del acuario, cielo de la ventana, display de la minicadena),
   // que pertenecen a un objeto «padre» para el ratón.
   var PARENT = { 24: 1, 25: 18, 26: 12, 27: 9, 28: 20, 29: 23 };
@@ -432,10 +437,10 @@
     if (body.dataset.time === 'night' && hasHover) drawDark(p.x, p.y);
     ambientEar(p.x, p.y);
     var id = spotAt(p.x, p.y);
-    if (id !== currentSpot) { if (id) T('pasar por encima', id); currentSpot = id; highlight(id); drawCursor(id); showLine(id); if (id) blip(660, .03); Anim.hoverDog(id === 14); }
+    if (id !== currentSpot) { if (id) T('pasar por encima', id); currentSpot = id; highlight(id); drawCursor(id); showLine(id); if (id) blip(660, .03); Anim.hoverDog(id === 14); Anim.hoverKawaii(id === 30); }
     idleReset();
   });
-  stage.addEventListener('mouseleave', function () { currentSpot = 0; highlight(0); showLine(0); if (body.dataset.time === 'night') drawDark(-999, -999); });
+  stage.addEventListener('mouseleave', function () { currentSpot = 0; Anim.hoverKawaii(false); highlight(0); showLine(0); if (body.dataset.time === 'night') drawDark(-999, -999); });
   stage.addEventListener('click', function (e) {
     if (dlg.contains(e.target)) return;
     var p = pointFromEvent(e), id = spotAt(p.x, p.y);
@@ -521,6 +526,9 @@
 
   // ── Mensajes troll: cuando ya has leído los de un objeto, salen estos al azar ──
   var TROLLS = {
+    30: ['Me explicó CALCULATE tres veces. A la cuarta me hizo un dibujo. Con florecitas.',
+         'He intentado hacer un gráfico de tarta con mis miniaturas sin pintar. Era un círculo entero.',
+         'Si las barras suben, es que va bien. Es todo lo que sé de Power BI. El resto lo sabe ella.'],
     1: ['¿Otra vez la tele? Esto no es un bar, aquí no ponemos el fútbol.',
         'Si le das un golpe en el lateral se ve mejor. Pruébalo. No, en serio, no lo pruebes.',
         'El juego no tiene botón de guardar. Como la vida misma.',
@@ -631,6 +639,7 @@
   function look(id) {
     T('mirar', id);
     var s = SPOTS[id]; openSpot = id;
+    if (id === 30) Anim.kawaii();
     var n = save.looks[id] || 0;
     var text = n < s.looks.length ? s.looks[n] : pickTroll(Math.random() < 0.7 && TROLLS[id] ? TROLLS[id] : TROLL_ANY, id);
     save.looks[id] = n + 1;
@@ -743,6 +752,11 @@
   function go(id, href) {
     if (TEST) { T('entrar', id); closeDialog(); say(tr('Prueba'), tr('(Aquí entrarías en «{k}». En modo prueba te quedas en el cuarto: sigue explorando.)', { k: SPOTS[id].key }), '', null); return; }
     closeDialog(); blip(120, .12);
+    if (SPOTS[id] && SPOTS[id].ext) {                    // otra web: pestaña nueva, el cuarto se queda como estaba
+      window.open(href, '_blank', 'noopener');
+      if (id === 30) achieve('kawaii', 'CALCULATE([Amor])', 'Has visitado Kawaii BI. El resultado de la medida es infinito.');
+      return;
+    }
     if (href.charAt(0) === '#') { var tg = document.querySelector(href); if (tg) tg.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); return; }
     if (reduced) { location.href = ROOT + href; return; }
     stage.classList.add('impact');                       // fotograma de impacto
@@ -764,6 +778,7 @@
     if (+k === 19 && !karlHome) return;
     var s = SPOTS[k], b = document.createElement(s.href ? 'a' : 'button');
     if (s.href) b.href = s.href; else b.type = 'button';
+    if (s.ext) { b.target = '_blank'; b.rel = 'noopener'; }
     b.className = 'inv-item'; b.dataset.spot = k;
     b.innerHTML = '<span class="ico" aria-hidden="true"></span><span class="txt"><span class="k">' + s.key + '<span class="new-tag">' + tr('¡nuevo!') + '</span></span>' + s.name.charAt(0).toUpperCase() + s.name.slice(1) + '</span>';
     b.addEventListener('mouseenter', function () { highlight(+k); });

@@ -77,6 +77,7 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 | 21 | la carpeta de Magic | `magic.html` |
 | 22 | el corcho | `news.html` |
 | 23 | la tele culona (con antena y vídeo, contra la pared izquierda, junto a la mesa) | `nostalgia.html` |
+| 30 | el póster de Kawaii BI (encima del corcho) | `https://kawaiibi.es/` en otra pestaña (`ext: true`: el único que sale de Freakonia). En los textos, «mi compañera de vida»; sin su nombre |
 
 Un objeto que cambia de destino se cambia en **todos** los sitios: `SPOTS` (+ su texto en inglés en `room-i18n.js`), el `data-spot` del `<body>` de la página, el inventario (`.pocket-list`) de **todas** las páginas y, si sale, el CD rayado de `social.html`.
 
