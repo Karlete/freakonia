@@ -12,6 +12,37 @@
    fecha: la de la tanda (DD/MM/AAAA). art: id del recorte del que sale (opcional).
    ════════════════════════════════════════════════════════════════════ */
 var FK_PREGUNTAS = [
+  { id: 'op-2026-12-23-unity7', tipo: 'opinion', fecha: '23/12/2026', art: 'noticia-unity-7-beta-publica-coreclr-diciembre-2026',
+    tema: 'la beta de Unity 7',
+    ask: 'Ha salido la beta de Unity 7. ¿Actualizarías tu proyecto?',
+    opts: [
+      { t: 'Ya mismo', r: 'Valiente. Haz copia de seguridad. No, otra. En otro disco.' },
+      { t: 'Cuando salga la final', r: 'Sensato. Aunque «la final» en Unity es esa versión a la que le siguen catorce parches.' },
+      { t: 'Yo soy de Godot', r: 'Ya estabas tardando en decirlo. Los de Godot lo sacáis antes que el nombre.' }
+    ] },
+  { id: 'op-2026-12-23-halo-warcraft', tipo: 'opinion', fecha: '23/12/2026', art: 'noticia-xbox-skydance-pelicula-halo-serie-warcraft-2026',
+    tema: 'la peli de Halo y la serie de Warcraft',
+    ask: 'Película de Halo y serie de Warcraft, las dos con Skydance. ¿Con cuál te quedas?',
+    opts: [
+      { t: 'La serie de Warcraft', r: 'Bien. Doce capítulos de orcos explicando su linaje. Yo no me pierdo ni uno.' },
+      { t: 'La peli de Halo', r: 'A ver cuánto tarda el Jefe Maestro en quitarse el casco. Apuesto por el minuto diez.' },
+      { t: 'Con los juegos', r: 'Purista. Luego las ves igual y me lo cuentas indignado.' }
+    ] },
+  { id: 'qz-2026-12-23-unity7', tipo: 'quiz', fecha: '23/12/2026', art: 'noticia-unity-7-beta-publica-coreclr-diciembre-2026',
+    ask: '¿Qué runtime sustituye a Mono en el editor de Unity 7?', opts: ['IL2CPP', 'CoreCLR', 'Burst'], ok: 1 },
+  { id: 'qz-2026-12-23-got', tipo: 'quiz', fecha: '23/12/2026', art: 'noticia-knight-seven-kingdoms-nominacion-globo-de-oro-2027',
+    ask: '¿Cuántas nominaciones a los Globos de Oro tiene El caballero de los Siete Reinos?', opts: ['Una', 'Tres', 'Ninguna'], ok: 0 },
+  { id: 'qz-2026-12-23-dnd', tipo: 'quiz', fecha: '23/12/2026', art: 'noticia-dnd-equipo-diseno-vota-sindicato-cwa-2026',
+    ask: '¿Con qué sindicato ha votado organizarse el equipo de diseño de D&D?', opts: ['SAG-AFTRA', 'CWA', 'CCOO'], ok: 1 },
+  { id: 'qz-2026-12-23-commander', tipo: 'quiz', fecha: '23/12/2026', art: 'noticia-magic-commander-desbaneo-griselbrand-brackets-dic-2026',
+    ask: '¿Cuál de estas cartas ha salido de la lista de Game Changers?', opts: ['Mana Drain', 'Entomb', 'Consecrated Sphinx'], ok: 2 },
+  { id: 'qn-2026-12-23-globo-knight', tipo: 'quiniela', fecha: '23/12/2026', cierra: '10/01/2027', resultado: null, art: 'noticia-knight-seven-kingdoms-nominacion-globo-de-oro-2027',
+    tema: 'el Globo de Oro de Dunk y Egg',
+    ask: 'Quiniela friki: el 10 de enero son los Globos de Oro. ¿Se lo lleva El caballero de los Siete Reinos?',
+    opts: [
+      { t: 'Se lo lleva', r: 'Eso es fe de caballero errante. Apuntado.' },
+      { t: 'Ni de broma', r: 'Cruel, pero hay mucha serie seria en esa lista. Apuntado.' }
+    ] },
   { id: 'op-2026-12-21-ea-savvy', tipo: 'opinion', fecha: '21/12/2026', art: 'noticia-ea-savvy-entertainment-fusion-andrew-wilson-2026',
     tema: 'la fusión de EA con Savvy',
     ask: 'EA acaba en el mismo saco que ESL FACEIT y Scopely, todo del fondo saudí. ¿Cómo lo ves?',

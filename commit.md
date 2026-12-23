@@ -2,6 +2,15 @@
 
 ---
 
+## Sesión 102 — 2026-12-23
+
+**5 noticias del 23/12** (Unity 7, Halo y Warcraft, Dunk y Egg en los Globos de Oro, sindicato en D&D y Commander).
+
+- Artículos, índice y sitemap; 2 preguntas de opinión, 4 de quiz y una quiniela nueva (Globo de Oro, cierra el 10/01/2027).
+- Prioridad de temas: gamedev, gaming, GoT y rol; NBA y Magic, residuales.
+
+---
+
 ## Sesión 101 — 2026-12-22
 
 **Póster nuevo en el cuarto: Kawaii BI (objeto 30), encima del corcho.**
