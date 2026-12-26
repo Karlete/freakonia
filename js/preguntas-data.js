@@ -12,6 +12,29 @@
    fecha: la de la tanda (DD/MM/AAAA). art: id del recorte del que sale (opcional).
    ════════════════════════════════════════════════════════════════════ */
 var FK_PREGUNTAS = [
+  { id: 'op-2026-12-26-xqc-demo', tipo: 'opinion', fecha: '26/12/2026', art: 'noticia-xqc-clona-ia-basement-to-the-sky-demo-indie-2026',
+    tema: 'los clones con IA',
+    ask: 'xQc clona con IA el juego de un dev en menos de una hora. Si fuera tuyo, ¿sacarías demo?',
+    opts: [
+      { t: 'Sí, sin miedo', r: 'Con un par. Que copien la demo: los bugs llevan mi firma y esos no los clona nadie.' },
+      { t: 'Ni loco', r: 'Normal. Luego lo sacas sin avisar y no se entera ni tu madre. También es una estrategia.' },
+      { t: 'Que la clone Kinder', r: 'Ya lo intentó. Pisó el teclado, compiló a la primera y me fui a llorar al baño.' }
+    ] },
+  { id: 'op-2026-12-26-lebron-bronny', tipo: 'opinion', fecha: '26/12/2026', art: 'noticia-nba-navidad-2026-wembanyama-41-lebron-bronny',
+    tema: 'el LeBron contra Bronny',
+    ask: 'LeBron le gana a su hijo Bronny el día de Navidad. ¿Tú le dejarías ganar?',
+    opts: [
+      { t: 'Es mi hijo, claro', r: 'Qué bonito. LeBron no opina lo mismo: 22 puntos de diferencia y a cenar.' },
+      { t: 'Ni agua', r: 'Así se educa. Primero el tapón y luego el turrón.' }
+    ] },
+  { id: 'qz-2026-12-26-wemby', tipo: 'quiz', fecha: '26/12/2026', art: 'noticia-nba-navidad-2026-wembanyama-41-lebron-bronny',
+    ask: '¿Cuántos puntos le metió Wembanyama a los Knicks en Navidad?', opts: ['32', '38', '41'], ok: 2 },
+  { id: 'qz-2026-12-26-crimson', tipo: 'quiz', fecha: '26/12/2026', art: 'noticia-crimson-desert-switch-2-2027-nuevo-mmo-desert',
+    ask: '¿Para cuándo quiere Pearl Abyss Crimson Desert en Switch 2?', opts: ['Primera mitad de 2027', 'Navidad de 2027', '2028'], ok: 0 },
+  { id: 'qz-2026-12-26-les', tipo: 'quiz', fecha: '26/12/2026', art: 'noticia-les-2027-winter-equipos-sin-heretics-ni-barca',
+    ask: '¿Qué equipo juega como invitado el Winter Split de la LES 2027?', opts: ['UCAM Esports', 'Melilla Titans', 'Kawaii Kiwis'], ok: 1 },
+  { id: 'qz-2026-12-26-infamy', tipo: 'quiz', fecha: '26/12/2026', art: 'noticia-old-world-armies-of-infamy-ravening-hordes-orcos-caos',
+    ask: '¿Qué libro hace falta para usar las nuevas Armies of Infamy de Orcos, Caos y Hombres Bestia?', opts: ['Forces of Fantasy', 'Ravening Hordes', 'Ninguno'], ok: 1 },
   { id: 'op-2026-12-23-unity7', tipo: 'opinion', fecha: '23/12/2026', art: 'noticia-unity-7-beta-publica-coreclr-diciembre-2026',
     tema: 'la beta de Unity 7',
     ask: 'Ha salido la beta de Unity 7. ¿Actualizarías tu proyecto?',

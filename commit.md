@@ -2,6 +2,15 @@
 
 ---
 
+## Sesión 103 — 2026-12-26
+
+**5 noticias del 26/12** (xQc y el clon con IA, Navidad NBA, Crimson Desert en Switch 2, LES 2027 y Armies of Infamy de las Ravening Hordes).
+
+- Artículos (con párrafos), índice y sitemap; 2 preguntas de opinión y 4 de quiz. La quiniela del Globo de Oro sigue abierta.
+- Temas que no salieron: got, rol y magic.
+
+---
+
 ## Sesión 102 — 2026-12-23
 
 **5 noticias del 23/12** (Unity 7, Halo y Warcraft, Dunk y Egg en los Globos de Oro, sindicato en D&D y Commander).
