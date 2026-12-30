@@ -2,6 +2,15 @@
 
 ---
 
+## Sesión 104 — 2026-12-30
+
+**5 noticias del 30/12** (IA obligatoria en Paradox, récord de juegos en Steam, Premios de Steam, La casa del dragón como la más pirateada y Legends of Stormbringer).
+
+- La tanda del martes 29, un día tarde. Prioridad a gaming y gamedev; vuelven GoT y rol.
+- Artículos, índice y sitemap; 2 preguntas de opinión, 4 de quiz y una quiniela nueva (Salón de la Fama de Steam, cierra el 02/01/2027). La del Globo de Oro sigue abierta.
+
+---
+
 ## Sesión 103 — 2026-12-26
 
 **5 noticias del 26/12** (xQc y el clon con IA, Navidad NBA, Crimson Desert en Switch 2, LES 2027 y Armies of Infamy de las Ravening Hordes).

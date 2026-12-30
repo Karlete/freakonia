@@ -12,6 +12,38 @@
    fecha: la de la tanda (DD/MM/AAAA). art: id del recorte del que sale (opcional).
    ════════════════════════════════════════════════════════════════════ */
 var FK_PREGUNTAS = [
+  { id: 'op-2026-12-30-paradox-ia', tipo: 'opinion', fecha: '30/12/2026', art: 'noticia-paradox-ia-generativa-obligatoria-diciembre-2026',
+    tema: 'la IA obligatoria de Paradox',
+    ask: 'Paradox dice a los suyos que usar IA no es opcional. Si te lo mandan en el curro, ¿qué haces?',
+    opts: [
+      { t: 'La uso y punto', r: 'Pragmático. Que haga ella los informes y tú el café. O al revés, según el informe.' },
+      { t: 'Me niego', r: 'Rebelión en las provincias. En un juego de Paradox ya tendrías bandera propia.' },
+      { t: 'Digo que sí y no', r: 'Diplomacia nivel 20. Asientes en la reunión y sigues con tu Excel de 2009.' }
+    ] },
+  { id: 'op-2026-12-30-steam-35000', tipo: 'opinion', fecha: '30/12/2026', art: 'noticia-steam-record-35000-juegos-2026-ia-generativa',
+    tema: 'los 35.000 juegos de Steam',
+    ask: 'Más de 35.000 juegos nuevos en Steam este año. ¿Debería Valve poner un portero en la puerta?',
+    opts: [
+      { t: 'Sí, y con lista', r: 'Muy bien. Hasta que el portero no deje entrar al tuyo y vengas a llorarme al cuarto.' },
+      { t: 'Que entre todo', r: 'Barra libre. Luego no te quejes si buscas un plataformas y te salen cuatro mil.' },
+      { t: 'Yo juego a lo de siempre', r: 'Como casi todos. Cuatro juegos al año y 300 en la biblioteca mirándote mal.' }
+    ] },
+  { id: 'qz-2026-12-30-paradox', tipo: 'quiz', fecha: '30/12/2026', art: 'noticia-paradox-ia-generativa-obligatoria-diciembre-2026',
+    ask: '¿Cómo ha calificado Paradox parte del tono de su presentación sobre la IA?', opts: ['Una broma interna', 'Innecesariamente agresivo', 'Un error de traducción'], ok: 1 },
+  { id: 'qz-2026-12-30-steam', tipo: 'quiz', fecha: '30/12/2026', art: 'noticia-steam-record-35000-juegos-2026-ia-generativa',
+    ask: '¿Cuánto tiempo de juego se llevaron en Steam los estrenos de 2026?', opts: ['El 10 %', 'El 35 %', 'El 60 %'], ok: 0 },
+  { id: 'qz-2026-12-30-torrent', tipo: 'quiz', fecha: '30/12/2026', art: 'noticia-casa-del-dragon-serie-mas-pirateada-2026',
+    ask: '¿Qué serie se cuela entre las dos de Poniente en el podio de las más pirateadas de 2026?', opts: ['The Boys', 'Silo', 'Fallout'], ok: 2 },
+  { id: 'qz-2026-12-30-stormbringer', tipo: 'quiz', fecha: '30/12/2026', art: 'noticia-legends-of-stormbringer-rol-elric-free-league-febrero-2027',
+    ask: '¿Qué reglas usa Legends of Stormbringer, el nuevo juego de rol de Elric?', opts: ['D&D', 'Dragonbane', 'La llamada de Cthulhu'], ok: 1 },
+  { id: 'qn-2026-12-30-steam-fama', tipo: 'quiniela', fecha: '30/12/2026', cierra: '02/01/2027', resultado: null, art: 'noticia-steam-awards-2026-finalistas-salon-de-la-fama',
+    tema: 'el Salón de la Fama de Steam',
+    ask: 'Quiniela friki: el 2 de enero Steam elige el mejor juego de los últimos diez años. ¿Quién gana?',
+    opts: [
+      { t: 'The Witcher 3', r: 'Geralt gruñe en señal de aprobación. Apuntado.' },
+      { t: 'Baldur\'s Gate 3', r: 'Tirada de Persuasión a todo Steam. Que no salga un 1. Apuntado.' },
+      { t: 'Otro de los cinco', r: 'Elden Ring, Red Dead o GTA V. Tres balas en una apuesta, listillo. Apuntado.' }
+    ] },
   { id: 'op-2026-12-26-xqc-demo', tipo: 'opinion', fecha: '26/12/2026', art: 'noticia-xqc-clona-ia-basement-to-the-sky-demo-indie-2026',
     tema: 'los clones con IA',
     ask: 'xQc clona con IA el juego de un dev en menos de una hora. Si fuera tuyo, ¿sacarías demo?',
