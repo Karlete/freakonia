@@ -2,6 +2,17 @@
 
 ---
 
+## Sesión 105 — 2026-12-30
+
+**Topic nuevo en las noticias: IA 🤖.**
+
+- Color propio (`--t-ia`), chincheta y filtro en el corcho (`news.html#ia`) y dos dibujos: el robot de hojalata tecleando y Kinder ante el chatbot. Textos en inglés incluidos.
+- Sin página ni objeto en el cuarto: sus novedades avisan en el corcho.
+- La noticia de xQc pasa de GameDev a IA; la de Paradox cambia de dibujo para no repetir con la anterior.
+- `NOTICIAS.md` y `news_source.md`: una de IA por semana, qué entra y qué no, y sus fuentes.
+
+---
+
 ## Sesión 104 — 2026-12-30
 
 **5 noticias del 30/12** (IA obligatoria en Paradox, récord de juegos en Steam, Premios de Steam, La casa del dragón como la más pirateada y Legends of Stormbringer).

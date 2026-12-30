@@ -45,4 +45,4 @@ FK_I18N({
   [/^¿¿(.+)\?\? ¿Coincidencia\?$/, '$1?? Coincidence?'], [/^Todo lleva a (.+)$/, 'Everything leads to $1'],
   [/^(.+)\. Otra vez\.$/, '$1. Again.'], [/^Sigue a (.+)$/, 'Follow $1'], [/^(.+) sabe algo$/, '$1 knows something']
 ]);
-function trWhat(w) { return w.replace(/^Chincheta /, '').replace(/^/, w.indexOf('Chincheta ') === 0 ? 'Pin ' : ''); }
+function trWhat(w) { return w.replace('Chincheta IA ', 'Chincheta AI ').replace(/^Chincheta /, '').replace(/^/, w.indexOf('Chincheta ') === 0 ? 'Pin ' : ''); }

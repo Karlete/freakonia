@@ -28,6 +28,7 @@ FK_I18N({
   [/^(\d{1,2}) · (ENE|FEB|MAR|ABR|MAY|JUN|JUL|AGO|SEP|OCT|NOV|DIC) · (\d{4})$/, function (m, d, mo, y) { return d + ' · ' + ({ ENE: 'JAN', ABR: 'APR', AGO: 'AUG', DIC: 'DEC' }[mo] || mo) + ' · ' + y; }],
   [/^Vía (.+)$/, 'Via $1'],
   [/^© (\d{4}) Freakonia — Karlete · ◄ Insert coin ►$/, '© $1 Freakonia — Karlete · ◄ Insert coin ►'],
+  [/^(\S+ )?IA$/, function (m, e) { return (e || '') + 'AI'; }],
   [/^(\S+ )?(ESPORTS|GAMING|GOT|NBA|GAMEDEV|MTG|WARHAMMER|MAGIC|FREAKOCHAPA)$/, '$1$2'],
   [/^(Freakonia|GameDev|Gaming|Esports|NBA|Warhammer|Magic|Java|Devlog|Social|Nostalgia TV|X|YouTube|itch\.io|Twitch|Karlete|Kinder|[\w.]+@[\w.]+|© \d{4} Freakonia — Karlete)$/, '$1']
 ]);

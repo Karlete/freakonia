@@ -60,6 +60,7 @@
   --t-magic: #6b4c8f;     --t-magic-on: #fff8e6;
   --t-rol: #8a6a1f;       --t-rol-on: #fff8e6;
   --t-gamedev: #3e6b50;   --t-gamedev-on: #fff8e6;
+  --t-ia: #12707a;        --t-ia-on: #fff8e6;   /* IA: turquesa de terminal (5,5:1) */
   /* Corcho y marco de madera (el del cuarto) */
   --cork: #b98a55; --cork-dot: #9c7040; --cork-frame: #6b4528;
   /* Papel de los recortes y fotos (sobre el corcho, también de noche) */

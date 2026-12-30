@@ -17,7 +17,7 @@ window.ROOM_I18N = {
       'Mirar': 'Look at',
       'Leer': 'Read',
       'Sigue': 'Next',
-      '¡nuevo!': 'new!',
+      'IA': 'AI', '¡nuevo!': 'new!',
       '¡Hay novedades! ': 'Something new! ',
       '¡Copiado!': 'Copied!',
       // Datos en vivo

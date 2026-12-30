@@ -576,10 +576,77 @@ def rol_2():
     c.box(136, 50, 8, 14, PAPERL, lo=TVP); c.ell(137, 40, 6, 9, POSTIT, ORANGE); c.r(139, 44, 2, 3, PAPERL)
     return c
 
+# ══ IA ══════════════════════════════════════════════════════════════════
+def ia_1():
+    """El robot de hojalata, tecleando en el PC."""
+    c = Cv(); wall(c, 64); desk(c, 64, seed=6)
+    # monitor, con un «HOLA» en la pantalla
+    c.box(8, 8, 70, 50, TVP, hi=PAPERL, lo=TVPL); c.box(14, 13, 58, 37, DARK)
+    c.t(18, 17, '> HOLA', TV); c.t(18, 27, '> SOY', TV); c.t(18, 37, '> KARLETE', POSTIT)
+    c.r(66, 53, 5, 2, OKN)
+    c.box(32, 57, 24, 8, TVPL); c.r(26, 65, 36, 3, INK); c.r(27, 65, 34, 2, TVP)
+    # robot: antena, cabeza, cuerpo y llave de cuerda
+    c.r(114, 4, 1, 7, INK); c.box(112, 1, 5, 5, RED, hi=ORANGE)
+    c.box(98, 10, 34, 24, TVPL, hi=PAPERL, lo=PRIMER)
+    c.box(94, 17, 5, 10, RED, lo=m(RED, .72)); c.box(131, 17, 5, 10, RED, lo=m(RED, .72))
+    c.box(102, 15, 11, 9, DARK); c.box(117, 15, 11, 9, DARK)
+    c.r(103, 18, 5, 4, TV); c.r(118, 18, 5, 4, TV); c.p(104, 18, PAPERL); c.p(119, 18, PAPERL)
+    c.box(105, 27, 20, 5, INK)
+    for k in range(6): c.r(106 + k * 3, 28, 2, 3, POSTIT)
+    c.r(109, 34, 12, 3, INK); c.r(110, 34, 10, 2, PRIMER)
+    c.box(96, 36, 38, 34, SKY, hi=PAPERL, lo=m(SKY, .72))
+    for (x, y) in ((98, 38), (131, 38), (98, 67), (131, 67)): c.p(x, y, INK)
+    c.box(103, 42, 24, 14, PAPERL, o=INK); c.r(105, 52, 20, 1, TVPL)
+    c.ln([(115, 53), (121, 45)], RED); c.p(115, 53, INK)
+    for k, col in enumerate((RED, POSTIT, OKN)): c.box(105 + k * 7, 60, 5, 5, col)
+    c.r(134, 50, 5, 3, INK); c.box(138, 44, 5, 6, GOLD); c.box(138, 53, 5, 6, GOLD); c.r(138, 49, 5, 5, INK); c.r(139, 50, 3, 3, GOLD)
+    # teclado y brazos
+    c.r(40, 84, 66, 2, m(WOOD, .72))
+    c.box(38, 73, 66, 11, TVP, hi=PAPERL, lo=TVPL)
+    for row in range(3):
+        for k in range(9): c.r(41 + k * 6 + row, 75 + row * 3, 4, 2, TVPL)
+    for (y0, y1) in ((44, 68), (52, 74)):
+        c.ln([(97, y0), (88, y0 + 10), (80, y1)], INK, 5); c.ln([(97, y0), (88, y0 + 10), (80, y1)], TVPL, 3)
+        c.box(74, y1 - 1, 9, 6, RED, hi=ORANGE)
+    c.box(140, 68, 13, 13, DENIM, lo=m(DENIM, .72)); c.box(152, 71, 5, 7, DENIM); c.r(153, 72, 2, 5, PAPER); c.r(143, 73, 6, 1, PAPERL); c.r(143, 76, 4, 1, PAPERL)
+    return c
+
+def ia_2():
+    """Kinder no se fía del chatbot."""
+    c = Cv(); wall(c, 68); desk(c, 68, seed=8)
+    c.box(56, 3, 98, 62, TVP, hi=PAPERL, lo=TVPL); c.box(61, 8, 88, 50, DARK); c.r(63, 10, 84, 46, STEEL)
+    c.r(63, 10, 84, 8, m(DENIM, .72)); c.r(66, 12, 3, 4, OKN); c.t(72, 11, 'CHATBOT', PAPERL)
+    # carita del bot y sus mensajes
+    c.box(66, 21, 13, 11, TVPL, hi=PAPERL); c.r(68, 24, 3, 3, INK); c.r(74, 24, 3, 3, INK); c.r(69, 29, 7, 1, INK); c.r(72, 19, 1, 2, INK)
+    c.box(82, 20, 56, 12, PAPERL); c.t(85, 23, 'SOY GATO', INK)
+    c.box(104, 35, 40, 11, POSTIT); c.t(107, 37, '¿GUAU?', INK)
+    c.box(82, 49, 20, 7, PAPERL)
+    for k in range(3): c.r(86 + k * 5, 52, 2, 2, GREY)
+    c.box(94, 63, 24, 6, TVPL); c.r(86, 68, 40, 3, INK); c.r(87, 68, 38, 2, TVP)
+    c.box(84, 76, 60, 11, TVP, hi=PAPERL, lo=TVPL)
+    for row in range(3):
+        for k in range(8): c.r(87 + k * 6 + row, 78 + row * 3, 4, 2, TVPL)
+    # Kinder: negro, hocico gris y collar rojo, con la cabeza ladeada
+    FUR, FURL = SHADOW, GREY
+    c.poly([(8, 90), (9, 72), (15, 62), (38, 62), (45, 74), (46, 90)], FUR)
+    c.r(15, 61, 24, 4, INK); c.r(16, 62, 22, 2, RED); c.box(25, 63, 5, 6, GOLD)
+    c.poly([(9, 40), (4, 22), (9, 19), (19, 30)], FUR); c.poly([(9, 35), (7, 25), (10, 23), (15, 30)], m(RED, .48), None)
+    c.poly([(33, 27), (42, 13), (47, 17), (44, 35)], FUR); c.poly([(37, 27), (42, 18), (44, 20), (42, 30)], m(RED, .48), None)
+    c.ell(8, 25, 38, 38, FUR)
+    for (x, y) in ((14, 31), (17, 29), (20, 28)): c.r(x, y, 2, 1, FURL)
+    c.r(18, 35, 7, 7, PAPERL); c.r(33, 33, 7, 7, PAPERL)
+    c.r(22, 37, 3, 4, INK); c.r(37, 35, 3, 4, INK)
+    c.ln([(16, 32), (24, 34)], FURL, 2); c.ln([(32, 29), (40, 27)], FURL, 2)
+    c.ell(23, 42, 22, 16, TVPL); c.r(33, 43, 8, 5, INK); c.p(34, 44, PAPERL)
+    c.ln([(37, 48), (37, 52), (31, 53)], INK); c.ln([(37, 52), (42, 51)], INK)
+    c.t(22, 5, '?', RED, S16)
+    return c
+
 SCENES = {
     'gaming': [gaming_1, gaming_2], 'gamedev': [gamedev_1, gamedev_2], 'esports': [esports_1, esports_2],
     'nba': [nba_1, nba_2], 'got': [got_1, got_2], 'magic': [magic_1, magic_2],
     'warhammer': [warhammer_1, warhammer_2], 'rol': [rol_1, rol_2],
+    'ia': [ia_1, ia_2],
 }
 
 def main():

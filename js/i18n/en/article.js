@@ -1,5 +1,6 @@
 /* Inglés: los recortes (articles/*.html). La noticia en sí se queda en español (data-noi18n). */
 FK_I18N({
+  'Estás leyendo: un recorte de IA': 'You\'re reading: a clipping from AI', 'Sección: IA ▸': 'Section: AI ▸', 'Ir a IA ▸': 'Go to AI ▸',
   '◄ Al corcho': '◄ To the corkboard', 'Al cuarto': 'To my room', '◄ Volver al corcho': '◄ Back to the corkboard',
   'Es de noche: encender la luz': 'It\'s night: turn the light on', 'Es de día: apagar la luz': 'It\'s daytime: turn the light off',
   'Freakonia · El diario del cuarto': 'Freakonia · The Bedroom Gazette', 'Freakochapa · La revista del cuarto': 'Freakochapa · The Bedroom Magazine',

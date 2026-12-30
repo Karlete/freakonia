@@ -135,7 +135,7 @@
     return tr('📺 Ahora en el 1:') + ' ' + list[slot % list.length].t;
   }
   if (I18N) Object.keys(I18N.spots).forEach(function (k) { if (SPOTS[k]) Object.keys(I18N.spots[k]).forEach(function (f) { SPOTS[k][f] = I18N.spots[k][f]; }); });
-  // Topic de cada objeto (para las marcas «!» de novedades)
+  // Topic de cada objeto (para las marcas «!» de novedades). «ia» no tiene objeto: avisa en el corcho (22)
   var TOPIC_SPOT = { gaming: 1, warhammer: 2, rol: 6, got: 5, nba: 8, esports: 16, gamedev: 20, magic: 21 };
 
   // ── Elementos ────────────────────────────────────────────────────────
@@ -213,7 +213,7 @@
   // la banda y la chincheta del color de su sección, y al pasar por encima
   // se ilumina en el cuarto el objeto de esa sección.
   var clipsEl = document.getElementById('clips');
-  var TOPIC_VAR = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1 };
+  var TOPIC_VAR = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1, ia: 1 };
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function pixelPhoto(src, box, big) {
     var im = new Image();
@@ -245,7 +245,7 @@
     th.innerHTML = '<span class="emoji" aria-hidden="true"></span>'; th.firstChild.textContent = a.emoji || '🗞️';
     var cb = document.createElement('span'); cb.className = 'cb';
     var kick = document.createElement('span'); kick.className = 'kick';
-    var band = document.createElement('span'); band.className = 'band'; band.textContent = a.badgeLabel || a.topic;
+    var band = document.createElement('span'); band.className = 'band'; band.textContent = tr(a.badgeLabel || a.topic);
     var when = document.createElement('time'); when.className = 'when'; when.textContent = d ? relDay(d) : (a.date || '');
     if (d) when.dateTime = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     kick.appendChild(band); kick.appendChild(when);

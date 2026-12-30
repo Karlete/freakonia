@@ -87,6 +87,25 @@ sobre comunidades, y fuentes en español cuando el contenido vaya a publicarse e
 
 ---
 
+## 🤖 IA
+
+> Con gancho friki: modelos para trastear, robots, IA en los juegos, polémicas y meteduras de pata. Nada de bolsa ni rondas de inversión. Lo que anuncia una empresa sobre su propia IA, contrastarlo con otra fuente.
+
+### Inglés
+
+- https://arstechnica.com/ai/ — IA con rigor técnico y buen ojo para las polémicas.
+- https://www.theverge.com/ai-artificial-intelligence — Productos, empresas y cultura.
+- https://www.404media.co — Investigación propia: abusos, chapuzas y rarezas de la IA.
+- https://simonwillison.net — Modelos nuevos probados por un desarrollador. Muy práctico.
+- https://huggingface.co/blog — Modelos abiertos que se pueden descargar y trastear.
+
+### Español
+
+- https://www.xataka.com — IA y tecnología a diario.
+- https://www.genbeta.com — Herramientas y software, con mucha IA práctica.
+
+---
+
 ## 🏀 NBA
 
 ### Inglés (oficial)

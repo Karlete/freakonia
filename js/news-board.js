@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-  var TOPIC_VAR = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1 };
+  var TOPIC_VAR = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1, ia: 1 };
   var reduced = window.FK ? FK.reduced : false;
   var $ = function (id) { return document.getElementById(id); };
   var body = document.body;

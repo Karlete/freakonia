@@ -12,10 +12,11 @@ Una noticia = **tres operaciones**: HTML + línea en el índice + sitemap. Cada 
 | Día | Qué recoge | Topics preferentes |
 |---|---|---|
 | **Martes** | El fin de semana: ligas de esports, NBA, avances de Warhammer del domingo | esports · nba · warhammer · magic |
-| **Sábado** | La semana: Directs/State of Play, estudios, series | gaming · gamedev · got · rol |
+| **Sábado** | La semana: Directs/State of Play, estudios, series, IA | gaming · gamedev · got · rol · ia |
 
 - **5 noticias por tanda** (10 a la semana). Si no hay 5 buenas, **mínimo 3: nunca se salta el día**.
 - Los topics preferentes son orientativos: manda la rotación (que ningún topic pase más de una semana sin salir).
+- **IA: una por semana**, dentro de las 5 y mejor el sábado, sin quitar sitio a gaming y gamedev. Con gancho friki: modelos que se puedan trastear, robots, IA en los juegos, polémicas y meteduras de pata. Nada de bolsa, rondas de inversión ni notas de prensa. Si va de **hacer** juegos, es `gamedev`.
 - Las freakochapas van aparte, fuera del calendario (como mucho una al mes).
 - Una tarea programada en la nube propone candidatas esos dos días por la mañana; **Karlete elige** y se publican con este flujo. La tarea nunca publica sola.
 
@@ -83,6 +84,9 @@ Vaciar `task.md`, `node _gen_presence.js`, entrada en `commit.md` y resumen de l
 | warhammer | #8B0000 | warhammer.html | Warhammer | WARHAMMER | ⚔️ | warhammer-1 / warhammer-2 |
 | rol | #cc9900 | rol.html | Rol | ROL | 🎲 | rol-1 / rol-2 |
 | nba | #FF8C00 | nba.html | NBA | NBA | 🏀 | nba-1 / nba-2 |
+| ia | #33d6c8 | news.html#ia | IA | IA | 🤖 | ia-1 / ia-2 |
+
+`ia` no tiene página ni objeto en el cuarto (decisión de Karlete, 30/12/2026): su «página» es el corcho filtrado, `news.html#ia`.
 
 ## Freakochapas (artículos de opinión de Karlete)
 Mismo flujo, con estos campos en el índice:

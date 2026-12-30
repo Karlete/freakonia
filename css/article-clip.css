@@ -22,6 +22,7 @@ body {
 [data-topic="magic"] { --tc: var(--t-magic); --ton: var(--t-magic-on); }
 [data-topic="rol"] { --tc: var(--t-rol); --ton: var(--t-rol-on); }
 [data-topic="gamedev"] { --tc: var(--t-gamedev); --ton: var(--t-gamedev-on); }
+[data-topic="ia"] { --tc: var(--t-ia); --ton: var(--t-ia-on); }
 body.boot, body.boot * { transition: none !important; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--link); }

@@ -13,7 +13,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.big-clip .hl, .big-clip .lead, .big-clip .cl-body, .big-clip .tags, .big-clip .photo'), function (e) { e.setAttribute('data-noi18n', ''); });
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  var TOPICS = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1 };
+  var TOPICS = { gaming: 1, esports: 1, nba: 1, warhammer: 1, got: 1, magic: 1, rol: 1, gamedev: 1, ia: 1 };
   var MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
   var A = window.ARTICLES_INDEX || [];
   var id = location.pathname.split('/').pop().replace(/\.html$/, '');
