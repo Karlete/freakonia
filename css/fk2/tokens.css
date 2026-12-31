@@ -164,6 +164,14 @@
   --bezel: #4a453c; --bezel-hi: #5e584d; --bezel-lo: #2b2822; --led: #3fbf4f;
 }
 
+/* ── «El calendario de 2026» (2026.html, objeto 10 del cuarto) ──
+   Papel --clip-paper con --clip-ink, --clip-soft, --yr-red (titulillos) y --yr-pen (boli); banda --yr-red con --yr-red-on;
+   cartón --yr-board con --clip-ink. Todo ≥ 4,5:1 de día y con el papel de noche. --yr-line y --yr-under son decoración. */
+:root {
+  --yr-red: #902f22; --yr-red-on: #fff8e6; --yr-pen: #2f4a7a; --yr-line: #b9c6d2; --yr-under: #d8ccb2; --yr-board: #c89a5b;
+}
+[data-time="night"] { --yr-red: #80291f; --yr-line: #bfbba8; --yr-under: #a8a090; --yr-board: #b98a55; }
+
 /* ── «El desván»: la habitación secreta encima del cuarto (desvan.html) ──
    Un desván con una bombilla: igual de día y de noche. Texto solo sobre --dv-dark o --dv-wood-lo (con --dv-ink 13,8:1 / 11,7:1,
    --dv-gold 10,9:1, --dv-soft 7:1), sobre las cajas --dv-box (con --clip-ink 6,2:1) o sobre --dv-paper (con --clip-ink 11,5:1, --nt-mag 5,9:1).

@@ -16,6 +16,13 @@
   </url>
 
   <url>
+    <loc>https://freakonia.com/2026.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://freakonia.com/gamedev.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -135,6 +142,24 @@
   
 
   <!-- ARTICLES -->
+  <url>
+    <loc>https://freakonia.com/articles/noticia-robot-neo-1x-primeras-casas-diciembre-2026.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://freakonia.com/articles/noticia-ff7-rebirth-mod-cooperativo-online-nueve-jugadores-2026.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://freakonia.com/articles/noticia-nba-celtics-13-victorias-seguidas-diciembre-perfecto-2026.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://freakonia.com/articles/noticia-paradox-ia-generativa-obligatoria-diciembre-2026.html</loc>
     <lastmod>2026-12-30</lastmod>

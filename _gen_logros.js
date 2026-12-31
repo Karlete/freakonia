@@ -19,7 +19,8 @@ const PAGES = [
   ['esports-rift', 'esports.html', 'fk_esports', 16, 'La partida'],
   ['magic-binder', 'magic.html', 'fk_magic', 21, 'La carpeta de Magic'],
   ['nostalgia-tv', 'nostalgia.html', 'fk_nostalgia', 23, 'La tele culona'],
-  ['desvan', 'desvan.html', 'fk_desvan', 0, 'El desván']
+  ['desvan', 'desvan.html', 'fk_desvan', 0, 'El desván'],
+  ['2026', '2026.html', 'fk_2026', 10, 'El calendario de 2026']
 ];
 
 // Lee los argumentos de una llamada a partir de la posición del «(»: respeta cadenas y paréntesis

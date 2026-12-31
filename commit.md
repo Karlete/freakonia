@@ -2,6 +2,19 @@
 
 ---
 
+## Sesión 106 — 2026-12-31
+
+**El calendario de 2026: el resumen del año, hoja a hoja (`2026.html`).**
+
+- Doce hojas que se arrancan: los días con chincheta enseñan sus recortes, lo gordo del mes enlazado y, por detrás, una nota a boli. Al final, «El cartón de atrás» con las cuentas del año. Dos logros, inglés, día/noche y tarjeta para compartir.
+- Se entra desde el calendario del cuarto (objeto 10): «Arrancar la hoja» ofrece entrar, con «!» de novedad hasta el 15 de enero.
+
+**3 noticias del 31/12** (el robot NEO en las primeras casas, el mod cooperativo online de FFVII Rebirth y las 13 seguidas de los Celtics).
+
+- Artículos, índice y sitemap; 2 preguntas de opinión y 3 de quiz. Siguen abiertas las quinielas del Salón de la Fama de Steam y del Globo de Oro. Tanda extra: la del sábado 2 sigue en pie.
+
+---
+
 ## Sesión 105 — 2026-12-30
 
 **Topic nuevo en las noticias: IA 🤖.**

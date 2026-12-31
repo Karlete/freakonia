@@ -178,4 +178,8 @@ var FK_LOGROS = [
    ["achis", "¡Aaachís!", "Has levantado el 100% del polvo del desván. Ahora todo está igual de sucio, pero en el aire." ],
    ["cajas", "Rata de desván", "Has abierto las seis cajas del desván. Ya sabes más de mí que mi madre." ],
    ["fama", "En la viga", "Has firmado en el salón de la fama del desván. Tus iniciales, al lado de las de Kinder." ] ]
+ },
+ { "page": "2026.html", "key": "fk_2026", "spot": 10, "name": "El calendario de 2026", "ach": [
+   ["reversos", "Cotilla de reversos", "Has leído por detrás las doce hojas. Sabes demasiado de mi año." ],
+   ["hojas", "Año nuevo, calendario nuevo", "Has arrancado las doce hojas de 2026. Ahora, a recogerlas del suelo." ] ]
  } ];

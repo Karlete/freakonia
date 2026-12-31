@@ -275,6 +275,7 @@ PAGES = [
     ('quiz', 7, 'La ficha de friki', 'El póster de Godzilla', 'Hazte la cara en el fotomatón, reparte tus stats y llévate tu carnet sellado.', 'Sonríe al fotomatón. O Godzilla te pisa.'),
     ('nba', 8, 'La pista', 'NBA', 'Tiros libres con física, mates pixelados y yo contra Babylon, que siempre va uno por delante.', 'Babylon gana por uno. Siempre.'),
     ('social', 9, 'La minicadena', 'Social', 'Gira el dial: cinco emisoras, ocho piratas y Los 40 Frikis en el 97.7.', 'Súbele. Hasta el 11.'),
+    ('2026', 10, 'Mi 2026', 'El calendario', 'El año friki hoja a hoja: las noticias por delante y, por detrás, lo que apunté a boli.', 'Arráncalas. Kinder las recoge.'),
     ('esports', 16, 'La partida', 'Esports', 'Dieciséis temporadas de League of Legends: una torre por temporada. ¡Victoria!', 'GG. Report jungla.'),
     ('gamedev', 20, 'Freakonia OS', 'GameDev', 'El PC por dentro: Fallen Valkyrie, el devlog y mis juegos de itch.io.', 'No apagues el PC: está compilando.'),
     ('magic', 21, 'La carpeta', 'Magic', 'Abre sobres de la era clásica, gira cartas para sacar maná y llena tu archivador.', 'Nunca juegues contra azul.'),

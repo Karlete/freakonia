@@ -12,6 +12,28 @@
    fecha: la de la tanda (DD/MM/AAAA). art: id del recorte del que sale (opcional).
    ════════════════════════════════════════════════════════════════════ */
 var FK_PREGUNTAS = [
+  { id: 'op-2026-12-31-neo', tipo: 'opinion', fecha: '31/12/2026', art: 'noticia-robot-neo-1x-primeras-casas-diciembre-2026',
+    tema: 'el robot NEO',
+    ask: 'Un robot de 20.000 dólares para que te recoja la casa. ¿Lo metes en la tuya?',
+    opts: [
+      { t: 'Que venga ya', r: 'Valiente. El primer día friega. El segundo ha visto tu historial y te juzga.' },
+      { t: 'Ni de broma', r: 'Sabia decisión. Yo he visto Terminator y tampoco dejo entrar a la Roomba en el cuarto.' },
+      { t: 'Si cuida de Kinder', r: 'Lo hemos hablado. Dice que el robot puede quedarse, pero que duerme en el suelo.' }
+    ] },
+  { id: 'op-2026-12-31-ff7-coop', tipo: 'opinion', fecha: '31/12/2026', art: 'noticia-ff7-rebirth-mod-cooperativo-online-nueve-jugadores-2026',
+    tema: 'el FFVII cooperativo',
+    ask: 'Final Fantasy VII Rebirth con nueve jugadores. ¿A quién te pides?',
+    opts: [
+      { t: 'Cloud, obvio', r: 'Tú y los otros ocho. Lo echamos a suertes y te toca Cait Sith.' },
+      { t: 'Sefirot', r: 'El que se pide al malo siempre es el que pone la casa. Vale, pero trae pizza.' },
+      { t: 'Cait Sith', r: 'Nadie. Nunca. En la historia. Había. Dicho. Eso. Te vigilo.' }
+    ] },
+  { id: 'qz-2026-12-31-neo', tipo: 'quiz', fecha: '31/12/2026', art: 'noticia-robot-neo-1x-primeras-casas-diciembre-2026',
+    ask: '¿Quién ha recibido los primeros robots NEO?', opts: ['Los desarrolladores', 'Amigos y familia de la empresa', 'Quien pagó 20.000 dólares'], ok: 1 },
+  { id: 'qz-2026-12-31-ff7', tipo: 'quiz', fecha: '31/12/2026', art: 'noticia-ff7-rebirth-mod-cooperativo-online-nueve-jugadores-2026',
+    ask: '¿Cuántos jugadores caben en una sala del mod online de FFVII Rebirth?', opts: ['Tres', 'Cinco', 'Nueve'], ok: 2 },
+  { id: 'qz-2026-12-31-celtics', tipo: 'quiz', fecha: '31/12/2026', art: 'noticia-nba-celtics-13-victorias-seguidas-diciembre-perfecto-2026',
+    ask: '¿Contra quién perdieron los Celtics su último partido antes de la racha?', opts: ['Spurs', 'Bulls', 'Knicks'], ok: 0 },
   { id: 'op-2026-12-30-paradox-ia', tipo: 'opinion', fecha: '30/12/2026', art: 'noticia-paradox-ia-generativa-obligatoria-diciembre-2026',
     tema: 'la IA obligatoria de Paradox',
     ask: 'Paradox dice a los suyos que usar IA no es opcional. Si te lo mandan en el curro, ¿qué haces?',

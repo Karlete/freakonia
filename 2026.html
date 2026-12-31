@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="description" content="El 2026 de Freakonia en un calendario de pared: arranca las hojas mes a mes, mira lo que hay a boli por detrás y repasa las noticias frikis del año." />
+  <title>2026 — El calendario | El resumen friki del año · Freakonia</title>
+
+
+  <link rel="preload" href="assets/fonts/fk2/silkscreen.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fk2/pixelify-sans.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fk2/tokens.css" />
+  <link rel="stylesheet" href="css/fk2/components.css" />
+  <link rel="stylesheet" href="css/2026.css" />
+  <link rel="canonical" href="https://freakonia.com/2026.html">
+
+
+  <!-- Open Graph / WhatsApp / Telegram -->
+  <meta property="og:type"         content="website">
+  <meta property="og:site_name"    content="Freakonia">
+  <meta property="og:url"          content="https://freakonia.com/2026.html">
+  <meta property="og:title"        content="El calendario de 2026 — Freakonia">
+  <meta property="og:description"  content="El 2026 de Freakonia en un calendario de pared: arranca las hojas mes a mes, mira lo que hay a boli por detrás y repasa las noticias frikis del año.">
+  <meta property="og:image"        content="https://freakonia.com/assets/img/og/2026.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale"       content="es_ES">
+
+  <!-- Twitter/X Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        content="@SanprietoG">
+  <meta name="twitter:title"       content="El calendario de 2026 — Freakonia">
+  <meta name="twitter:description" content="El 2026 de Freakonia en un calendario de pared: arranca las hojas mes a mes, mira lo que hay a boli por detrás y repasa las noticias frikis del año.">
+  <meta name="twitter:image"       content="https://freakonia.com/assets/img/og/2026.png">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "2026 — El calendario · Freakonia",
+  "url": "https://freakonia.com/2026.html",
+  "description": "El 2026 de Freakonia en un calendario de pared: arranca las hojas mes a mes, mira lo que hay a boli por detrás y repasa las noticias frikis del año.",
+  "datePublished": "2026-12-31",
+  "author": { "@type": "Person", "name": "Karlete", "url": "https://freakonia.com" },
+  "isPartOf": { "@type": "WebSite", "name": "Freakonia", "url": "https://freakonia.com" }
+}
+</script>
+</head>
+
+<body data-time="day" data-spot="10" class="boot">
+
+<header class="hud" aria-label="Marcador: el calendario">
+  <a class="hud-btn" href="./" data-back>◄ Cuarto</a>
+  <p class="hud-logo">Freakonia</p>
+  <p class="hud-cell" title="Las hojas que has arrancado en esta visita"><span class="lbl">Hojas</span> <b class="val" id="h-torn">0/12</b></p>
+  <button type="button" class="hud-btn" id="snd" aria-pressed="false" title="Sonido (chiptune). Apagado por defecto">🔈 No</button>
+  <button type="button" class="hud-btn" id="lamp" title="Día / noche (como el flexo del cuarto)">☀</button>
+</header>
+
+<!-- EL CALENDARIO DE 2026 (objeto 10 del cuarto): una hoja por mes. Sin JS se ven las doce seguidas. -->
+<main class="yr" id="main">
+
+  <section class="yr-part" id="calendario" data-chapter="El calendario">
+    <h1 class="yr-title">Mi 2026, hoja a hoja</h1>
+    <p class="yr-sub">El calendario del cuarto. Por delante, las noticias. Por detrás, lo que apunté a boli. Se arranca, que para eso está.</p>
+
+    <nav class="yr-tabs" id="tabs" aria-label="Meses" hidden></nav>
+
+    <div class="yr-cal" id="cal">
+      <div class="yr-rings" aria-hidden="true"></div>
+    <article class="yr-sheet" id="m-01" data-m="1" aria-labelledby="t-01">
+      <header class="yr-head"><h2 id="t-01">Enero</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/3.html" style="--tc: var(--t-magic); --ton: var(--t-magic-on)"><span class="yr-band">Magic</span> <span>Magic vuelve a Lorwyn, 18 años después</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-01" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-01">
+        <p class="yr-pen">Freakonia todavía no existía. Si buscas un recorte de enero, no lo hay: ni web, ni cuarto, ni corcho donde clavarlo. El calendario estaba colgado en la nada.</p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-02" data-m="2" aria-labelledby="t-02">
+      <header class="yr-head"><h2 id="t-02">Febrero</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-re9-requiem-2026.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>Resident Evil Requiem sale a la calle</span></a></li>
+        <li><a href="articles/noticia-god-of-war-trilogy-remake-2026.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>God of War: la trilogía griega tendrá remake</span></a></li>
+        <li><a href="articles/noticia-unity-ia-gdc-2026.html" style="--tc: var(--t-gamedev); --ton: var(--t-gamedev-on)"><span class="yr-band">GameDev</span> <span>Unity promete juegos hechos por IA a partir de un texto</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-02" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-02">
+        <p class="yr-pen">El mes de los estrenos. El 14 subo la Biblia de Java, y el 22 abro mi propia web: Freakonia. Fondo negro, verde matrix y cero visitas. Bueno, una: yo, dándole a F5.</p>
+        <p class="yr-links"><a href="java.html">Abrir el tocho ▸</a> <a href="clasico.html">Ver aquella web ▸</a></p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-03" data-m="3" aria-labelledby="t-03">
+      <header class="yr-head"><h2 id="t-03">Marzo</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-first-stand-final-blg-campeon-2026.html" style="--tc: var(--t-esports); --ton: var(--t-esports-on)"><span class="yr-band">Esports</span> <span>BLG gana el First Stand a G2</span></a></li>
+        <li><a href="articles/noticia-nba-durant-jordan-record-lebron-2026.html" style="--tc: var(--t-nba); --ton: var(--t-nba-on)"><span class="yr-band">NBA</span> <span>Durant adelanta a Jordan en puntos</span></a></li>
+        <li><a href="articles/noticia-slay-spire-2-exito-indie-2026.html" style="--tc: var(--t-gamedev); --ton: var(--t-gamedev-on)"><span class="yr-band">GameDev</span> <span>Slay the Spire 2 arrasa en acceso anticipado</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-03" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-03">
+        <p class="yr-pen">Primer punto de guardado de Fallen Valkyrie en el devlog. Empezó siendo un tutorial y este mes pasa a ser mi juego. El primer esqueleto ya me persigue. Y me pilla.</p>
+        <p class="yr-links"><a href="gamedev.html#devlog">Leer el devlog ▸</a></p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-04" data-m="4" aria-labelledby="t-04">
+      <header class="yr-head"><h2 id="t-04">Abril</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-mtg-secrets-strixhaven-2026.html" style="--tc: var(--t-magic); --ton: var(--t-magic-on)"><span class="yr-band">Magic</span> <span>Magic vuelve a clase: Secrets of Strixhaven</span></a></li>
+        <li><a href="articles/noticia-replaced-lanzamiento-abril-2026.html" style="--tc: var(--t-gamedev); --ton: var(--t-gamedev-on)"><span class="yr-band">GameDev</span> <span>REPLACED sale por fin</span></a></li>
+        <li><a href="articles/freakochapa-ps1-biblioteca-historia-2026.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>Freakochapa: la PS1, la mejor biblioteca de la historia</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-04" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-04">
+        <p class="yr-pen">Relanzo el canal de YouTube a lo grande: Final Fantasy VII con mods y retraducido. Si alguna vez jugaste con aquella traducción, sabes que esto era de justicia.</p>
+        <p class="yr-links"><a href="gaming.html">Encender la tele ▸</a></p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-05" data-m="5" aria-labelledby="t-05">
+      <header class="yr-head"><h2 id="t-05">Mayo</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-lec-g2-reverse-sweep-koi-msi-2026.html" style="--tc: var(--t-esports); --ton: var(--t-esports-on)"><span class="yr-band">Esports</span> <span>G2 le remonta un 0-2 a KOI</span></a></li>
+        <li><a href="articles/noticia-nba-finales-2026-knicks-finals-thunder-spurs.html" style="--tc: var(--t-nba); --ton: var(--t-nba-on)"><span class="yr-band">NBA</span> <span>Los Knicks, en las Finales 27 años después</span></a></li>
+        <li><a href="articles/noticia-rol-dnd-liveservice-elric-rpg-2026.html" style="--tc: var(--t-rol); --ton: var(--t-rol-on)"><span class="yr-band">Rol</span> <span>Elric tendrá juego de rol nuevo</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-05" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-05">
+        <p class="yr-pen">Obras en el corcho: cada noticia pasa a tener su propia página. Más de cien recortes despegados y vueltos a pegar, uno a uno. Las chinchetas aún me guardan rencor.</p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-06" data-m="6" aria-labelledby="t-06">
+      <header class="yr-head"><h2 id="t-06">Junio</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-nba-knicks-campeones-2026-brunson-45-53-anos.html" style="--tc: var(--t-nba); --ton: var(--t-nba-on)"><span class="yr-band">NBA</span> <span>Los Knicks, campeones 53 años después</span></a></li>
+        <li><a href="articles/noticia-hotd-t3-taormina-reacciones-batalla-gulfo-5dias.html" style="--tc: var(--t-got); --ton: var(--t-got-on)"><span class="yr-band">GoT</span> <span>La casa del dragón vuelve con la Batalla del Golfo</span></a></li>
+        <li><a href="articles/noticia-sgf-2026-ffvii-revelation-re-veronica-god-of-war.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>FFVII Revelation cerrará la trilogía</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-06" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-06">
+        <p class="yr-pen">Suben las partes 2 y 3 del gameplay de Final Fantasy VII. Unas nueve horas cada una. Si las has visto del tirón, tenemos que hablar.</p>
+        <p class="yr-links"><a href="gaming.html">Ver el gameplay ▸</a></p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-07" data-m="7" aria-labelledby="t-07">
+      <header class="yr-head"><h2 id="t-07">Julio</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-msi-2026-hle-campeon-zeus-mvp-baron-game5.html" style="--tc: var(--t-esports); --ton: var(--t-esports-on)"><span class="yr-band">Esports</span> <span>HLE gana el MSI robando el Barón</span></a></li>
+        <li><a href="articles/noticia-tow-nuevo-core-set-warriors-chaos-summer-preview-2026.html" style="--tc: var(--t-warhammer); --ton: var(--t-warhammer-on)"><span class="yr-band">Warhammer</span> <span>The Old World estrena caja con el Caos</span></a></li>
+        <li><a href="articles/noticia-rol-justice-league-gamefound-lanzado-arcana-unleashed-gencon-julio-2026.html" style="--tc: var(--t-rol); --ton: var(--t-rol-on)"><span class="yr-band">Rol</span> <span>La Liga de la Justicia salta al rol</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-07" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-07">
+        <p class="yr-pen">Vuelvo a La Colonia con el remake de Gothic, que se gana su propio reportaje en la web. Sigue siendo el juego donde un jabalí te humilla en la primera media hora.</p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-08" data-m="8" aria-labelledby="t-08">
+      <header class="yr-head"><h2 id="t-08">Agosto</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-nba-lebron-76ers-embiid-ultima-decision-2026.html" style="--tc: var(--t-nba); --ton: var(--t-nba-on)"><span class="yr-band">NBA</span> <span>LeBron se va a los Sixers</span></a></li>
+        <li><a href="articles/noticia-gta6-extended-look-reacciones-gameplay-liberty-city-2026.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>GTA VI enseña por fin cómo se juega</span></a></li>
+        <li><a href="articles/noticia-rol-gencon-2026-record-dnd-justice-league-daggerheart-2026.html" style="--tc: var(--t-rol); --ton: var(--t-rol-on)"><span class="yr-band">Rol</span> <span>Gen Con bate su récord: 71.000 personas</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-08" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-08">
+        <p class="yr-pen">Fallen Valkyrie: el esqueleto ya puede morir, que ya era hora, y aparece el dragón azul. Uno de los dos me ha quitado más vida a mí que a Kirsa.</p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-09" data-m="9" aria-labelledby="t-09">
+      <header class="yr-head"><h2 id="t-09">Septiembre</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-akotsk-emmy-mejor-drama-2026-grrm-celebra.html" style="--tc: var(--t-got); --ton: var(--t-got-on)"><span class="yr-band">GoT</span> <span>Dunk y Egg ganan el Emmy al mejor drama</span></a></li>
+        <li><a href="articles/noticia-lec-summer-g2-campeon-3-0-koi-labrov-mvp-golden-road-2026.html" style="--tc: var(--t-esports); --ton: var(--t-esports-on)"><span class="yr-band">Esports</span> <span>G2 lo gana todo en Europa</span></a></li>
+        <li><a href="articles/noticia-tow-dogs-war-confirmados-warhammer-world-open-2026.html" style="--tc: var(--t-warhammer); --ton: var(--t-warhammer-on)"><span class="yr-band">Warhammer</span> <span>Vuelven los Dogs of War</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-09" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-09">
+        <p class="yr-pen">Ahora hay varios esqueletos y cada uno tiene su carácter. El mismo enemigo, distinta mala leche. Como los lunes.</p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-10" data-m="10" aria-labelledby="t-10">
+      <header class="yr-head"><h2 id="t-10">Octubre</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-steam-next-fest-2026-record-demos-indie-developers.html" style="--tc: var(--t-gamedev); --ton: var(--t-gamedev-on)"><span class="yr-band">GameDev</span> <span>Steam Next Fest: el doble de demos</span></a></li>
+        <li><a href="articles/noticia-nba-opening-day-octubre20-knicks-sixers-lebron-debut-2026.html" style="--tc: var(--t-nba); --ton: var(--t-nba-on)"><span class="yr-band">NBA</span> <span>La NBA abre con anillos en el Garden</span></a></li>
+        <li><a href="articles/noticia-rol-reality-fracture-prerrelease-13-omens-octubre-2026.html" style="--tc: var(--t-rol); --ton: var(--t-rol-on)"><span class="yr-band">Rol</span> <span>Magic cierra un arco con Reality Fracture</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-10" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-10">
+        <p class="yr-pen">Siete puntos de guardado de Fallen Valkyrie en un mes: la espada del dragón, menús, mando, música y un salto que por fin se siente bien. Dormir, si eso, en noviembre.</p>
+        <p class="yr-links"><a href="gamedev.html#devlog">Leer el devlog ▸</a></p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-11" data-m="11" aria-labelledby="t-11">
+      <header class="yr-head"><h2 id="t-11">Noviembre</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-gta6-lanzamiento-record-3790-millones-nov-2026.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>GTA VI sale. De verdad. Y arrasa</span></a></li>
+        <li><a href="articles/noticia-worlds-2026-blg-campeon-gen-g-final.html" style="--tc: var(--t-esports); --ton: var(--t-esports-on)"><span class="yr-band">Esports</span> <span>BLG, campeón del mundo de LoL</span></a></li>
+        <li><a href="articles/noticia-zelda-ocarina-of-time-switch2-5-2-millones-2026.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>Zelda: Ocarina of Time vuelve y arrasa en Switch 2</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-11" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-11">
+        <p class="yr-pen">El nivel 1 de Fallen Valkyrie, terminado. El 2, también. El jefe del 3 se me resiste a mí más que a vosotros. Y eso que lo he hecho yo.</p>
+      </div>
+    </article>
+    <article class="yr-sheet" id="m-12" data-m="12" aria-labelledby="t-12">
+      <header class="yr-head"><h2 id="t-12">Diciembre</h2><span class="yr-year">2026</span></header>
+      <div class="yr-days" data-days></div>
+      <div class="yr-day" data-day aria-live="polite"></div>
+      <h3 class="yr-h3">Lo gordo del mes</h3>
+      <ul class="yr-news">
+        <li><a href="articles/noticia-game-awards-2026-gta6-goty-ocho-premios.html" style="--tc: var(--t-gaming); --ton: var(--t-gaming-on)"><span class="yr-band">Gaming</span> <span>GTA VI, juego del año</span></a></li>
+        <li><a href="articles/noticia-magic-star-wars-universes-beyond-2027.html" style="--tc: var(--t-magic); --ton: var(--t-magic-on)"><span class="yr-band">Magic</span> <span>Star Wars llega a Magic</span></a></li>
+        <li><a href="articles/noticia-nba-cup-2026-celtics-campeones-spurs-tatum-mvp.html" style="--tc: var(--t-nba); --ton: var(--t-nba-on)"><span class="yr-band">NBA</span> <span>Los Celtics ganan la NBA Cup</span></a></li>
+      </ul>
+      <button type="button" class="fk-btn fk-btn--ghost yr-flip" data-flip aria-expanded="true" aria-controls="n-12" hidden>Mirar por detrás</button>
+      <div class="yr-note" id="n-12">
+        <p class="yr-pen">La web se muda a este cuarto. La de antes está en la papelera, y la Biblia de Java, encima de la mesa, en forma de tocho. Has entrado, has arrancado mis hojas y no has recogido nada. Feliz año.</p>
+        <p class="yr-links"><a href="./" data-back>Volver al cuarto ▸</a></p>
+      </div>
+    </article>
+    </div>
+
+    <p class="yr-ctl" id="ctl" hidden>
+      <button type="button" class="fk-btn fk-btn--ghost" id="prev">◄ Pegarla</button>
+      <button type="button" class="fk-btn" id="next">Arrancar la hoja ▸</button>
+    </p>
+  </section>
+
+  <section class="yr-part" id="numeros" data-chapter="El cartón de atrás">
+    <h2 class="tape">El cartón de atrás</h2>
+    <p class="yr-sub">Lo que queda cuando ya no quedan hojas: las cuentas del año.</p>
+    <div class="yr-card">
+      <dl class="yr-stats" id="stats"></dl>
+      <h3 class="yr-h3">Recortes por sección</h3>
+      <ul class="yr-bars" id="bars"></ul>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pocket" aria-labelledby="t-pocket">
+  <h2 class="tape" id="t-pocket">Inventario</h2>
+  <p class="pocket-sub">Lo que llevas encima. Sirve para ir a cualquier rincón sin pasar por el cuarto (el cuarto te echa de menos, pero lo entiende).</p>
+  <ul class="pocket-list">
+    <li><a class="fk-inv" href="./" data-spot="14" data-back><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">El cuarto</span>Volver con Kinder</span></a></li>
+    <li><a class="fk-inv" href="gaming.html" data-spot="1"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Gaming</span>La tele y la consola</span></a></li>
+    <li><a class="fk-inv" href="nostalgia.html" data-spot="23"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Nostalgia TV</span>La tele culona</span></a></li>
+    <li><a class="fk-inv" href="esports.html" data-spot="16"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Esports</span>La consola portátil</span></a></li>
+    <li><a class="fk-inv" href="nba.html" data-spot="8"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">NBA</span>El póster del balón</span></a></li>
+    <li><a class="fk-inv" href="got.html" data-spot="5"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Juego de Tronos</span>La estantería</span></a></li>
+    <li><a class="fk-inv" href="warhammer.html" data-spot="2"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Warhammer</span>La mesa de pintar</span></a></li>
+    <li><a class="fk-inv" href="magic.html" data-spot="21"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Magic</span>La carpeta de Magic</span></a></li>
+    <li><a class="fk-inv" href="rol.html" data-spot="6"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Rol</span>Los dados</span></a></li>
+    <li><a class="fk-inv" href="java.html" data-spot="3"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Java</span>El tocho de Java</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html" data-spot="20"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">GameDev</span>El PC</span></a></li>
+    <li><a class="fk-inv" href="gamedev.html#devlog" data-spot="11"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Devlog</span>Los post-its</span></a></li>
+    <li><a class="fk-inv" href="news.html" data-spot="22"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Noticias</span>El corcho</span></a></li>
+    <li><a class="fk-inv" href="quiz.html" data-spot="7"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Ficha friki</span>El póster de Godzilla</span></a></li>
+    <li><a class="fk-inv" href="https://kawaiibi.es/" target="_blank" rel="noopener" data-spot="30"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Power BI</span>El póster de Kawaii BI ↗</span></a></li>
+    <li><a class="fk-inv" href="social.html" data-spot="9"><span class="fk-inv__ico" aria-hidden="true"></span><span><span class="fk-inv__key">Social</span>La minicadena</span></a></li>
+  </ul>
+</nav>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="./" data-back>Volver al cuarto</a></li>
+      <li><a href="news.html">Noticias</a></li>
+      <li><a href="gamedev.html">GameDev</a></li>
+      <li><a href="clasico.html">La web de antes</a></li>
+      <li><a href="privacidad.html">Privacidad</a></li>
+    </ul>
+    <p>
+      <a href="https://x.com/sanprietoG" target="_blank" rel="noopener">X</a> ·
+      <a href="https://www.youtube.com/@sanprieto" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://sanprieto.itch.io" target="_blank" rel="noopener">itch.io</a> ·
+      <a href="mailto:sanprietogamer@gmail.com">sanprietogamer@gmail.com</a>
+    </p>
+    <p>© 2026 Freakonia — Karlete · ◄ Insert coin ►</p>
+  </div>
+</footer>
+
+<!-- Logros y lo que dice Karlete -->
+<div class="fk-toast trophy" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="fk-panel fk-dialog say" id="say" role="status" aria-live="polite" hidden>
+  <p class="fk-who">Karlete</p>
+  <p class="fk-say" id="say-text"></p>
+</div>
+<div class="pts-layer" id="pts" aria-hidden="true"></div>
+
+<script src="js/fk2/page.js"></script>
+<script src="js/articles-index.js"></script>
+<script src="js/2026.js"></script>
+<script src="js/fk2/inventory.js"></script>
+<script src="js/analytics.js" defer></script>
+</body>
+</html>

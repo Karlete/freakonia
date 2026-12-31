@@ -174,6 +174,9 @@
     'Videoclub en casa': 'Home video store', 'Diez cintas grabadas. Ya puedes alquilarlas.': 'Ten tapes recorded. You could rent them out.',
     'Sé amable, rebobina': 'Be kind, rewind', 'Has rebobinado la cinta antes de devolverla. Ciudadano ejemplar.': 'You rewound the tape before returning it. Model citizen.',
     'Generación merienda': 'After-school snack generation', 'Has marcado diez series o pelis que veías. Somos de la misma quinta.': 'You ticked ten shows or films you used to watch. We\'re the same vintage.',
+    'El calendario de 2026': 'The 2026 calendar',
+    'Cotilla de reversos': 'Back-page snoop', 'Has leído por detrás las doce hojas. Sabes demasiado de mi año.': 'You read the back of all twelve pages. You know too much about my year.',
+    'Año nuevo, calendario nuevo': 'New year, new calendar', 'Has arrancado las doce hojas de 2026. Ahora, a recogerlas del suelo.': 'You tore off all twelve pages of 2026. Now pick them up off the floor.',
     'Lo has visto todo': 'You\'ve seen it all', 'Marcaste toda la parrilla. Respect.': 'You ticked the whole schedule. Respect.'
   };
   window.FK_LOGROS_EN = D;

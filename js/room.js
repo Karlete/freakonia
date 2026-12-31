@@ -70,7 +70,7 @@
     9: { name: 'la minicadena', key: 'Social', use: 'Darle al play', href: 'social.html',
          looks: ['Mi minicadena de tres pisos. Doble pletina, ecualizador y un CD rayado que solo suena en la pista 3.',
                  'Si la enciendes, sale todo lo que comparto por ahí. A todo volumen.'] },
-    10: { name: 'el calendario', key: 'Efemérides', use: 'Arrancar la hoja', action: 'ephemeris', live: function () { return ephemeris(); },
+    10: { name: 'el calendario', key: 'Efemérides', use: 'Arrancar la hoja', action: 'ephemeris', live: function () { return YEAR_NEW ? tr('📅 He metido todo mi 2026 en el calendario. Arranca la hoja y entra.') : ephemeris(); },
          looks: ['El calendario. Hoy está marcado en rojo, como los días de lanzamiento.',
                  'Cada día tiene su historia friki. Literalmente: la tengo apuntada.'] },
     11: { name: 'los post-its', key: 'Devlog', use: 'Leer los post-its', href: 'gamedev.html#devlog',
@@ -292,6 +292,9 @@
     var t = d.getTime();
     if (t > cutoff) { if (id) NEWS_SPOTS[id] = Math.max(NEWS_SPOTS[id] || 0, t); NEWS_SPOTS[22] = Math.max(NEWS_SPOTS[22] || 0, t); }
   });
+  // El calendario de 2026 (2026.html) se anuncia hasta el 15 de enero
+  var YEAR_NEW = Date.now() < new Date(2027, 0, 16).getTime();
+  if (YEAR_NEW) NEWS_SPOTS[10] = new Date(2026, 11, 31).getTime();
   Object.keys(NEWS_SPOTS).forEach(function (k) { if ((save.cleared[k] || 0) >= NEWS_SPOTS[k]) delete NEWS_SPOTS[k]; });
   window.FK_NEWS = NEWS_SPOTS;
 
@@ -678,7 +681,7 @@
       // Una de cada tres hojas trae, por detrás, una letra de la llave del desván (js/room-desvan.js)
       save.tears = (save.tears || 0) + 1; persist();
       var back = save.tears % 3 === 0 ? tr('🗝 A boli, por detrás: «La 5ª letra de la llave del desván es una E».') : ephemeris();
-      say(tr('El calendario'), tr('Hoy es {d} de {m}. Arrancas la hoja y, por detrás, hay algo apuntado a boli…', { d: dd.getDate(), m: MESES[dd.getMonth()] }), back, null); return;
+      say(tr('El calendario'), tr('Hoy es {d} de {m}. Arrancas la hoja y, por detrás, hay algo apuntado a boli…', { d: dd.getDate(), m: MESES[dd.getMonth()] }), back, tr('El calendario de 2026 ▸'), function () { go(10, '2026.html'); }); return;
     }
     if (s.action === 'talk') {
       var nw = ARTS[0];

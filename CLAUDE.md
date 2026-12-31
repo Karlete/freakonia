@@ -63,7 +63,7 @@ Nada de terceros que pongan cookies (ni Google Fonts, ni GA4): ver `privacidad.h
 | 7 | el póster de Godzilla (antes, un caballero) | `quiz.html` (la ficha de friki) |
 | 8 | el póster del balón | `nba.html` |
 | 9 | la minicadena | `social.html` |
-| 10 | el calendario | efemérides del día |
+| 10 | el calendario | efemérides del día y, desde ahí, `2026.html` (el resumen del año) |
 | 11 | los post-its | `gamedev.html#devlog` |
 | 12 | la ventana | asomarse: dragón, ovni o estrella fugaz |
 | 13 | la papelera | `clasico.html` (la web de antes) |
@@ -177,6 +177,7 @@ La ficha técnica de cada página (qué guarda, de dónde salen sus datos, qué 
 | `java.html` | El tocho | `java-bible` + datos generados |
 | `news.html` · `articles/` | El corcho y sus recortes | `news-board` · `article-clip` |
 | `quiz.html` | La ficha de friki | `ficha` |
+| `2026.html` | El calendario de 2026 (resumen del año) | `2026` |
 | `desvan.html` | Secreto (noindex) | `desvan`, `js/room-desvan.js` |
 | `wololol/` | La app Wololol | `wololol` |
 | `clasico.html` | La web de antes | no se toca |
