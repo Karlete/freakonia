@@ -12,6 +12,11 @@
 
 - Artículo, índice y sitemap. Sin nota de Freakcoins: no es una reseña. Capturas que ya estaban en la web.
 
+**La portada enseña lo nuevo.**
+
+- Freakochapa reciente sin leer: Karlete la presenta al entrar, con botón para leerla (ES/EN). Vale para las próximas, sin tocar nada.
+- En el móvil, «Últimos recortes» pasa a ir justo debajo del cuarto, antes del inventario, con tres recortes.
+
 ---
 
 ## Sesión 106 — 2026-12-31

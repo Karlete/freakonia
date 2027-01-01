@@ -1120,6 +1120,14 @@
     var batch = ARTS.filter(function (a) { return a.date === ARTS[0].date; });
     return { total: batch.length, left: batch.filter(function (a) { return read.indexOf(a.id) < 0; }).length };
   }
+  // Freakochapa recién clavada (7 días) y sin leer: Karlete la enseña al entrar, antes que las preguntas (3 visitas como mucho)
+  function freshChapa() {
+    var a = ARTS.filter(function (x) { return x.badgeLabel === 'FREAKOCHAPA'; })[0], d = a && parseDate(a.date);
+    if (!d || daysSince(d) >= 7) return null;
+    var read = []; try { read = (JSON.parse(localStorage.getItem('fk_news') || '{}').read) || []; } catch (e) {}
+    save.chapa = save.chapa || {};
+    return read.indexOf(a.id) >= 0 || (save.chapa[a.id] || 0) >= 3 ? null : a;
+  }
   // Frases que solo salen en fechas concretas
   function seasonLine() {
     var d = new Date(), m = d.getMonth() + 1, day = d.getDate(), k = day + '/' + m;
@@ -1142,7 +1150,14 @@
 
   // ── Saludo: el cuarto se acuerda de ti ───────────────────────────────
   setTimeout(function () {
-    var msg, extra = [], es = LANG === 'es';
+    var msg, extra = [], es = LANG === 'es', ch = freshChapa();
+    if (ch) {
+      save.chapa[ch.id] = (save.chapa[ch.id] || 0) + 1; persist();
+      say('Karlete', tr(save.visits === 1 ? '¡Hombre, una visita! Llegas a punto: acabo de clavar una freakochapa en el corcho. Léela y luego ya me revuelves el cuarto.'
+        : 'Otra vez por aquí, y yo con una freakochapa recién clavada. La he escrito yo, así que no me vale un «luego la leo».'),
+        '→ «' + cut(ch.title, 90) + '»', tr('Leerlo ▸'), function () { go(22, 'articles/' + ch.id + '.html'); });
+      return;
+    }
     if (save.visits === 1) msg = tr('¡Hombre, una visita! Pasa, pasa… y no pises las miniaturas. Esto es mi cuarto: haz clic en lo que quieras para MIRARLO, y si te gusta, ENTRA.');
     else {
       var nuevas = lastVisit ? ARTS.filter(function (a) { var d = parseDate(a.date); return d && d > lastVisit; }).length : 0;

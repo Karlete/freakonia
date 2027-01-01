@@ -46,6 +46,8 @@ window.ROOM_I18N = {
       'Lo último que he subido es esto. ¿Le echas un ojo?': 'This is the last thing I posted. Want a look?',
       'Ahora mismo no hay nada nuevo. Vuelve en un rato.': 'Nothing new right now. Come back later.',
       'Leerlo ▸': 'Read it ▸',
+      '¡Hombre, una visita! Llegas a punto: acabo de clavar una freakochapa en el corcho. Léela y luego ya me revuelves el cuarto.': 'Well, a visitor! Perfect timing: I just pinned an opinion piece on the corkboard. Read it first, then you can mess up my room. (It is in Spanish.)',
+      'Otra vez por aquí, y yo con una freakochapa recién clavada. La he escrito yo, así que no me vale un «luego la leo».': 'Back again, and I have a freshly pinned opinion piece. I wrote it myself, so “I will read it later” does not count. (It is in Spanish.)',
       'Glu, glu, glu… La de la esquina ha estirado una hoja. Creo que te ha saludado.': 'Glug, glug, glug… The one in the corner just stretched a leaf. I think it waved at you.',
       'Echas una pizca de comida… y los tres suben como si fuera el día de lanzamiento de un juego.': 'You drop a pinch of food… and all three rush up like it is launch day for a new game.',
       'Encuentras: un boceto de la web antigua, un ticket de una pizza y un d6 que juraría que estaba trucado. El boceto aún funciona, por si te pica la nostalgia.': 'You find: a sketch of the old website, a pizza receipt and a d6 I swear was loaded. The sketch still works, if you feel nostalgic.',
