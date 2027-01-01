@@ -2,6 +2,14 @@
 
 ---
 
+## Sesión 107 — 2027-01-01
+
+**Corrección en la freakochapa del devlog #1 de Fallen Valkyrie.**
+
+- Empecé con Unity en 2018, no en el Covid ni hace un año: título, resumen, metas y primer párrafo. Misma URL y misma fecha.
+
+---
+
 ## Sesión 106 — 2026-12-31
 
 **El calendario de 2026: el resumen del año, hoja a hoja (`2026.html`).**
