@@ -8,6 +8,10 @@
 
 - Empecé con Unity en 2018, no en el Covid ni hace un año: título, resumen, metas y primer párrafo. Misma URL y misma fecha.
 
+**Freakochapa nueva: «Fúmate 10 tutoriales: cómo salí del bucle de Unity».**
+
+- Artículo, índice y sitemap. Sin nota de Freakcoins: no es una reseña. Capturas que ya estaban en la web.
+
 ---
 
 ## Sesión 106 — 2026-12-31
