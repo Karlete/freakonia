@@ -12,6 +12,30 @@
    fecha: la de la tanda (DD/MM/AAAA). art: id del recorte del que sale (opcional).
    ════════════════════════════════════════════════════════════════════ */
 var FK_PREGUNTAS = [
+  { id: 'op-2027-01-02-long-drive', tipo: 'opinion', fecha: '02/01/2027', art: 'noticia-the-long-drive-unity-a-godot-codigo-ia-claude-2026',
+    tema: 'el código con IA',
+    ask: 'The Long Drive se rehace en Godot con la IA escribiendo el código. ¿Te importa al jugar?',
+    opts: [
+      { t: 'Si es bueno, no', r: 'Pragmático. Luego se te cae el coche por el suelo y a ver a quién le gritas.' },
+      { t: 'Me importa mucho', r: 'Respeto. Mis bugs son artesanales, hechos a mano, uno a uno.' },
+      { t: '¿Qué es Godot?', r: 'El motor al que todo el mundo amenaza con irse cuando Unity la lía. Algunos hasta se van.' }
+    ] },
+  { id: 'op-2027-01-02-final-fight', tipo: 'opinion', fecha: '02/01/2027', art: 'noticia-final-fight-md-mega-drive-version-1-0-gratis-2027',
+    tema: 'Final Fight en Mega Drive',
+    ask: 'Final Fight en Mega Drive, tres a la vez. ¿A quién te pides?',
+    opts: [
+      { t: 'Haggar', r: 'Un alcalde que arregla la ciudad a martinetes. Tiene mi voto.' },
+      { t: 'Cody', r: 'El de los vaqueros y la camiseta blanca. Mucho estilo para acabar comiendo pollo del suelo.' },
+      { t: 'Guy o Maki', r: 'Rápido y con técnica. Vamos, que vas a aporrear el botón igual que todos.' }
+    ] },
+  { id: 'qz-2027-01-02-final-fight', tipo: 'quiz', fecha: '02/01/2027', art: 'noticia-final-fight-md-mega-drive-version-1-0-gratis-2027',
+    ask: '¿Cuántos jugadores a la vez admite Final Fight MD?', opts: ['Uno', 'Dos', 'Tres'], ok: 2 },
+  { id: 'qz-2027-01-02-long-drive', tipo: 'quiz', fecha: '02/01/2027', art: 'noticia-the-long-drive-unity-a-godot-codigo-ia-claude-2026',
+    ask: '¿A qué motor se ha pasado The Long Drive?', opts: ['Unreal', 'Godot', 'GameMaker'], ok: 1 },
+  { id: 'qz-2027-01-02-chaosium', tipo: 'quiz', fecha: '02/01/2027', art: 'noticia-chaosium-sin-ia-generativa-llamada-de-cthulhu-enero-2027',
+    ask: '¿Cuántos títulos de la comunidad retiró Chaosium en octubre por sospechas de IA?', opts: ['Más de 40', 'Cuatro', 'Más de 400'], ok: 0 },
+  { id: 'qz-2027-01-02-old-world', tipo: 'quiz', fecha: '02/01/2027', art: 'noticia-old-world-miniatura-del-ano-2026-dragon-del-caos',
+    ask: '¿Qué ejército se lleva el oro y la plata de la miniatura del año en The Old World?', opts: ['Gran Catai', 'Guerreros del Caos', 'Bretonia'], ok: 1 },
   { id: 'op-2026-12-31-neo', tipo: 'opinion', fecha: '31/12/2026', art: 'noticia-robot-neo-1x-primeras-casas-diciembre-2026',
     tema: 'el robot NEO',
     ask: 'Un robot de 20.000 dólares para que te recoja la casa. ¿Lo metes en la tuya?',

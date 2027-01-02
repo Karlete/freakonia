@@ -2,6 +2,14 @@
 
 ---
 
+## Sesión 108 — 2027-01-02
+
+**5 noticias del 02/01** (Final Fight MD 1.0 en Mega Drive, The Long Drive pasa de Unity a Godot con IA, Chaosium sin IA generativa, la miniatura del año de The Old World y la temporada de enero de Magic Arena).
+
+- Artículos, índice y sitemap; 2 preguntas de opinión y 4 de quiz. Siguen abiertas las quinielas del Salón de la Fama de Steam (se resuelve hoy a las 19:00) y del Globo de Oro.
+
+---
+
 ## Sesión 107 — 2027-01-01
 
 **Corrección en la freakochapa del devlog #1 de Fallen Valkyrie.**
